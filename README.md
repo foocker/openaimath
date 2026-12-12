@@ -52,7 +52,7 @@ npm run dev
 
 浏览器测试前先构建站点。若缺少 Chromium，运行 `npx playwright install chromium`。
 
-默认站点路径为 `/openaimath/`。部署到域名根目录时，将环境变量 `SITE_BASE` 设为 `/`。**运行 `npm run deploy` 会重新构建并推送到 `origin/gh-pages`，更新线上站点。**
+默认站点路径为 `/openaimath/`。部署到域名根目录时，将环境变量 `SITE_BASE` 设为 `/`。推送 `main` 后由 GitHub Actions 构建并发布 Astro 网站，不再维护 `gh-pages` 分支。GitHub Pages 的 Source 应设为 GitHub Actions。
 
 </details>
 
