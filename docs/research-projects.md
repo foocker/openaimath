@@ -1,5 +1,7 @@
 # 项目目录约定
 
+从新问题开始时，可用 [一次 Codex 会话的研究与发布流程](codex-research-workflow.md) 中的提示词。
+
 ## 论文目录
 
 论文统一保存在 `my_paper/<project-id>/<paper-id>/`，以 `paper.json` 关联问题项目。每篇包含 `main.pdf`、`main.tex`、`README.md`，可另附 `STATUS.md`。Markdown 说明在独立论文页排版；PDF 支持打开、预览和下载，TeX 下载保留完整源文件。项目页自动聚合所属论文，`/papers/` 提供总索引。研究证据仍放项目的 artifacts，避免把论文重复维护在两个目录。更多见 `my_paper/README.md`。
@@ -39,4 +41,4 @@
 
 `npm run dev` 监听 127.0.0.1:5178。默认站点前缀为 `/openaimath/`。`npm run build` 校验论文库、项目清单和用量，复制公开材料并生成静态页面。`npm run preview` 在 4178 端口预览。根路径部署可设环境变量 `SITE_BASE=/` 后构建。
 
-项目支持静态独立链接与 Markdown 数学排版；`/library/` 保留原论文阅读器。历史首页的论文 query 链接会跳转到论文库。部署仍通过已有 deploy 命令，必须由操作者明确要求后执行。
+项目支持静态独立链接与 Markdown 数学排版。`/library/` 保留原论文阅读器。历史首页的论文 query 链接会跳转到论文库。公开发布需操作者明确授权。推送到 `main` 后，由 GitHub Actions 构建并发布网站。

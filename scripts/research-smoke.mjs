@@ -9,6 +9,7 @@ const projectId='real-quadratic-class-number-one';
 const projectDirectory=join('projects',projectId);
 const project=JSON.parse(readFileSync(join(projectDirectory,'project.json'),'utf8'));
 const progressCount=readdirSync(join(projectDirectory,'progress')).filter(file=>file.endsWith('.md')).length;
+const countRuns=(predicate)=>project.experiments.filter(predicate).length;
 const paperCount=readdirSync('my_paper',{withFileTypes:true})
   .filter(entry=>entry.isDirectory()&&!entry.name.startsWith('_'))
   .flatMap(entry=>readdirSync(join('my_paper',entry.name),{withFileTypes:true})
@@ -33,35 +34,42 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const go=async(path='')=>{await page.goto(base+path);await page.evaluate(()=>document.fonts.ready)};
   const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
-  const codex = page.locator('[data-run="2026-12-12-codex"]');
-  const firstPharos = page.locator('[data-run="2026-12-04-initial"]');
-  const resume = page.locator('[data-run="2026-12-12-resume"]');
-  const topic = page.locator('.run-topic');
-  const visibleRuns = () => page.locator('[data-run]:visible').count();
+  const projectPath = new URL('projects/'+projectId+'/',base).pathname;
+  const projectLink = page.locator('a[href="'+projectPath+'"]');
+  const projectRows = page.locator('.run-table tbody').filter({has:projectLink});
+  const run = id => projectRows.locator('[data-run="'+id+'"]');
+  const codex = run('2026-12-12-codex');
+  const firstPharos = run('2026-12-04-initial');
+  const resume = run('2026-12-12-resume');
+  const topic = projectRows.locator('.run-topic');
+  const visibleRows = projectRows.locator('[data-run]:visible');
   await go();assert.equal(await page.locator('h1').innerText(),'研究进展');await fit();
   assert.equal(await topic.count(),1);
   assert.equal(await topic.getAttribute('rowspan'),String(project.experiments.length));
-  assert.equal(await visibleRuns(),project.experiments.length);
+  assert.equal(await visibleRows.count(),project.experiments.length);
   assert.equal(await firstPharos.locator('.run-result').innerText(),'5 篇草稿');
   assert.equal(await firstPharos.locator('.run-cost').innerText(),'¥1,200');
   assert.equal(await resume.locator('.run-check').innerText(),'内部验证');
   assert.equal(await resume.locator('.run-cost').innerText(),'¥30');
-  assert.equal(await page.locator('[data-framework="Codex"]').count(),1);
-  assert.equal(await page.locator('[data-run]').last().getAttribute('data-run'),'2026-12-12-codex');
+  assert.equal(await run('2026-12-12-monomial-norm-equation').count(),0);
   assert.equal(await codex.locator('.run-framework').innerText(),'Codex');
   assert.equal(await codex.locator('.run-model').innerText(),'gpt-6.3-astra');
   assert.equal(await codex.locator('.run-result').innerText(),'单项式范数方程草稿');
   assert.equal(await codex.locator('.run-check').innerText(),'待独立审查');
   assert.equal((await codex.locator('.run-materials').innerText()).trim(),'2 条进展');
-  await page.locator('#framework-filter').selectOption('Pharos');assert.equal(await visibleRuns(),2);
-  await page.locator('#model-filter').selectOption('gpt-6.3-astra');assert.equal(await visibleRuns(),1);
-  assert(await resume.locator('.run-topic').isVisible());
-  assert.equal(await topic.getAttribute('rowspan'),'1');
+  await page.locator('#framework-filter').selectOption('Pharos');
+  assert.equal(await visibleRows.count(),countRuns(entry=>entry.framework==='Pharos'));
+  await page.locator('#model-filter').selectOption('gpt-6.3-astra');
+  const selectedPharos=countRuns(entry=>entry.framework==='Pharos'&&entry.model.split(/[、, ]+/).includes('gpt-6.3-astra'));
+  assert.equal(await visibleRows.count(),selectedPharos);
+  assert(await resume.isVisible());
+  assert(await visibleRows.first().locator('.run-topic').isVisible());
+  assert.equal(await topic.getAttribute('rowspan'),String(selectedPharos));
   await page.locator('#run-search').fill('不存在的实验');assert(await page.locator('#run-empty').isVisible());
   assert(!(await page.locator('.run-table').isVisible()));
   await page.locator('#run-search').fill('显式误差');await page.locator('#framework-filter').selectOption('');
-  assert.equal(await visibleRuns(),1);
-  assert(await codex.locator('.run-topic').isVisible());
+  assert(await codex.isVisible());
+  assert(await visibleRows.first().locator('.run-topic').isVisible());
   await page.locator('#run-search').fill('');await page.locator('#model-filter').selectOption('');
   assert.equal(await firstPharos.locator('.run-topic').getAttribute('rowspan'),String(project.experiments.length));
   await page.screenshot({path:'artifacts/research-home-desktop.png',fullPage:true});
@@ -69,7 +77,8 @@ try {
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.locator('#theme-toggle').click();
   await go('projects/');await page.locator('#project-search').fill('absent-project');assert(await page.locator('#empty-search').isVisible());
-  await page.locator('#project-search').fill('GPT-6.3');assert.equal(await page.locator('[data-project]:visible').count(),1);
+  await page.locator('#project-search').fill('GPT-6.3');
+  assert(await page.locator('[data-project][href="'+projectPath+'"]').isVisible());
   await go();
   await codex.locator('.run-materials a').click();
   const codexArchive = page.locator('#run-2026-12-12-codex');
@@ -91,7 +100,8 @@ try {
   assert(await page.locator('.katex').count()>0);assert.match(await page.locator('#usage').innerText(),/¥30/);
   assert.equal(await page.locator('.progress-list li').count(),progressCount);await fit();
   const supportingNotes=page.locator('.run-archive').filter({has:page.getByRole('heading',{name:'其他进展',exact:true})});
-  assert.deepEqual((await supportingNotes.locator('.progress-list a').allTextContents()).sort(),['单项式范数方程的除子计算','小分裂素数与单项式范数的文献核查'].sort());
+  const supportingTitles=await supportingNotes.locator('.progress-list a').allTextContents();
+  for(const title of ['单项式范数方程的除子计算','小分裂素数与单项式范数的文献核查']) assert(supportingTitles.includes(title));
   const usage=JSON.parse(readFileSync(join(projectDirectory,'usage.json'),'utf8'));
   assert((await page.locator('#usage').innerText()).includes(new Intl.NumberFormat('zh-CN').format(usage.tokens.total.total_tokens)));
   for(const link of await page.locator('.artifact a[download]').evaluateAll(els=>els.map(a=>a.href))) {
@@ -105,7 +115,7 @@ try {
   const paperLinks=await page.locator('.result-list a').evaluateAll(els=>els.map(a=>a.href));
   for(const link of paperLinks){const response=await page.request.get(link);assert.equal(response.status(),200);}
   await go('papers/');assert.equal(await page.locator('.paper-card').count(),paperCount);
-  await page.locator('.paper-card h3 a[href$="/monomial-norm-equation/"]').click();
+  await page.locator('.paper-card h3 a[href="'+projectPath+'papers/monomial-norm-equation/"]').click();
   assert(await page.locator('.paper-preview').count());
   assert.match(await page.locator('.prose').innerText(),/Qian Feng/);
   assert.match(await page.locator('header .eyebrow').textContent(),/gpt-6\.3-astra/);
@@ -115,7 +125,7 @@ try {
   await page.screenshot({path:'artifacts/library-desktop.png'});
   await go('?paper=invalid-id');await page.waitForURL(/library\/\?paper=/);await page.locator('.empty-state').waitFor();
   await page.setViewportSize({width:390,height:844});await go();await fit();
-  assert(await page.locator('.run-table .run-result').first().isVisible());
+  assert(await firstPharos.locator('.run-result').isVisible());
   await page.screenshot({path:'artifacts/research-home-mobile.png',fullPage:true});
   for (const width of [320, 720, 1021]) {
     await page.setViewportSize({width,height:844});await fit();

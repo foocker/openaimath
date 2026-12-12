@@ -39,7 +39,7 @@ npm run dev
 
 在 `project.json` 的实验记录中关联进展和论文。首页的成果栏只收录具有 TeX 和 PDF 的新成果，其余进展可从材料栏阅读。
 
-[项目目录说明](docs/research-projects.md) · [论文归档指南](my_paper/README.md) · [中文术语说明](docs/terminology.md)
+[一次 Codex 会话的研究与发布流程](docs/codex-research-workflow.md) · [项目目录说明](docs/research-projects.md) · [论文归档指南](my_paper/README.md) · [中文术语说明](docs/terminology.md)
 
 <details>
 <summary><strong>构建、测试与发布</strong></summary>
