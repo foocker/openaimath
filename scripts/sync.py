@@ -114,7 +114,11 @@ def sync():
     expected = re.search(r'\*\*(\d+) manuscripts covering (\d+) result families', raw['CONTENTS.md'])
     assert expected, 'Upstream count header changed'
     assert len(papers) == int(expected[1]) and len(families) == int(expected[2])
-    assert lean_paths <= {p['path'] for p in papers}, 'Unmapped formalization sources'
+    # Upstream may retain formalization entries for renamed/removed manuscripts.
+    # Preserve these as provenance, never infer a badge for a different PDF.
+    unmatched_lean = sorted(lean_paths - {p['path'] for p in papers})
+    if unmatched_lean:
+        print(f'Warning: {len(unmatched_lean)} formalization references are outside the current catalogue; no inferred badges.', flush=True)
     print(f'Fetching original BibTeX for {len(papers)} manuscripts (cached on subsequent runs)...', flush=True)
 
     def citation(paper):
@@ -147,7 +151,8 @@ def sync():
         subject.update(papers=len(members), families=len({p['family'] for p in members}), lean=sum(p['lean'] for p in members))
     data = {'schemaVersion': 1, 'repository': REPO, 'commit': sha, 'commitDate': commit['commit']['committer']['date'],
             'syncedAt': datetime.now(timezone.utc).isoformat(),
-            'counts': {'papers': int(expected[1]), 'families': int(expected[2]), 'lean': len(lean_paths), 'subjects': len(subjects)},
+            'unmatchedFormalizationSources': unmatched_lean,
+            'counts': {'papers': int(expected[1]), 'families': int(expected[2]), 'lean': sum(p['lean'] for p in papers), 'subjects': len(subjects)},
             'subjects': subjects, 'families': families, 'papers': papers}
     validate(data)
     DEST.mkdir(parents=True, exist_ok=True)

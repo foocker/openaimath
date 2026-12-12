@@ -30,11 +30,11 @@ try {
   async function noOverflow(label) { assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${label}: horizontal page overflow`); }
 
   await go();
-  assert.equal(await page.locator('.tile').count(), 17);
-  assert((await page.locator('h1').innerText()).includes('722'));
+  assert.equal(await page.locator('.tile').count(), data.counts.subjects);
+  assert((await page.locator('h1').innerText()).includes(String(data.counts.papers)));
   await noOverflow('desktop home');
   await page.screenshot({ path: 'artifacts/home-desktop.png', fullPage: true });
-  console.log('PASS home: 17 subjects, 722 manuscripts, local fonts');
+  console.log(`PASS home: ${data.counts.subjects} subjects, ${data.counts.papers} manuscripts, local fonts`);
 
   await page.locator('#q').fill('Riemann');
   await page.locator('.hero-search button').click();
@@ -45,9 +45,9 @@ try {
   await page.locator('#q').fill('zz_no_such_manuscript_9897');
   await page.locator('.empty-state').waitFor();
   await page.locator('#empty-reset').click();
-  assert((await page.locator('#result-status').innerText()).includes('722'));
+  assert((await page.locator('#result-status').innerText()).includes(String(data.counts.papers)));
   await page.locator('#lean-only').check();
-  await page.waitForFunction(() => document.querySelector('#result-status').textContent.includes('162'));
+  await page.waitForFunction(n => document.querySelector('#result-status').textContent.includes(String(n)), data.counts.lean);
   assert.equal(await page.locator('.paper').count(), await page.locator('.paper .lean-badge').count());
   await page.reload();
   await page.locator('.paper').first().waitFor();
@@ -55,9 +55,9 @@ try {
   console.log('PASS search, empty state, reset, paper-level Lean filter, reloadable URL');
 
   await go('?subject=number-theory#f003');
-  assert.equal(await page.locator('.family').count(), 31);
-  assert.equal(await page.locator('#f003 .paper').count(), 3);
-  assert.equal(await page.locator('#f003 .paper .lean-badge').count(), 2);
+  assert.equal(await page.locator('.family').count(), data.subjects.find(s=>s.id==='number-theory').families);
+  assert.equal(await page.locator('#f003 .paper').count(), data.papers.filter(p=>p.family==='003').length);
+  assert.equal(await page.locator('#f003 .paper .lean-badge').count(), data.papers.filter(p=>p.family==='003'&&p.lean).length);
   assert(await page.locator('.katex').count() > 0);
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({ path: 'artifacts/subject-desktop.png' });

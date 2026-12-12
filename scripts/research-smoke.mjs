@@ -48,7 +48,7 @@ try {
   for(const link of await page.locator('.paper-downloads a').evaluateAll(els=>els.map(a=>a.href))){const response=await page.request.get(link);assert.equal(response.status(),200);}
   await go('projects/real-quadratic-class-number-one/');
   await page.locator('.timeline-entry h3 a').first().click();assert(await page.locator('.prose').isVisible());
-  await go('library/?subject=number-theory');await page.locator('.family').first().waitFor();assert.equal(await page.locator('.family').count(),31);
+  await go('library/?subject=number-theory');await page.locator('.family').first().waitFor();assert.equal(await page.locator('.family').count(),JSON.parse(readFileSync('public/data/catalog.json','utf8')).subjects.find(s=>s.id==='number-theory').families);
   await page.screenshot({path:'artifacts/library-desktop.png'});
   await go('?paper=invalid-id');await page.waitForURL(/library\/\?paper=/);await page.locator('.empty-state').waitFor();
   await page.setViewportSize({width:390,height:844});await go();await fit();await page.screenshot({path:'artifacts/research-home-mobile.png',fullPage:true});
