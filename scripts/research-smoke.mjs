@@ -31,7 +31,7 @@ try {
   await go('projects/');await page.locator('#project-search').fill('absent-project');assert(await page.locator('#empty-search').isVisible());
   await page.locator('#project-search').fill('GPT-6.3');assert.equal(await page.locator('[data-project]:visible').count(),1);
   await go('projects/real-quadratic-class-number-one/');
-  assert(await page.locator('.katex').count()>0);assert.match(await page.locator('#usage').innerText(),/未记录/);await fit();
+  assert(await page.locator('.katex').count()>0);assert.match(await page.locator('#usage').innerText(),/¥30/);assert(await page.locator('.research-path li').count()>=4);await fit();
   const usage=JSON.parse(readFileSync('projects/real-quadratic-class-number-one/usage.json','utf8'));
   assert((await page.locator('#usage').innerText()).includes(new Intl.NumberFormat('zh-CN').format(usage.tokens.total.total_tokens)));
   for(const link of await page.locator('.artifact a[download]').evaluateAll(els=>els.map(a=>a.href))) {

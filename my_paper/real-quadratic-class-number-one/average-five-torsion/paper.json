@@ -12,5 +12,10 @@
   "statusFile": "STATUS.md",
   "source": "paper/real-quadratic-five-torsion-note",
   "sourcePdfMatch": true,
-  "costGroup": null
+  "costGroup": "2026-12-12-sixth-paper",
+  "framework": "Pharos",
+  "runType": "continuation",
+  "mainAgents": 1,
+  "workers": 1,
+  "cost": { "amount": 30, "currency": "CNY", "source": "operator-reported" }
 }

@@ -17,6 +17,7 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
     files.push('usage.json');
     const u=JSON.parse(readFileSync(join(directory,'usage.json'),'utf8'));
     if(u.cost_usd !== null && (typeof u.cost_usd !== 'number' || u.cost_usd<0)) throw new Error(`${p.id}: invalid cost`);
+    if(u.cost_cny != null && (typeof u.cost_cny !== 'number' || u.cost_cny<0)) throw new Error(`${p.id}: invalid CNY cost`);
     if(u.tokens) {
       const keys=['main','workers','verifier','subagents'];
       for(const key of [...keys,'total']) {

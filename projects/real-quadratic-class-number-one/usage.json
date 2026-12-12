@@ -40,7 +40,7 @@
     }
   },
   "cost_usd": null,
-  "cost_note": "Pharos 未记录费用，尚无供应商账单及对应定价快照，因此不进行金额估算。",
+  "cost_note": "第六篇五阶扭结短文：gpt-6.3-astra，Pharos 续跑，1 个主 agent、1 个 worker，操作者报告花费人民币 30 元。前五篇合计 1200 元另行记录。上方 token 为历史累计快照，未拆分为第六篇独立用量。",
   "cost_records": [
     {
       "id": "2026-12-04-five-papers",
@@ -51,6 +51,17 @@
       "scope": "2026-12-04 五篇论文所属研究的总花费，不是单篇费用。",
       "source": "操作者提供，2026-12-12",
       "note": "尚未附账单核验；不包含 GPT-6.3 续跑，不平均分摊到论文。"
+    },
+    {
+      "id": "2026-12-12-sixth-paper",
+      "label": "第六篇 · 五阶扭结平均上界",
+      "amount": 30,
+      "currency": "CNY",
+      "model": "gpt-6.3-astra",
+      "scope": "Pharos 续跑；1 个主 agent、1 个 worker。",
+      "source": "操作者提供，2026-12-12",
+      "note": "本篇费用；不包含前五篇的 1200 元。历史累计 token 尚未按本轮拆分。"
     }
-  ]
+  ],
+  "cost_cny": 30
 }
