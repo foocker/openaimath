@@ -90,6 +90,8 @@ def sync():
     families, papers = [], []
     family = None
     for cell in re.findall(r'<td>\s*(.*?)\s*</td>', raw['CONTENTS.md'], re.S):
+        # Newer catalogues insert named anchors before result headings.
+        cell = re.sub(r'^\s*(?:<a\s+(?:name|id)="[^"]+"\s*>\s*</a>\s*)+', '', cell)
         fm = re.match(r'\*\*(\d+)\.\s+(.*?)\*\*\s*(.*)', cell, re.S)
         if fm:
             ident, title, description = fm.groups()
