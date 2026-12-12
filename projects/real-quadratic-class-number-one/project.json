@@ -63,7 +63,7 @@
         "principal-split-primes",
         "mod-two-hecke"
       ],
-      "verification": "待独立审查",
+      "verification": "内部验证",
       "tokensShared": true,
       "costGroup": "2026-12-04-five-papers"
     },

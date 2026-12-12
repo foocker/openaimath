@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Independent constants in Reiter's monomial norm equation}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\divisor}{\operatorname{div}}
+
+\title{Independent constants in Reiter's monomial norm equation}
+\author{fq}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a nonzero \(D\in\Q[x]\) and consider identities
+\(A^2-DB^2=cx^e\) with \(A,B\in\Q[x]\), \(c\in\Q^\times\), and
+\(e\ge0\). The classes of \(|c|\) in \(\Q^\times/\Q^{\times2}\)
+span a space of dimension at most two unless \(D=d x^{2r}\).
+For these exceptional polynomials the span has infinite dimension,
+but all nonzero rational specializations give the same field.
+This answers the three-constant question posed by Reiter for
+families with varying quadratic fields.
+\end{abstract}
+
+\section{The norm equation}
+
+Reiter \cite[p.~763]{reiter1985} asked whether one polynomial \(D\)
+could give three quadratically independent constants in the monomial
+norm equation. His Definition~1.6 takes absolute values. For nonzero
+\(c_1,\dots,c_n\), the condition is
+\[
+ [\Q(\sqrt{|c_1|},\dots,\sqrt{|c_n|}):\Q]=2^n,
+\]
+or equivalently that the square classes of \(|c_1|,\dots,|c_n|\)
+are linearly independent over \(\Ftwo\). The question arose in the
+construction of real quadratic fields with large fundamental units,
+following Yamamoto \cite{yamamoto}. Reiter gave a degree bound when
+\(x\nmid D\) and a bound of two for the case \(B_i=1\).
+We allow arbitrary \(B_i\in\Q[x]\).
+
+\begin{theorem}\label{thm:main}
+For \(D\in\Q[x]\setminus\{0\}\), let \(W_D\) be the span of the classes
+\([|c|]\) arising from
+\begin{equation}\label{eq:norm}
+ A^2-DB^2=cx^e,\qquad A,B\in\Q[x],\quad c\in\Q^\times,\quad e\in\Z_{\ge0}.
+\end{equation}
+If \(D\) is not of the form \(d x^{2r}\) with \(d\in\Q^\times\) and
+\(r\in\Z_{\ge0}\), then \(\dim_{\Ftwo} W_D\le2\).
+If \(D=d x^{2r}\), then \(W_D\) has infinite dimension, and
+\(\Q(\sqrt{D(t)})=\Q(\sqrt d)\) for every \(t\in\Q^\times\).
+The bound of two is attained by a geometrically nonsquare \(D\).
+\end{theorem}
+
+\section{The two places that can support the divisors}
+
+First suppose \(D\) is not a square in \(\overline{\Q}(x)\).
+Put \(F=\Q(x)\), \(L=F(\sqrt D)\), and let \(\sigma\) generate
+\(\operatorname{Gal}(L/F)\). The field of constants of \(L\) is \(\Q\).
+Indeed, a larger constant field would be quadratic over \(\Q\) and
+would give \(L=F(\sqrt d)\) for some \(d\in\Q^\times\), forcing
+\(D/d\) to be a square in \(F\).
+
+Let \(U\subset L^\times\) consist of the elements whose zeros and
+poles all lie above \(0\) or \(\infty\). Every \(u=A+B\sqrt D\) in
+\eqref{eq:norm} belongs to \(U\). Away from these two places, both
+\(u\) and \(\sigma u\) are integral, since they satisfy the monic
+equation \(T^2-2AT+cx^e=0\). Their product is a unit there, so each
+is a unit. Consider the homomorphism
+\[
+ U/(U\cap F^\times)\longrightarrow
+ \operatorname{Div}(L),\qquad u\longmapsto\divisor(u/\sigma u),
+\]
+where \(\operatorname{Div}(L)\) is the free abelian group on the places
+of \(L\) over \(\Q\). Its image consists of divisors supported over
+\(0,\infty\) and sent to their negatives by \(\sigma\).
+A split place contributes one generator, the difference of the
+two places above it. An inert or ramified place contributes none.
+In particular, the image is free abelian of rank at most the number
+\(s\le2\) of split places among \(0,\infty\).
+
+If the image of \(u\) is zero, \(u/\sigma u\) is a constant.
+A constant of norm one is \(1\) or \(-1\).
+If a place \(v\) outside \(0,\infty\) ramifies, then \(\ord_v(D)\)
+is odd. The value \(-1\) would give \(u=f\sqrt D\) with
+\(f\in F^\times\), whose order at the place over \(v\) is
+\(2\ord_v(f)+\ord_v(D)\) and hence nonzero. This contradicts membership
+in \(U\). The kernel is therefore trivial in this case, and
+\(U/(U\cap F^\times)\) is free abelian of rank at most \(s\).
+The norm modulo squares factors through this quotient, since the
+norm of any element of \(F^\times\) is its square. Furthermore,
+\(c x^e\) is a square in \(F\) precisely when \(e\) is even and \(c\)
+is a rational square. Thus passing from monomial norms modulo squares
+to the classes of \(|c|\) is a well-defined homomorphism. It follows
+that \(\dim_{\Ftwo}W_D\le s\).
+
+If there is no ramification outside \(0,\infty\), factorization in
+\(\Q[x]\) gives \(D=d x^j f^2\) with \(d\in\Q^\times\),
+\(f\in F^\times\), and \(j\) odd by the geometric nonsquare
+hypothesis. Both \(0\) and \(\infty\) now ramify. The divisor of
+\(u/\sigma u\) vanishes identically, and the quotient
+\(U/(U\cap F^\times)\) injects into \(\{1,-1\}\) by \(u/\sigma u\).
+Consequently \(\dim_{\Ftwo}W_D\le1\).
+
+\begin{corollary}\label{cor:split}
+Suppose \(D\) is not a square in \(\overline{\Q}(x)\) and \(D(0)\ne0\).
+If \(\dim_{\Ftwo}W_D=2\), then \(D(0)\) and the leading coefficient
+of \(D\) are rational squares, and \(\deg D\) is even.
+\end{corollary}
+
+\begin{proof}
+Both places must split by the preceding bounds. At \(0\) this is
+equivalent to \(D(0)\) being a rational square. At \(\infty\), with
+local parameter \(1/x\), it is equivalent to even degree and square
+leading coefficient. These equivalences follow by taking the
+formal square root of the unit part once its constant term is a square.
+\end{proof}
+
+\section{Constant fields and sharpness}
+
+For the remaining polynomials write \(D=dG^2\) with
+\(d\in\Q^\times\) and \(G\in\Q[x]\). Such a factorization follows by
+taking half of each multiplicity of the irreducible factors of \(D\).
+Suppose first that \(G\) has a nonzero root \(\alpha\) in
+\(\overline{\Q}\). Over \(\Q(\sqrt d)\), the two factors
+\(A+\sqrt d\,GB\) and \(A-\sqrt d\,GB\) in \eqref{eq:norm} are
+nonzero monomials \(a x^m\) and \(b x^n\). At \(\alpha\) they have
+the same value. If \(d\) is a nonsquare, the two factors are conjugate,
+so \(m=n\). Equality at \(\alpha\) then forces \(a=b\in\Q\), and
+\(c=a^2\).
+
+If \(d\) is a square, \(a,b\in\Q^\times\), and evaluation gives
+\(a/b=\alpha^{n-m}\). The class of \(|c|=|ab|\) is that of
+\(|a/b|\). The powers of \(\alpha\) that lie in \(\Q^\times\)
+form a cyclic group, so their absolute values span at most one
+dimension modulo rational squares.
+
+If \(G\) has no nonzero root, then \(D=d x^{2r}\) after absorbing a
+square factor into \(d\). To produce independent constants of arbitrary
+length, choose positive values \(c_i=t_i^2-d\) for integers \(t_i\).
+Write \(d=a/b\) with \(a,b\) coprime and \(b>0\).
+At step \(i\), take a positive even integer \(M\), divisible by \(ab\)
+and by the primes in the earlier \(c_j\), with \(|abM^2-1|>1\).
+A prime \(\ell\mid abM^2-1\) is odd and divides neither \(abM\)
+nor any earlier numerator or denominator. The class of \(aM\) is a
+nonzero root of \(t^2-d\) modulo \(\ell\).
+Exactly one of its lifts modulo \(\ell^2\) is still a root.
+A sufficiently large \(t_i\) in any other lift has \(c_i>0\) with
+\(\ord_\ell(c_i)=1\). That valuation proves independence from the
+earlier classes. Taking \(A_i=t_i x^{r+i}\) and \(B_i=x^i\) gives
+\eqref{eq:norm} with \(e_i=2r+2i\).
+The field of any nonzero rational specialization is fixed because
+\(D(t)/d=t^{2r}\).
+
+For sharpness, let \(D=(3-3x)^2-8\) and
+\(u=(3-3x+\sqrt D)/2\). Then \(N(u)=2\) and \(N(u-1)=3x\).
+The constants \(2\) and \(3\) are independent and \(D\) has simple
+roots. This is an example of the two-norm construction in
+\cite[\S3]{reiter1985}. It finishes the proof of Theorem~\ref{thm:main}.
+
+The obstruction concerns simultaneous polynomial identities for one
+fixed \(D\). In the setting \(x\nmid D\) and \(D\) nonconstant,
+no third independent constant is possible. The theorem places no
+bound on principal split primes that arise only after specialization.
+
+\begin{thebibliography}{9}
+\bibitem{reiter1985}
+C.~Reiter, \emph{Effective lower bounds on large fundamental units of
+real quadratic fields}, Osaka J.~Math. \textbf{22} (1985), no.~4,
+755--765. \href{https://doi.org/10.18910/7183}{doi:10.18910/7183}.
+
+\bibitem{yamamoto}
+Y.~Yamamoto, \emph{Real quadratic number fields with large fundamental units},
+Osaka J.~Math. \textbf{8} (1971), no.~2, 261--270.
+\href{https://doi.org/10.18910/5199}{doi:10.18910/5199}.
+\end{thebibliography}
+\end{document}
