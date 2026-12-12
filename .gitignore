@@ -1,7 +1,7 @@
 node_modules/
 dist/
 .cache/
-artifacts/
+/artifacts/
 *.log
 __pycache__/
 public/explainers/
