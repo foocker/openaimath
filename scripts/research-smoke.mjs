@@ -23,7 +23,12 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const go=async(path='')=>{await page.goto(base+path);await page.evaluate(()=>document.fonts.ready)};
   const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
-  await go();assert.match(await page.locator('h1').innerText(),/用 AI 做数学/);await fit();
+  await go();assert.match(await page.locator('h1').innerText(),/多种跑测方式/);await fit();
+  assert.equal(await page.locator('[data-run]').count(),2);
+  await page.locator('#framework-filter').selectOption({label:'Pharos · WSL'});assert.equal(await page.locator('[data-run]:visible').count(),2);
+  await page.locator('#model-filter').selectOption({label:'gpt-6.3-astra'});assert.equal(await page.locator('[data-run]:visible').count(),1);
+  await page.locator('#run-search').fill('不存在的实验');assert(await page.locator('#run-empty').isVisible());
+  await page.locator('#run-search').fill('');await page.locator('#framework-filter').selectOption('');await page.locator('#model-filter').selectOption('');
   await page.screenshot({path:'artifacts/research-home-desktop.png',fullPage:true});
   await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');

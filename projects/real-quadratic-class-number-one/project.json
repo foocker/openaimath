@@ -27,7 +27,8 @@
       "workers": 1,
       "effort": "主 agent：ultra；worker max：max",
       "status": "已结束",
-      "note": "复用旧研究记录，只恢复 max 一个 worker。先研究模五范数测试，转向带符号双关系计数；按操作者要求停止开放探索，完成九页短文。"
+      "note": "复用旧研究记录，只恢复 max 一个 worker。先研究模五范数测试，转向带符号双关系计数；按操作者要求停止开放探索，完成九页短文。",
+      "costGroup": "2026-12-12-sixth-paper"
     },
     {
       "id": "2026-12-04-initial",
@@ -40,7 +41,8 @@
       "workers": 7,
       "effort": "worker：xhigh × 3、max × 4",
       "status": "历史已停止",
-      "note": "配置依据为恢复前的 project.json。已有多条研究路线与手稿；本页用量快照包含这些历史工作及辅助会话，不能全部归到 6.3 续跑。"
+      "note": "配置依据为恢复前的 project.json。已有多条研究路线与手稿；本页用量快照包含这些历史工作及辅助会话，不能全部归到 6.3 续跑。",
+      "costGroup": "2026-12-04-five-papers"
     }
   ],
   "artifacts": [

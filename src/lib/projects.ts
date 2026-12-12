@@ -7,9 +7,9 @@ import remarkRehype from 'remark-rehype';
 import rehypeKatex from 'rehype-katex';
 import rehypeStringify from 'rehype-stringify';
 
-export interface Experiment { id: string; label: string; start: string; end: string | null; model: string; framework: string; mainAgents: number; workers: number; effort: string; status: string; note: string }
+export interface Experiment { id: string; label: string; start: string; end: string | null; model: string; framework: string; mainAgents: number; workers: number; effort: string; status: string; note: string; cost?:{amount:number;currency:string}; costGroup?:string }
 export interface Artifact { file: string; title: string; kind: string; status: string }
-export interface Paper { id:string; project:string; title:string; titleZh:string; date:string; model:string; status:string; pdf:string; tex:string; markdown:string; statusFile:string|null; sourcePdfMatch:boolean; costGroup:string|null; directory:string; readmeHtml:string; }
+export interface Paper { id:string; project:string; title:string; titleZh:string; date:string; model:string; status:string; pdf:string; tex:string; markdown:string; statusFile:string|null; sourcePdfMatch:boolean; costGroup:string|null; cost?:{amount:number;currency:string}; directory:string; readmeHtml:string; }
 export interface Project { id: string; title: string; englishTitle: string; subject: string; status: string; goalStatus: string; summary: string; updated: string; source: string; tags: string[]; experiments: Experiment[]; artifacts: Artifact[]; directory: string; documents: Document[]; usage: any; papers:Paper[] }
 export interface Document { id: string; title: string; file: string; html: string; date?: string }
 const root = path.resolve('projects');
@@ -66,7 +66,8 @@ export async function getPapers(projectId?:string):Promise<Paper[]> {
       if(meta.id!==entry.name||meta.project!==pid||!meta.title||!meta.titleZh||!meta.model||!meta.status)throw new Error(`Invalid paper manifest: ${manifest}`);
       for(const key of ['pdf','tex','markdown'])safeFile(paperDir,meta[key]);
       const readme=fs.readFileSync(safeFile(paperDir,meta.markdown),'utf8');
-      records.push({...meta,directory:paperDir,readmeHtml:String(await renderer.process(readme))});
+      const report=meta.cost?{amount:meta.cost.amount,currency:meta.cost.currency}:undefined;
+      records.push({...meta,costGroup:meta.costGroup,cost:report,directory:paperDir,readmeHtml:String(await renderer.process(readme))});
     }
   }
   return records.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
