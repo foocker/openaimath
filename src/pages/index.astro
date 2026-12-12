@@ -47,7 +47,7 @@ const years = new Set(rows.map(row => row.date.slice(0, 4)).filter(Boolean));
         </thead>
         {groups.map(({project, rows}) => (
           <tbody>
-            {rows.map(({run, framework, agents, date, result, verification, cost, search, notes, papers}, index) => (
+            {rows.map(({run, framework, agents, date, result, verification, cost, search, notes}, index) => (
               <tr data-run={run.id} data-framework={run.framework} data-model={run.model} data-search={search}>
                 {index === 0 && (
                   <th scope="rowgroup" rowspan={rows.length} class="run-topic">
@@ -67,7 +67,7 @@ const years = new Set(rows.map(row => row.date.slice(0, 4)).filter(Boolean));
                 <td class="run-cost">{cost ? (cost.currency === 'CNY' ? '¥' : cost.currency + ' ') + number(cost.amount) : '—'}</td>
                 <td class="run-materials">
                   <a href={url(`projects/${project.id}/#run-${run.id}`)} aria-label={`查看${framework} · ${run.label}的材料`}>
-                    {!papers.length && notes.length ? `${notes.length} 条进展` : '查看'} <ArrowUpRight size={14} aria-hidden="true" />
+                    {notes.length ? `${notes.length} 条进展` : '查看'} <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </td>
               </tr>

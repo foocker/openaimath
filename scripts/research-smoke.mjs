@@ -8,7 +8,7 @@ import { preview } from 'astro';
 const projectId='real-quadratic-class-number-one';
 const projectDirectory=join('projects',projectId);
 const project=JSON.parse(readFileSync(join(projectDirectory,'project.json'),'utf8'));
-const previousCodexRun=project.experiments.find(run=>run.id==='2026-12-12-codex');
+const progressCount=readdirSync(join(projectDirectory,'progress')).filter(file=>file.endsWith('.md')).length;
 const paperCount=readdirSync('my_paper',{withFileTypes:true})
   .filter(entry=>entry.isDirectory()&&!entry.name.startsWith('_'))
   .flatMap(entry=>readdirSync(join('my_paper',entry.name),{withFileTypes:true})
@@ -34,7 +34,6 @@ try {
   const go=async(path='')=>{await page.goto(base+path);await page.evaluate(()=>document.fonts.ready)};
   const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
   const codex = page.locator('[data-run="2026-12-12-codex"]');
-  const norm = page.locator('[data-run="2026-12-12-monomial-norm-equation"]');
   const firstPharos = page.locator('[data-run="2026-12-04-initial"]');
   const resume = page.locator('[data-run="2026-12-12-resume"]');
   const topic = page.locator('.run-topic');
@@ -47,10 +46,13 @@ try {
   assert.equal(await firstPharos.locator('.run-cost').innerText(),'¥1,200');
   assert.equal(await resume.locator('.run-check').innerText(),'内部验证');
   assert.equal(await resume.locator('.run-cost').innerText(),'¥30');
-  assert.equal((await codex.locator('.run-result').textContent()).trim(),'—');
-  assert.equal((await codex.locator('.run-check').textContent()).trim(),'—');
-  assert((await codex.locator('.run-materials').innerText()).includes(previousCodexRun.progress.length+' 条进展'));
-  assert.equal(await norm.locator('.run-result').innerText(),'单项式范数方程草稿');
+  assert.equal(await page.locator('[data-framework="Codex"]').count(),1);
+  assert.equal(await page.locator('[data-run]').last().getAttribute('data-run'),'2026-12-12-codex');
+  assert.equal(await codex.locator('.run-framework').innerText(),'Codex');
+  assert.equal(await codex.locator('.run-model').innerText(),'gpt-6.3-astra');
+  assert.equal(await codex.locator('.run-result').innerText(),'单项式范数方程草稿');
+  assert.equal(await codex.locator('.run-check').innerText(),'待独立审查');
+  assert.equal((await codex.locator('.run-materials').innerText()).trim(),'2 条进展');
   await page.locator('#framework-filter').selectOption('Pharos');assert.equal(await visibleRuns(),2);
   await page.locator('#model-filter').selectOption('gpt-6.3-astra');assert.equal(await visibleRuns(),1);
   assert(await resume.locator('.run-topic').isVisible());
@@ -72,8 +74,9 @@ try {
   await codex.locator('.run-materials a').click();
   const codexArchive = page.locator('#run-2026-12-12-codex');
   const codexNotes = codexArchive.locator('.progress-list a');
-  assert.equal(await codexNotes.count(),previousCodexRun.progress.length);
-  assert.equal(await codexArchive.locator('.result-list a').count(),0);
+  assert.deepEqual(await codexNotes.allTextContents(),['用基本单位和短特征和检测类数一','类数判别的显式误差与复核']);
+  assert.equal(await codexArchive.locator('.result-list li').count(),1);
+  assert.match(await codexArchive.locator('.result-list li a').first().getAttribute('href'),/\/papers\/monomial-norm-equation\/$/);
   await page.waitForFunction(() => {
     const top = document.querySelector('#run-2026-12-12-codex').getBoundingClientRect().top;
     return location.hash === '#run-2026-12-12-codex' && top >= 76 && top < innerHeight;
@@ -86,7 +89,9 @@ try {
   }
   await go('projects/real-quadratic-class-number-one/');
   assert(await page.locator('.katex').count()>0);assert.match(await page.locator('#usage').innerText(),/¥30/);
-  assert.equal(await page.locator('.progress-list li').count(),project.experiments.reduce((count,run)=>count+(run.progress?.length??0),0));await fit();
+  assert.equal(await page.locator('.progress-list li').count(),progressCount);await fit();
+  const supportingNotes=page.locator('.run-archive').filter({has:page.getByRole('heading',{name:'其他进展',exact:true})});
+  assert.deepEqual((await supportingNotes.locator('.progress-list a').allTextContents()).sort(),['单项式范数方程的除子计算','小分裂素数与单项式范数的文献核查'].sort());
   const usage=JSON.parse(readFileSync(join(projectDirectory,'usage.json'),'utf8'));
   assert((await page.locator('#usage').innerText()).includes(new Intl.NumberFormat('zh-CN').format(usage.tokens.total.total_tokens)));
   for(const link of await page.locator('.artifact a[download]').evaluateAll(els=>els.map(a=>a.href))) {
@@ -103,6 +108,8 @@ try {
   await page.locator('.paper-card h3 a[href$="/monomial-norm-equation/"]').click();
   assert(await page.locator('.paper-preview').count());
   assert.match(await page.locator('.prose').innerText(),/Qian Feng/);
+  assert.match(await page.locator('header .eyebrow').textContent(),/gpt-6\.3-astra/);
+  assert.match(await page.locator('main > a').first().getAttribute('href'),/#run-2026-12-12-codex$/);
   for(const link of await page.locator('.paper-downloads a').evaluateAll(els=>els.map(a=>a.href))){const response=await page.request.get(link);assert.equal(response.status(),200);}
   await go('library/?subject=number-theory');await page.locator('.family').first().waitFor();assert.equal(await page.locator('.family').count(),JSON.parse(readFileSync('public/data/catalog.json','utf8')).subjects.find(s=>s.id==='number-theory').families);
   await page.screenshot({path:'artifacts/library-desktop.png'});

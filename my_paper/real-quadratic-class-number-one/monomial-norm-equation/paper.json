@@ -5,7 +5,7 @@
   "titleZh": "Reiter 单项式范数方程中的独立常数",
   "author": "Qian Feng",
   "date": "2026-12-12",
-  "model": "gpt-6",
+  "model": "gpt-6.3-astra",
   "framework": "Codex",
   "status": "论文草稿 · 待独立审查",
   "pdf": "main.pdf",
