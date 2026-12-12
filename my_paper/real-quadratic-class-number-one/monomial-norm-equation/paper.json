@@ -1,0 +1,18 @@
+{
+  "id": "monomial-norm-equation",
+  "project": "real-quadratic-class-number-one",
+  "title": "Independent constants in Reiter's monomial norm equation",
+  "titleZh": "Reiter 单项式范数方程中的独立常数",
+  "author": "Qian Feng",
+  "date": "2026-12-12",
+  "model": "gpt-6",
+  "framework": "Codex",
+  "status": "论文草稿 · 待独立审查",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "source": "my_paper/real-quadratic-class-number-one/monomial-norm-equation/main.tex",
+  "sourcePdfMatch": true,
+  "costGroup": null
+}

@@ -3,19 +3,25 @@
 \usepackage{lmodern}
 \usepackage[letterpaper,margin=1.08in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
 \usepackage{microtype}
-\usepackage[hidelinks,pdftitle={Independent constants in Reiter's monomial norm equation}]{hyperref}
+\usepackage[hidelinks,
+  pdftitle={Independent constants in Reiter's monomial norm equation},
+  pdfauthor={Qian Feng}]{hyperref}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Ftwo}{\mathbb F_2}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\divisor}{\operatorname{div}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Pic}{\operatorname{Pic}}
 
 \title{Independent constants in Reiter's monomial norm equation}
-\author{fq}
+\author{Qian Feng}
 \date{12 December 2026}
 
 \begin{document}
@@ -24,33 +30,38 @@
 \begin{abstract}
 Fix a nonzero \(D\in\Q[x]\) and consider identities
 \(A^2-DB^2=cx^e\) with \(A,B\in\Q[x]\), \(c\in\Q^\times\), and
-\(e\ge0\). The classes of \(|c|\) in \(\Q^\times/\Q^{\times2}\)
-span a space of dimension at most two unless \(D=d x^{2r}\).
-For these exceptional polynomials the span has infinite dimension,
-but all nonzero rational specializations give the same field.
-This answers the three-constant question posed by Reiter for
-families with varying quadratic fields.
+\(e\ge0\). The square classes of \(|c|\) span a space of dimension
+at most two unless \(D=d x^{2r}\). These exceptional polynomials give
+arbitrarily many independent constants and a single specialization
+field. Thus three independent constants cannot occur in the varying-field
+setting of Reiter's question. We describe the group of Laurent
+polynomial solutions modulo rational monomials using divisor classes
+on the normalization and a congruence at the conductor. We compute
+the constant classes for squarefree quadratics and construct examples
+in each genus with any prescribed pair of independent positive
+rational square classes.
 \end{abstract}
 
 \section{The norm equation}
 
 Reiter \cite[p.~763]{reiter1985} asked whether one polynomial \(D\)
 could give three quadratically independent constants in the monomial
-norm equation. His Definition~1.6 takes absolute values. For nonzero
+norm equation. His Definition~1.6 \cite[p.~756]{reiter1985} takes
+absolute values. For nonzero
 \(c_1,\dots,c_n\), the condition is
 \[
  [\Q(\sqrt{|c_1|},\dots,\sqrt{|c_n|}):\Q]=2^n,
 \]
 or equivalently that the square classes of \(|c_1|,\dots,|c_n|\)
 are linearly independent over \(\Ftwo\). The question arose in the
-construction of real quadratic fields with large fundamental units,
-following Yamamoto \cite{yamamoto}. Reiter gave a degree bound when
-\(x\nmid D\) and a bound of two for the case \(B_i=1\).
-We allow arbitrary \(B_i\in\Q[x]\).
+construction of real quadratic fields with large fundamental units
+following Yamamoto \cite{yamamoto}. When \(x\nmid D\), Reiter gave a
+bound in terms of the degree of \(D\). He also proved a bound of two
+for the case \(B_i=1\). Here the \(B_i\) are arbitrary.
 
 \begin{theorem}\label{thm:main}
-For \(D\in\Q[x]\setminus\{0\}\), let \(W_D\) be the span of the classes
-\([|c|]\) arising from
+For \(D\in\Q[x]\setminus\{0\}\), let \(W_D\) be the span in
+\(\Q^\times/\Q^{\times2}\) of the classes \([|c|]\) arising from
 \begin{equation}\label{eq:norm}
  A^2-DB^2=cx^e,\qquad A,B\in\Q[x],\quad c\in\Q^\times,\quad e\in\Z_{\ge0}.
 \end{equation}
@@ -58,121 +69,479 @@ If \(D\) is not of the form \(d x^{2r}\) with \(d\in\Q^\times\) and
 \(r\in\Z_{\ge0}\), then \(\dim_{\Ftwo} W_D\le2\).
 If \(D=d x^{2r}\), then \(W_D\) has infinite dimension, and
 \(\Q(\sqrt{D(t)})=\Q(\sqrt d)\) for every \(t\in\Q^\times\).
-The bound of two is attained by a geometrically nonsquare \(D\).
+The bound of two is attained by a squarefree quadratic.
 \end{theorem}
 
-\section{The two places that can support the divisors}
+\section{The divisor group and the polynomial condition}
+\label{sec:divisors}
 
-First suppose \(D\) is not a square in \(\overline{\Q}(x)\).
-Put \(F=\Q(x)\), \(L=F(\sqrt D)\), and let \(\sigma\) generate
-\(\operatorname{Gal}(L/F)\). The field of constants of \(L\) is \(\Q\).
-Indeed, a larger constant field would be quadratic over \(\Q\) and
-would give \(L=F(\sqrt d)\) for some \(d\in\Q^\times\), forcing
-\(D/d\) to be a square in \(F\).
-
-Let \(U\subset L^\times\) consist of the elements whose zeros and
-poles all lie above \(0\) or \(\infty\). Every \(u=A+B\sqrt D\) in
-\eqref{eq:norm} belongs to \(U\). Away from these two places, both
-\(u\) and \(\sigma u\) are integral, since they satisfy the monic
-equation \(T^2-2AT+cx^e=0\). Their product is a unit there, so each
-is a unit. Consider the homomorphism
+Write \(D=G^2q\) with \(G,q\in\Q[x]\) and \(q\) squarefree. In this
+section \(q\) is nonconstant, equivalently \(D\) is nonsquare in
+\(\overline{\Q}(x)\). Put
 \[
- U/(U\cap F^\times)\longrightarrow
- \operatorname{Div}(L),\qquad u\longmapsto\divisor(u/\sigma u),
+ R=\Q[x,x^{-1}],\qquad L=\Q(x)(z),\qquad z^2=q,\qquad S=R[z].
 \]
-where \(\operatorname{Div}(L)\) is the free abelian group on the places
-of \(L\) over \(\Q\). Its image consists of divisors supported over
-\(0,\infty\) and sent to their negatives by \(\sigma\).
-A split place contributes one generator, the difference of the
-two places above it. An inert or ramified place contributes none.
-In particular, the image is free abelian of rank at most the number
-\(s\le2\) of split places among \(0,\infty\).
+The involution \(\sigma\) of \(L/\Q(x)\) sends \(z\) to \(-z\).
+The smooth projective curve \(C\) with function field \(L\) is
+geometrically integral. In particular, the functions with zero divisor
+on \(C\) are the elements of \(\Q^\times\). The ring \(S\) is the
+integral closure of \(R\) in \(L\). Indeed, the equation \(z^2=q(x)\)
+is smooth on \(x\ne0\), since \(q\) and its derivative have no common root.
 
-If the image of \(u\) is zero, \(u/\sigma u\) is a constant.
-A constant of norm one is \(1\) or \(-1\).
-If a place \(v\) outside \(0,\infty\) ramifies, then \(\ord_v(D)\)
-is odd. The value \(-1\) would give \(u=f\sqrt D\) with
-\(f\in F^\times\), whose order at the place over \(v\) is
-\(2\ord_v(f)+\ord_v(D)\) and hence nonzero. This contradicts membership
-in \(U\). The kernel is therefore trivial in this case, and
-\(U/(U\cap F^\times)\) is free abelian of rank at most \(s\).
-The norm modulo squares factors through this quotient, since the
-norm of any element of \(F^\times\) is its square. Furthermore,
-\(c x^e\) is a square in \(F\) precisely when \(e\) is even and \(c\)
-is a rational square. Thus passing from monomial norms modulo squares
-to the classes of \(|c|\) is a well-defined homomorphism. It follows
-that \(\dim_{\Ftwo}W_D\le s\).
+The relevant subring is \(R+GS=R\oplus G Rz\). Its conductor in \(S\)
+is \(GS\). Indeed, if \(a+bz\) and \(z(a+bz)\) both lie in \(R+GS\),
+then \(a,b\in GR\). Conversely \(GS\) is an ideal of \(S\) contained
+in the subring. An element \(u=A+GBz\) of the subring is a unit
+precisely when
+\[
+ N(u)=u\,\sigma(u)\in R^\times=\Q^\times x^{\Z}.
+\]
+The forward implication follows by taking norms, and the converse
+follows from \(u^{-1}=\sigma(u)/N(u)\). Multiplying \(u\) by a
+sufficiently large power \(x^m\) clears Laurent denominators,
+increases the norm exponent by \(2m\), and leaves the constant
+unchanged. Consequently the homomorphism
+\begin{equation}\label{eq:class-map}
+ (R+GS)^\times/R^\times\longrightarrow
+       \Q^\times/\Q^{\times2}\times \Ftwo,\qquad
+ u\longmapsto ([c],\,e\bmod 2),\qquad N(u)=cx^e,
+\end{equation}
+gives exactly the signed square classes and exponent parities in
+\eqref{eq:norm}. Multiplication by \(a x^m\in R^\times\) multiplies
+the norm by \(a^2x^{2m}\), so the map is well defined. Its first
+component followed by \([c]\mapsto[|c|]\) has image \(W_D\).
+In particular every class in the span \(W_D\) is itself realized.
 
-If there is no ramification outside \(0,\infty\), factorization in
-\(\Q[x]\) gives \(D=d x^j f^2\) with \(d\in\Q^\times\),
-\(f\in F^\times\), and \(j\) odd by the geometric nonsquare
-hypothesis. Both \(0\) and \(\infty\) now ramify. The divisor of
-\(u/\sigma u\) vanishes identically, and the quotient
-\(U/(U\cap F^\times)\) injects into \(\{1,-1\}\) by \(u/\sigma u\).
-Consequently \(\dim_{\Ftwo}W_D\le1\).
+Let \(\Sigma\) be the set of closed points of \(C\) above \(0\) and
+\(\infty\). Use degrees over \(\Q\) for divisors. Define
+\[
+ H=\Div^0_{\Sigma}(C)/\langle\divisor(x)\rangle,\qquad
+ \Lambda=\ker\!\left(H\longrightarrow\Pic^0(C)\right).
+\]
+Here \(\Div^0_\Sigma(C)\) is the group of degree-zero divisors
+supported on \(\Sigma\), and \(\Pic^0(C)\) is the group of
+degree-zero divisor classes on \(C\) over \(\Q\), with rational
+principal divisors identified with zero.
+
+\begin{proposition}\label{prop:lattice}
+The divisor map identifies \(S^\times/R^\times\) with \(\Lambda\).
+Under this identification, the group in \eqref{eq:class-map} is
+\begin{equation}\label{eq:kernel}
+ \ker\!\left(
+  \Lambda\longrightarrow (S/GS)^\times/(R/GR)^\times
+ \right),
+ \qquad [\divisor(u)]\longmapsto [u\bmod GS].
+\end{equation}
+For \(G\in R^\times\), the target is taken to be trivial.
+\end{proposition}
+
+\begin{proof}
+The units on \(C\setminus\Sigma\) are exactly the rational functions
+whose divisors are supported on \(\Sigma\). They form \(S^\times\).
+The divisor map has kernel \(\Q^\times\) and image the principal
+divisors supported on \(\Sigma\). Modding out by \(x^\Z\) gives the
+first assertion.
+
+Suppose \(G\notin R^\times\). An element \(u\in S^\times\) has
+norm in \(R^\times\) because both \(u\) and \(u^{-1}\) have norms
+in \(R\). Thus it is in \((R+GS)^\times\) exactly when it lies in
+\(R+GS\). Membership means its reduction modulo \(GS\) is scalar
+over \(R/GR\). Such a scalar is a unit in \(R/GR\), since
+\(S/GS\) is free over \(R/GR\) with basis \(1,z\). The image of
+\(R^\times\) is scalar, so reduction gives the asserted map on
+\(\Lambda\) and the asserted kernel.
+\end{proof}
+
+The proposition gives an exact description even if \(D\) has repeated
+factors. For the role of divisor classes and congruences in polynomial
+Pell equations, see Zannier \cite{zannier}. For a class in the kernel
+of \eqref{eq:kernel}, choose a representative divisor and a function
+with that divisor, and apply \eqref{eq:class-map}. A different function
+with the same divisor changes the norm by a rational square. Changing
+the divisor representative by a multiple of \(\divisor(x)\) changes
+the norm exponent by an even integer.
+
+\subsection{The rank bound}
+
+Let \(s\) be the number of split places among \(0,\infty\). A split
+place contributes two rational points to \(\Sigma\). An inert place
+contributes one point of degree two, and a ramified place contributes
+one rational point. Hence \(\Div^0_{\Sigma}(C)\) has rank \(s+1\),
+and \(H\) has rank \(s\le2\). If at least one place is unramified,
+its points appear with coefficient \(1\) or \(-1\) in
+\(\divisor(x)\). The divisor \(\divisor(x)\) is then primitive and
+\(H\) is free abelian. The kernel in \eqref{eq:kernel} is a
+subgroup of \(H\), so the image in \eqref{eq:class-map} has
+dimension at most \(s\).
+
+If both places ramify, write \(\Sigma=\{P_0,P_\infty\}\).
+Then \(\divisor(x)=2(P_0-P_\infty)\), so \(H\simeq\Z/2\Z\).
+Its nonzero class belongs to \(\Lambda\) precisely when \(q=d x\)
+for some \(d\in\Q^\times\). To see necessity, choose a function
+\(u\) with divisor \(P_0-P_\infty\). Then \(u^2=d x\), since
+\(u^2/x\) has zero divisor. As \(x\) has odd order at zero on
+\(\mathbb P^1\), \(u\notin \Q(x)\). It follows that \(q\) and
+\(d x\) have the same square class in \(\Q(x)\), so squarefreeness
+gives \(q=d x\) after adjusting \(d\) by a square. Conversely for
+\(q=d x\), \(z\) has the required divisor and generates \(\Lambda\).
+Its class passes the congruence in \eqref{eq:kernel} exactly when
+\(G\) is a unit of \(R\), because its \(z\)-coefficient is \(1\).
+In that case \(D\) is an odd monomial and \(W_D\) is generated by
+\([|d|]\), since \(N(z)=-d x\). In all other cases with both places
+ramified, \(W_D=0\).
 
 \begin{corollary}\label{cor:split}
-Suppose \(D\) is not a square in \(\overline{\Q}(x)\) and \(D(0)\ne0\).
-If \(\dim_{\Ftwo}W_D=2\), then \(D(0)\) and the leading coefficient
-of \(D\) are rational squares, and \(\deg D\) is even.
+Suppose \(D\) is nonsquare in \(\overline{\Q}(x)\). For
+\(\dim_{\Ftwo}W_D=2\), both boundary places must split. This
+requires even order at zero, even degree, and rational squares
+for the coefficients of the lowest and highest powers of \(x\)
+in \(D\). In particular, if \(D(0)\ne0\), it must be a rational square.
 \end{corollary}
 
 \begin{proof}
-Both places must split by the preceding bounds. At \(0\) this is
-equivalent to \(D(0)\) being a rational square. At \(\infty\), with
-local parameter \(1/x\), it is equivalent to even degree and square
-leading coefficient. These equivalences follow by taking the
-formal square root of the unit part once its constant term is a square.
+The rank bounds show that both places must split. Over the local
+Laurent series field at \(0\) or \(\infty\), an element is a square
+precisely when its valuation is even and its leading coefficient
+is a square. The remaining unit with constant coefficient \(1\)
+has a formal square root over \(\Q\).
 \end{proof}
 
-\section{Constant fields and sharpness}
+There is another necessary condition that also sees repeated
+factors. For every nonzero root \(\alpha\) of \(D\), evaluation in
+\eqref{eq:norm} gives \(c\alpha^e=A(\alpha)^2\) in \(\Q(\alpha)\).
+In particular, if \(D\) has a nonzero rational root \(\alpha\),
+then \(W_D\) is contained in the span of \([|\alpha|]\).
+More generally, let \(r_{\mathrm{even}}\) be the dimension of the
+signed classes \([c]\) realized with \(e\) even. The square roots of
+representatives of a basis lie in every nonzero root field
+\(\Q(\alpha)\), so \(2^{r_{\mathrm{even}}}\) divides the degree
+of each irreducible factor of \(D\) other than \(x\).
+If \(W_D\) has dimension two, then \(r_{\mathrm{even}}\ge1\),
+since the image in \eqref{eq:class-map} has dimension two and
+the parity coordinate has rank at most one.
 
-For the remaining polynomials write \(D=dG^2\) with
-\(d\in\Q^\times\) and \(G\in\Q[x]\). Such a factorization follows by
-taking half of each multiplicity of the irreducible factors of \(D\).
-Suppose first that \(G\) has a nonzero root \(\alpha\) in
-\(\overline{\Q}\). Over \(\Q(\sqrt d)\), the two factors
-\(A+\sqrt d\,GB\) and \(A-\sqrt d\,GB\) in \eqref{eq:norm} are
-nonzero monomials \(a x^m\) and \(b x^n\). At \(\alpha\) they have
-the same value. If \(d\) is a nonsquare, the two factors are conjugate,
-so \(m=n\). Equality at \(\alpha\) then forces \(a=b\in\Q\), and
-\(c=a^2\).
+\section{Geometrically square polynomials}
 
-If \(d\) is a square, \(a,b\in\Q^\times\), and evaluation gives
-\(a/b=\alpha^{n-m}\). The class of \(|c|=|ab|\) is that of
-\(|a/b|\). The powers of \(\alpha\) that lie in \(\Q^\times\)
-form a cyclic group, so their absolute values span at most one
-dimension modulo rational squares.
+Now write \(D=dG^2\) with \(d\in\Q^\times\) and \(G\in\Q[x]\).
+The two factors \(A+\sqrt d\,GB\) and \(A-\sqrt d\,GB\) of
+\eqref{eq:norm} are nonzero monomials \(a x^m\) and \(b x^n\)
+over \(\Q(\sqrt d)\).
 
-If \(G\) has no nonzero root, then \(D=d x^{2r}\) after absorbing a
-square factor into \(d\). To produce independent constants of arbitrary
-length, choose positive values \(c_i=t_i^2-d\) for integers \(t_i\).
-Write \(d=a/b\) with \(a,b\) coprime and \(b>0\).
-At step \(i\), take a positive even integer \(M\), divisible by \(ab\)
-and by the primes in the earlier \(c_j\), with \(|abM^2-1|>1\).
+Suppose first that \(G\) has a nonzero root \(\alpha\). If \(d\)
+is nonsquare in \(\Q\), the two factors are conjugate and
+\(m=n\). They agree at \(\alpha\), which gives \(a=b\in\Q\)
+and \(c=a^2\). Thus \(W_D=0\).
+
+If \(d\) is a square, put \(H_0=\sqrt d\,G\in\Q[x]\) and let
+\(H_1\) be the result of removing all powers of \(x\) from \(H_0\).
+It is nonconstant. In the algebra \(E=\Q[x]/(H_1)\) the class
+of \(x\) is a unit. The integers \(k\) for which \(x^k\in\Q^\times\)
+in \(E^\times\) form a subgroup of \(\Z\). If the subgroup is
+zero, the congruence \(a x^m=b x^n\) in \(E\) forces \(m=n\)
+and \(a=b\), so \(W_D=0\). Otherwise let \(h>0\) be its generator
+and write \(q_1\in\Q^\times\) for \(x^h\) in \(E\). The same
+congruence gives \(a/b=q_1^{(n-m)/h}\), so the class of
+\(|ab|\) lies in the span of \([|q_1|]\). This class occurs. If
+\(r=\ord_0(H_0)\), take \(a x^m=x^{r+h}\) and \(b x^n=q_1 x^r\).
+Their difference is divisible by \(H_0\), so their half sum
+and their half difference divided by \(H_0\) give \(A\) and
+\(B\) in \eqref{eq:norm}. If \(H_1\) has a multiple root, the
+subgroup is zero, since \(x^h-q_1\) has no multiple nonzero roots
+for any positive \(h\).
+
+If \(G\) has no nonzero root, we may absorb a rational square
+factor into \(d\) and write \(D=d x^{2r}\). To obtain independent
+constants, choose integers \(t_i\) with \(c_i=t_i^2-d>0\) as follows.
+Write \(d=a/b\) with coprime integers \(a,b\) and \(b>0\).
+At step \(i\) choose a positive even integer \(M\) divisible by
+\(ab\) and the primes in the earlier \(c_j\), with \(|abM^2-1|>1\).
 A prime \(\ell\mid abM^2-1\) is odd and divides neither \(abM\)
-nor any earlier numerator or denominator. The class of \(aM\) is a
-nonzero root of \(t^2-d\) modulo \(\ell\).
-Exactly one of its lifts modulo \(\ell^2\) is still a root.
-A sufficiently large \(t_i\) in any other lift has \(c_i>0\) with
-\(\ord_\ell(c_i)=1\). That valuation proves independence from the
-earlier classes. Taking \(A_i=t_i x^{r+i}\) and \(B_i=x^i\) gives
-\eqref{eq:norm} with \(e_i=2r+2i\).
-The field of any nonzero rational specialization is fixed because
-\(D(t)/d=t^{2r}\).
+nor any earlier numerator or denominator. Modulo \(\ell\), \(aM\)
+is a nonzero root of \(t^2-d\), and exactly one lift modulo
+\(\ell^2\) is still a root. Take \(t_i\) sufficiently large in
+any other lift. Then \(\ord_\ell(c_i)=1\) while
+\(\ord_\ell(c_j)=0\) for \(j<i\). Thus \([c_i]\) is independent
+of the earlier classes. The choices \(A_i=t_i x^{r+i}\) and
+\(B_i=x^i\) give \eqref{eq:norm} with \(e_i=2r+2i\).
+Every specialization at \(t\in\Q^\times\) gives the same field,
+since \(D(t)/d=t^{2r}\).
 
-For sharpness, let \(D=(3-3x)^2-8\) and
-\(u=(3-3x+\sqrt D)/2\). Then \(N(u)=2\) and \(N(u-1)=3x\).
-The constants \(2\) and \(3\) are independent and \(D\) has simple
-roots. This is an example of the two-norm construction in
-\cite[\S3]{reiter1985}. It finishes the proof of Theorem~\ref{thm:main}.
+\section{Explicit classes for a squarefree quadratic}
+\label{sec:quadratic}
 
-The obstruction concerns simultaneous polynomial identities for one
-fixed \(D\). In the setting \(x\nmid D\) and \(D\) nonconstant,
-no third independent constant is possible. The theorem places no
-bound on principal split primes that arise only after specialization.
+Let \(D=q=a x^2+b x+c_0\) be squarefree, with \(a\ne0\).
+Write \(\Delta=b^2-4ac_0\). If both places split, choose
+\(\alpha,\beta\in\Q^\times\) with \(\alpha^2=a\), \(\beta^2=c_0\).
+Then
+\begin{equation}\label{eq:quadratic-generators}
+ w_\pm=z-(\alpha x\pm\beta),\qquad
+ N(w_\pm)=(\pm2\alpha\beta-b)x.
+\end{equation}
+Label the two points over zero by \(P_{0,\pm}\), where \(z=\pm\beta\).
+Label the points at infinity by \(P_{\infty,\pm}\), where
+\(z/x\) tends to \(\pm\alpha\).
+Each \(w_\pm\) vanishes at \(P_{0,\pm}\) to order one, since the
+other point over zero has nonzero value and its norm has a simple
+zero. It has a simple pole at \(P_{\infty,-}\) and is regular
+at \(P_{\infty,+}\), where the leading terms cancel.
+The norm has a simple pole at infinity, so its order at
+\(P_{\infty,+}\) is zero. Hence
+\[
+ \divisor(w_\pm)=P_{0,\pm}-P_{\infty,-}.
+\]
+These divisors form a basis of \(H\). Indeed, using
+\(P_{\infty,-}\) as base point, they and \(P_{\infty,+}-P_{\infty,-}\)
+freely generate \(\Div^0_\Sigma(C)\). The relation from \(x\)
+eliminates the last generator. This proves that \(w_+,w_-\)
+generate \(S^\times/R^\times\), and gives the formula
+\begin{equation}\label{eq:quadratic-classes}
+ W_q=\big\langle[|2\alpha\beta-b|],\ [|2\alpha\beta+b|]\big\rangle.
+\end{equation}
+In particular, for any two positive rational numbers \(u,v\),
+we may arrange \(u\ne v\) by multiplying one by a rational square.
+Set \(\beta=(u-v)/4\) and
+\[
+ q=(x+\beta)^2-u x=(x-\beta)^2-v x .
+\]
+This polynomial has discriminant \(uv\ne0\). By
+\eqref{eq:quadratic-classes} its constant classes are generated
+by \([u]\) and \([v]\), both realized by positive constants.
+Taking \(u=2\) and \(v=3\) proves sharpness in Theorem~\ref{thm:main}.
+
+The construction works in every genus. For any integer \(n\ge1\),
+replace \(x\) by \(x^n\) in the preceding polynomial and identities.
+The new polynomial is squarefree, since the roots of \(q\) are simple
+and nonzero. Its \(2n\) simple roots are the branch points of the
+double cover, which has genus \(n-1\) by Riemann--Hurwitz. The norms
+\(u x^n\) and \(v x^n\) still occur. If \([u]\) and \([v]\)
+are independent, the upper bound in Theorem~\ref{thm:main} makes
+their span exactly \(W_{q(x^n)}\).
+
+These polynomials give infinitely many different real quadratic
+fields at positive integer arguments. Choose a positive integer \(A\)
+such that \(f=A^2q(x^n)\) has integral coefficients and \(A\beta\)
+is integral, so \(f(0)=(A\beta)^2\). Given a finite set of primes,
+choose a large positive integer \(M\) divisible by every prime in
+the set. The integer \(f(f(0)M)/f(0)\) is \(1\) modulo each of
+these primes. It is greater than \(1\) for large \(M\), so it has
+a prime divisor outside the set. Include the primes dividing the
+leading coefficient and discriminant of \(f\) in the set to ensure
+a simple root modulo the new prime. Lift that root modulo the
+square of the prime so that the valuation of \(f\) is exactly one.
+This residue class contains arbitrarily large positive integers,
+where \(f\) is positive. Including the prime divisors of the
+previously obtained squarefree parts in the set gives a new real
+quadratic field at each step.
+
+For completeness, the other squarefree quadratic cases are given
+below. The letter \(\alpha\) is used when infinity splits, and
+\(\beta\) when zero splits, with the same conventions as above.
+If neither place splits then \(H=0\), as infinity is unramified.
+If only one splits, \(H\simeq\Z\). In each row the divisor of
+the indicated unit generates \(H\).
+\[
+\begin{array}{@{}lll@{}}
+ \toprule
+ \text{Boundary types }(0,\infty) & \text{Generator } w & N(w)\\
+ \midrule
+ (\text{inert},\text{split})
+   & z-\alpha x-b/(2\alpha) & \Delta/(4a)\\
+ (\text{split},\text{inert})
+   & (z-\beta-bx/(2\beta))/x & \Delta/(4c_0)\\
+ (\text{ramified},\text{split})
+   & z-\alpha x & -b x\\
+ \bottomrule
+\end{array}
+\]
+The norm of \(z-f(x)\) is \(f(x)^2-q(x)\). In the first two rows
+the divisor is the difference
+of the points over the split place, up to sign. Modulo
+\(\divisor(x)\), one may make the coefficient at the inert point
+zero, so the difference generates \(H\). In the last row the
+divisor is \(P_0-P_{\infty,-}\), where \(P_0\) is ramified.
+The relation \(2P_0-P_{\infty,+}-P_{\infty,-}=\divisor(x)\)
+makes this divisor a generator of \(H\).
+Thus in each row \(W_q\) is generated by the square class of
+the absolute value of the displayed norm constant. For a squarefree
+linear polynomial \(q=b x+c_0\) with \(b\ne0\) and \(c_0=\beta^2\ne0\),
+the same argument gives a generator \(z-\beta\) with norm \(-b x\).
+If \(c_0\) is nonsquare and nonzero, \(H=0\). The linear case
+\(q=b x\) was covered by the calculation with both places ramified.
+
+\subsection{Odd power substitutions preserve the classes}
+
+For any \(D\ne0\) and any odd \(n\ge1\), one has
+\(W_{D(x^n)}=W_D\). Substitution gives the inclusion of \(W_D\)
+in \(W_{D(x^n)}\). For the reverse, use \(t\) as the original
+variable, and set
+\[
+ \mathcal O=\Q[t,t^{-1}][y]/(y^2-D(t)),\qquad
+ \mathcal O'=\mathcal O[x]/(x^n-t).
+\]
+The latter is the Laurent coordinate ring of the equation
+\(y^2=D(x^n)\), and is free of rank \(n\) over \(\mathcal O\).
+If \(u\in\mathcal O'\) has \(u\,\sigma(u)=c x^e\), take the
+determinant of multiplication by \(u\) over \(\mathcal O\)
+and call it \(v\). This determinant commutes with \(\sigma\),
+the involution sending \(y\) to \(-y\), and is multiplicative.
+Thus \(v\,\sigma(v)=c^n t^e\), using that multiplication by
+\(x\) has determinant \((-1)^{n+1}t=t\).
+After clearing Laurent denominators, \(v\) realizes the class
+\([|c|^n]=[|c|]\) for \(D\). For even powers the inclusion can be
+strict. For example \(W_{1+x}=0\), while \(W_{1+x^2}\) is
+generated by \([2]\) by \eqref{eq:quadratic-classes}.
+
+\subsection{A repeated factor can remove both classes}
+
+Take
+\[
+ q=(3-3x)^2-8,\qquad z^2=q,\qquad u=(3-3x+z)/2.
+\]
+Then \(N(u)=2\) and \(N(u-1)=3x\), an instance of the two-norm
+construction in \cite[\S3]{reiter1985}. The classes of \(u\)
+and \(u-1\) generate \(S^\times/R^\times\). In fact, for
+\(\alpha=3\) and \(\beta=1\) in
+\eqref{eq:quadratic-generators}, we have \(w_-=2(u-1)\)
+and \(w_+w_-=-12x\,u\).
+
+Set \(G=x-3\). Reduction modulo \(GS\) gives the field
+\(\Q(\sqrt 7)\), since \(q(3)=28\). The images of \(u\) and
+\(u-1\) are \(-3+\sqrt7\) and \(-4+\sqrt7\). Let \(\rho\)
+and \(\eta\) be the ratios of these elements to their conjugates.
+At the prime above \(3\) with \(\sqrt7\equiv1\), the ratio
+\(\rho\) has valuation zero and \(\eta\) has positive valuation.
+Indeed, \(3\) splits in \(\Q(\sqrt7)\), and among
+\(-4+\sqrt7\) and \(-4-\sqrt7\) only the first vanishes at
+that prime. Also \(0<\rho<1\) in the real embedding with
+\(\sqrt7>0\). If \(u^m(u-1)^n\) reduces to a rational scalar,
+then \(\rho^m\eta^n=1\). The valuation gives \(n=0\), and the
+real embedding then gives \(m=0\). Consequently
+\[
+ W_{(x-3)^2q}=0,
+ \qquad
+ W_q=\langle[2],[3]\rangle .
+\]
+The two polynomials have the same quadratic function field and
+the same square classes at both boundary places. The unit group
+on the normalization detects \(W_q\), and the additional
+congruence detects the change in \(W_{(x-3)^2q}\).
+
+\section{Consequences for specialization}
+
+The above bounds finish the proof of Theorem~\ref{thm:main}.
+In particular, a nonconstant polynomial \(D\) with \(x\nmid D\)
+cannot furnish the three independent constants envisaged in
+Reiter's question.
+
+The divisor description also bounds the rank of the generators
+themselves. For \(D\) nonsquare in \(\overline{\Q}(x)\) and
+three solutions \(u_i=A_i+B_i\sqrt D\), there is a nonzero
+integer vector \((n_1,n_2,n_3)\) with
+\[
+ \prod_{i=1}^3 u_i^{n_i}\in R^\times.
+\]
+Indeed their images in \((R+GS)^\times/R^\times\) lie in a
+group of rank at most two. At any rational \(t\ne0\) where
+\(D(t)\) is nonsquare, the values \(u_i(t)\) are nonzero
+and the relation specializes to a product in \(\Q^\times\).
+At a split rational prime \(p\), subtracting the valuations at
+the two prime ideals above \(p\) annihilates this rational product.
+Thus the same integer
+relation holds for the vectors of valuation differences at all
+split primes. The obstruction applies to generators from the
+given identities. Principal split primes arising only after
+specialization remain outside its scope.
+
+\subsection{A fixed base curve}
+
+The boundary argument also applies when the parameter lies on a
+curve and integrality restricts the places at which the functions
+can have poles. The following statement separates the effect of a
+fixed set of denominator primes from that of bounded denominators.
+
+\begin{proposition}\label{prop:curve}
+Let \(C_0\) be a smooth projective geometrically integral curve over
+\(\Q\), let \(F=\Q(C_0)\), and let \(L/F\) be a quadratic extension
+whose smooth projective curve is geometrically integral. Take
+\(u_1,\ldots,u_k\in L^\times\), and let \(\mathcal F\) be the
+collection of their traces, norms, and inverse norms in \(F\).
+Suppose that for a fixed finite set of primes \(S_0\) there are
+infinitely many \(P\in C_0(\Q)\) at which all the functions in
+\(\mathcal F\) take values in \(\Z[S_0^{-1}]\).
+Then the classes of the \(u_i\) in \(L^\times/F^\times\) generate
+a group of rank at most two. If all those values have denominators
+dividing a fixed integer, the rank is at most one.
+\end{proposition}
+
+\begin{proof}
+If all the functions in \(\mathcal F\) are constant, each \(u_i\)
+is algebraic over \(\Q\) and so belongs to \(\Q^\times\).
+Otherwise let \(T\) be the union of the poles of the functions in
+\(\mathcal F\). The morphism from \(C_0\) to the product of
+projective lines with those functions as coordinates is finite onto
+its image, since it is proper with finite fibers. Over the affine
+chart where all the coordinates are finite, this shows that the
+coordinate ring of \(C_0\setminus T\) is integral over the
+\(\Q\)-algebra generated by \(\mathcal F\). Choose finitely many
+ring generators and a monic relation for each over this algebra.
+Enlarging \(S_0\) by a finite set accounts for the denominators of
+the rational coefficients in these relations. At each of the
+given points, the generators then take values integral over
+\(\Z[S_0^{-1}]\), hence in \(\Z[S_0^{-1}]\).
+Siegel's theorem on integral points (see \cite[p.~705]{corvaja-zannier})
+implies that \(C_0\) has genus zero and \(T\) consists of at most
+two geometric points.
+
+Assume now that the denominators of the values of \(\mathcal F\)
+are uniformly bounded. If \(T\) contains two distinct rational
+points, choose a coordinate \(x\) with those points at \(0,\infty\).
+Both \(x\) and \(x^{-1}\) are integral over the algebra generated
+by \(\mathcal F\). When their monic equations are evaluated at the
+given points, the coefficients also have uniformly bounded
+denominators, since they are fixed polynomials in the given values.
+The rational root theorem after clearing these denominators gives
+uniform bounds for the denominators of \(x(P)\) and \(x(P)^{-1}\).
+Thus \(x(P)\) has bounded numerator and denominator, contradicting
+infinitude. In this case \(T\) has at most one closed point over
+\(\Q\).
+
+Write \(\sigma\) for the nontrivial automorphism of \(L/F\).
+Outside the inverse image of \(T\), each \(u_i\) is integral and
+its norm is a unit, by the monic equation from the trace and norm.
+Thus the divisor of \(u_i/\sigma(u_i)\) is supported over \(T\).
+The involution negates this divisor. Each split closed point of
+\(T\) contributes one generator to the group of such divisors,
+and the other points contribute none. On the quotient by
+\(F^\times\), the kernel of the divisor map \(u\mapsto
+\divisor(u/\sigma(u))\) has order at most two. Indeed, a zero
+divisor makes \(u/\sigma(u)\) a constant in \(\Q^\times\),
+necessarily \(1\) or \(-1\), and the value \(1\) gives \(u\in
+F^\times\). The two rank bounds follow from the counts of
+closed points in \(T\).
+\end{proof}
+
+For example, suppose two fixed elements \(u_1,u_2\) on such a
+cover specialize at infinitely many of the same rational points
+to generators of prime ideals over two distinct fixed split
+rational primes. Their traces are integers, and their norms are
+the corresponding primes up to sign. The denominators of all
+values in \(\mathcal F\) are therefore bounded. The proposition
+gives a nonzero integer relation modulo \(F^\times\), which
+specializes modulo \(\Q^\times\) after omitting finitely many
+points. But the valuation differences at the two split primes
+form a diagonal matrix with diagonal entries \(\pm1\).
+This rules out the relation. In particular the hypothesis of
+fixed functions is essential when applying the obstruction to
+families where one chooses generators separately in each
+specialized field.
 
 \begin{thebibliography}{9}
+\bibitem{corvaja-zannier}
+P.~Corvaja and U.~Zannier, \emph{On integral points on surfaces},
+Ann. of Math. (2) \textbf{160} (2004), no.~2, 705--726.
+\href{https://doi.org/10.4007/annals.2004.160.705}
+{doi:10.4007/annals.2004.160.705}.
+
 \bibitem{reiter1985}
 C.~Reiter, \emph{Effective lower bounds on large fundamental units of
 real quadratic fields}, Osaka J.~Math. \textbf{22} (1985), no.~4,
@@ -182,5 +551,10 @@ real quadratic fields}, Osaka J.~Math. \textbf{22} (1985), no.~4,
 Y.~Yamamoto, \emph{Real quadratic number fields with large fundamental units},
 Osaka J.~Math. \textbf{8} (1971), no.~2, 261--270.
 \href{https://doi.org/10.18910/5199}{doi:10.18910/5199}.
+
+\bibitem{zannier}
+U.~Zannier, \emph{Hyperelliptic continued fractions and generalized
+Jacobians}, Amer. J. Math. \textbf{141} (2019), no.~1, 1--40.
+\href{https://doi.org/10.1353/ajm.2019.0000}{doi:10.1353/ajm.2019.0000}.
 \end{thebibliography}
 \end{document}

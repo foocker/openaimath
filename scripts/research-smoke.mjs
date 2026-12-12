@@ -5,6 +5,16 @@ import { homedir } from 'node:os';
 import { chromium } from 'playwright';
 import { preview } from 'astro';
 
+const projectId='real-quadratic-class-number-one';
+const projectDirectory=join('projects',projectId);
+const project=JSON.parse(readFileSync(join(projectDirectory,'project.json'),'utf8'));
+const previousCodexRun=project.experiments.find(run=>run.id==='2026-12-12-codex');
+const paperCount=readdirSync('my_paper',{withFileTypes:true})
+  .filter(entry=>entry.isDirectory()&&!entry.name.startsWith('_'))
+  .flatMap(entry=>readdirSync(join('my_paper',entry.name),{withFileTypes:true})
+    .filter(paper=>paper.isDirectory()&&!paper.name.startsWith('_')&&existsSync(join('my_paper',entry.name,paper.name,'paper.json'))))
+  .length;
+
 mkdirSync('artifacts',{recursive:true});
 let executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 if(!executablePath && !existsSync(chromium.executablePath())) {
@@ -23,22 +33,24 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const go=async(path='')=>{await page.goto(base+path);await page.evaluate(()=>document.fonts.ready)};
   const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
-  const codex = page.locator('[data-framework=Codex]');
+  const codex = page.locator('[data-run="2026-12-12-codex"]');
+  const norm = page.locator('[data-run="2026-12-12-monomial-norm-equation"]');
   const firstPharos = page.locator('[data-run="2026-12-04-initial"]');
   const resume = page.locator('[data-run="2026-12-12-resume"]');
   const topic = page.locator('.run-topic');
   const visibleRuns = () => page.locator('[data-run]:visible').count();
   await go();assert.equal(await page.locator('h1').innerText(),'研究进展');await fit();
   assert.equal(await topic.count(),1);
-  assert.equal(await topic.getAttribute('rowspan'),'3');
-  assert.equal(await visibleRuns(),3);
+  assert.equal(await topic.getAttribute('rowspan'),String(project.experiments.length));
+  assert.equal(await visibleRuns(),project.experiments.length);
   assert.equal(await firstPharos.locator('.run-result').innerText(),'5 篇草稿');
   assert.equal(await firstPharos.locator('.run-cost').innerText(),'¥1,200');
   assert.equal(await resume.locator('.run-check').innerText(),'内部验证');
   assert.equal(await resume.locator('.run-cost').innerText(),'¥30');
   assert.equal((await codex.locator('.run-result').textContent()).trim(),'—');
   assert.equal((await codex.locator('.run-check').textContent()).trim(),'—');
-  assert.match(await codex.locator('.run-materials').innerText(),/2 条进展/);
+  assert((await codex.locator('.run-materials').innerText()).includes(previousCodexRun.progress.length+' 条进展'));
+  assert.equal(await norm.locator('.run-result').innerText(),'单项式范数方程草稿');
   await page.locator('#framework-filter').selectOption('Pharos');assert.equal(await visibleRuns(),2);
   await page.locator('#model-filter').selectOption('gpt-6.3-astra');assert.equal(await visibleRuns(),1);
   assert(await resume.locator('.run-topic').isVisible());
@@ -49,7 +61,7 @@ try {
   assert.equal(await visibleRuns(),1);
   assert(await codex.locator('.run-topic').isVisible());
   await page.locator('#run-search').fill('');await page.locator('#model-filter').selectOption('');
-  assert.equal(await firstPharos.locator('.run-topic').getAttribute('rowspan'),'3');
+  assert.equal(await firstPharos.locator('.run-topic').getAttribute('rowspan'),String(project.experiments.length));
   await page.screenshot({path:'artifacts/research-home-desktop.png',fullPage:true});
   await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -60,7 +72,7 @@ try {
   await codex.locator('.run-materials a').click();
   const codexArchive = page.locator('#run-2026-12-12-codex');
   const codexNotes = codexArchive.locator('.progress-list a');
-  assert.equal(await codexNotes.count(),2);
+  assert.equal(await codexNotes.count(),previousCodexRun.progress.length);
   assert.equal(await codexArchive.locator('.result-list a').count(),0);
   await page.waitForFunction(() => {
     const top = document.querySelector('#run-2026-12-12-codex').getBoundingClientRect().top;
@@ -74,8 +86,8 @@ try {
   }
   await go('projects/real-quadratic-class-number-one/');
   assert(await page.locator('.katex').count()>0);assert.match(await page.locator('#usage').innerText(),/¥30/);
-  assert.equal(await page.locator('.progress-list li').count(),6);await fit();
-  const usage=JSON.parse(readFileSync('projects/real-quadratic-class-number-one/usage.json','utf8'));
+  assert.equal(await page.locator('.progress-list li').count(),project.experiments.reduce((count,run)=>count+(run.progress?.length??0),0));await fit();
+  const usage=JSON.parse(readFileSync(join(projectDirectory,'usage.json'),'utf8'));
   assert((await page.locator('#usage').innerText()).includes(new Intl.NumberFormat('zh-CN').format(usage.tokens.total.total_tokens)));
   for(const link of await page.locator('.artifact a[download]').evaluateAll(els=>els.map(a=>a.href))) {
     const response=await page.request.get(link);assert.equal(response.status(),200);const body=await response.body();assert(body.length>100);
@@ -87,8 +99,10 @@ try {
   assert.match(await page.locator('#cost-records').innerText(),/1,200/);
   const paperLinks=await page.locator('.result-list a').evaluateAll(els=>els.map(a=>a.href));
   for(const link of paperLinks){const response=await page.request.get(link);assert.equal(response.status(),200);}
-  await go('papers/');assert.equal(await page.locator('.paper-card').count(),6);
-  await page.locator('.paper-card h3 a').first().click();assert(await page.locator('.paper-preview').count());
+  await go('papers/');assert.equal(await page.locator('.paper-card').count(),paperCount);
+  await page.locator('.paper-card h3 a[href$="/monomial-norm-equation/"]').click();
+  assert(await page.locator('.paper-preview').count());
+  assert.match(await page.locator('.prose').innerText(),/Qian Feng/);
   for(const link of await page.locator('.paper-downloads a').evaluateAll(els=>els.map(a=>a.href))){const response=await page.request.get(link);assert.equal(response.status(),200);}
   await go('library/?subject=number-theory');await page.locator('.family').first().waitFor();assert.equal(await page.locator('.family').count(),JSON.parse(readFileSync('public/data/catalog.json','utf8')).subjects.find(s=>s.id==='number-theory').families);
   await page.screenshot({path:'artifacts/library-desktop.png'});
