@@ -19,24 +19,62 @@ const base='http://127.0.0.1:4182/openaimath/';
 let browser;
 try {
   browser=await chromium.launch({headless:true,...(executablePath?{executablePath}:{})});
-  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const go=async(path='')=>{await page.goto(base+path);await page.evaluate(()=>document.fonts.ready)};
   const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
-  await go();assert.match(await page.locator('h1').innerText(),/多种跑测方式/);await fit();
-  assert.equal(await page.locator('[data-run]').count(),2);
-  await page.locator('#framework-filter').selectOption({label:'Pharos · WSL'});assert.equal(await page.locator('[data-run]:visible').count(),2);
-  await page.locator('#model-filter').selectOption({label:'gpt-6.3-astra'});assert.equal(await page.locator('[data-run]:visible').count(),1);
+  const codex = page.locator('[data-framework=Codex]');
+  const firstPharos = page.locator('[data-run="2026-12-04-initial"]');
+  const resume = page.locator('[data-run="2026-12-12-resume"]');
+  const topic = page.locator('.run-topic');
+  const visibleRuns = () => page.locator('[data-run]:visible').count();
+  await go();assert.equal(await page.locator('h1').innerText(),'研究进展');await fit();
+  assert.equal(await topic.count(),1);
+  assert.equal(await topic.getAttribute('rowspan'),'3');
+  assert.equal(await visibleRuns(),3);
+  assert.equal(await firstPharos.locator('.run-result').innerText(),'5 篇草稿');
+  assert.equal(await firstPharos.locator('.run-cost').innerText(),'¥1,200');
+  assert.equal(await resume.locator('.run-check').innerText(),'内部验证');
+  assert.equal(await resume.locator('.run-cost').innerText(),'¥30');
+  assert.equal((await codex.locator('.run-result').textContent()).trim(),'—');
+  assert.equal((await codex.locator('.run-check').textContent()).trim(),'—');
+  assert.match(await codex.locator('.run-materials').innerText(),/2 条进展/);
+  await page.locator('#framework-filter').selectOption('Pharos');assert.equal(await visibleRuns(),2);
+  await page.locator('#model-filter').selectOption('gpt-6.3-astra');assert.equal(await visibleRuns(),1);
+  assert(await resume.locator('.run-topic').isVisible());
+  assert.equal(await topic.getAttribute('rowspan'),'1');
   await page.locator('#run-search').fill('不存在的实验');assert(await page.locator('#run-empty').isVisible());
-  await page.locator('#run-search').fill('');await page.locator('#framework-filter').selectOption('');await page.locator('#model-filter').selectOption('');
+  assert(!(await page.locator('.run-table').isVisible()));
+  await page.locator('#run-search').fill('显式误差');await page.locator('#framework-filter').selectOption('');
+  assert.equal(await visibleRuns(),1);
+  assert(await codex.locator('.run-topic').isVisible());
+  await page.locator('#run-search').fill('');await page.locator('#model-filter').selectOption('');
+  assert.equal(await firstPharos.locator('.run-topic').getAttribute('rowspan'),'3');
   await page.screenshot({path:'artifacts/research-home-desktop.png',fullPage:true});
   await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.locator('#theme-toggle').click();
   await go('projects/');await page.locator('#project-search').fill('absent-project');assert(await page.locator('#empty-search').isVisible());
   await page.locator('#project-search').fill('GPT-6.3');assert.equal(await page.locator('[data-project]:visible').count(),1);
+  await go();
+  await codex.locator('.run-materials a').click();
+  const codexArchive = page.locator('#run-2026-12-12-codex');
+  const codexNotes = codexArchive.locator('.progress-list a');
+  assert.equal(await codexNotes.count(),2);
+  assert.equal(await codexArchive.locator('.result-list a').count(),0);
+  await page.waitForFunction(() => {
+    const top = document.querySelector('#run-2026-12-12-codex').getBoundingClientRect().top;
+    return location.hash === '#run-2026-12-12-codex' && top >= 76 && top < innerHeight;
+  });
+  for (const note of await codexNotes.all()) {
+    await note.click();
+    assert(await page.locator('.prose').isVisible());
+    assert(await page.locator('main > a').first().getAttribute('href').then(href => href.endsWith('#run-2026-12-12-codex')));
+    await page.goBack();
+  }
   await go('projects/real-quadratic-class-number-one/');
-  assert(await page.locator('.katex').count()>0);assert.match(await page.locator('#usage').innerText(),/¥30/);assert(await page.locator('.research-path li').count()>=4);await fit();
+  assert(await page.locator('.katex').count()>0);assert.match(await page.locator('#usage').innerText(),/¥30/);
+  assert.equal(await page.locator('.progress-list li').count(),6);await fit();
   const usage=JSON.parse(readFileSync('projects/real-quadratic-class-number-one/usage.json','utf8'));
   assert((await page.locator('#usage').innerText()).includes(new Intl.NumberFormat('zh-CN').format(usage.tokens.total.total_tokens)));
   for(const link of await page.locator('.artifact a[download]').evaluateAll(els=>els.map(a=>a.href))) {
@@ -44,19 +82,24 @@ try {
     if(link.endsWith('.pdf'))assert.equal(body.subarray(0,5).toString(),'%PDF-');
   }
   await page.screenshot({path:'artifacts/research-project-desktop.png',fullPage:true});
-  assert.equal(await page.locator('.paper-card').count(),6);
+  assert.equal(await page.locator('#run-2026-12-04-initial .result-list li').count(),5);
+  assert.equal(await page.locator('#run-2026-12-12-resume .result-list li').count(),1);
   assert.match(await page.locator('#cost-records').innerText(),/1,200/);
-  const paperLinks=await page.locator('.paper-card h3 a').evaluateAll(els=>els.map(a=>a.href));
+  const paperLinks=await page.locator('.result-list a').evaluateAll(els=>els.map(a=>a.href));
   for(const link of paperLinks){const response=await page.request.get(link);assert.equal(response.status(),200);}
   await go('papers/');assert.equal(await page.locator('.paper-card').count(),6);
   await page.locator('.paper-card h3 a').first().click();assert(await page.locator('.paper-preview').count());
   for(const link of await page.locator('.paper-downloads a').evaluateAll(els=>els.map(a=>a.href))){const response=await page.request.get(link);assert.equal(response.status(),200);}
-  await go('projects/real-quadratic-class-number-one/');
-  await page.locator('.timeline-entry h3 a').first().click();assert(await page.locator('.prose').isVisible());
   await go('library/?subject=number-theory');await page.locator('.family').first().waitFor();assert.equal(await page.locator('.family').count(),JSON.parse(readFileSync('public/data/catalog.json','utf8')).subjects.find(s=>s.id==='number-theory').families);
   await page.screenshot({path:'artifacts/library-desktop.png'});
   await go('?paper=invalid-id');await page.waitForURL(/library\/\?paper=/);await page.locator('.empty-state').waitFor();
-  await page.setViewportSize({width:390,height:844});await go();await fit();await page.screenshot({path:'artifacts/research-home-mobile.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});await go();await fit();
+  assert(await page.locator('.run-table .run-result').first().isVisible());
+  await page.screenshot({path:'artifacts/research-home-mobile.png',fullPage:true});
+  for (const width of [320, 720, 1021]) {
+    await page.setViewportSize({width,height:844});await fit();
+  }
+  await page.setViewportSize({width:390,height:844});
   await go('projects/real-quadratic-class-number-one/');await fit();await page.screenshot({path:'artifacts/research-project-mobile.png',fullPage:true});
   assert.deepEqual(errors,[]);console.log('PASS research routes, math, theme, search, artifacts, usage, old links, library, desktop/mobile layout');
 }finally{await browser?.close();await server.stop();}

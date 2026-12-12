@@ -1,9 +1,19 @@
 ---
-import {url,type Project} from '../lib/projects';
-interface Props {project:Project}
-const {project:p}=Astro.props;
-const notes=p.documents.filter(d=>!['problem','research'].includes(d.id));
-const stamp=(id:string)=>{const m=id.match(/^(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})-/);return m?`${m[1]} ${m[2]}:${m[3]}`:id.slice(0,10)};
+import { url, type Document } from '../lib/projects';
+interface Props { projectId: string; notes: Document[] }
+const { projectId, notes } = Astro.props;
+function stamp(note: Document) {
+  const time = note.id.match(/^\d{4}-\d{2}-\d{2}-(\d{2})(\d{2})-/);
+  return time ? `${note.date} ${time[1]}:${time[2]}` : note.date;
+}
 ---
-<div class="research-path"><p class="eyebrow">研究路径 / 按时间展开</p><ol>{[...notes].reverse().map((d,i)=><li><a href={`#event-${d.id}`}><span class="path-step">{String(i+1).padStart(2,'0')}</span><time>{stamp(d.id)}</time><strong>{d.title}</strong></a></li>)}</ol><p class="muted">从恢复探索到结果收束；节点对应下方原始记录，候选结论不代表原问题已解决。</p></div>
-<div class="timeline timeline-connected">{notes.map(d=><section class="timeline-entry" id={`event-${d.id}`}><time datetime={stamp(d.id).replace(' ','T')}>{stamp(d.id)}</time><div><h3><a href={url(`projects/${p.id}/notes/${d.id}/`)}>{d.title}</a></h3><div class="prose" set:html={d.html}/><a class="text-link" href={url(`projects/${p.id}/notes/${d.id}/`)}>单独阅读 →</a></div></section>)}</div>
+{notes.length > 0 && (
+  <ol class="progress-list" aria-label="研究进展">
+    {notes.map(note => (
+      <li id={`event-${note.id}`}>
+        <time datetime={stamp(note)?.replace(' ', 'T')}>{stamp(note)}</time>
+        <a href={url(`projects/${projectId}/notes/${note.id}/`)}>{note.title}</a>
+      </li>
+    ))}
+  </ol>
+)}

@@ -7,7 +7,29 @@ import remarkRehype from 'remark-rehype';
 import rehypeKatex from 'rehype-katex';
 import rehypeStringify from 'rehype-stringify';
 
-export interface Experiment { id: string; label: string; start: string; end: string | null; model: string; framework: string; mainAgents: number; workers: number; effort: string; status: string; note: string; cost?:{amount:number;currency:string}; costGroup?:string }
+export interface Experiment {
+  id: string;
+  label: string;
+  framework: string;
+  model: string;
+  note: string;
+  start?: string;
+  end?: string | null;
+  continuation?: boolean;
+  environment?: string;
+  mainAgents?: number;
+  workers?: number;
+  effort?: string;
+  status?: string;
+  progress?: string[];
+  results?: string[];
+  resultLabel?: string;
+  verification?: string;
+  tokens?: number;
+  tokensShared?: boolean;
+  cost?: {amount: number; currency: string};
+  costGroup?: string;
+}
 export interface Artifact { file: string; title: string; kind: string; status: string }
 export interface Paper { id:string; project:string; title:string; titleZh:string; date:string; model:string; status:string; pdf:string; tex:string; markdown:string; statusFile:string|null; sourcePdfMatch:boolean; costGroup:string|null; cost?:{amount:number;currency:string}; directory:string; readmeHtml:string; }
 export interface Project { id: string; title: string; englishTitle: string; subject: string; status: string; goalStatus: string; summary: string; updated: string; source: string; tags: string[]; experiments: Experiment[]; artifacts: Artifact[]; directory: string; documents: Document[]; usage: any; papers:Paper[] }
@@ -49,6 +71,33 @@ export const asset = (project: Project, file: string) => url(`files/projects/${p
 export const paperAsset = (paper:Paper,file:string) => url(`files/papers/${paper.project}/${paper.id}/${file.split('/').map(encodeURIComponent).join('/')}`);
 export const number = (value: number | null | undefined) => value == null ? '未记录' : new Intl.NumberFormat('zh-CN').format(value);
 
+export function runsFor(project: Project) {
+  const assigned = new Set<string>();
+  function resolve<T extends {id: string}>(items: T[], ids: string[] = []) {
+    return ids.map(id => {
+      const item = items.find(item => item.id === id);
+      if (!item || assigned.has(id)) throw new Error(`${project.id}: missing or repeated experiment material ${id}`);
+      assigned.add(id);
+      return item;
+    });
+  }
+  return project.experiments.map(run => {
+    // Sharing a model or a bill does not imply sharing research results.
+    const papers = resolve(project.papers, run.results);
+    const notes = resolve(project.documents.filter(doc => doc.date), run.progress);
+    const date = run.start || notes[0]?.date || papers[0]?.date || '';
+    const cost = run.cost ?? (run.costGroup && project.usage?.cost_records?.find((c: {id: string}) => c.id === run.costGroup));
+    const agents = run.mainAgents != null && run.workers != null ? `${run.mainAgents}＋${run.workers}` : '—';
+    const framework = run.continuation ? `${run.framework} 续跑` : run.framework;
+    const result = !papers.length ? '—' : run.resultLabel || (papers.length === 1 ? papers[0].titleZh : `${papers.length} 篇草稿`);
+    const verification = papers.length ? run.verification || '—' : '—';
+    const search = [project.title, project.englishTitle, project.subject, framework, run.environment, run.model,
+      run.label, run.note, result, verification, date, ...papers.flatMap(p => [p.title, p.titleZh]), ...notes.map(n => n.title),
+    ].join(' ').toLowerCase();
+    return {run, framework, agents, date, result, verification, cost, notes, papers, search};
+  }).sort((a, b) => a.date.slice(0,10).localeCompare(b.date.slice(0,10)));
+}
+
 export async function getPapers(projectId?:string):Promise<Paper[]> {
   const papersRoot=path.resolve('my_paper');
   if(!fs.existsSync(papersRoot))return [];
@@ -64,7 +113,10 @@ export async function getPapers(projectId?:string):Promise<Paper[]> {
       if(!fs.existsSync(manifest))continue;
       const meta=JSON.parse(fs.readFileSync(manifest,'utf8'));
       if(meta.id!==entry.name||meta.project!==pid||!meta.title||!meta.titleZh||!meta.model||!meta.status)throw new Error(`Invalid paper manifest: ${manifest}`);
-      for(const key of ['pdf','tex','markdown'])safeFile(paperDir,meta[key]);
+      for (const [key, ext] of [['pdf','.pdf'], ['tex','.tex'], ['markdown','.md']]) {
+        const file = safeFile(paperDir, meta[key]);
+        if (path.extname(file) !== ext || !fs.statSync(file).size) throw new Error(`Missing or empty ${key}: ${manifest}`);
+      }
       const readme=fs.readFileSync(safeFile(paperDir,meta.markdown),'utf8');
       const report=meta.cost?{amount:meta.cost.amount,currency:meta.cost.currency}:undefined;
       records.push({...meta,costGroup:meta.costGroup,cost:report,directory:paperDir,readmeHtml:String(await renderer.process(readme))});

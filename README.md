@@ -37,6 +37,8 @@ npm run dev
 | 按日期追加的研究进展 | `progress/` |
 | 论文草稿、TeX 与 PDF | `my_paper/<id>/<paper-id>/` |
 
+在 `project.json` 的实验记录中关联进展和论文。首页的成果栏只收录具有 TeX 和 PDF 的新成果，其余进展可从材料栏阅读。
+
 [项目目录说明](docs/research-projects.md) · [论文归档指南](my_paper/README.md) · [中文术语说明](docs/terminology.md)
 
 <details>

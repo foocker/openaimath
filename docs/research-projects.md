@@ -17,7 +17,17 @@
 
 ## 实验
 
-每次更换模型、框架或配置都追加实验。使用当前示例中的字段：`id`、`label`、`start`、`end`、`model`、`framework`、`mainAgents`、`workers`、`effort`、`status`、`note`。时间使用北京时间，并注明只精确到日期的历史记录。未结束时 `end` 为 null。
+首页按问题分组，每次实验占一行。新记录填写 `id`、`label`、`model`、`framework` 和 `note`。可用 `continuation: true` 标注续跑。已知的 Agent 配置和运行时间填入 `mainAgents`、`workers`、`effort`、`start`、`end`，时间使用北京时间。省略未知字段。没有运行时间时，首页显示首条关联进展的日期。
+
+| 字段 | 内容 |
+| --- | --- |
+| `progress` | 进展文件名数组，去掉 `.md`。材料栏链接到这些记录。 |
+| `results` | 该实验产出的新成果对应的论文 ID。论文目录内需有非空的 TeX 和 PDF，并通过 `paper.json` 注册。 |
+| `resultLabel`、`verification` | 可选的成果短标题及验证状态。只有关联了论文的记录才显示这两项。 |
+| `tokens`、`tokensShared` | 单次实验的 Token 总量，或用 `tokensShared: true` 标记只有累计用量。 |
+| `costGroup` | 对应 `usage.json` 中的费用记录 ID。 |
+
+尝试、排除的路线和数值复核记录在 `progress`。模型名和费用分组不参与论文归属匹配。尚无 TeX 和 PDF 的进展不会计入成果。
 
 ## 用量
 

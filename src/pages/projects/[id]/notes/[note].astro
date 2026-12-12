@@ -3,5 +3,13 @@ import ResearchLayout from '../../../../layouts/ResearchLayout.astro';
 import { getProjects, url, asset } from '../../../../lib/projects';
 export async function getStaticPaths() { return (await getProjects()).flatMap(project=>project.documents.map(doc=>({params:{id:project.id,note:doc.id},props:{project,doc}}))); }
 const {project,doc}=Astro.props;
+const run = project.experiments.find(run => run.progress?.includes(doc.id));
 ---
-<ResearchLayout title={`${doc.title} · ${project.title}`}><main id="main" class="reading-page"><a class="text-link" href={url(`projects/${project.id}/`)}>← {project.title}</a><header class="page-heading"><p class="eyebrow">{doc.date || 'PROJECT DOCUMENT'}</p><h1>{doc.title}</h1></header><article class="prose" set:html={doc.html} /><div class="document-end"><a class="text-link" href={asset(project,doc.file)}>下载原文 Markdown ↓</a></div></main></ResearchLayout>
+<ResearchLayout title={`${doc.title} · ${project.title}`}>
+  <main id="main" class="reading-page">
+    <a class="text-link" href={url(`projects/${project.id}/${run ? '#run-' + run.id : ''}`)}>← {project.title}{run && ` · ${run.framework}`}</a>
+    <header class="page-heading"><p class="eyebrow">{doc.date || '研究文档'}</p><h1>{doc.title}</h1></header>
+    <article class="prose" set:html={doc.html} />
+    <div class="document-end"><a class="text-link" href={asset(project,doc.file)}>下载原文 Markdown ↓</a></div>
+  </main>
+</ResearchLayout>

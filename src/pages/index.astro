@@ -1,25 +1,115 @@
 ---
+import { ArrowUpRight, Search } from '@lucide/astro';
 import ResearchLayout from '../layouts/ResearchLayout.astro';
-import { getProjects, url } from '../lib/projects';
-const projects = await getProjects();
-const experiments = projects.flatMap(project=>project.experiments.map(experiment=>({project,experiment,cost:project.usage?.cost_records?.find((c:{id:string;amount:number;currency:string})=>c.id===experiment.costGroup)}))).sort((a,b)=>b.experiment.start.localeCompare(a.experiment.start));
-const paperCount = projects.reduce((n,p) => n + p.papers.length, 0);
-const reportedCosts = projects.flatMap(p=>p.usage?.cost_records||[]).reduce((sum:number,c:{amount:number})=>sum+c.amount,0);
+import { getProjects, number, runsFor, url } from '../lib/projects';
+import '../styles/runs.css';
+
+const groups = (await getProjects()).map(project => ({ project, rows: runsFor(project) })).filter(group => group.rows.length);
+const rows = groups.flatMap(group => group.rows);
+const frameworks = new Set(rows.map(({run}) => run.framework));
+const models = new Set(rows.flatMap(({run}) => run.model.split(/[、, ]+/)).filter(Boolean));
+const years = new Set(rows.map(row => row.date.slice(0, 4)).filter(Boolean));
 ---
-<ResearchLayout>
-  <main id="main" class="container">
-    <section class="hero"><div><p class="eyebrow">AI MATH EXPERIMENTS / 数学研究实验</p><h1>一个问题，<br /><em>多种跑测方式。</em></h1><p class="hero-description">每次运行独立记录模型、框架、agent 配置、结果与花费。<br />点击实验进入问题档案，查看完整进展和论文。</p><div class="hero-actions"><a class="button primary" href="#experiments">查看实验总表 <span>↓</span></a><a class="text-link" href={url('guide/')}>记录口径与说明 →</a></div></div><aside class="notebook"><div class="notebook-top"><span>EXPERIMENT REGISTER</span><span>按次记录</span></div><p class="notebook-number">{String(experiments.length).padStart(2,'0')} / ∞</p><h2>比较一次次研究尝试。</h2><ol><li><span>01</span> 同一问题可重复运行</li><li><span>02</span> Codex 与 Pharos 分开记</li><li><span>03</span> 一次实验对应具体论文</li><li><span>04</span> token 与费用标明来源</li></ol><a href={url('projects/')}>查看问题档案 <span>→</span></a></aside></section>
-    <div class="stats"><div><strong>{projects.length}</strong><span>问题</span></div><div><strong>{experiments.length}</strong><span>实验</span></div><div><strong>{paperCount}</strong><span>论文</span></div><div><strong>¥{reportedCosts}</strong><span>已报告花费 · CNY</span></div><p>最后更新 · {projects[0]?.updated || '暂无记录'}</p></div>
-    <section class="section experiment-section" id="experiments"><div class="section-heading"><div><p class="eyebrow">RUN LOG / 实验总表</p><h2>每次运行，一行记录。</h2></div><a class="text-link" href={url('papers/')}>全部论文 →</a></div>
-      <div class="experiment-filters" role="search"><label>搜索<input id="run-search" type="search" placeholder="问题、论文、模型、结果" /></label><label>框架<select id="framework-filter"><option value="">全部</option>{[...new Set(experiments.map(x=>x.experiment.framework))].map(v=><option>{v}</option>)}</select></label><label>模型<select id="model-filter"><option value="">全部</option>{[...new Set(experiments.flatMap(x=>x.experiment.model.split(/[、, ]+/)))].filter(Boolean).map(v=><option>{v}</option>)}</select></label><span id="run-count" aria-live="polite">{experiments.length} 次实验</span></div>
-      <div class="table-wrap experiment-table-wrap"><table class="experiment-table"><thead><tr><th>问题</th><th>运行</th><th>框架</th><th>模型 / agent</th><th>日期</th><th>论文产出</th><th>Token / 费用</th><th></th></tr></thead><tbody>{experiments.map(({project,experiment:e,cost})=>{const papers=project.papers.filter(p=>e.costGroup?p.costGroup===e.costGroup:p.model===e.model);return <tr data-run data-framework={e.framework} data-model={e.model} data-search={`${project.title} ${project.englishTitle} ${e.label} ${e.note} ${e.model} ${e.framework} ${papers.map(p=>p.title).join(' ')}`.toLowerCase()}><td><a class="run-problem" href={url(`projects/${project.id}/`)}>{project.title}</a></td><td>{e.label}</td><td>{e.framework}</td><td><strong>{e.model}</strong><small>{e.mainAgents} 主 agent · {e.workers} worker</small></td><td>{e.start}</td><td>{papers.length===1?<a class="run-result" href={url(`projects/${project.id}/papers/${papers[0].id}/`)}>{papers[0].titleZh}</a>:papers.length?<a class="run-result" href={url('papers/')}>{papers.length} 篇研究论文</a>:<span class="muted">暂无论文</span>}</td><td>{cost?<><strong>¥{cost.amount}</strong><small>Token 未按本次运行拆分</small></>:<>费用未记录<small>Token 未记录</small></>}</td><td><a class="text-link" href={url(`projects/${project.id}/`)}>档案 ↗</a></td></tr>})}</tbody></table></div><p id="run-empty" class="empty" hidden>没有匹配的实验记录。</p>
+<ResearchLayout compact>
+  <main id="main" class="run-log">
+    <section id="experiments" aria-labelledby="run-heading">
+      <header class="run-toolbar">
+        <h1 id="run-heading">研究进展</h1>
+        <div class="run-filters" role="search">
+          <label class="run-query">
+            <Search size={16} aria-hidden="true" />
+            <input id="run-search" type="search" aria-label="搜索研究记录" placeholder="搜索问题、进展或论文" />
+          </label>
+          <select id="framework-filter" aria-label="框架">
+            <option value="">全部框架</option>
+            {Array.from(frameworks, name => <option>{name}</option>)}
+          </select>
+          <select id="model-filter" aria-label="模型">
+            <option value="">全部模型</option>
+            {Array.from(models, name => <option>{name}</option>)}
+          </select>
+        </div>
+      </header>
+      <table class="run-table" aria-labelledby="run-heading" hidden={!rows.length}>
+        <thead>
+          <tr>
+            <th scope="col">问题</th>
+            <th scope="col">框架</th>
+            <th scope="col">模型</th>
+            <th scope="col" title="主 Agent 数＋Worker 数">Agent 配置</th>
+            <th scope="col">时间</th>
+            <th scope="col">当前结果</th>
+            <th scope="col">验证状态</th>
+            <th scope="col">Token</th>
+            <th scope="col">花费</th>
+            <th scope="col">材料</th>
+          </tr>
+        </thead>
+        {groups.map(({project, rows}) => (
+          <tbody>
+            {rows.map(({run, framework, agents, date, result, verification, cost, search, notes, papers}, index) => (
+              <tr data-run={run.id} data-framework={run.framework} data-model={run.model} data-search={search}>
+                {index === 0 && (
+                  <th scope="rowgroup" rowspan={rows.length} class="run-topic">
+                    <a href={url(`projects/${project.id}/`)}>{project.title}</a>
+                    <span>{project.goalStatus}</span>
+                  </th>
+                )}
+                <th scope="row" class="run-framework">{framework}</th>
+                <td class="run-model">{run.model}</td>
+                <td class="run-agents" title="主 Agent 数＋Worker 数">{agents}</td>
+                <td class="run-date">{date ? <time datetime={date.slice(0,10)} title={date}>{date.slice(years.size > 1 ? 0 : 5, 10).replaceAll('-', '/')}</time> : '—'}</td>
+                <td class="run-result" data-blank={result === '—'}>{result}</td>
+                <td class="run-check" data-blank={verification === '—'}>
+                  <span data-status={verification}>{verification}</span>
+                </td>
+                <td class="run-tokens">{run.tokens != null ? number(run.tokens) : run.tokensShared ? '未单独拆分' : '—'}</td>
+                <td class="run-cost">{cost ? (cost.currency === 'CNY' ? '¥' : cost.currency + ' ') + number(cost.amount) : '—'}</td>
+                <td class="run-materials">
+                  <a href={url(`projects/${project.id}/#run-${run.id}`)} aria-label={`查看${framework} · ${run.label}的材料`}>
+                    {!papers.length && notes.length ? `${notes.length} 条进展` : '查看'} <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+      <p id="run-count" aria-live="polite" class="sr-only">{rows.length} 条研究记录</p>
+      <p id="run-empty" class="empty" hidden={rows.length > 0}>{rows.length ? '没有匹配的研究记录' : '暂无研究记录'}</p>
     </section>
-    <section class="bottom-note"><span class="note-symbol">∴</span><div><h2>问题相同，实验可以不同。</h2><p>运行记录描述模型与流程；研究项目保存问题原文、证据和时间线；每篇论文拥有自己的 PDF、TeX 与说明。</p></div><a class="text-link" href={url('guide/')}>查看档案结构 ↗</a></section>
   </main>
   <script>
-    const query=document.querySelector<HTMLInputElement>('#run-search'),framework=document.querySelector<HTMLSelectElement>('#framework-filter'),model=document.querySelector<HTMLSelectElement>('#model-filter');
-    const filterRuns=()=>{let count=0;const terms=query?.value.toLowerCase().trim().split(/\s+/).filter(Boolean)||[];document.querySelectorAll<HTMLElement>('[data-run]').forEach(row=>{const show=terms.every(term=>row.dataset.search?.includes(term))&&(!framework?.value||row.dataset.framework===framework.value)&&(!model?.value||row.dataset.model?.split(/[、, ]+/).includes(model.value));row.hidden=!show;if(show)count++;});document.querySelector('#run-count')!.textContent=`${count} 次实验`; (document.querySelector('#run-empty') as HTMLElement).hidden=count>0;};
-    query?.addEventListener('input',filterRuns);framework?.addEventListener('change',filterRuns);model?.addEventListener('change',filterRuns);
+    const query = document.querySelector<HTMLInputElement>('#run-search')!;
+    const framework = document.querySelector<HTMLSelectElement>('#framework-filter')!;
+    const model = document.querySelector<HTMLSelectElement>('#model-filter')!;
+    const table = document.querySelector<HTMLTableElement>('.run-table')!;
+    function filterRuns() {
+      const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const group of Array.from(table.tBodies)) {
+        const visible = Array.from(group.rows).filter(row => {
+          const data = row.dataset;
+          row.hidden = !terms.every(word => data.search?.includes(word))
+            || (!!framework.value && data.framework !== framework.value)
+            || (!!model.value && !data.model?.split(/[、, ]+/).includes(model.value));
+          return !row.hidden;
+        });
+        group.hidden = !visible.length;
+        if (!visible.length) continue;
+        const topic = group.querySelector<HTMLTableCellElement>('.run-topic')!;
+        visible[0].prepend(topic);
+        topic.rowSpan = visible.length;
+        count += visible.length;
+      }
+      table.hidden = !count;
+      document.querySelector('#run-count')!.textContent = `${count} 条研究记录`;
+      document.querySelector<HTMLElement>('#run-empty')!.hidden = !!count;
+    }
+    query.addEventListener('input', filterRuns);
+    framework.addEventListener('change', filterRuns);
+    model.addEventListener('change', filterRuns);
+    window.addEventListener('pageshow', filterRuns);
   </script>
   <script is:inline define:vars={{ library: url('library/') }}>if (['paper','subject','view','q'].some(key => new URLSearchParams(location.search).has(key))) location.replace(library + location.search + location.hash);</script>
 </ResearchLayout>

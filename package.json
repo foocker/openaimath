@@ -22,6 +22,7 @@
     "@fontsource/inter": "^5.2.8",
     "@fontsource/noto-sans-sc": "5.2.9",
     "@fontsource/source-serif-4": "^5.2.9",
+    "@lucide/astro": "1.91.0",
     "astro": "^5.18.2",
     "dompurify": "^3.3.0",
     "gsap": "3.14.2",
