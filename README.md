@@ -1,5 +1,28 @@
 # openaimath
 
+## Astro 研究日志（2026-12-12）
+
+站点已迁移到 Astro。首页以 AI 数学研究项目为入口，一个问题一个 `projects/<id>/` 目录，保存问题原文、研究卡片、模型与 agent 实验、进展时间线、TeX/PDF 和 token/费用快照。首个项目是实二次域类数一；结果明确标记为候选论文，原问题仍未解决。
+
+```powershell
+npm ci
+npm run dev
+```
+
+打开 **http://127.0.0.1:5178/openaimath/**。生产预览运行 `npm run build` 与 `npm run preview`，访问 **http://127.0.0.1:4178/openaimath/**。
+
+- `/projects/`：项目索引与搜索。
+- `/projects/<id>/`：问题、实验、进展、论文与成本。
+- `/projects/<id>/notes/<note>/`：独立进展阅读链接。
+- `/library/`：保留原来的 OpenAI 论文阅读器与 PDF 功能。
+- `/guide/`：来源、验证状态与计费约定。
+
+新增项目复制 `projects/_template/`，将示例 JSON 改名为 `project.json`。详细字段和操作见 [项目目录说明](docs/research-projects.md)。Markdown 数学公式在构建时排版，无需客户端脚本才能读正文。费用缺失显示“未记录”，历史累计 token 不冒充单次实验花费。
+
+验证：`npm run check`、`npm run build`、`npm test`；原论文阅读器完整回归测试为 `npm run test:library`。默认部署前缀是 `/openaimath/`，根路径构建可设置 `SITE_BASE=/`。旧首页的论文 query 链接会自动进入 `/library/`。旧版以下说明中的 query 路由现在均位于 `/library/` 下；Vite 配置及根目录旧 HTML 仅保留为迁移参考，不参与 Astro 构建。
+
+## 原论文库说明
+
 OpenAI Math 中文阅读索引。
 
 为 [openai/math](https://github.com/openai/math) 建立的独立中文网页映射，提供学科分类、成果系列导航与论文阅读功能。论文标题、摘要及系列说明保留官方英文原文。

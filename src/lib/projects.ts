@@ -1,0 +1,73 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkMath from 'remark-math';
+import remarkRehype from 'remark-rehype';
+import rehypeKatex from 'rehype-katex';
+import rehypeStringify from 'rehype-stringify';
+
+export interface Experiment { id: string; label: string; start: string; end: string | null; model: string; framework: string; mainAgents: number; workers: number; effort: string; status: string; note: string }
+export interface Artifact { file: string; title: string; kind: string; status: string }
+export interface Paper { id:string; project:string; title:string; titleZh:string; date:string; model:string; status:string; pdf:string; tex:string; markdown:string; statusFile:string|null; sourcePdfMatch:boolean; costGroup:string|null; directory:string; readmeHtml:string; }
+export interface Project { id: string; title: string; englishTitle: string; subject: string; status: string; goalStatus: string; summary: string; updated: string; source: string; tags: string[]; experiments: Experiment[]; artifacts: Artifact[]; directory: string; documents: Document[]; usage: any; papers:Paper[] }
+export interface Document { id: string; title: string; file: string; html: string; date?: string }
+const root = path.resolve('projects');
+export const url = (value = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${value.replace(/^\//, '')}`;
+export function safeFile(directory: string, relative: string) {
+  const resolved = path.resolve(directory, relative);
+  if (!relative || path.isAbsolute(relative) || !resolved.startsWith(path.resolve(directory) + path.sep)) throw new Error(`Invalid project file: ${relative}`);
+  const real = fs.realpathSync(resolved);
+  if (!real.startsWith(fs.realpathSync(directory) + path.sep)) throw new Error(`Project file escapes directory: ${relative}`);
+  return real;
+}
+const renderer = unified().use(remarkParse).use(remarkMath).use(remarkRehype).use(rehypeKatex).use(rehypeStringify);
+async function document(directory: string, file: string, id: string, title: string): Promise<Document> {
+  const raw = fs.readFileSync(safeFile(directory, file), 'utf8');
+  return { id, title, file, html: String(await renderer.process(raw)), date: id.match(/^\d{4}-\d{2}-\d{2}/)?.[0] };
+}
+export async function getProjects(): Promise<Project[]> {
+  if (!fs.existsSync(root)) return [];
+  return await Promise.all(fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(root, d.name, 'project.json'))).map(async d => {
+    const directory = path.join(root, d.name);
+    const meta = JSON.parse(fs.readFileSync(path.join(directory, 'project.json'), 'utf8'));
+    if (meta.id !== d.name || !/^[a-z0-9-]+$/.test(meta.id)) throw new Error(`Project id must match directory: ${d.name}`);
+    for (const field of ['title', 'englishTitle', 'subject', 'status', 'goalStatus', 'summary', 'updated', 'source']) if (typeof meta[field] !== 'string' || !meta[field]) throw new Error(`${meta.id}: missing ${field}`);
+    if (!Array.isArray(meta.experiments) || !Array.isArray(meta.artifacts) || !Array.isArray(meta.tags)) throw new Error(`${meta.id}: invalid arrays`);
+    for (const artifact of meta.artifacts) safeFile(directory, artifact.file);
+    const papers=await getPapers(meta.id);
+    const documents = await Promise.all([
+      document(directory, 'problem.md', 'problem', '问题原文'),
+      document(directory, 'research.md', 'research', '研究卡片'),
+      ...fs.readdirSync(path.join(directory, 'progress')).filter(f => f.endsWith('.md')).sort().reverse().map(f => document(directory, `progress/${f}`, f.replace(/\.md$/, ''), f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-(?:\d{4}-)?/, ''))),
+    ]);
+    const usage = fs.existsSync(path.join(directory, 'usage.json')) ? JSON.parse(fs.readFileSync(path.join(directory, 'usage.json'), 'utf8')) : null;
+    return { ...meta, directory, documents, usage, papers } as Project;
+  })).then(items => items.sort((a, b) => b.updated.localeCompare(a.updated)));
+}
+export const asset = (project: Project, file: string) => url(`files/projects/${project.id}/${file.split('/').map(encodeURIComponent).join('/')}`);
+export const paperAsset = (paper:Paper,file:string) => url(`files/papers/${paper.project}/${paper.id}/${file.split('/').map(encodeURIComponent).join('/')}`);
+export const number = (value: number | null | undefined) => value == null ? '未记录' : new Intl.NumberFormat('zh-CN').format(value);
+
+export async function getPapers(projectId?:string):Promise<Paper[]> {
+  const papersRoot=path.resolve('my_paper');
+  if(!fs.existsSync(papersRoot))return [];
+  const projects=projectId?[projectId]:fs.readdirSync(papersRoot,{withFileTypes:true}).filter(d=>d.isDirectory()&&!d.name.startsWith('_')).map(d=>d.name);
+  const records:Paper[]=[];
+  for(const pid of projects){
+    if(!/^[a-z0-9-]+$/.test(pid))continue;
+    const dir=path.join(papersRoot,pid);
+    if(!fs.existsSync(dir))continue;
+    for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+      if(!entry.isDirectory()||entry.name.startsWith('_'))continue;
+      const paperDir=path.join(dir,entry.name), manifest=path.join(paperDir,'paper.json');
+      if(!fs.existsSync(manifest))continue;
+      const meta=JSON.parse(fs.readFileSync(manifest,'utf8'));
+      if(meta.id!==entry.name||meta.project!==pid||!meta.title||!meta.titleZh||!meta.model||!meta.status)throw new Error(`Invalid paper manifest: ${manifest}`);
+      for(const key of ['pdf','tex','markdown'])safeFile(paperDir,meta[key]);
+      const readme=fs.readFileSync(safeFile(paperDir,meta.markdown),'utf8');
+      records.push({...meta,directory:paperDir,readmeHtml:String(await renderer.process(readme))});
+    }
+  }
+  return records.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
+}

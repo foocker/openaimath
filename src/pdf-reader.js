@@ -2,7 +2,7 @@ import { getDocument, GlobalWorkerOptions, TextLayer } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import './pdf-text-layer.css';
 
-GlobalWorkerOptions.workerSrc = workerUrl;
+GlobalWorkerOptions.workerSrc = window.__PDF_WORKER_URL__ || workerUrl;
 
 export async function openPdf(root) {
   const url = root.dataset.url;

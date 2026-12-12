@@ -1,0 +1,16 @@
+{
+  "id": "weight-one-hecke",
+  "project": "real-quadratic-class-number-one",
+  "title": "Real quadratic class groups in weight-one Hecke algebras",
+  "titleZh": "权一 Hecke 代数中的实二次域类群",
+  "date": "2026-12-04",
+  "model": "gpt-6.2-astra",
+  "status": "论文草稿 · 待独立审查",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": null,
+  "source": "manuscripts/weight-one/paper/src",
+  "sourcePdfMatch": false,
+  "costGroup": "2026-12-04-five-papers"
+}

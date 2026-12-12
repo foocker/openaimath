@@ -1,0 +1,10 @@
+---
+import ResearchLayout from '../../layouts/ResearchLayout.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../lib/projects';
+const projects = await getProjects();
+---
+<ResearchLayout title="研究项目 · OpenAI Math"><main id="main" class="container"><header class="page-heading"><p class="eyebrow">PROJECT INDEX</p><h1>研究项目</h1><p>按问题组织，沿时间追踪。每份档案保存实验配置、进展与原始材料。</p></header><div class="filter-bar"><label for="project-search">搜索项目</label><input id="project-search" type="search" placeholder="问题、学科、模型或关键词" /><span id="search-count" aria-live="polite">{projects.length} 个项目</span></div><ProjectList projects={projects} /><p id="empty-search" hidden class="empty">没有匹配的项目，试试其他关键词。</p></main><script>
+const input = document.querySelector<HTMLInputElement>('#project-search');
+input?.addEventListener('input', () => { let count=0; const terms=input.value.toLowerCase().trim().split(/\s+/); document.querySelectorAll<HTMLElement>('[data-project]').forEach(row => { row.hidden=!terms.every(term => row.dataset.search?.includes(term)); if(!row.hidden) count++; }); document.querySelector('#search-count')!.textContent=`${count} 个项目`; (document.querySelector('#empty-search') as HTMLElement).hidden=count>0; });
+</script></ResearchLayout>

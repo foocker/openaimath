@@ -1,0 +1,56 @@
+{
+  "captured_at": "2026-12-12",
+  "scope": "整个 Pharos 项目的历史累计快照，含 6.2 初期运行、历史辅助会话及 6.3 续跑；未拆分到单次实验。",
+  "source": "pharos usage real-quadratic-class-number-one --json",
+  "tokens": {
+    "main": {
+      "input_tokens": 268149873,
+      "cached_input_tokens": 251090225,
+      "output_tokens": 558554,
+      "total_tokens": 268708427,
+      "sessions": 3
+    },
+    "workers": {
+      "input_tokens": 761278199,
+      "cached_input_tokens": 702124032,
+      "output_tokens": 5154731,
+      "total_tokens": 766432930,
+      "sessions": 62
+    },
+    "verifier": {
+      "input_tokens": 281861652,
+      "cached_input_tokens": 230698817,
+      "output_tokens": 3640074,
+      "total_tokens": 285501726,
+      "sessions": 347
+    },
+    "subagents": {
+      "input_tokens": 342057402,
+      "cached_input_tokens": 308521472,
+      "output_tokens": 3062148,
+      "total_tokens": 345119550,
+      "sessions": 75
+    },
+    "total": {
+      "input_tokens": 1653347126,
+      "cached_input_tokens": 1492434546,
+      "output_tokens": 12415507,
+      "total_tokens": 1665762633,
+      "sessions": 487
+    }
+  },
+  "cost_usd": null,
+  "cost_note": "Pharos 未记录费用，尚无供应商账单及对应定价快照，因此不进行金额估算。",
+  "cost_records": [
+    {
+      "id": "2026-12-04-five-papers",
+      "label": "GPT-6.2 前期研究 · 五篇论文",
+      "amount": 1200,
+      "currency": "CNY",
+      "model": "gpt-6.2-astra",
+      "scope": "2026-12-04 五篇论文所属研究的总花费，不是单篇费用。",
+      "source": "操作者提供，2026-12-12",
+      "note": "尚未附账单核验；不包含 GPT-6.3 续跑，不平均分摊到论文。"
+    }
+  ]
+}

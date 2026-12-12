@@ -3,7 +3,7 @@ import { existsSync, readdirSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { chromium } from 'playwright';
-import { preview } from 'vite';
+import { preview } from 'astro';
 
 mkdirSync('artifacts', { recursive: true });
 const data = JSON.parse(readFileSync('public/data/catalog.json', 'utf8'));
@@ -12,13 +12,13 @@ if (!executablePath && !existsSync(chromium.executablePath())) {
   const cache = join(homedir(), 'AppData/Local/ms-playwright');
   if (existsSync(cache)) {
     for (const dir of readdirSync(cache).filter(d => /^chromium-\d+$/.test(d)).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]))) {
-      const candidate = join(cache, dir, 'chrome-win64/chrome.exe');
-      if (existsSync(candidate)) { executablePath = candidate; break; }
+      const candidate = ['chrome-win64/chrome.exe', 'chrome-win/chrome.exe'].map(p => join(cache, dir, p)).find(existsSync);
+      if (candidate) { executablePath = candidate; break; }
     }
   }
 }
-const server = await preview({ preview: { host: '127.0.0.1', port: 4180, strictPort: true } });
-const base = 'http://127.0.0.1:4180/';
+const server = await preview({ root: process.cwd(), server: { host: '127.0.0.1', port: 4180 } });
+const base = 'http://127.0.0.1:4180/openaimath/library/';
 let browser;
 try {
   browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
@@ -119,5 +119,5 @@ try {
   console.log('All smoke checks passed. Screenshots saved to artifacts/.');
 } finally {
   await browser?.close();
-  await new Promise(resolve => server.httpServer.close(resolve));
+  await server.stop();
 }

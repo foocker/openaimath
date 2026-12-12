@@ -23,3 +23,7 @@ videos/bsd-low-corank/.thumbnails/
 videos/bsd-low-corank/.waveform-cache/
 videos/bsd-low-corank/snapshots/
 videos/bsd-low-corank/.media/audio/
+
+.astro/
+public/files/projects/
+public/files/papers/

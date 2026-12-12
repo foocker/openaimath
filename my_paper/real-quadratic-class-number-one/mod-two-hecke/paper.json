@@ -1,0 +1,16 @@
+{
+  "id": "mod-two-hecke",
+  "project": "real-quadratic-class-number-one",
+  "title": "Real quadratic class numbers from mod-two Hecke kernels at two prime level",
+  "titleZh": "双素数水平模二 Hecke 核与实二次域类数",
+  "date": "2026-12-04",
+  "model": "gpt-6.2-astra",
+  "status": "论文草稿 · 待独立审查",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": null,
+  "source": "manuscripts/mod-two/paper/src",
+  "sourcePdfMatch": false,
+  "costGroup": "2026-12-04-five-papers"
+}

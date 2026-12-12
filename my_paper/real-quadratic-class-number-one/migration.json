@@ -1,0 +1,38 @@
+[
+  {
+    "id": "average-five-torsion",
+    "pdfSha256": "248774a8cb6b928f47422bb453d59c0ee8f58be9e954e3b7ff03e2624523f87d",
+    "sourcePdfMatch": true,
+    "source": "paper/real-quadratic-five-torsion-note"
+  },
+  {
+    "id": "gaussian-fluctuations",
+    "pdfSha256": "cfc3537bbd226e5a9b297454d62a0611fdfe2c9cb396d00e05641fd625a98c1d",
+    "sourcePdfMatch": false,
+    "source": "paper/src"
+  },
+  {
+    "id": "weight-one-hecke",
+    "pdfSha256": "6beaac50645945e4e141090d10900ccbccf42d24ac36afb4df7e6778f1d46a5f",
+    "sourcePdfMatch": false,
+    "source": "manuscripts/weight-one/paper/src"
+  },
+  {
+    "id": "coprime-to-six",
+    "pdfSha256": "3ad63339065511644200c61085dcb388fe3c9f81c89b8a4271bccf58db59f55c",
+    "sourcePdfMatch": false,
+    "source": "manuscripts/sieve/paper/src"
+  },
+  {
+    "id": "mod-two-hecke",
+    "pdfSha256": "7afb9237dac9211bd8503ceab20cee6fb5ed7f219a39a24b0679ffd5c1f63299",
+    "sourcePdfMatch": false,
+    "source": "manuscripts/mod-two/paper/src"
+  },
+  {
+    "id": "principal-split-primes",
+    "pdfSha256": "4dc7829d8df4ceae373743077a826c9d3dde0143a628fc5b1f2f57a4eade0443",
+    "sourcePdfMatch": false,
+    "source": "manuscripts/principal-primes/paper/src"
+  }
+]

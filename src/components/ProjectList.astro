@@ -1,0 +1,8 @@
+---
+import { url, type Project } from '../lib/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<div class="project-list">{projects.map((p, index) => <a class="project-row" href={url(`projects/${p.id}/`)} data-project data-search={[p.title,p.englishTitle,p.subject,...p.tags,p.status].join(' ').toLowerCase()}>
+  <span class="row-number">{String(index + 1).padStart(2, '0')}</span><div><div class="row-meta"><span>{p.subject}</span><span class="status">{p.status}</span></div><h3>{p.title}</h3><p>{p.summary}</p><div class="row-foot"><span>{p.tags.join(' / ')}</span><time datetime={p.updated}>{p.updated}</time></div></div><span class="row-arrow">↗</span>
+</a>)}</div>

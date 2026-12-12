@@ -30,8 +30,10 @@ try {
     git(['read-tree', 'FETCH_HEAD'], deployment);
     // Pages caches HTML for ten minutes. Keep immutable hashed assets so an
     // already cached document remains usable during and after a release.
-    if (git(['ls-tree', '--name-only', 'FETCH_HEAD', 'assets'], deployment) === 'assets') {
-      git(['restore', '--source=FETCH_HEAD', '--worktree', '--', 'assets'], deployment);
+    for (const directory of ['assets', '_astro']) {
+      if (git(['ls-tree', '--name-only', 'FETCH_HEAD', directory], deployment) === directory) {
+        git(['restore', '--source=FETCH_HEAD', '--worktree', '--', directory], deployment);
+      }
     }
   }
   cpSync(output, deployment, { recursive: true, filter: path => basename(path) !== '.git' });

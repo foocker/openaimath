@@ -1,0 +1,17 @@
+---
+import ResearchLayout from '../layouts/ResearchLayout.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getProjects, url } from '../lib/projects';
+const projects = await getProjects();
+const experiments = projects.reduce((n,p) => n + p.experiments.length, 0);
+const artifacts = projects.reduce((n,p) => n + p.papers.length, 0);
+---
+<ResearchLayout>
+  <main id="main" class="container">
+    <section class="hero"><div><p class="eyebrow">A WORKING RECORD / 数学研究现场</p><h1>用 AI 做数学，<br /><em>把过程留下来。</em></h1><p class="hero-description">从一个问题出发，记录每次尝试。<br />模型、推理、失败与结果，都有迹可循。</p><div class="hero-actions"><a class="button primary" href={url('projects/')}>浏览研究项目 <span>↗</span></a><a class="text-link" href={url('guide/')}>如何阅读这些记录 →</a></div></div><aside class="notebook"><div class="notebook-top"><span>RESEARCH NOTEBOOK</span><span>持续积累</span></div><p class="notebook-number">01 — ∞</p><h2>一个问题，一份档案。</h2><ol><li><span>01</span> 问题与背景</li><li><span>02</span> 模型与 agent 实验</li><li><span>03</span> 进展与证明材料</li><li><span>04</span> Token 与费用</li></ol><a href={url('guide/')}>查看记录约定 <span>→</span></a></aside></section>
+    <div class="stats"><div><strong>{projects.length}</strong><span>研究项目</span></div><div><strong>{experiments}</strong><span>实验记录</span></div><div><strong>{artifacts}</strong><span>论文草稿</span></div><p>最后整理 · {projects[0]?.updated || '暂无记录'}</p></div>
+    <section class="section"><div class="section-heading"><div><p class="eyebrow">PROJECTS / 研究中的问题</p><h2>进展，也记录边界。</h2></div><a class="text-link" href={url('projects/')}>全部项目 →</a></div><ProjectList projects={projects} /></section>
+    <section class="bottom-note"><span class="note-symbol">∴</span><div><h2>结论的状态，与结论同样重要。</h2><p>候选证明、内部验证、独立审查与正式发表，分别记录。一次尝试没有解决原问题，也可能留下有价值的引理、反例或方法局限。</p></div><a class="text-link" href={url('library/')}>阅读已有论文库 ↗</a></section>
+  </main>
+  <script is:inline define:vars={{ library: url('library/') }}>if (['paper','subject','view','q'].some(key => new URLSearchParams(location.search).has(key))) location.replace(library + location.search + location.hash);</script>
+</ResearchLayout>

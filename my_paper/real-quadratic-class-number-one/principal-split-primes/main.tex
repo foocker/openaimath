@@ -1,0 +1,655 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{32,58,94}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{enumitem}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Two principal split primes and the least other noninert prime in real quadratic fields},
+  pdfauthor={Qian Feng}
+]{hyperref}
+\urlstyle{same}
+
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=2em
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{setup}[theorem]{Set-up}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Two principal split primes and the least other noninert prime in real quadratic fields}
+\author{Qian Feng}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(0<\alpha<1\), we construct a fixed prime \(p\ne5\)
+and a constant \(c_\alpha>0\) such that, for arbitrarily large \(Z\),
+at least \((\log Z)^\alpha\) distinct real quadratic fields of
+discriminant at most \(Z\) have principal prime ideals above both
+\(5\) and \(p\), while every other rational prime up to
+\(c_\alpha\log\log Z\) is inert. Thus two fixed primes split
+principally while the least remaining noninert prime becomes
+arbitrarily large. The construction combines local character sums
+and a sieve argument with two compatible norm identities.
+A comparison of conjugates distinguishes the fields after square
+factors are removed from the constructed discriminants.
+\end{abstract}
+\tableofcontents
+
+% Included from sections/01-introduction/section.tex
+\section{Introduction}\label{sec:01-introduction}
+Yamamoto proved that for any two prescribed rational primes there are
+infinitely many real quadratic fields in which both split into principal
+prime ideals \cite[Theorem 3.2]{yam}. Bernardini studies simultaneous
+near-square discriminants attached to a list of primes \cite[Theorem 2]{ber}.
+We study the additional requirement that every other small prime
+be inert. More precisely, we ask whether the least noninert prime
+other than two fixed principal split primes can become arbitrarily
+large. We take one of the two primes to be \(5\); for each exponent
+\(\alpha\) in the counting bound below, the second prime \(p\) is
+chosen once and then held fixed.
+
+A positive fundamental discriminant \(D>1\) is the discriminant of the
+maximal order in a real quadratic field \(K=\mathbb Q(\sqrt D)\).
+If a rational prime splits and one of the two primes above it is principal,
+its conjugate is principal as well. All logarithms are natural.
+\begin{theorem}\label{thm:introduction-main}
+For every \(0<\alpha<1\) there exist a constant \(c_\alpha>0\), a prime
+\(p\ne5\), and arbitrarily large real numbers \(Z\) for which at least
+\((\log Z)^\alpha\) distinct positive fundamental discriminants \(D\le Z\)
+satisfy the following two conditions. In \(\mathbb Q(\sqrt D)\), the primes
+\(5\) and \(p\) split into principal prime ideals. Every other rational
+prime \(\ell\le c_\alpha\log\log Z\) is inert.
+\end{theorem}
+Theorem~\ref{thm:introduction-main} is restated and proved as
+Theorem~\ref{thm:main} in Section~\ref{sec:02-construction}.
+The prime \(p\) is independent of \(Z\), while the assertion holds
+along an unbounded sequence of \(Z\). In particular, the least
+noninert prime outside \(\{5,p\}\) tends to infinity along the
+constructed fields.
+
+The construction rests on a quadratic integer \(\theta\) and an
+integer \(b\) satisfying \(N(\theta)=p\) and
+\(N(\theta-b)=5p^n\). The first identity makes the primes above
+\(p\) principal. Dividing their factors out of \((\theta-b)\)
+then leaves a principal prime above \(5\). Local character sums
+and a sieve argument allow us to choose \(b\), a prime \(p\) from
+a fixed finite set, and a progression of exponents \(n\) so that
+the other small primes are inert. The use of a finite set of
+candidate primes is what allows one value of \(p\) to recur at
+arbitrarily large scales.
+
+Section~\ref{sec:02-construction} establishes the local conditions,
+constructs the required primes, and proves the norm identities in
+the maximal orders. Its final step distinguishes the fields after
+square factors are removed from the discriminants: two exponents
+giving the same field would produce a nonzero algebraic integer
+of absolute norm less than one.
+
+
+
+% Included from sections/02-construction/section.tex
+\section{Construction of the fields}\label{sec:02-construction}
+
+For any prescribed primes \(p_1<p_2\), Yamamoto's radicands
+\((p_1^j p_2+p_1+1)^2-4p_1\), \(j\ge1\), give infinitely many fields
+in which both primes split into principal prime ideals \cite[Theorem~3.2]{yam}.
+To impose inertia at the other small primes, we vary the second prime
+and an integer translate. For a quadratic
+integer \(\theta\) of trace \(t\) and prime norm \(p\), the translate
+\(\theta-b\) by an integer \(b\) has norm \(b^2-bt+p\).
+Prescribing this norm to be \(5p^n\) for a positive integer \(n\) gives
+\[
+  bt=b^2+p-5p^n.
+\]
+At a prime \(\ell\nmid b\) with \(p^n\equiv1\pmod\ell\), the residue
+of \(b^2(t^2-4p)\) is \(F_p(b)\) for the polynomial
+\begin{equation}\label{eq:construction-quartic}
+  F_s(x)=(x^2+s-5)^2-4sx^2.
+\end{equation}
+We first arrange its values at the primes where we require inertia.
+Throughout, \(\ell\) in a prime sum or product ranges over rational
+primes, and \(\chi_\ell\) denotes the quadratic character of
+\(\mathbb F_\ell\) for odd \(\ell\), extended by \(\chi_\ell(0)=0\).
+
+\subsection*{Local conditions}
+
+\begin{lemma}[Weil bound, {\cite[Lemma~2.3]{gos}}]\label{lem:construction-character-sum}
+Let \(\chi\) be a multiplicative character of order \(m>1\) of a finite
+field \(\mathbb F_Q\), extended by zero at the origin. Let
+\(G\in\mathbb F_Q[x]\) have positive degree and \(d\) distinct roots in
+its splitting field. If \(G\) is not a constant times an \(m\)-th power,
+then
+\[
+  \left|\sum_{x\in\mathbb F_Q}\chi(G(x))\right|\le(d-1)\sqrt Q.
+\]
+\end{lemma}
+
+At small primes we fix the argument of \(F_s\) and choose \(s\).
+At large primes we need a single argument that works for a whole list of \(s\).
+
+\begin{lemma}\label{lem:construction-local-signs}
+Let \(k=200\) and let \(F_s\) be given by \eqref{eq:construction-quartic}.
+Then the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For every odd prime \(\ell\ne5\) there exists
+  \(s\in\mathbb F_\ell^\times\) with \(\chi_\ell(F_s(-1))=-1\).
+\item There exists \(H>2k\) such that for every prime \(\ell>H\) and every
+  \(S\subseteq\mathbb F_\ell^\times\) of size at most \(k\), some
+  \(a\in\mathbb F_\ell\setminus\{0,1\}\) satisfies
+  \(\chi_\ell(a)=-1\) and \(\chi_\ell(F_s(a))=-1\) for all \(s\in S\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We count points on a conic for (i) and use the character sum for (ii).
+
+\emph{The value at \(-1\).}
+We have \(F_s(-1)=(s-6)^2-20\). The equation \(y^2=x^2-20\) has
+\(\ell-1\) solutions over \(\mathbb F_\ell\), since \(x-y\) can be
+any unit and then \(x+y=20/(x-y)\). Counting first by \(x\) gives
+\(\sum_s\chi_\ell(F_s(-1))=-1\). At \(s=0\) the value \(F_0(-1)=16\)
+is a square, so a negative character value occurs at a unit.
+
+\emph{Simultaneous signs.}
+Suppose \(\ell>2k\) and take a nonempty subset \(S'\subseteq S\).
+Over \(\overline{\mathbb F}_\ell\), put \(G(x)=\prod_{s\in S'}(x^2-s)\).
+Its \(2|S'|\) roots are simple, and
+\[
+  \prod_{s\in S'} F_s(x)=G(x-\sqrt5)G(x+\sqrt5).
+\]
+If this were a square up to a constant, the two translated root sets
+would coincide. The root set of \(G\) would then be a union of orbits
+under translation by \(2\sqrt5\). Each orbit has length \(\ell\), whereas
+\(0<2|S'|<\ell\). Also \(x\prod_{s\in S'}F_s(x)\) has odd degree for
+every \(S'\), including the empty set.
+
+Sum the weight
+\[
+  \frac{1-\chi_\ell(x)}{2}
+  \prod_{s\in S}\frac{1-\chi_\ell(F_s(x))}{2}
+\]
+over \(\mathbb F_\ell\). The constant term contributes
+\(\ell/2^{|S|+1}\). In all other terms the polynomial has at most
+\(4k+1\) distinct roots and satisfies Lemma~\ref{lem:construction-character-sum}.
+Their coefficients have total absolute value less than one. Discarding
+\(0,1\) and the roots of all the \(F_s\) costs at most \(4k+2\), since
+each weight lies in \([0,1]\). On the remaining arguments the weight is
+the indicator of the required signs. Their number is at least
+\[
+  \frac{\ell}{2^{k+1}}-(4k+1)\sqrt\ell-(4k+2),
+\]
+which is positive for all sufficiently large \(\ell\), uniformly in \(S\).
+\end{proof}
+
+\subsection*{Primes in progressions with a smooth divisor}
+
+Imposing congruences at the primes up to a bound \(B\) gives a common
+divisor of the sieve moduli. We use the following form of the
+Bombieri--Vinogradov theorem and the zero estimate governing the one
+prime it may exclude. Write
+\(P^+(r)\) for the largest prime factor of \(r>1\), with \(P^+(1)=1\).
+For \(t>2\) put \(\log_2 t=\max\{1,\log\log t\}\) and
+\(y_t=t^{1/\log_2 t}\).
+
+\begin{lemma}[{\cite[Lemma~4.1]{bfm}}]\label{lem:construction-zero-region}
+Let \(T\ge3\), \(y\ge y_T\), and let \(c>0\) be a sufficiently small
+absolute constant. Among primitive Dirichlet characters of conductor
+\(r\le T\) with \(P^+(r)\le y\), at most one has an \(L\)-function
+with a zero in the region
+\begin{equation}\label{eq:construction-zero-region}
+  \operatorname{Re} s>1-\frac{c}{\log y},
+  \qquad |\operatorname{Im} s|\le
+       \exp\!\left(\frac{\log y}{\sqrt{\log T}}\right).
+\end{equation}
+If such a character exists, it is real, its only zero in this region
+is real and simple, and \(P^+(r)\gg\log r\gg\log_2 T\).
+\end{lemma}
+
+Take \(y=y_T\) in \eqref{eq:construction-zero-region}. For each such
+\(c\), let \(E_c(T)=P^+(r)\) if the character of
+Lemma~\ref{lem:construction-zero-region} exists with conductor \(r\),
+and put \(E_c(T)=1\) otherwise. With \(\Lambda\) the von Mangoldt
+function and \(\varphi\) Euler's totient, write
+\[
+  \psi(X)=\sum_{v\le X}\Lambda(v),\qquad
+  \psi(X;m,h)=\sum_{\substack{v\le X\\v\equiv h\pmod m}}\Lambda(v).
+\]
+
+\begin{theorem}[Banks--Freiberg--Maynard, {\cite[Theorem~4.2]{bfm}}]\label{thm:construction-bombieri-vinogradov}
+Fix \(C>0\), \(0<\delta<1/2\), and \(c\) as in
+Lemma~\ref{lem:construction-zero-region}. Let \(\varepsilon>0\) be
+sufficiently small in terms of \(C,\delta,c\). Let \(X>2\) with
+\(X^{2\varepsilon}\ge3\), and let \(q_0<X^\varepsilon\) be a squarefree
+positive integer with \(P^+(q_0)<X^{\varepsilon/\log_2 X}\). Then
+\begin{equation}\label{eq:construction-distribution}
+  \sum_{\substack{m<X^{1/2-\delta}\\q_0\mid m\\
+                   (m,E_c(X^{2\varepsilon}))=1}}
+  \max_{(h,m)=1}
+  \left|\psi(X;m,h)-\frac{\psi(X)}{\varphi(m)}\right|
+  \ll_{\delta,C}\frac{X}{\varphi(q_0)(\log X)^C}.
+\end{equation}
+\end{theorem}
+
+We need all the prime divisors of the common modulus. We can retain them
+by choosing the scale at which we apply \eqref{eq:construction-distribution}.
+
+\begin{lemma}\label{lem:construction-scales}
+Let \(c_*>0\) be admissible in Lemma~\ref{lem:construction-zero-region},
+put \(c=c_*/4\), and fix \(\eta>0\). Then \(E_c(X^\eta)=1\) for
+arbitrarily large integers \(X\).
+\end{lemma}
+
+\begin{proof}
+Suppose every sufficiently large integer \(X\) has an exceptional
+character at \(T=X^\eta\). Put \(T'=(X+1)^\eta\). For large \(X\),
+\(y_{T'}\ge y_T\) and \(\log y_{T'}/\log y_T\to1\). The character
+at \(T\) still satisfies the conductor and prime factor bounds at \(T'\).
+Its real zero \(\beta\) satisfies
+\[
+  \beta>1-\frac{c}{\log y_T}>1-\frac{c_*}{\log y_{T'}}.
+\]
+The character at \(T'\) also has a real zero in this wider region.
+Uniqueness in Lemma~\ref{lem:construction-zero-region} with constant
+\(c_*\) identifies the two characters. By induction the conductor \(r\)
+would be fixed for all large \(X\), contradicting
+\(\log r\gg\log_2(X^\eta)\).
+\end{proof}
+
+Fix \(c=c_*/4\) as in Lemma~\ref{lem:construction-scales}, take
+\(C=6\) and \(\delta=1/12\) in Theorem~\ref{thm:construction-bombieri-vinogradov},
+and choose \(\varepsilon\) accordingly. We use the integers \(X\) of
+Lemma~\ref{lem:construction-scales} with \(\eta=2\varepsilon\).
+On these scales every fixed reduced residue class \(h\bmod Q\) contains
+primes of arbitrarily large size. Indeed, the term \(m=Q\) in
+\eqref{eq:construction-distribution} with \(q_0=1\) gives
+\[
+  \psi(X;Q,h)=\frac{\psi(X)}{\varphi(Q)}+O\bigl(X/(\log X)^6\bigr).
+\]
+Here \(\psi(X)\asymp X\). Indeed, for positive integers \(j\) the
+coefficient of \(\Lambda(v)\) in \(\log\binom{2j}{j}\) is
+\(\lfloor 2j/v\rfloor-2\lfloor j/v\rfloor\). It is zero or one, and
+equals one for \(j<v\le2j\). Thus
+\(\psi(2j)-\psi(j)\le\log\binom{2j}{j}\le\psi(2j)\).
+The bounds \(4^j/(2j+1)\le\binom{2j}{j}\le4^j\) give the lower
+estimate for \(\psi\) directly and the upper estimate by summation at
+powers of two. Prime powers of exponent at least two contribute
+\(O(\sqrt X(\log X)^2)\), since their bases are at most \(\sqrt X\)
+and there are \(O(\log X)\) possible exponents.
+
+For the sieve let \(f_{\mathrm{lin}},F_{\mathrm{lin}}\) be the continuous
+linear sieve functions on \([1,\infty)\). Their initial values are
+\(f_{\mathrm{lin}}(s)=0\) for \(1\le s\le2\) and
+\(sF_{\mathrm{lin}}(s)=2e^{\gamma_{\mathrm E}}\) for \(1\le s\le3\),
+where \(\gamma_{\mathrm E}\) is Euler's constant. They are determined
+thereafter by
+\[
+  (s f_{\mathrm{lin}}(s))'=F_{\mathrm{lin}}(s-1)\quad(s>2),
+  \qquad (s F_{\mathrm{lin}}(s))'=f_{\mathrm{lin}}(s-1)\quad(s>3).
+\]
+In particular \(f_{\mathrm{lin}}(4)=2e^{\gamma_{\mathrm E}}\log(3)/4>0\).
+
+\begin{lemma}[Linear sieve, {\cite[Lemma~14]{mer}}]\label{lem:construction-linear-sieve}
+Let \((u_j)_{j\ge1}\) be a summable sequence of nonnegative weights.
+For this sequence fix \(M>0\) and a multiplicative function \(g\)
+on squarefree integers with \(g(1)=1\) and \(0\le g(\ell)<1\) at primes.
+For squarefree \(d\) define \(r_d\) by
+\(\sum_{j:\,d\mid j}u_j=Mg(d)+r_d\).
+Let \(U\ge2\), \(s\ge1\), \(z=U^{1/s}\), and put
+\[
+  \Pi(z)=\prod_{\ell\le z}\ell,\qquad
+  V(z)=\prod_{\ell\le z}(1-g(\ell)),\qquad
+  R(U)=\sum_{\substack{d\le U\\d\ \mathrm{squarefree}}}|r_d|.
+\]
+Suppose that for some \(K_0>0\),
+\[
+  \prod_{w\le\ell<v}(1-g(\ell))^{-1}
+  \le \frac{\log v}{\log w}\left(1+\frac{K_0}{\log w}\right)
+  \qquad(2\le w<v\le z).
+\]
+Then
+\begin{align*}
+  \bigl(f_{\mathrm{lin}}(s)-O_{K_0}((\log U)^{-1/6})\bigr)MV(z)-R(U)
+  &\le \sum_{(j,\Pi(z))=1}u_j\\
+  &\le \bigl(F_{\mathrm{lin}}(s)+O_{K_0}((\log U)^{-1/6})\bigr)MV(z)+R(U).
+\end{align*}
+\end{lemma}
+
+For \(B\ge3\) write \(W(B)=4\prod_{3\le\ell\le B}\ell\). We apply the
+lower sieve to the half-difference \((b-1)/2\).
+
+\begin{lemma}\label{lem:construction-sifted-primes}
+There exist \(\lambda>0\) and arbitrarily large integers \(X\) with the
+following property. Set \(B=\lambda\log X\) and \(W=W(B)\). Then
+\(W\le X^{1/100}\). For every class \(a\bmod W\) with
+\(a\equiv3\pmod4\) and \(a\not\equiv0,1\pmod\ell\) at every odd prime
+\(\ell\le B\), there are
+\[
+  \gg \frac{X}{\varphi(W)(\log X)^2}
+\]
+primes \(\sqrt X<b\le X\) in the class \(a\) for which every prime
+divisor of \((b-1)/2\) exceeds \(X^{1/12}\). The implied constant is
+uniform in \(X\) and \(a\).
+\end{lemma}
+
+\begin{proof}
+We use the distribution estimate to bound the divisibility remainders,
+then check the product condition in the linear sieve.
+
+\emph{Divisibility in the progression.}
+Take \(X\) on the scales above. Since
+\(\log W(B)\le\log4+\psi(B)\ll B\), we can fix \(\lambda>0\) so small
+that \(W<\min(X^\varepsilon,X^{1/100})\) for all large \(X\).
+The integer \(q_0=W/2\) is squarefree and
+\(P^+(q_0)\le B<X^{\varepsilon/\log_2 X}\). Put \(U=X^{1/3}\) and
+give \(j\ge1\) weight \(\Lambda(v)\) if \(v=2j+1\le X\) and
+\(v\equiv a\pmod W\), and weight zero otherwise. Take
+\[
+  M=\frac{\psi(X)}{\varphi(W)},\qquad
+  g(\ell)=
+  \begin{cases}
+     0 & \ell\mid W,\\
+     1/(\ell-1) & \ell\nmid W,
+  \end{cases}
+\]
+extending \(g\) multiplicatively to squarefree integers.
+Every \(j\) of positive weight is odd, and the conditions on \(a\)
+make it coprime to every odd prime dividing \(W\). Thus the remainder
+\(r_d\) of Lemma~\ref{lem:construction-linear-sieve} vanishes if
+\((d,W)>1\). If \((d,W)=1\), the condition \(d\mid j\) amounts
+to \(v\equiv1\pmod d\). Together with \(v\equiv a\pmod W\) it gives
+one reduced class modulo \(Wd\), with main term
+\(\psi(X)/\varphi(Wd)=Mg(d)\).
+For \(d\le U\) these moduli are distinct multiples of \(q_0\) below
+\(X^{5/12}\). Since \(E_c(X^{2\varepsilon})=1\) and
+\(\varphi(W)=2\varphi(q_0)\), \eqref{eq:construction-distribution} gives
+\[
+  \sum_{\substack{d\le U\\d\ \mathrm{squarefree}}}|r_d|
+  \ll \frac{X}{\varphi(q_0)(\log X)^6}
+  \ll \frac{M}{(\log X)^6}.
+\]
+
+\emph{The lower sieve bound.}
+The identity
+\(\log(\lfloor t\rfloor!)=\sum_{v\le t}\Lambda(v)\lfloor t/v\rfloor\)
+and \(\psi(t)\ll t\) give
+\(\sum_{v\le t}\Lambda(v)/v=\log t+O(1)\). The prime powers of exponent
+at least two contribute \(O(1)\) to this last sum, by comparison with
+\(\sum_{j\ge2}(\log j)/(j(j-1))\). Partial summation now gives
+\[
+  \sum_{w\le\ell<v}\frac1\ell
+   =\log\frac{\log v}{\log w}+O(1/\log w)\qquad(2\le w<v).
+\]
+For \(\ell>2\) we have
+\(-\log(1-1/(\ell-1))=1/\ell+O(1/\ell^2)\). Deleting the factors at
+\(\ell\mid W\) can only decrease the inverse product. Exponentiation
+gives the product condition in Lemma~\ref{lem:construction-linear-sieve}
+with an absolute \(K_0\), and also \(V(z)\gg1/\log z\) for \(z\ge3\).
+Take \(z=X^{1/12}=U^{1/4}\). Since \(f_{\mathrm{lin}}(4)>0\), the
+surviving weight is \(\gg M/\log X\). The integers \(v\le\sqrt X\)
+and all proper prime powers together have weight
+\(O(\sqrt X(\log X)^2)=o(M/\log X)\). Each remaining \(v=b\) has
+weight at most \(\log X\), giving the asserted count.
+\end{proof}
+
+\subsection*{Choosing the second prime}
+
+The local signs leave us free to choose the second prime from a fixed
+finite set. We need one member of this set to generate the multiplicative
+group modulo \(b\), so that we can solve for the exponent \(n\).
+
+\begin{proposition}\label{prop:construction-auxiliary-prime}
+There exist a set \(\mathcal P\) of \(200\) primes congruent to
+\(1\pmod{20}\), a constant \(\lambda>0\), and arbitrarily large integers
+\(X\) with the following properties. With \(B=\lambda\log X\) one has
+\(B>\max\mathcal P\) and \(W(B)\le X^{1/100}\). There are primes
+\(\sqrt X<b\le X\) and \(p\in\mathcal P\) such that
+\begin{enumerate}[label=(\roman*)]
+\item \(b\equiv3\pmod4\), \(b\equiv2\pmod5\), and
+  \(b\not\equiv0,1\pmod\ell\) at every odd prime \(\ell\le B\).
+\item For every odd prime \(\ell\le B\) other than \(5,p\),
+  \(\chi_\ell(F_p(b))=-1\).
+\item \(p\) is a primitive root modulo \(b\), and \(\chi_b(5)=-1\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We construct a progression for \(b\) that works for every candidate prime,
+then bound the number of sifted primes at which all the candidates fail to
+generate \(\mathbb F_b^\times\).
+
+\emph{One progression for all candidates.}
+Take \(H\) from Lemma~\ref{lem:construction-local-signs}. For each odd
+prime \(\ell\le H\) other than \(5\), choose the unit \(s_\ell\) in (i)
+of that lemma. Impose \(p_i\equiv s_\ell\pmod\ell\) at those primes
+and \(p_i\equiv1\pmod{20}\). The Chinese remainder theorem gives a fixed
+reduced class. The fixed-modulus consequence of
+\eqref{eq:construction-distribution} gives \(200\) distinct primes
+\(p_i>H\) in it. Let \(\mathcal P\) be their set.
+
+Take \(\lambda,X\) from Lemma~\ref{lem:construction-sifted-primes}
+with \(B>\max\mathcal P\). Choose \(a\equiv3\pmod4\), \(a\equiv2\pmod5\)
+and \(a\equiv-1\pmod\ell\) at every other odd prime \(\ell\le H\).
+For \(H<\ell\le B\), apply Lemma~\ref{lem:construction-local-signs}(ii)
+to the set of distinct nonzero residues of \(\mathcal P\bmod\ell\),
+and take the resulting \(a\bmod\ell\). These choices determine a class
+modulo \(W(B)\). At \(\ell=p_i\) we omit the residue zero from the list,
+but we still have \(\chi_{p_i}(a)=-1\). For any prime \(b>B\) in this
+class, quadratic reciprocity therefore gives
+\[
+  \chi_b(p_i)=\chi_{p_i}(b)=-1\quad(p_i\in\mathcal P),\qquad
+  \chi_b(5)=\chi_5(2)=-1.
+\]
+The value \(a\) avoids \(0,1\) at every odd prime through \(B\).
+The small-prime choice of \(s_\ell\) and the large-prime choice of \(a\)
+give (ii) for every candidate.
+
+\emph{At least one candidate generates.}
+Apply Lemma~\ref{lem:construction-sifted-primes} in this class.
+For each resulting \(b\), the index of \(\langle p_i\rangle\) in
+\(\mathbb F_b^\times\) is odd. Indeed, in terms of a generator a
+nonsquare has odd exponent, and the index is the greatest common divisor
+of that exponent and \(b-1\). If no \(p_i\) generates, each index has
+a prime factor dividing \((b-1)/2\), hence exceeding \(X^{1/12}\).
+At most twelve distinct primes this large divide \(b-1\), since their
+product divides \(b-1<X\).
+At least thirteen of the \(200\) indices therefore have a common prime
+factor \(r\). For these thirteen primes \(p_i\) we have
+\(p_i^{(b-1)/r}\equiv1\pmod b\). Their residues lie in the subgroup of
+order \((b-1)/r\le Y\), where \(Y=X^{11/12}\).
+
+Fix thirteen distinct members \(v_1,\ldots,v_{13}\) of \(\mathcal P\).
+We bound the number of primes \(b>\max\mathcal P\) at which they
+generate a group of size at most \(Y\). Put \(h=\lfloor Y^{1/13}\rfloor\).
+The \((h+1)^{13}>Y\) products \(\prod_i v_i^{u_i}\), \(0\le u_i\le h\),
+include two with the same residue modulo such a \(b\). Cancelling their
+common factors gives a nonzero vector \(e\in[-h,h]^{13}\cap\mathbb Z^{13}\)
+for which \(b\) divides
+\[
+  \left|\prod_i v_i^{\max(e_i,0)}-\prod_i v_i^{\max(-e_i,0)}\right|.
+\]
+Unique factorization makes each of these differences nonzero. There are
+\(O(Y)\) vectors, and the logarithm of each absolute difference is
+\(O_{\mathcal P}(h)\). Their product thus has
+\(O_{\mathcal P}(Y^{14/13})\) distinct prime divisors, since every prime
+contributes at least \(\log 2\) to its logarithm.
+
+Summing over the fixed thirteen-element subsets gives
+\(O_{\mathcal P}(X^{77/78})\) primes at which all candidates fail.
+The sieve supplies \(\gg X^{99/100}/(\log X)^2\) primes, all exceeding
+\(B\) for large \(X\). Since \(77/78<99/100\), one of them admits a
+primitive root \(p\in\mathcal P\), as required.
+\end{proof}
+
+\subsection*{Principal ideals and distinct fields}
+
+\begin{theorem}\label{thm:main}
+For every \(0<\alpha<1\) there exist a constant \(c_\alpha>0\), a prime
+\(p\ne5\), and arbitrarily large real numbers \(Z\) for which at least
+\((\log Z)^\alpha\) distinct positive fundamental discriminants \(D\le Z\)
+satisfy the following two conditions. In \(\mathbb Q(\sqrt D)\), the primes
+\(5\) and \(p\) split into principal prime ideals. Every other rational
+prime \(\ell\le c_\alpha\log\log Z\) is inert.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We choose an exponent progression to impose both norm and inertia
+conditions. We then prove principality above both marked primes in the
+maximal order and distinguish the fields by comparing conjugates.
+
+\emph{Compatible exponents.}
+Fix \(0<\alpha<1\) and take \(\mathcal P,\lambda,X,B,b,p\) from
+Proposition~\ref{prop:construction-auxiliary-prime}. Since \(\mathcal P\)
+is finite, we can pass to an unbounded sequence of \(X\) with the same
+\(p\). Let \(L_B\) be the least common multiple of \(\ell-1\) over
+primes \(\ell\le B\).
+It is even, and each of its odd prime divisors is at most \(B\).
+By (i) of the proposition the only common prime factor of \(b-1\) and
+\(L_B\) is \(2\), and \(4\nmid b-1\). Thus \((b-1,L_B)=2\).
+Write \(5\equiv p^j\pmod b\). By (iii), \(j\) is odd. The congruences
+\begin{equation}\label{eq:construction-exponents}
+  n\equiv0\pmod{L_B},\qquad n\equiv1-j\pmod{b-1}
+\end{equation}
+agree modulo \(2\), so their solutions form a residue class of period
+\(\operatorname{lcm}(L_B,b-1)\le XL_B\). For positive \(n\) in this
+class, \(5p^n\equiv p^{j+n}\equiv p\pmod b\). At every prime
+\(\ell\le B\) other than \(p\), Fermat's congruence gives
+\(p^n\equiv1\pmod\ell\) since \(\ell-1\mid n\).
+
+Choose \(J>(1+1/100)/(1-\alpha)\), set \(P_*=\max\mathcal P\), and put
+\[
+  Z=\exp(X^J),\qquad
+  N=\left\lfloor\frac{\log Z}{4\log P_*}\right\rfloor,\qquad
+  c_\alpha=\frac{\lambda}{J}.
+\]
+Then \(B=c_\alpha\log\log Z\). Also
+\[
+  L_B\le\prod_{\ell\le B}(\ell-1)\le\prod_{\ell\le B}\ell
+      =W(B)/2\le X^{1/100}.
+\]
+In \(N\le n\le4N/3\), the class \eqref{eq:construction-exponents} has
+at least \(N/(3XL_B)-1\gg X^{J-1-1/100}\) members. Since
+\(J-1-1/100>J\alpha\), this is at least \((\log Z)^\alpha\) for large \(X\).
+
+\emph{Fundamental discriminants and inertia.}
+For each of these \(n\), put
+\[
+  t_n=b+\frac{p-5p^n}{b},\qquad A_n=t_n^2-4p.
+\]
+Since \(b\mid p-5p^n\), the trace \(t_n\) is integral.
+It is odd, since \(b\) is odd and the numerator \(p-5p^n\) is even.
+Uniformly in the interval, \(p^n\ge p^N\) grows faster than \(X^2\).
+Thus \(t_n<0\), and \(u_n=-t_n\) satisfies, for all sufficiently large \(X\),
+\[
+  \frac{5p^n}{2b}\le u_n=\frac{5p^n}{b}-\left(b+\frac pb\right)
+      \le 5P_*^{4N/3}\le 5Z^{1/3}.
+\]
+In particular \(0<A_n\le25Z^{2/3}\le Z\). Write \(A_n=f_n^2D_n\)
+with \(f_n>0\) and \(D_n\) squarefree. Since \(A_n\equiv5\pmod8\),
+\(f_n\) is odd and \(D_n\equiv5\pmod8\). Hence \(D_n>1\) is the
+fundamental discriminant of \(K_n=\mathbb Q(\sqrt{A_n})\), and \(2\)
+is inert there.
+
+At each odd prime \(\ell\le B\) other than \(5,p\), we have
+\[
+  b^2 A_n=(b^2+p-5p^n)^2-4pb^2\equiv F_p(b)\pmod\ell .
+\]
+The right side is a nonzero nonsquare by
+Proposition~\ref{prop:construction-auxiliary-prime}(ii). Thus
+\(\ell\nmid bf_nD_n\), and removing the square \((bf_n)^2\) leaves
+\(\chi_\ell(D_n)=-1\). This gives inertia at every such \(\ell\).
+
+\emph{Principal prime ideals in the maximal order.}
+The element \(\theta_n=(t_n+\sqrt{A_n})/2\) belongs to the ring of
+integers \(\mathcal O_{K_n}\), since it satisfies \(x^2-t_nx+p=0\).
+Its principal ideal has norm \(p\) and is therefore prime. This ideal
+and its conjugate have product \((p)\). If they coincided, their common
+prime would contain \(t_n=\theta_n+\overline{\theta_n}\), whereas
+\(t_n\equiv b\not\equiv0\pmod p\).
+
+The element \(\beta_n=\theta_n-b\) has norm \(b^2-bt_n+p=5p^n\).
+In the ideal factorization of \((\beta_n)\) in \(\mathcal O_{K_n}\),
+the exponent of \(5\) in the norm is one. Thus precisely one prime ideal
+\(\mathfrak q\) above \(5\) occurs, to exponent one and with norm \(5\).
+If \(\mathfrak q\) equalled its conjugate, it would contain
+\(\beta_n+\overline{\beta_n}=t_n-2b\). But
+\[
+  b(t_n-2b)\equiv p-b^2\equiv1-4\not\equiv0\pmod5.
+\]
+Consequently \((5)=\mathfrak q\overline{\mathfrak q}\) has distinct
+factors. Every other factor of \((\beta_n)\) lies above \(p\) and is
+principal by the preceding paragraph. Dividing out these factors shows
+that \(\mathfrak q\) is principal, as is its conjugate.
+
+\emph{Distinctness after removal of square factors.}
+Suppose that \(N\le n<m\le4N/3\) in our progression give the same
+field. In the common real embedding take positive square roots and put
+\[
+  \gamma_i=\frac{u_i+\sqrt{u_i^2-4p}}2\quad(i=n,m),\qquad
+  h=m-n,\qquad v=p^h,\qquad d_b=b+p/b .
+\]
+Both \(\gamma_i\) are algebraic integers of norm \(p\), and
+\(u_m>u_n>2\sqrt p\) gives \(\gamma_m>\gamma_n>u_n/2\).
+The algebraic integer \(\xi=\gamma_m-v\gamma_n\) has conjugate
+\(\xi'=p/\gamma_m-vp/\gamma_n<0\), with \(|\xi'|\le2pv/u_n\).
+Its trace is \(u_m-vu_n=d_b(v-1)\). Therefore
+\(|\xi|\le d_b(v-1)+|\xi'|\ll_{\mathcal P}bv\), and
+\[
+  0<\bigl|\operatorname{N}_{K_n/\mathbb Q}(\xi)\bigr|
+  \ll_{\mathcal P}\frac{b v^2}{u_n}
+  \ll_{\mathcal P}b^2p^{2h-n}
+  \le X^2 p^{-N/3}.
+\]
+Here \(h\le N/3\) and \(n\ge N\). The right side tends to zero, whereas
+the norm of \(\xi\) is a nonzero integer. Thus the exponents counted in
+\eqref{eq:construction-exponents} give distinct \(D_n\le Z\).
+Their principal splittings and inertia through \(B\) hold for the same
+\(p\) on the chosen unbounded sequence of \(Z\).
+\end{proof}
+
+
+\section*{Acknowledgements}
+This work was developed with assistance from Pharos, an AI agent system
+for mathematical research built on Rethlas~\cite{Ju+26} and Danus.
+The system contributed to the mathematical arguments and the
+preparation of the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem[BFM]{bfm} W. D. Banks, T. Freiberg and J. Maynard,
+\emph{On limit points of the sequence of normalized prime gaps}, arXiv:1404.5094.
+\bibitem[Ber]{ber} R. Bernardini, \emph{Upper bounds on class numbers of real quadratic fields}, Monatsh. Math. 210 (2026), 371--392,
+\url{https://doi.org/10.1007/s00605-026-02202-5}.
+\bibitem[GOS]{gos} D. G\'omez-P\'erez, A. Ostafe and M. Sha,
+\emph{The arithmetic of consecutive polynomial sequences over finite fields}, arXiv:1509.01936.
+\bibitem[Mer]{mer} J. Merikoski, \emph{Limit points of normalized prime gaps}, arXiv:1811.03008.
+\bibitem[Yam]{yam} Y. Yamamoto, \emph{Real quadratic number fields with large fundamental units}, Osaka J. Math. 8 (1971), 261--270.
+\bibitem[Ju$^+$26]{Ju+26} H. Ju et al., \emph{Automated Conjecture Resolution with Formal Verification}, arXiv:2604.03789.
+\end{thebibliography}
+\end{document}

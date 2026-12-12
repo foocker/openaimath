@@ -1,0 +1,14 @@
+{
+  "id": "your-problem",
+  "title": "问题名称",
+  "englishTitle": "Problem title",
+  "subject": "学科",
+  "status": "待启动",
+  "goalStatus": "未解决",
+  "summary": "问题、当前路线与结果的一句话说明。",
+  "updated": "2026-12-12",
+  "source": "原始文献与问题编号",
+  "tags": [],
+  "experiments": [],
+  "artifacts": []
+}

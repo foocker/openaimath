@@ -1,0 +1,54 @@
+{
+  "id": "real-quadratic-class-number-one",
+  "title": "实二次域类数一问题",
+  "englishTitle": "Real quadratic class number one",
+  "subject": "数论 · 代数数论",
+  "status": "已暂停 · 留有论文草稿",
+  "goalStatus": "未解决",
+  "summary": "从类数一的无穷性出发，探索素因子筛与范数关系；本轮收束为实二次域五阶扭结平均上界的候选论文。",
+  "updated": "2026-12-12",
+  "source": "Pharos 项目固定问题 PROBLEM.md；2026-12-12 研究记录与论文状态说明。",
+  "tags": [
+    "GPT-6.3",
+    "GPT-6.2",
+    "Pharos",
+    "五阶扭结",
+    "类群"
+  ],
+  "experiments": [
+    {
+      "id": "2026-12-12-resume",
+      "label": "6.3 续跑与论文收束",
+      "start": "2026-12-12 12:16",
+      "end": "2026-12-12 15:03",
+      "model": "gpt-6.3-astra",
+      "framework": "Pharos · WSL",
+      "mainAgents": 1,
+      "workers": 1,
+      "effort": "主 agent：ultra；worker max：max",
+      "status": "已结束",
+      "note": "复用旧研究记录，只恢复 max 一个 worker。先研究模五范数测试，转向带符号双关系计数；按操作者要求停止开放探索，完成九页短文。"
+    },
+    {
+      "id": "2026-12-04-initial",
+      "label": "早期研究记录",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "model": "gpt-6.2-astra",
+      "framework": "Pharos · WSL",
+      "mainAgents": 1,
+      "workers": 7,
+      "effort": "worker：xhigh × 3、max × 4",
+      "status": "历史已停止",
+      "note": "配置依据为恢复前的 project.json。已有多条研究路线与手稿；本页用量快照包含这些历史工作及辅助会话，不能全部归到 6.3 续跑。"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "artifacts/baf37c5e54a76d86.md",
+      "title": "研究 fact：对数幂五阶扭结上界",
+      "kind": "MD",
+      "status": "项目内部 verifier 接受；独立复核待完成"
+    }
+  ]
+}

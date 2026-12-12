@@ -1,0 +1,6 @@
+---
+import {url, paperAsset, type Paper} from '../lib/projects';
+interface Props{papers:Paper[]}
+const{papers}=Astro.props;
+---
+<div class="paper-cards">{papers.map(p=><article class="paper-card"><div class="row-meta"><span>{p.date}</span><span>{p.model}</span></div><h3><a href={url(`projects/${p.project}/papers/${p.id}/`)}>{p.titleZh}</a></h3><p class="paper-english">{p.title}</p><p class="muted">{p.status}</p><div class="paper-actions"><a class="text-link" href={url(`projects/${p.project}/papers/${p.id}/`)}>阅读档案 →</a><a href={paperAsset(p,p.pdf)}>PDF ↗</a><a href={paperAsset(p,p.tex)} download>TeX ↓</a><a href={paperAsset(p,p.markdown)} download>MD ↓</a></div></article>)}</div>

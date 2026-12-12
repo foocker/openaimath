@@ -1,0 +1,7 @@
+---
+import ResearchLayout from '../layouts/ResearchLayout.astro';
+import PaperCards from '../components/PaperCards.astro';
+import{getPapers}from '../lib/projects';
+const papers=await getPapers();
+---
+<ResearchLayout title="研究论文 · OpenAI Math"><main id="main" class="container"><header class="page-heading"><p class="eyebrow">RESEARCH PAPERS</p><h1>研究中的论文</h1><p>每篇论文关联原始问题，保存模型、版本、PDF、TeX 和可阅读的说明。当前共 {papers.length} 篇草稿。</p></header><PaperCards papers={papers}/></main></ResearchLayout>

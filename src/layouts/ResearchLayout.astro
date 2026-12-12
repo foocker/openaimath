@@ -1,0 +1,32 @@
+---
+import '../styles/research.css';
+import 'katex/dist/katex.min.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import { url } from '../lib/projects';
+interface Props { title?: string; description?: string }
+const { title = 'OpenAI Math · 研究日志', description = '记录用 AI 做数学的过程：问题、实验、证据、结果与成本。' } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} /><meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={url('favicon.svg')} /><title>{title}</title>
+    <script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem('research-theme')||'light'}catch{}</script>
+  </head>
+  <body>
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="site-header"><div class="header-inner"><a class="brand" href={url()}><span class="brand-symbol">∑</span> OpenAI Math <span class="brand-caption">研究日志</span></a><nav aria-label="主导航"><a href={url('projects/')}>研究项目</a><a href={url('papers/')}>研究论文</a><a href={url('library/')}>论文库</a><a href={url('guide/')}>记录方法</a><button id="theme-toggle" aria-label="切换深浅主题">◐</button></nav></div></header>
+    <slot />
+    <footer class="site-footer"><span>OpenAI Math · AI 数学研究记录</span><span>问题与证据一起留下。</span><a href={url('guide/')}>数据与验证说明 ↗</a></footer>
+    <script>
+      document.querySelector('#theme-toggle')?.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('research-theme', theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

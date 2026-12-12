@@ -1,0 +1,7 @@
+---
+import ResearchLayout from '../../../../layouts/ResearchLayout.astro';
+import {getProjects,url,paperAsset}from '../../../../lib/projects';
+export async function getStaticPaths(){return(await getProjects()).flatMap(project=>project.papers.map(paper=>({params:{id:project.id,paper:paper.id},props:{project,paper}})));}
+const{project,paper}=Astro.props;
+---
+<ResearchLayout title={`${paper.titleZh} · OpenAI Math`}><main id="main" class="reading-page"><a class="text-link" href={url(`projects/${project.id}/#papers`)}>← {project.title} / 论文成果</a><header class="page-heading"><p class="eyebrow">PAPER / {paper.date} / {paper.model}</p><h1>{paper.titleZh}</h1><p>{paper.title}</p><span class="status">{paper.status}</span></header><div class="paper-actions paper-downloads"><a class="button primary" href={paperAsset(paper,paper.pdf)}>打开 PDF ↗</a><a class="text-link" href={paperAsset(paper,paper.tex)} download>下载完整 TeX ↓</a><a class="text-link" href={paperAsset(paper,paper.markdown)} download>下载说明 MD ↓</a></div><article class="prose" set:html={paper.readmeHtml}/>{paper.statusFile&&<section class="document-end"><a class="text-link" href={paperAsset(paper,paper.statusFile)}>原始证明状态说明 ↓</a></section>}<section class="document-end"><h2>PDF 预览</h2><p class="muted">浏览器内置 PDF 阅读器；手机端可使用上方“打开 PDF”。</p><iframe class="paper-preview" title={paper.title} src={paperAsset(paper,paper.pdf)} loading="lazy" /></section></main></ResearchLayout>

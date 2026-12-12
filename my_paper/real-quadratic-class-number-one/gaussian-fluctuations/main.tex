@@ -1,0 +1,802 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{32,58,94}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{enumitem}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Gaussian fluctuations of quadratic L-values with prescribed small primes},
+  pdfauthor={Qian Feng}
+]{hyperref}
+\urlstyle{same}
+
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=2em
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{setup}[theorem]{Set-up}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Gaussian fluctuations of quadratic \(L\)-values with prescribed small primes}
+\author{Qian Feng}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(y=(\log T)(\log_3 T)/1000\), where \(\log_3\) denotes the
+third iterated natural logarithm. For a prime \(p\le y\), we consider
+the squarefree discriminants \(D=(2n+1)^2-4p\), \(T\le n<2T\),
+for which \(p\) splits and every other prime up to \(y\) is inert.
+These real quadratic fields have principal prime ideals above \(p\)
+and a common initial Euler product \(U_p(y)\). We prove that
+\(\sqrt{y\log y}\log(L(1,\chi_D)/U_p(y))\) converges to the standard
+normal law, with convergence of every fixed nonnegative integral
+moment, uniformly in \(p\). In particular, the mean squared
+logarithmic error is asymptotic to \(1/(y\log y)\).
+We also prove relative convergence of \(L(1,\chi_D)/U_p(y)\) to one
+on every subfamily of cardinality \(T^{1-o(1)}\).
+The proof combines a count based on shifted character sums with
+a moment comparison and an exceptional-set estimate for short
+Euler products.
+\end{abstract}
+\tableofcontents
+
+% Included from sections/01-introduction/section.tex
+\section{Introduction}\label{sec:01-introduction}
+For a positive fundamental discriminant \(D\), the Euler factors of \(L(1,\chi_D)\)
+at split and inert primes have opposite effects on its size. Prescribing these
+factors at all small primes fixes part of the Euler product and leaves a
+smaller fluctuation to measure.
+
+Granville and Soundararajan modeled quadratic \(L\)-values by random Euler
+products across fundamental discriminants~\cite{granville2003}. Dahl and
+Lamzouri obtained complex moments in Chowla's polynomial family
+\(4n^2+1\)~\cite{dahl2018}. In that family Lamzouri prescribed splitting at
+a growing set of small primes and bounded high moments of the remaining
+prime sum to obtain large values of \(L(1,\chi_D)\)~\cite{lamzouri2015}.
+Dahl and Kala studied families defined by fixed continued-fraction
+patterns~\cite{dahl2018a}. Here we prescribe one principal split prime
+and inertness at every other prime through a growing cutoff.
+We determine the limiting distribution of the unprescribed part of
+the Euler product, including its scale and all fixed moments,
+uniformly as the principal split prime varies.
+
+Let \(T\) tend to infinity through the positive integers. Write \(\log_j\)
+for the \(j\)-fold iterated natural logarithm, put
+\[
+ y=(\log T)(\log_3 T)/1000,\qquad
+ f_p(n)=(2n+1)^2-4p,
+\]
+and let \(p\le y\) be any prime. Let \(\mathcal A_p\) consist of the
+squarefree values \(D=f_p(n)\), \(T\le n<2T\), for which \(p\) splits
+and every other prime at most \(y\) is inert in \(\mathbb Q(\sqrt D)\).
+Write \(\chi_D=(D/\cdot)\) for the quadratic Kronecker character. The
+product of its Euler factors at primes through \(y\) is
+\[
+ U_p(y)=\frac{p+1}{p-1}\prod_{\substack{q\le y\\q\ {\rm prime}}}(1+1/q)^{-1}.
+\]
+For instance, when \(p=2\) the factor at two is \(2\), and every odd
+prime \(q\le y\) contributes \((1+1/q)^{-1}\). The logarithm of
+\(L(1,\chi_D)/U_p(y)\) measures the contribution from the remaining primes.
+\begin{theorem}\label{thm:introduction-main}
+Uniformly in the choice of \(p\le y\), one has
+\(\lvert\mathcal A_p\rvert=T^{1-o(1)}\). For uniform \(D\in\mathcal A_p\),
+\[
+ \sqrt{y\log y}\log\!\left(\frac{L(1,\chi_D)}{U_p(y)}\right)
+ \ \Longrightarrow\ \mathcal N(0,1).
+\]
+Every fixed nonnegative integral moment converges to the corresponding
+Gaussian moment. On every sequence of subfamilies of cardinality
+\(T^{1-o(1)}\), \(L(1,\chi_D)/U_p(y)\) tends to one in relative probability.
+\end{theorem}
+
+Theorem~\ref{thm:introduction-main} is restated and proved as
+Theorem~\ref{thm:main} in Section~\ref{sec:03-fluctuations}.
+The uniformity allows \(p\) to vary with \(T\) throughout the range
+\(p\le y\). The second moment gives a root mean squared logarithmic
+error of \((1+o(1))/\sqrt{y\log y}\), with the same leading constant
+for every choice of \(p\). The two primes above \(p\) are principal,
+generated by \((2n+1+\sqrt D)/2\) and its conjugate.
+The final assertion also gives relative convergence on subfamilies
+of cardinality \(T^{1-o(1)}\); its proof bounds the absolute number
+of exceptions by a power saving in \(T\).
+
+The main counting difficulty is the size of the product of the primes
+carrying the local conditions: it is too large to average over complete
+periods of the trace parameter \(n\). Cochrane, Granville and Zheng
+study incomplete character sums with smooth moduli in a general
+form~\cite[Theorem~3]{cgz2026}. We factor the modulus into blocks and
+use successive differencing to obtain a uniform count on auxiliary
+progressions. This count transfers fixed moments of the unprescribed
+prime sum to those of independent local variables. Their variance
+determines the normalization \(\sqrt{y\log y}\).
+
+Section~\ref{sec:02-family} proves the progression count, removes
+square factors, and establishes principality above \(p\).
+Section~\ref{sec:03-fluctuations} approximates the remaining Euler
+product by a short prime sum and proves the Gaussian moment limits.
+A separate argument with a growing even moment gives the power saving
+needed for relative convergence on large subfamilies.
+
+
+
+% Included from sections/02-family/section.tex
+\section{Counting discriminants with prescribed splitting}\label{sec:02-family}
+We retain the notation of the introduction. We first count trace
+parameters satisfying the local conditions on auxiliary progressions,
+then show that removing nonsquarefree values has negligible cost.
+Let \(B_p\) be the trace parameters in \([T,2T)\) meeting the prescribed
+splitting conditions before the squarefree restriction. Thus \(p\nmid2n+1\)
+and \((f_p(n)/q)=-1\) at odd primes \(q\le y\) other than \(p\).
+The sign at two follows from \(f_p(n)\bmod 8\). Put
+\[
+ M=T b_p\prod_{\substack{3\le q\le y,\ q\ne p\\q\ {\rm prime}}}
+       \frac{1-(p/q)/q}{2},\qquad b_2=1,\quad b_p=1-1/p\quad(p>2).
+\]
+To impose squarefreeness we will need the density of \(B_p\) on each
+residue class on which \(f_p\) vanishes modulo a prime square.
+For the complete character sums that arise after differencing, we use
+the quadratic case of \cite[Lemma~2.3]{gomez2018}.
+
+\begin{theorem}[Weil bound]\label{thm:weil}
+Let \(q\) be an odd prime and \(g\in\mathbb F_q[X]\) a polynomial of
+positive degree with \(s\) distinct geometric roots. If \(g\) is not
+a constant multiple of a square over \(\overline{\mathbb F}_q\), then
+\[
+ \left|\sum_{x\in\mathbb F_q}\left(\frac{g(x)}q\right)\right|
+ \le (s-1)\sqrt q .
+\]
+\end{theorem}
+
+\begin{proposition}\label{prop:local}
+For each fixed \(A>0\), uniformly for \(d\le(\log T)^A\) with all
+prime factors greater than \(y\), and all residue classes \(a\bmod d\),
+\[
+ \#\{n\in B_p:n\equiv a\bmod d\}
+ =\frac{M}{d}\left(1+O_A\!\left(\exp\{-c\log T/\sqrt{\log_2 T}\}\right)\right)
+\]
+for some \(c>0\), uniformly in \(p\).
+\end{proposition}
+
+\begin{proof}
+We compute the densities of the prescribed inert signs and recover their
+product on an interval by successive differencing. Each difference
+removes a group of primes until the remaining character sum can be
+completed. We then impose the trace condition at \(p\).
+
+\smallskip\noindent
+\emph{Local densities.}
+Let \(Q\) be the product of the odd primes up to \(y\) other than \(p\).
+Products indexed by \(\ell\) in this proof run over primes. For
+\(\ell\mid Q\), write \(\chi_\ell\) for the Legendre symbol modulo \(\ell\),
+extended by zero, and put
+\(i_\ell(t)=\mathbf{1}_{\{\chi_\ell(f_p(t))=-1\}}\).
+There are \(\ell-1\) pairs \((x,z)\) in \(\mathbb F_\ell^2\) with
+\((x-z)(x+z)=4p\), one for each nonzero choice of \(x-z\).
+Counting instead by \(x\), and using the bijection \(t\mapsto 2t+1\), gives
+\[
+ \sum_{t\bmod\ell}\chi_\ell(f_p(t))=-1.
+\]
+The polynomial \(f_p\) has \(z_\ell=1+(p/\ell)\) roots in
+\(\mathbb F_\ell\). Hence the mean of \(i_\ell\) is
+\[
+ \delta_\ell=\frac{\ell-z_\ell+1}{2\ell}
+            =\frac{1-(p/\ell)/\ell}{2}\ge\frac13 .
+\]
+Write \(\rho=\prod_{\ell\mid Q}\delta_\ell\), so \(M=T b_p\rho\).
+We use \(\log Q\le4y\) and \(\pi(Y)\ll Y/\log Y\), where
+\(\pi(Y)\) counts the primes up to \(Y\). Indeed, the primes in
+\((R,2R]\) divide \(\binom{2R}{R}\le4^R\) for integers \(R\ge1\).
+Summing over powers of two up to \(Y\) gives
+\(\sum_{\ell\le Y}\log\ell\le 2Y\log4\). Each prime above \(\sqrt Y\)
+contributes at least \(\tfrac12\log Y\), which gives the bound for \(\pi(Y)\).
+
+\smallskip\noindent
+\emph{Centered sums on a progression.}
+Let \(I\) be an interval of \(N\) consecutive integers with
+\(T^{3/4}\le N\le 2T\), and let \(s,b\) be integers with \((s,Q)=1\).
+Write \(\mathbb E\) for a uniform average over the indicated finite set.
+For \(g(t)=f_p(st+b)\), set \(F_\ell(t)=i_\ell(st+b)-\delta_\ell\).
+Each \(F_\ell\) is bounded in absolute value by one and has mean zero
+modulo \(\ell\), since \(s\) is invertible there. Expanding gives
+\[
+ \mathbb E_{t\in I}\prod_{\ell\mid Q}i_\ell(st+b)
+ =\sum_{m\mid Q}\left(\prod_{\ell\mid Q/m}\delta_\ell\right)
+                \mathbb E_{t\in I}\prod_{\ell\mid m}F_\ell(t).
+\]
+The term \(m=1\) is \(\rho\). For \(1<m<N^{1/8}\) the product has
+mean zero modulo \(m\) by the Chinese remainder theorem. Its interval
+mean is at most \(m/N\) in absolute value by discarding complete periods.
+
+For \(m\ge N^{1/8}\), multiply prime factors of \(m\) until their
+product \(m_0\) first reaches \(N^{1/8}\). Since \(y\le N^{1/24}\)
+for large \(T\), we have \(N^{1/8}\le m_0\le N^{1/6}\).
+Group the remaining primes into products \(m_1,\ldots,m_k\), ending
+each group when its product first reaches \(N^{1/4}\) or the primes
+run out. Thus \(m=m_0m_1\cdots m_k\), with the \(m_i\) pairwise coprime.
+Each \(m_i\) for \(1\le i\le k\) is at most \(N^{1/3}\), and all
+except possibly the last are at least \(N^{1/4}\). In particular,
+\[
+ k\le 1+\frac{4\log Q}{\log N}\le 1+\frac{64}{3000}\log_3 T,
+ \qquad J=2^k\le\sqrt{\log_2 T}
+\]
+for all sufficiently large \(T\). This includes \(k=0\).
+
+\smallskip\noindent
+\emph{Removing the factors \(m_1,\ldots,m_k\).}
+Put \(H=\lfloor N^{1/4}\rfloor\) and \([H]=\{1,\ldots,H\}\).
+Suppose \(u,v\) are real functions on the integers bounded in absolute
+value by one and \(u\) has period \(e\le N^{1/3}\). Averaging shifts
+by \(he\), \(h\in[H]\), changes the interval mean of \(uv\) by at most
+\(2He/N\). By periodicity the shifted average is
+\(\mathbb E_{t\in I}u(t)\mathbb E_{h\in[H]}v(t+he)\).
+Cauchy--Schwarz bounds its square by the mean square of the inner
+average. On expanding this square, the diagonal contributes at most
+\(1/H\). In each off-diagonal term, translating the interval by the
+smaller shift costs at most \(2He/N\) and leaves a pair of arguments
+at distance \(he\), where \(h\) is the shift difference. Each positive
+difference occurs in at most \(2H\) ordered pairs. Since
+\(1/H+He/N\ll N^{-1/5}\), we obtain, with an absolute \(C_0\),
+\begin{equation}\label{eq:family-shift}
+ \left|\mathbb E_{t\in I}u(t)v(t)\right|^2
+ \le C_0\left(N^{-1/5}+
+ \mathbb E_{h\in[H]}\left|\mathbb E_{t\in I}v(t)v(t+he)\right|\right).
+\end{equation}
+
+For \(0\le j\le k\), \(\boldsymbol h\in[H]^j\), and
+\(\varepsilon\in\{0,1\}^j\), put
+\(w_\varepsilon=\sum_{i=1}^j\varepsilon_i h_i m_i\). Define
+\[
+ A_j=\mathbb E_{\boldsymbol h\in[H]^j}
+ \left|\mathbb E_{t\in I}
+   \prod_{\ell\mid m_0m_{j+1}\cdots m_k}
+   \prod_{\varepsilon\in\{0,1\}^j} F_\ell(t+w_\varepsilon)\right|.
+\]
+Thus \(A_0\) is the absolute interval mean for \(m\). At stage \(j<k\)
+take for \(u\) the factors indexed by \(\ell\mid m_{j+1}\), which have
+period \(m_{j+1}\). In \eqref{eq:family-shift} the remaining factors
+occur at both the old shifts and those shifts plus \(h_{j+1}m_{j+1}\).
+Averaging over the first \(j\) shifts and using Cauchy--Schwarz gives
+\begin{equation}\label{eq:family-recursion}
+ A_j^2\le C_0\bigl(N^{-1/5}+A_{j+1}\bigr).
+\end{equation}
+
+\smallskip\noindent
+\emph{The complete correlations modulo \(m_0\).}
+After \(k\) differences the integrand has period \(m_0\). Replacing its
+interval mean by the mean over a period costs at most \(2m_0/N\).
+For fixed \(\boldsymbol h\) the complete mean factors as
+\(\prod_{\ell\mid m_0} C_\ell(\boldsymbol h)\), where
+\[
+ C_\ell(\boldsymbol h)=\mathbb E_{t\bmod\ell}
+                  \prod_{\varepsilon\in\{0,1\}^k} F_\ell(t+w_\varepsilon).
+\]
+Fix \(\ell\mid m_0\) and average \(\boldsymbol h\) over
+\(\mathbb F_\ell^k\). For distinct \(\varepsilon,\eta\), the difference
+\(w_\varepsilon-w_\eta\) is uniform modulo \(\ell\), since some
+coefficient is \(\pm m_i\) with \(\ell\nmid m_i\). The polynomial
+\(g\) has two distinct roots over \(\overline{\mathbb F}_\ell\), since
+\(\ell\nmid 2ps\). Two translates of \(g\) share a root only when the
+difference of their shifts equals a difference of these roots. There
+are at most three such differences. Outside a proportion at most
+\(3\binom{J}{2}/\ell\) of shift tuples, the polynomial
+\(G(t)=\prod_\varepsilon g(t+w_\varepsilon)\) therefore has \(2J\)
+simple geometric roots. For these tuples Theorem~\ref{thm:weil} gives
+\[
+ \left|\mathbb E_{t\bmod\ell}\chi_\ell(G(t))\right|
+ \le (2J-1)/\sqrt{\ell}.
+\]
+
+To pass from the character to the centered indicator, use
+\[
+ F_\ell(t)=-\tfrac12\chi_\ell(g(t))+
+       \tfrac12-\delta_\ell-\tfrac12\mathbf{1}_{\{g(t)\equiv0\bmod\ell\}} .
+\]
+The correction to \(-\chi_\ell(g(t))/2\) has mean absolute value at
+most \(2/\ell\), since \(\lvert\tfrac12-\delta_\ell\rvert=1/(2\ell)\)
+and \(g\) has at most two roots in \(\mathbb F_\ell\). Both functions
+are bounded by one in absolute value. Replacing the \(J\) factors one
+at a time changes the complete mean by at most \(2J/\ell\) in total,
+and the resulting product is \((-1/2)^J\chi_\ell(G(t))\).
+On the exceptional tuples we use \(|C_\ell|\le1\). Together these
+bounds give, with an absolute \(C_1\),
+\[
+ \mathbb E_{\boldsymbol h\in\mathbb F_\ell^k}|C_\ell(\boldsymbol h)|
+ \le \frac{3\binom{J}{2}+2J}{\ell}+\frac{2J-1}{\sqrt\ell}
+ \le \frac{C_1 J^2}{\sqrt\ell}.
+\]
+For \(\boldsymbol h\) uniform modulo \(m_0\) in each coordinate, the
+residues at its prime factors are independent by the Chinese remainder
+theorem. On \([H]\) every residue modulo \(m_0\) has frequency at
+most \(2/m_0\), since \(H\ge m_0\). The average of
+\(\prod_{\ell\mid m_0}|C_\ell|\) over \([H]^k\) is therefore at most
+\(2^k\) times its average modulo \(m_0\). It follows that
+\[
+ A_k\le \frac{2m_0}{N}
+       +2^k(C_1J^2)^{\omega(m_0)}m_0^{-1/2},
+\]
+where \(\omega(m_0)\) counts the prime divisors of \(m_0\).
+The inequality \(\omega(m_0)!\le m_0\) gives
+\(\omega(m_0)\ll\log m_0/\log_2 m_0\). As
+\(\log(C_1J^2)=O(1+\log_3 T)=o(\log_2 m_0)\), the second term is
+\(m_0^{-1/2+o(1)}\), uniformly. The bounds on \(m_0\) now give
+\(A_k\le N^{-1/30}\) for large \(T\). Choose an absolute \(C_2\ge1\)
+with \(C_2^2\ge C_0(1+C_2)\). Backward induction in
+\eqref{eq:family-recursion} gives
+\[
+ A_j\le C_2 N^{-1/(30\cdot 2^{k-j})}\qquad (0\le j\le k).
+\]
+
+\smallskip\noindent
+\emph{The count in a residue class.}
+Since \(N\ge T^{3/4}\) and \(J\le\sqrt{\log_2 T}\), the bound for
+\(A_0\) and the complete-period bound for \(m<N^{1/8}\) give an error
+\(O(\exp\{-c_0\log T/\sqrt{\log_2 T}\})\) for each \(m>1\), with
+an absolute \(c_0>0\). There are at most \(2^{\pi(y)}\) terms and
+\(\rho\ge3^{-\pi(y)}\). Since
+\[
+ \pi(y)\ll\frac{(\log T)\log_3 T}{\log_2 T}
+       =o\!\left(\frac{\log T}{\sqrt{\log_2 T}}\right),
+\]
+the interval mean of \(\prod_{\ell\mid Q}i_\ell(st+b)\) is
+\(\rho(1+O(\Delta))\), where
+\(\Delta=\exp\{-c\log T/\sqrt{\log_2 T}\}\) for an absolute \(c>0\).
+
+Take any \(d\le T^{1/5}\) with all prime factors greater than \(y\).
+The progression \(n=a+dt\) in \([T,2T)\) has \(T/d+O(1)\) terms.
+For odd \(p\) the condition \(p\mid 2n+1\) singles out one class
+modulo \(pd\) within this progression, with \(T/(pd)+O(1)\) terms.
+Both slopes are coprime to \(Q\), and both lengths lie in
+\([T^{3/4},2T]\) for large \(T\), since \(p\le y\).
+Subtracting the second count when \(p\) is odd gives the factor \(b_p\).
+For \(p=2\) every trace is odd. As \(b_p\ge2/3\) and \(d/T=o(\Delta)\)
+uniformly in this range, the endpoint errors are absorbed, giving
+\begin{equation}\label{eq:family-progressions}
+ \#\{n\in B_p:n\equiv a\bmod d\}
+ =\frac{M}{d}\bigl(1+O(\Delta)\bigr)
+ \qquad(d\le T^{1/5},\ \ell\mid d\ \Longrightarrow\ \ell>y).
+\end{equation}
+This includes \(d\le(\log T)^A\) for each fixed \(A\) and all
+sufficiently large \(T\).
+\end{proof}
+
+\begin{proposition}\label{prop:family}
+The proportion of \(n\in B_p\) for which \(f_p(n)\) is not squarefree
+is \(O(1/(y\log y))\). The remaining \(n\) give distinct positive
+fundamental discriminants. Both primes above \(p\) are principal.
+\end{proposition}
+
+\begin{proof}
+We count small prime-square divisors on their root progressions.
+For larger primes we count in the whole interval, using generators of
+norm \(p\) when the prime exceeds \(T^{2/3}\). The same norm identity
+will give the prime ideals above \(p\) for the surviving discriminants.
+
+\smallskip\noindent
+\emph{Square divisors at primes up to \(T^{2/3}\).}
+For \(n\in B_p\), \(f_p(n)\) is odd and prime to \(p\), since
+\(f_p(n)\equiv(2n+1)^2\bmod p\). The inert signs exclude all other
+prime divisors up to \(y\). For a prime \(r>y\), the congruence
+\(f_p(t)\equiv0\bmod r\) has \(1+(p/r)\) roots. At each root
+\(4(2t+1)\not\equiv0\bmod r\), so
+\[
+ f_p(t+rj)\equiv f_p(t)+4(2t+1)rj\pmod{r^2}
+\]
+vanishes for exactly one \(j\bmod r\). For \(y<r\le T^{1/10}\),
+the estimate \eqref{eq:family-progressions} in the proof of
+Proposition~\ref{prop:local}, with the same \(\Delta\), gives
+\[
+ \#\{n\in B_p:r^2\mid f_p(n)\}
+ =\bigl(1+(p/r)\bigr)\frac{M}{r^2}\bigl(1+O(\Delta)\bigr).
+\]
+These primes account for \(O(M/(y\log y))\) parameters, since summing
+\(\pi(2^{j+1}y)/(2^j y)^2\) over \(j\ge0\) gives
+\(\sum_{r>y,\ r\ {\rm prime}}r^{-2}\ll1/(y\log y)\).
+For \(T^{1/10}<r\le T^{2/3}\), the two possible root classes contain
+at most \(2(T/r^2+1)\) integers of \([T,2T)\). Summing over this
+range costs \(O(T^{9/10}+T^{2/3})\).
+
+\smallskip\noindent
+\emph{Square divisors at primes above \(T^{2/3}\).}
+Write \(f_p(n)=b r^2\) for such a divisor. Then
+\(1\le b<16T^{2/3}\), since \(2n+1<4T\). For large \(T\) we have
+\(4p<4n+1\), so
+\[
+ (2n)^2<f_p(n)<(2n+1)^2 .
+\]
+In particular \(b\) is nonsquare. Fix \(b\) and take \(\sqrt b>0\).
+The element
+\[
+ \theta=\frac{2n+1+r\sqrt b}{2}\in\mathbb Q(\sqrt b)
+\]
+satisfies \(X^2-(2n+1)X+p=0\), so it is integral of norm \(p\).
+Its ideal in the maximal order has index \(p\). Each ideal of this
+index has residue field \(\mathbb F_p\) and contains \(p\). Three
+distinct such ideals would give, by the Chinese remainder theorem,
+a quotient of size \(p^3\) of the maximal order modulo \(p\), which
+has only \(p^2\) elements.
+The bounds on \(\sqrt{f_p(n)}\) give \(2T<\theta<4T\). If two distinct
+such generators give the same ideal, their larger-to-smaller ratio
+\(u\) is a unit of norm one with \(1<u<2\). Its trace \(u+u^{-1}\)
+is an integer greater than two, forcing \(u\ge(3+\sqrt5)/2\).
+Thus each ideal yields at most one \(\theta\), and its trace \(2n+1\)
+determines \(n\). Summing over \(b\) costs \(O(T^{2/3})\).
+
+Taking \(d=1\) in Proposition~\ref{prop:local} gives
+\(|B_p|\sim M\). Since \(M\ge (2/3)T\,3^{-\pi(y)}=T^{1-o(1)}\)
+and \(y\log y=T^{o(1)}\), the losses above \(T^{1/10}\) are
+\(o(M/(y\log y))\). Together with the count on the root progressions
+this gives the asserted proportion.
+
+\smallskip\noindent
+\emph{Discriminants and prime ideals.}
+Each squarefree \(D=f_p(n)\) is positive and congruent to one modulo
+four. It is therefore the fundamental discriminant of
+\(\mathbb Q(\sqrt D)\), and the strict increase of \(f_p(n)\) on our
+interval gives distinct \(D\). The integer
+\[
+ \alpha=\frac{2n+1+\sqrt D}{2}=n+\frac{1+\sqrt D}{2}
+\]
+generates the maximal order over \(\mathbb Z\), with minimal polynomial
+\(X^2-(2n+1)X+p\). Reducing the order modulo a prime \(q\) therefore
+gives the quotient of \(\mathbb F_q[X]\) by this polynomial. An odd
+prime \(q\le y\) other than \(p\) is inert precisely when the
+discriminant \(D\) of the polynomial satisfies \((D/q)=-1\). For odd
+\(p\) we have \(D\equiv5\bmod8\) and the polynomial modulo two is the
+irreducible \(X^2+X+1\). For \(p=2\) we have \(D\equiv1\bmod8\).
+
+At \(p\) the polynomial factors as \(X(X-(2n+1))\) modulo \(p\),
+with distinct roots exactly when \(p\nmid 2n+1\). Thus the squarefree
+parameters of \(B_p\) give precisely \(\mathcal A_p\). The ideals
+\((\alpha)\) and \((\bar\alpha)\) both have norm \(p\) and their
+product is \((p)\). They are distinct because a common prime ideal
+would contain \(\alpha+\bar\alpha=2n+1\), whereas its intersection
+with \(\mathbb Z\) is \(p\mathbb Z\).
+\end{proof}
+
+
+
+% Included from sections/03-fluctuations/section.tex
+\section{The tail of the Euler product}\label{sec:03-fluctuations}
+
+We retain the notation of the introduction and of Section~\ref{sec:02-family}.
+For \(D\in\mathcal A_p\) the Euler factors through \(y\) have product
+\(U_p(y)\). Indeed the factor at \(p\) is \((1-1/p)^{-1}\), and each
+other factor is \((1+1/q)^{-1}\). We compute the moments of the remaining
+prime sum and count the traces for which its absolute value exceeds a
+fixed threshold. Throughout this section \(q\) runs over primes,
+and we write \(V=1/(y\log y)\).
+
+\begin{theorem}[Prime number theorem]\label{thm:pnt}
+The number \(\pi(t)\) of rational primes at most \(t\) satisfies
+\(\pi(t)\sim t/\log t\) as \(t\to\infty\).
+\end{theorem}
+
+Taking modulus one in the Siegel--Walfisz estimate gives this asymptotic
+\cite[Theorem~2, (3)]{liu2022}.
+
+\begin{proposition}\label{thm:euler}
+Put \(Z=(\log T)^{128}\). Outside \(O(T^{1/2})\) discriminants in
+\(\mathcal A_p\),
+\[
+ \log\frac{L(1,\chi_D)}{U_p(y)}
+ =\sum_{y<q\le Z,\ q\ {\rm prime}}\frac{\chi_D(q)}{q}
+   +O\!\left(\frac1{y\log y}\right).
+\]
+\end{proposition}
+
+Take \(Q=17T^2\), \(A=8\), and cutoff \(Z\) in the short Euler product
+of Granville and Soundararajan \cite[Proposition~2.2, (2.1)]{granville2003}.
+For large \(T\) we have \(A\le\log_2 Q\) and \(Z\le Q/2\).
+Proposition~\ref{prop:family}
+gives distinct fundamental discriminants, so the characters are primitive
+of distinct conductors \(D<(4T)^2<Q\). The estimate omits at most
+\(Q^{2/8}=O(T^{1/2})\) characters. Its relative error at \(Z\) is
+\[
+ \ll \frac{(1+\log^2 Z)\log Q}{Z^{1/32}}
+ \ll \frac{(\log_2 T)^2}{(\log T)^3}=o(V).
+\]
+On taking logarithms, the terms of degree at least two in the factors
+above \(y\) contribute \(O(\sum_{q>y}q^{-2})\). For \(y\le w\le Z\),
+partial summation gives
+\[
+ \sum_{q>w}\frac1{q^2}
+  =2\int_w^\infty\frac{\pi(t)}{t^3}\,dt-\frac{\pi(w)}{w^2},
+ \qquad
+ \sum_{y<q\le w}\frac1q
+  =\int_y^w\frac{\pi(t)}{t^2}\,dt+\frac{\pi(w)}w-\frac{\pi(y)}y.
+\]
+By Theorem~\ref{thm:pnt}, \(\pi(t)=(1+o(1))t/\log t\). Since
+\(\int_w^\infty dt/(t^2\log t)\sim 1/(w\log w)\), the integral and
+endpoint in the first identity contribute \(2/(w\log w)\) and
+\(-1/(w\log w)\), respectively, to leading order. In the second identity
+the endpoints are \(O(1/\log y)\), and replacing \(\pi(t)\) by
+\(t/\log t\) in the integral costs at most
+\[
+ \sup_{t\ge y}\left|\frac{\pi(t)\log t}{t}-1\right|
+ \log\frac{\log Z}{\log y}=o(1),
+\]
+since \(\log Z/\log y\to128\). We obtain, uniformly for \(y\le w\le Z\),
+\begin{equation}\label{eq:fluctuations-prime-sums}
+ \sum_{q>w}\frac1{q^2}\sim\frac1{w\log w},\qquad
+ \sum_{y<q\le w}\frac1q=\log\frac{\log w}{\log y}+o(1).
+\end{equation}
+The first estimate at \(w=y\) bounds the higher prime powers by \(O(V)\).
+
+We also need a bound at the exceptional characters. For every
+\(D\in\mathcal A_p\) we have
+\begin{equation}\label{eq:fluctuations-exceptional}
+ \left|\log\frac{L(1,\chi_D)}{U_p(y)}\right|\ll\log T.
+\end{equation}
+For the upper bound, the partial sums of \(\chi_D\) are bounded by \(D\)
+by periodicity. Summing its Dirichlet series to \(D\) and using partial
+summation in the tail gives \(L(1,\chi_D)\ll 1+\log D\).
+
+For the lower bound, consider the principal ideals generated by
+\(\alpha=a+b\sqrt D\) with \(a,b\) integers, \(b\ge1\), and
+\(2b\sqrt D<a\le3b\sqrt D\). These generators are totally positive
+and \(2\le\alpha/\alpha'\le3\), where the prime denotes conjugation.
+If two generate the same ideal, their ratio \(u\) is a totally positive
+unit. Hence \(u'=u^{-1}\) and \(2/3\le u/u'=u^2\le3/2\).
+Its integral trace \(u+u^{-1}\) lies
+in \([2,3)\), so \(u=1\). Thus each \(b\) gives \(\gg b\sqrt D\)
+distinct ideals of norm at most \(9b^2D\), with no repetitions across \(b\).
+For real \(s>1\), the Euler factors of \(\zeta(s)L(s,\chi_D)\) count
+integral ideals by norm. Keeping these principal ideals gives
+\[
+ \zeta(s)L(s,\chi_D)
+ \gg \frac{\sqrt D}{(9D)^s}\sum_{b\ge1} b^{1-2s}
+ = \frac{\sqrt D}{(9D)^s}\zeta(2s-1).
+\]
+Divide by \(\zeta(s)\) and let \(s\downarrow1\). The quotient
+\(\zeta(2s-1)/\zeta(s)\) tends to \(1/2\), giving
+\(L(1,\chi_D)\gg D^{-1/2}\). Together with
+\(\lvert\log U_p(y)\rvert\ll 1+\sum_{q\le y}1/q\), this proves
+\eqref{eq:fluctuations-exceptional}.
+
+\begin{lemma}\label{lem:fluctuations-moment-comparison}
+Let \(p\le y\) be prime, let \(y\le w\le Z\) with \(Z\) as in
+Proposition~\ref{thm:euler}, and choose independent uniform residues
+\(u_q\bmod q\) for \(y<q\le Z\). Put
+\[
+ X_q=\left(\frac{f_p(u_q)}q\right),\qquad
+ S_w(n)=\sum_{w<q\le Z}\frac1q\left(\frac{f_p(n)}q\right),\qquad
+ S_w^*=\sum_{w<q\le Z}\frac{X_q}q.
+\]
+Then for every integer \(j\ge1\),
+\[
+ \left|\frac1T\sum_{T\le n<2T} S_w(n)^j-\mathbb E[(S_w^*)^j]\right|
+ \le \frac{Z^j}{T}\left(\sum_{w<q\le Z}\frac1q\right)^j .
+\]
+For each fixed integer \(j\ge1\) there is a \(c_j>0\) such that,
+uniformly in \(p\) and \(w\),
+\[
+ \frac1{|B_p|}\sum_{n\in B_p} S_w(n)^j
+ =\mathbb E[(S_w^*)^j]
+  +O_j\!\left(\exp\{-c_j\log T/\sqrt{\log_2 T}\}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+In the expansion of the \(j\)-th power, a tuple \(q_1,\ldots,q_j\)
+gives a product of Legendre symbols of absolute value at most one.
+It is periodic modulo the product \(d\) of the distinct primes in the
+tuple. By the Chinese remainder theorem its average over a period is
+\(\mathbb E[X_{q_1}\cdots X_{q_j}]\), including when primes repeat.
+Each residue occurs \(T/d+O(1)\) times on the full interval, with
+rounding error at most one. Thus the error in the average is at most
+\(d/T\le Z^j/T\).
+
+For fixed \(j\) we have \(d\le(\log T)^{128j}\). Apply
+Proposition~\ref{prop:local} at \(d\) and at \(1\) to see that each
+residue has probability
+\(d^{-1}(1+O_j(\exp\{-c_j\log T/\sqrt{\log_2 T}\}))\) on \(B_p\).
+Summing over residues bounds the error in the tuple average by
+\(O_j(\exp\{-c_j\log T/\sqrt{\log_2 T}\})\).
+In both averages the sum of the tuple weights is
+\((\sum_{w<q\le Z}1/q)^j\), whose base is bounded by
+\eqref{eq:fluctuations-prime-sums}. This proves both estimates.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Uniformly in the choice of \(p\le y\), one has
+\(\lvert\mathcal A_p\rvert=T^{1-o(1)}\). For uniform \(D\in\mathcal A_p\),
+\[
+ \sqrt{y\log y}\log\!\left(\frac{L(1,\chi_D)}{U_p(y)}\right)
+ \Longrightarrow\ \mathcal N(0,1).
+\]
+Every fixed nonnegative integral moment converges to the corresponding
+Gaussian moment. On every sequence of subfamilies of cardinality
+\(T^{1-o(1)}\), \(L(1,\chi_D)/U_p(y)\) tends to one in relative probability.
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We compute fixed moments on \(B_p\) using the prime sums of
+Lemma~\ref{lem:fluctuations-moment-comparison}, pass to the squarefree
+traces and their \(L\)-values, and use a growing moment on the full
+interval to bound deviations on subfamilies.
+
+\smallskip\noindent\emph{Size of the family.}
+Proposition~\ref{prop:local} at \(d=1\) gives \(|B_p|\sim M\).
+Each odd-prime factor in \(M/T\) is at least \(1/3\), and \(b_p\ge2/3\).
+Thus \(\log(T/M)\ll1+\pi(y)\), which is \(O(y/\log y)=o(\log T)\)
+by Theorem~\ref{thm:pnt}.
+By Proposition~\ref{prop:family} the squarefree traces correspond
+bijectively to \(\mathcal A_p\) and have proportion \(1-O(V)\) in
+\(B_p\). It follows that \(|\mathcal A_p|\sim M=T^{1-o(1)}\) uniformly
+in \(p\).
+
+\smallskip\noindent\emph{Fixed moments of the prime sum.}
+For \(y<q\le Z\) the map \(u_q\mapsto 2u_q+1\) permutes the residues.
+The equation \(b^2=a^2-4p\) has \(q-1\) solutions \((a,b)\bmod q\),
+since \((a-b)(a+b)=4p\) and each nonzero \(a-b\) determines \(a+b\).
+It also has \(q+\sum_{a\bmod q}(\frac{a^2-4p}{q})\) solutions.
+Counting the zeros of \(a^2-4p\) gives the second of the identities
+\[
+ \mathbb E X_q=-\frac1q,\qquad
+ \mathbb E X_q^2=1-\frac{1+(\frac pq)}q.
+\]
+Thus \(\mathbb E S_y^*=-\sum_{y<q\le Z}q^{-2}=O(V)\). Independence
+and \eqref{eq:fluctuations-prime-sums} give
+\[
+ \operatorname{Var}(S_y^*)
+   =\sum_{y<q\le Z}\frac{1+O(1/q)}{q^2}\sim V,
+\]
+since \(Z\log Z/(y\log y)\to\infty\). These estimates are uniform in \(p\).
+
+Write \(W_q=(X_q-\mathbb E X_q)/(q\sqrt V)\) for \(y<q\le Z\).
+Then \(|W_q|\le h=2/(y\sqrt V)=o(1)\) and
+\(\sum_q\mathbb E W_q^2\to1\), with sums over this prime range.
+Expand the \(j\)-th moment of \(\sum_q W_q\) for fixed \(j\ge1\),
+grouping the positions in a tuple by equality of their primes. A singleton
+block gives zero by centering and independence. For a block of size
+\(e\ge2\),
+\[
+ \sum_q|\mathbb E W_q^e|\le h^{e-2}\sum_q\mathbb E W_q^2.
+\]
+Multiplying these bounds shows that every partition containing a block
+of size at least three and no singleton contributes \(o(1)\). For a
+partition into \(m\) pairs, the sum of variance products over distinct
+primes is \((\sum_q\mathbb E W_q^2)^m+o(1)\). Indeed, forcing two
+pair indices to coincide costs a factor at most
+\(\max_q\mathbb E W_q^2\le h^2\) times
+\((\sum_q\mathbb E W_q^2)^{m-1}\). Thus each pairing contributes
+\(1+o(1)\). The resulting moments tend to zero in odd degree and to
+\((2m)!/(2^m m!)\) in degree \(2m\). The zeroth moment is one.
+
+Adding the normalized mean \(O(\sqrt V)\) preserves these limits by
+the binomial formula. The estimate on \(B_p\) in
+Lemma~\ref{lem:fluctuations-moment-comparison} still has error \(o(1)\)
+after multiplication by \(V^{-j/2}\). Thus \(S_y(n)/\sqrt V\) has the
+same limiting moments on \(B_p\).
+
+\smallskip\noindent\emph{Moments on the squarefree discriminants.}
+Write \(Y_0=S_y(n)/\sqrt V\). With \(n\) uniform on \(B_p\), the
+contribution of the discarded traces to the \(j\)-th moment is at most
+\[
+ \bigl(\mathbb E_{B_p}|Y_0|^{2j}\bigr)^{1/2}
+ \mathbb P_{B_p}\bigl(f_p(n)\text{ is not squarefree}\bigr)^{1/2}
+ \ll_j \sqrt V .
+\]
+Conditioning on the remaining proportion \(1-O(V)\) therefore gives the
+same moment limits on \(\mathcal A_p\). For \(D=f_p(n)\) in this family put
+\(Y=V^{-1/2}\log(L(1,\chi_D)/U_p(y))\). Off the exceptional set in
+Proposition~\ref{thm:euler} we have \(Y=Y_0+O(\sqrt V)\). The binomial
+formula and the bounded even moments of \(Y_0\) show that replacing
+\(Y_0^j\) by \(Y^j\) there changes its average over the family by
+\(O_j(\sqrt V)\). On the exceptional set, \eqref{eq:fluctuations-exceptional}
+and \(|S_y(n)|\le\sum_{y<q\le Z}1/q\ll1\) bound the contribution of
+either power in absolute value by
+\[
+ \ll_j \frac{T^{1/2}}{|\mathcal A_p|}
+              \left(\frac{\log T}{\sqrt V}\right)^j=o(1).
+\]
+This proves the claimed moment convergence. For real \(t\), Taylor's
+formula for \(e^{itY}\) through degree \(2m-1\) bounds the limsup of
+the expected absolute remainder by
+\(\lvert t\rvert^{2m}/(2^m m!)\), using the limiting \(2m\)-th moment.
+The limiting Taylor polynomials are those of the Gaussian characteristic
+function. Letting \(m\to\infty\) gives convergence to \(e^{-t^2/2}\)
+and hence the asserted convergence in distribution.
+
+\smallskip\noindent\emph{A power saving for fixed deviations.}
+Fix \(\varepsilon>0\) and put \(\delta=\min(1,\varepsilon/8)\),
+\(\ell=\log T\), and \(x=\ell^{1+\delta}\). We have \(y<x<Z\) for large
+\(T\). By \eqref{eq:fluctuations-prime-sums},
+\[
+ |S_y(n)-S_x(n)|\le\sum_{y<q\le x}\frac1q
+   =\log(1+\delta)+o(1)<\varepsilon/4.
+\]
+For the upper range put \(H=\sum_{x<q\le Z}q^{-2}\ll1/(x\log x)\),
+so that \(\mathbb E S_x^*=-H\). The second derivative of
+\(\log\mathbb E e^{sX_q/q}\) is the variance of \(X_q/q\) under weights
+proportional to \(e^{sX_q/q}\). It is at most \(q^{-2}\) since
+\(|X_q/q|\le1/q\). Independence and integration from \(s=0\) give
+\(\mathbb E e^{s(S_x^*+H)}\le e^{s^2H/2}\) for real \(s\).
+Applying the exponential bound with \(s=\pm v/H\) gives
+\(\mathbb P(|S_x^*+H|>v)\le 2e^{-v^2/(2H)}\) for \(v>0\).
+Integrating against \(2k v^{2k-1}\,dv\) and then restoring the mean yields
+\[
+ \mathbb E|S_x^*+H|^{2k}\le2(2H)^k k!,\qquad
+ \mathbb E|S_x^*|^{2k}\le(CkH)^k \qquad (k\ge1)
+\]
+with an absolute constant \(C\), since \(H\le1\) for large \(T\).
+
+Take \(k=\lfloor\ell/(2048\log\ell)\rfloor\). Then
+\(Z^{2k}\le T^{1/8}\) and \(kH\ll\ell^{-\delta}\).
+Lemma~\ref{lem:fluctuations-moment-comparison} on the full interval
+bounds the error in the \(2k\)-th moment by \(T^{-7/8}C_1^{2k}\)
+for an absolute \(C_1\). Markov's inequality now gives
+\[
+ \frac1T\#\{T\le n<2T:|S_x(n)|>\varepsilon/2\}
+ \le (C_\varepsilon\ell^{-\delta})^k + T^{-7/8+o(1)}.
+\]
+The first term is \(T^{-\delta/2048+o(1)}\) for fixed \(\varepsilon\).
+Off the analytic exceptional set the error in Proposition~\ref{thm:euler}
+is smaller than \(\varepsilon/4\) for large \(T\). Adding its
+\(O(T^{1/2})\) discriminants to the interval count therefore gives
+\[
+ \#\left\{D\in\mathcal A_p:
+       \left|\log\frac{L(1,\chi_D)}{U_p(y)}\right|>\varepsilon\right\}
+ \ll_\varepsilon T^{1-c_\varepsilon},
+ \qquad c_\varepsilon=\delta/4096 .
+\]
+All constants here are uniform in \(p\). Dividing by the size of any
+subfamily of cardinality \(T^{1-o(1)}\) gives a proportion tending to
+zero. Exponentiating yields convergence of \(L(1,\chi_D)/U_p(y)\) to
+one in relative probability on that subfamily.
+\end{proof}
+
+
+\section*{Acknowledgements}
+This work was developed with assistance from Pharos, an AI agent system
+for mathematical research built on Rethlas~\cite{Ju+26} and Danus.
+The system contributed to the mathematical arguments and the
+preparation of the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem[CGZ26]{cgz2026} T. Cochrane, A. Granville and J. Zheng,
+Mixed incomplete character sums of rational functions with smooth moduli,
+arXiv:2601.10927v1.
+\bibitem[Lam15]{lamzouri2015} Y. Lamzouri, Extreme values of class numbers of real
+quadratic fields, Int. Math. Res. Not., doi:10.1093/imrn/rnv054.
+\bibitem[GS03]{granville2003} A. Granville and K. Soundararajan,
+The distribution of values of \(L(1,\chi_d)\), Geom. Funct. Anal. 13 (2003), 992--1028.
+\bibitem[DL18]{dahl2018} A. Dahl and Y. Lamzouri, The distribution of class numbers in a
+special family of real quadratic fields, Trans. Amer. Math. Soc. 370 (2018), 6331--6356.
+\bibitem[DK18]{dahl2018a} A. Dahl and V. Kala, Distribution of class numbers in continued
+fraction families of real quadratic fields, Proc. Edinb. Math. Soc., doi:10.1017/S0013091518000159.
+\bibitem[GOS18]{gomez2018} D. G\'omez-P\'erez, A. Ostafe and M. Sha,
+The arithmetic of consecutive polynomial sequences over finite fields,
+arXiv:1509.01936v2.
+
+\bibitem[Ju$^+$26]{Ju+26} H. Ju et al., \emph{Automated Conjecture Resolution with Formal Verification}, arXiv:2604.03789.
+\bibitem[Liu22]{liu2022} Z. Liu, A simple proof of Siegel's theorem using Mellin transform,
+arXiv:2202.00635v1, Theorem 2.
+\end{thebibliography}
+\end{document}
