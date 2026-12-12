@@ -10,7 +10,7 @@ const groups = { main: '主 agent', workers: 'Worker', verifier: 'Verifier', sub
 ---
 <ResearchLayout title={`${p.title} · OpenAI Math`} description={p.summary}>
 <main id="main" class="project-layout">
-  <aside class="project-sidebar"><a class="back-link" href={url('projects/')}>← 全部项目</a><p class="eyebrow">项目档案</p><nav aria-label="项目章节"><a href="#overview">概览</a><a href="#problem">问题原文</a><a href="#research">研究卡片</a><a href="#experiments">模型与实验</a><a href="#progress">进展时间线</a><a href="#papers">????</a><a href="#artifacts">论文与材料</a><a href="#usage">Token 与费用</a></nav><p class="sidebar-note">更新于 {p.updated}<br />{p.subject}</p></aside>
+  <aside class="project-sidebar"><a class="back-link" href={url('projects/')}>← 全部项目</a><p class="eyebrow">项目档案</p><nav aria-label="项目章节"><a href="#overview">概览</a><a href="#problem">问题原文</a><a href="#research">研究卡片</a><a href="#experiments">模型与实验</a><a href="#progress">进展时间线</a><a href="#papers">研究论文</a><a href="#artifacts">论文与材料</a><a href="#usage">Token 与费用</a></nav><p class="sidebar-note">更新于 {p.updated}<br />{p.subject}</p></aside>
   <article class="project-main">
     <header class="project-heading" id="overview"><p class="eyebrow">{p.subject} / RESEARCH PROJECT</p><h1>{p.title}</h1><p class="english-title">{p.englishTitle}</p><div class="pills"><span class="status">{p.status}</span><span class="plain-pill">原问题：{p.goalStatus}</span></div><p class="project-summary">{p.summary}</p><p class="source-line">来源：{p.source}</p></header>
     <section class="document-section" id="problem"><div class="section-heading"><h2>问题原文</h2><a class="text-link" href={asset(p,'problem.md')}>原始 Markdown ↓</a></div><div class="prose" set:html={p.documents.find(d=>d.id==='problem')!.html} /></section>
