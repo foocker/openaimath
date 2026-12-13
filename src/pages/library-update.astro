@@ -1,0 +1,158 @@
+---
+import ResearchLayout from '../layouts/ResearchLayout.astro';
+import { url } from '../lib/projects';
+
+const upstream = '0a7d702ba75db81ba09de7600adeefcd637588c1';
+const papers = [
+  {
+    title: 'Algebraic independence of odd zeta values',
+    background: '黎曼 ζ 函数在正整数处的特殊值连接着素数分布、数论和数学物理。ζ(3) 已知是无理数，但奇数点 ζ(5)、ζ(7) 等值之间是否存在代数关系，长期以来远未厘清。多重 ζ 值还形成一个按权分层的代数，其各层维数也有著名猜想。',
+    claim: '论文声称，π 与所有奇数 m≥3 对应的 ζ(m) 在代数数上代数无关，并给出多重 ζ 值代数的一组基。由此得到的维数公式正是 Zagier 关于多重 ζ 值维数的猜想。',
+    path: 'preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'Schanuel’s conjecture',
+    background: '超越数论研究哪些数不满足任何整系数多项式方程。Schanuel 猜想把两种关系放在一起考察：复数之间的有理线性关系，以及这些数的指数函数值之间的代数关系。它被视为指数函数超越数论中极具统摄力的猜想。',
+    claim: '论文声称证明了完整的 Schanuel 猜想，也证明了四指数猜想及其强形式。若这一主张成立，结合已有逻辑学定理，还会推出实数指数域的一阶理论可判定。',
+    path: 'preprints/Schanuels-conjecture-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'The p-adic Schanuel conjecture',
+    background: 'p 进数以素数 p 定义另一套数系和距离，在数论中可把整数按 p 的整除性来观察。p 进指数函数只在一定收敛范围内定义。p 进 Schanuel 猜想试图在这个范围内建立线性独立性与代数独立性之间的对应。',
+    claim: '论文声称对每个素数 p 证明了完整的 p 进 Schanuel 猜想，并给出更一般的超越次数公式。摘要还推出，在固定代数簇上，满足特定线性独立条件的 p 进指数图点只有有限多个。',
+    path: 'preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'The conjectures of Leopoldt and Gross–Kuz’min',
+    background: 'Leopoldt 猜想和 Gross–Kuz’min 猜想讨论数域单位在 p 进完备化后的秩，以及相关 p 进 L 函数在特殊点的行为。它们关联代数数域的单位群、类群和伽罗瓦理论，已知结果通常依赖数域或素数的特定条件。',
+    claim: '论文声称证明了所有数域、所有素数下相应的调节子秩公式，从而涵盖 Leopoldt 与 Gross–Kuz’min 猜想。摘要还包括总实域上某类 p 进 L 函数的零点阶与首项公式，以及收敛圆盘内的 p 进四指数猜想。',
+    path: 'preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'The extended Riemann hypothesis for Dedekind zeta functions',
+    background: '黎曼假设关注黎曼 ζ 函数非平凡零点的位置。Dedekind ζ 函数把这一问题推广到任意数域，零点分布与该数域的素理想计数有关。广义黎曼假设预言临界带内的零点都落在实部为 1/2 的直线上。',
+    claim: '论文声称对每个数域证明了 Dedekind ζ 函数的扩展黎曼假设，也就是所有满足 0＜Re(s)＜1 的零点都具有实部 1/2。',
+    path: 'preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'The abc conjecture',
+    background: 'abc 猜想从互素正整数 a、b、c 满足 a+b=c 出发，把 c 的大小与 abc 中出现过的不同素数联系起来。它预言 c 不会比这些素数的乘积高出任意固定的正幂，因而能约束许多丢番图方程的解。',
+    claim: '论文声称对每个 ε＞0 给出显式上界，并能在有理 ε 的情形计算最小可用常数。摘要还声称证明了每个固定数域上的 abc 猜想。',
+    path: 'preprints/The-abc-conjecture-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'Vojta’s conjecture and strong Bombieri–Lang',
+    background: 'Vojta 猜想用高度衡量代数点的算术复杂度，预言一般型代数簇上的点会受到显著约束。Bombieri–Lang 猜想则从几何类型推断有理点的分布。两者是算术几何中关于有理点、整点和高度的核心预言。',
+    claim: '论文声称证明了数域上的有效截断 Vojta 不等式，并证明强 Bombieri–Lang 猜想在特征零有限生成域上的形式。摘要还给出几何版 Lang 猜想，并声称在相同例外集合之外可推出整点有限性。',
+    path: 'preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'Effective Zilber–Pink for mixed Shimura varieties',
+    background: 'Shimura 簇及其混合版本承载着丰富的算术结构。Zilber–Pink 猜想研究一般子簇与这些特殊子簇相交时，何时会出现超出预期的“非典型交”。有效版本还要求给出可控制的次数界，而不只说明特殊交的存在。',
+    claim: '论文声称证明了混合 Shimura 簇上的有效 Pink 猜想。对嵌入射影空间的给定子簇，摘要给出其最优子簇次数总和的递归上界，并声称在指定条件下可列出这些子簇、缺陷及其特殊闭包。',
+    path: 'preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'The Mumford–Tate conjecture for abelian varieties',
+    background: 'Mumford–Tate 群描述阿贝尔簇上有理上同调所呈现的代数对称性。Mumford–Tate 猜想预言，这种由复几何定义的对称性与各素数处伽罗瓦表示的代数群彼此吻合，是连接 Hodge 理论和算术伽罗瓦理论的重要问题。',
+    claim: '论文声称对数域上的阿贝尔簇、每个素数都证明了 Mumford–Tate 猜想。它还把结论表述为一阶上同调完整周期矩阵的超越次数等于 Mumford–Tate 群的维数，并扩展到有限生成子域上的 1-动机。',
+    path: 'preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'Monodromy and algebraic relations among periods',
+    background: '周期是代数几何中由积分得到的复数，例如椭圆曲线的周期。周期之间是否存在代数关系，是超越数论和代数几何交汇处的基本问题。单值化与单值群提供了描述这些关系的几何对称性。',
+    claim: '论文声称，在一类由上同调构造的周期系统中，任何代数关系都必须在相应单值群的轨道上成立，因此群维数给出周期超越次数的下界。摘要中特别声称，无几何复乘的椭圆曲线的两个周期和两个准周期代数无关。',
+    path: 'preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'Arithmetic tensor geometry',
+    background: '这篇论文研究张量如何在多个位置共享索引或信息，以及局部的简单近似能否同时重建整体结构。它关注的是张量表示与信息容量之间的定量限制，属于数论、张量理论和组合复杂性相交的专题。',
+    claim: '论文声称，在给定误差和表示形式的条件下，任何近似都必须在某个分量上承担接近原始总成本的共享索引容量。摘要以单位正三角形上的共享信息为例给出渐近下界，并将其用于限制多个数域位置上的同时近似精度。',
+    path: 'preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf',
+  },
+  {
+    title: 'Adelic comparison for tensors and Hodge filtrations',
+    background: '数域的乘积公式把一个数在所有绝对值下的大小联系起来，局部信息与全局高度由此相互制约。张量和 Hodge 过滤则把这种局部—整体比较带入更丰富的代数结构。',
+    claim: '这篇论文没有以单个经典猜想为目标。摘要声称建立了张量局部测量与全局秩、高度之间的比较界，并在特定高度条件下，对两组嵌入同时比较一列 Hodge 过滤，使同一对嵌入适用于给定的全部测试。',
+    path: 'preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf',
+  },
+];
+---
+
+<ResearchLayout title="OpenAI Math 新增的 12 篇论文 · 研究日志" description="介绍 openai/math 于 2026 年 12 月新增的 12 篇数学论文所讨论的问题背景及论文摘要中的结论主张。">
+  <main id="main" class="reading-page article-page">
+    <header class="page-heading">
+      <p class="eyebrow">OPENAI / MATH · 2026.12</p>
+      <h1>十二篇新论文，横跨数论与算术几何</h1>
+      <p>openai/math 最近一批标注为 2026 年 12 月 11 日的稿件，涉及 ζ 函数特殊值、指数函数的超越性、abc 猜想、算术几何和张量结构。下面按问题背景与摘要结论简要介绍。</p>
+      <p class="article-caveat">本文依据上游目录和各论文摘要转述。文中“论文声称”指稿件作者给出的结论，不代表本文已独立核验证明，也不代表这些主张已经过同行评审或数学界确认。涉及重大未解问题的结论，仍需独立审查。</p>
+      <p class="article-source">上游版本 <a href={`https://github.com/openai/math/commit/${upstream}`} target="_blank" rel="noopener noreferrer">{upstream.slice(0, 12)}</a> · <a href={url('library/')}>打开论文库</a></p>
+    </header>
+
+    <section class="article-group" aria-labelledby="transcendence">
+      <h2 id="transcendence">超越数、ζ 函数与数论猜想</h2>
+      {papers.slice(0, 6).map((paper, index) => <article class="article-paper" id={`paper-${index + 1}`}>
+        <h3><span>{String(index + 1).padStart(2, '0')}</span> {paper.title}</h3>
+        <p><strong>问题背景。</strong> {paper.background}</p>
+        <p><strong>论文声称。</strong> {paper.claim}</p>
+        <p class="article-link"><a href={`https://github.com/openai/math/blob/${upstream}/${paper.path}`} target="_blank" rel="noopener noreferrer">阅读上游论文 PDF ↗</a></p>
+      </article>)}
+    </section>
+
+    <section class="article-group" aria-labelledby="arithmetic-geometry">
+      <h2 id="arithmetic-geometry">代数几何、特殊点与周期</h2>
+      {papers.slice(6, 10).map((paper, offset) => {
+        const index = offset + 6;
+        return <article class="article-paper" id={`paper-${index + 1}`}>
+          <h3><span>{String(index + 1).padStart(2, '0')}</span> {paper.title}</h3>
+          <p><strong>问题背景。</strong> {paper.background}</p>
+          <p><strong>论文声称。</strong> {paper.claim}</p>
+          <p class="article-link"><a href={`https://github.com/openai/math/blob/${upstream}/${paper.path}`} target="_blank" rel="noopener noreferrer">阅读上游论文 PDF ↗</a></p>
+        </article>;
+      })}
+    </section>
+
+    <section class="article-group" aria-labelledby="tensors">
+      <h2 id="tensors">张量的局部与整体</h2>
+      {papers.slice(10).map((paper, offset) => {
+        const index = offset + 10;
+        return <article class="article-paper" id={`paper-${index + 1}`}>
+          <h3><span>{String(index + 1).padStart(2, '0')}</span> {paper.title}</h3>
+          <p><strong>问题背景。</strong> {paper.background}</p>
+          <p><strong>论文声称。</strong> {paper.claim}</p>
+          <p class="article-link"><a href={`https://github.com/openai/math/blob/${upstream}/${paper.path}`} target="_blank" rel="noopener noreferrer">阅读上游论文 PDF ↗</a></p>
+        </article>;
+      })}
+    </section>
+
+    <section class="article-ending">
+      <h2>如何理解这批结果</h2>
+      <p>这 12 篇稿件的题目横跨超越数论、代数几何、算术几何与张量理论。其中多篇摘要直接宣称证明了长期开放的猜想，若结论成立，影响会遍及多个数学领域。论文目录收录和摘要中的证明宣称本身，不能代替对论文完整论证的审读、独立复核与学术验证。</p>
+      <p><a href={url('library/')}>返回 OpenAI Math 论文库 ↗</a></p>
+    </section>
+  </main>
+</ResearchLayout>
+
+<style>
+  .article-page { max-width: 900px; }
+  .article-page .page-heading { padding-bottom: 24px; }
+  .article-page .page-heading h1 { max-width: 780px; font-size: 39px; line-height: 1.35; }
+  .article-page .page-heading > p:not(.eyebrow) { max-width: 780px; line-height: 1.9; }
+  .article-page .article-caveat { border-left: 2px solid var(--accent); padding: 10px 16px; background: var(--soft); color: var(--ink) !important; }
+  .article-source { font-size: 11px !important; }
+  .article-page a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .article-group { padding-top: 20px; }
+  .article-group > h2, .article-ending h2 { font: 27px/1.5 var(--serif); font-weight: 400; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .article-paper { padding: 18px 0 22px; border-bottom: 1px solid var(--line); }
+  .article-paper h3 { font: 22px/1.5 var(--serif); font-weight: 500; margin: 5px 0 15px; }
+  .article-paper h3 span { color: var(--muted); font: 13px var(--ui); margin-right: 8px; }
+  .article-paper p { margin: 10px 0; }
+  .article-paper strong { font-weight: 600; }
+  .article-link { font-size: 12px; margin-top: 15px !important; }
+  .article-ending { padding-top: 25px; }
+  @media (max-width: 640px) {
+    .article-page .page-heading h1 { font-size: 31px; }
+    .article-group > h2, .article-ending h2 { font-size: 23px; }
+    .article-paper h3 { font-size: 19px; }
+  }
+</style>

@@ -17,7 +17,7 @@ import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
     <header class="topbar">
       <a class="brand" href="?" aria-label="OpenAI Math 首页"><span class="brand-mark">∮</span><span>OpenAI Math</span><span class="brand-sub">数学手稿阅读索引</span></a>
       <nav class="topnav" aria-label="主导航">
-        <a href={import.meta.env.BASE_URL}>研究日志</a><a href="?view=all" data-nav="all">全部论文</a>
+        <a href={import.meta.env.BASE_URL}>研究日志</a><a href="?view=all" data-nav="all">全部论文</a><a href={`${import.meta.env.BASE_URL}library-update/`}>新增论文导读</a>
         <a href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <button id="theme-toggle" class="icon-button" aria-label="切换为深色模式" title="切换主题"></button>
       </nav>
