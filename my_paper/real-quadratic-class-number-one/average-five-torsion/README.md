@@ -7,7 +7,7 @@ A logarithmic bound for average 5-torsion in real quadratic class groups
 - 所属项目：实二次域类数一问题。
 - 模型：`gpt-6.3-astra`。
 - 日期：2026-12-12。
-- 状态：论文草稿 · 待独立审查。
+- 状态：论文草稿 · 内部验证。
 
 ## 文件与版本
 

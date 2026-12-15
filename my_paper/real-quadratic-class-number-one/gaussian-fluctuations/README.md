@@ -7,7 +7,7 @@ Gaussian fluctuations of quadratic L-values with prescribed small primes
 - 所属项目：实二次域类数一问题。
 - 模型：`gpt-6.2-astra`。
 - 日期：2026-12-04。
-- 状态：论文草稿 · 待独立审查。
+- 状态：论文草稿 · 内部验证。
 
 ## 文件与版本
 

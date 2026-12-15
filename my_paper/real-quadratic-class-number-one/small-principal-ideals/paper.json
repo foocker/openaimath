@@ -5,14 +5,14 @@
   "titleZh": "素数判别式实二次域中的小主理想",
   "author": "Qian Feng",
   "date": "2026-12-15",
-  "model": "GPT-6",
+  "model": "gpt-6.3-astra",
   "framework": "Codex",
-  "status": "论文草稿 · 待独立审查",
+  "status": "论文草稿 · 内部验证",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
   "statusFile": "STATUS.md",
   "source": "my_paper/real-quadratic-class-number-one/small-principal-ideals/main.tex",
   "sourcePdfMatch": true,
-  "costGroup": null
+  "costGroup": "2026-12-15-two-prime"
 }

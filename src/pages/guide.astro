@@ -1,7 +1,7 @@
 ---
 import ResearchLayout from '../layouts/ResearchLayout.astro';
 ---
-<ResearchLayout title="记录方法 · OpenAI Math"><main id="main" class="reading-page"><header class="page-heading"><h1>记录方法</h1></header><article class="prose"><h2>问题、实验与结果</h2><p>同一个问题下，每次研究尝试各占一行。进展按日期追加。已有 TeX 和 PDF 的新成果，关联论文后才显示在结果栏。表中的 Agent 配置依次列主 Agent 数和 Worker 数。</p><h2>验证状态</h2><p>内部验证、独立审查和形式化验证分别记录。附上审查对象和验证范围，论文草稿保留待审状态。只要原问题仍未解决，首页就保留该标记。</p><h2>Token 与费用</h2><p>历史累计用量和单次实验用量分开记录。缓存输入已计入输入 Token。费用保留金额和来源，注明操作者报告、账单或估算。缺少独立数据的字段显示“—”或“未单独拆分”。</p><h2>添加研究记录</h2><p>把进展写入 <code>progress/</code>，论文归档到 <code>my_paper/&lt;项目 ID&gt;/&lt;论文 ID&gt;/</code>，再在 <code>project.json</code> 的对应实验里关联它们。项目证据材料放在 <code>artifacts/</code>，只发布清单中列出的文件。</p><pre><code>projects/your-problem/
+<ResearchLayout title="记录方法 · OpenAI Math"><main id="main" class="reading-page"><header class="page-heading"><h1>记录方法</h1></header><article class="prose"><h2>问题、实验与结果</h2><p>同一个问题下，每次研究尝试各占一行。进展按日期追加。已有 TeX 和 PDF 的新成果，关联论文后才显示在结果栏。表中的 Agent 配置依次列主 Agent 数和 Worker 数。</p><h2>验证状态</h2><p>内部验证、独立审查和形式化验证分别记录。论文草稿可标注内部验证，具体验证范围见各篇的说明。独立审稿情况另行记录。只要原问题仍未解决，首页就保留该标记。</p><h2>Token 与费用</h2><p>历史累计用量和单次实验用量分开记录。缓存输入已计入输入 Token。费用保留金额和来源，注明操作者报告、账单或估算。缺少独立数据的字段显示“—”或“未单独拆分”。</p><h2>添加研究记录</h2><p>把进展写入 <code>progress/</code>，论文归档到 <code>my_paper/&lt;项目 ID&gt;/&lt;论文 ID&gt;/</code>，再在 <code>project.json</code> 的对应实验里关联它们。项目证据材料放在 <code>artifacts/</code>，只发布清单中列出的文件。</p><pre><code>projects/your-problem/
   project.json       项目、实验及材料清单
   problem.md         问题原文与来源
   research.md        当前研究卡片

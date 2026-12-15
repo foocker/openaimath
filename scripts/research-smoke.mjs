@@ -39,6 +39,7 @@ try {
   const projectRows = page.locator('.run-table tbody').filter({has:projectLink});
   const run = id => projectRows.locator('[data-run="'+id+'"]');
   const codex = run('2026-12-12-codex');
+  const smallIdeals = run('2026-12-15-two-prime');
   const firstPharos = run('2026-12-04-initial');
   const resume = run('2026-12-12-resume');
   const topic = projectRows.locator('.run-topic');
@@ -55,7 +56,11 @@ try {
   assert.equal(await codex.locator('.run-framework').innerText(),'Codex');
   assert.equal(await codex.locator('.run-model').innerText(),'gpt-6.3-astra');
   assert.equal(await codex.locator('.run-result').innerText(),'单项式范数方程草稿');
-  assert.equal(await codex.locator('.run-check').innerText(),'待独立审查');
+  assert.equal(await codex.locator('.run-check').innerText(),'内部验证');
+  assert.equal(await smallIdeals.locator('.run-model').innerText(),'gpt-6.3-astra');
+  assert.equal(await smallIdeals.locator('.run-check').innerText(),'内部验证');
+  assert.equal(await smallIdeals.locator('.run-cost').innerText(),'¥15');
+  assert(!(await page.locator('#model-filter option').allTextContents()).includes('GPT-6'));
   assert.equal((await codex.locator('.run-materials').innerText()).trim(),'2 条进展');
   await page.locator('#framework-filter').selectOption('Pharos');
   assert.equal(await visibleRows.count(),countRuns(entry=>entry.framework==='Pharos'));
@@ -112,9 +117,13 @@ try {
   assert.equal(await page.locator('#run-2026-12-04-initial .result-list li').count(),5);
   assert.equal(await page.locator('#run-2026-12-12-resume .result-list li').count(),1);
   assert.match(await page.locator('#cost-records').innerText(),/1,200/);
+  assert.equal(await page.locator('#cost-records summary').filter({hasText:/¥15$/}).count(),1);
   const paperLinks=await page.locator('.result-list a').evaluateAll(els=>els.map(a=>a.href));
   for(const link of paperLinks){const response=await page.request.get(link);assert.equal(response.status(),200);}
   await go('papers/');assert.equal(await page.locator('.paper-card').count(),paperCount);
+  const latestCard = page.locator('.paper-card').filter({has:page.locator('a[href="'+projectPath+'papers/small-principal-ideals/"]')});
+  assert.match(await latestCard.innerText(),/gpt-6\.3-astra/);
+  assert.match(await latestCard.innerText(),/论文草稿 · 内部验证/);
   await page.locator('.paper-card h3 a[href="'+projectPath+'papers/monomial-norm-equation/"]').click();
   assert(await page.locator('.paper-preview').count());
   assert.match(await page.locator('.prose').innerText(),/Qian Feng/);

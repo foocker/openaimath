@@ -61,6 +61,16 @@
       "scope": "Pharos 续跑；1 个主 agent、1 个 worker。",
       "source": "操作者提供，2026-12-12",
       "note": "本篇费用；不包含前五篇的 1200 元。历史累计 token 尚未按本轮拆分。"
+    },
+    {
+      "id": "2026-12-15-two-prime",
+      "label": "12 月 15 日 · Codex 小主理想研究",
+      "amount": 15,
+      "currency": "CNY",
+      "model": "gpt-6.3-astra",
+      "scope": "本次 Codex 实验共 15 元，含小主理想论文及相关研究笔记。",
+      "source": "模型标签与费用由操作者提供，2026-12-15。",
+      "note": "按实验计费，论文不另计。上方 Pharos 历史用量不含本次实验。"
     }
   ],
   "cost_cny": 30

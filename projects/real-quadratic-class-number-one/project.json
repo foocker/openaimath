@@ -11,7 +11,6 @@
   "tags": [
     "GPT-6.3",
     "GPT-6.2",
-    "GPT-6",
     "Pharos",
     "Codex",
     "五阶扭结",
@@ -22,7 +21,7 @@
       "id": "2026-12-15-two-prime",
       "label": "小主理想的分布、类群幂映射与类数上界",
       "framework": "Codex",
-      "model": "GPT-6",
+      "model": "gpt-6.3-astra",
       "mainAgents": 1,
       "workers": 0,
       "progress": [
@@ -32,7 +31,8 @@
       "note": "六页英文草稿用连分数段的分母计数，给出局部泊松极限、临界过渡公式与最大重数。另有类群幂映射和两素数主分裂的研究笔记。原题仍未解决。",
       "results": ["small-principal-ideals"],
       "resultLabel": "小主理想的局部分布草稿",
-      "verification": "待独立审查"
+      "verification": "内部验证",
+      "costGroup": "2026-12-15-two-prime"
     },
     {
       "id": "2026-12-12-resume",
@@ -47,7 +47,7 @@
       "workers": 1,
       "effort": "主 agent：ultra；worker max：max",
       "status": "已结束",
-      "note": "由模五范数测试转向带符号双关系计数。上界经项目内部验证，论文仍待独立审查。",
+      "note": "由模五范数测试转向带符号双关系计数。上界经项目内部验证，尚未完成独立审稿。",
       "progress": [
         "2026-12-12-1216-恢复与低高度障碍",
         "2026-12-12-1408-五阶扭结上界",
@@ -96,7 +96,7 @@
       "note": "两种算法对 9957 个正基本判别式给出的类数一致。单项式范数方程的草稿给出除子与导子同余刻画，并计算无重根二次情形的常数平方类。类数一的无穷性仍未解决。",
       "results": ["monomial-norm-equation"],
       "resultLabel": "单项式范数方程草稿",
-      "verification": "待独立审查"
+      "verification": "内部验证"
     }
   ],
   "artifacts": [
@@ -104,31 +104,31 @@
       "file": "artifacts/principal-ideal-poisson.tex",
       "title": "小主理想的局部泊松极限与归一化类数调节子乘积（早期研究笔记）",
       "kind": "TeX",
-      "status": "英文研究稿，给出无条件论证，待独立审查"
+      "status": "英文研究稿，给出无条件论证 · 内部验证"
     },
     {
       "file": "artifacts/quadratic-ideal-powers.tex",
       "title": "二次域中小理想幂的局部重数与共享素因子的范数方程",
       "kind": "TeX",
-      "status": "英文研究稿，主要结论以 Vojta 联合截断不等式为条件，待独立审查"
+      "status": "英文研究稿，主要结论以 Vojta 联合截断不等式为条件 · 内部验证"
     },
     {
       "file": "artifacts/two-prime-euler-products.tex",
       "title": "两素数主分裂、欧拉乘积与类数一的障碍",
       "kind": "TeX",
-      "status": "英文研究笔记，含条件性结论，待独立审查"
+      "status": "英文研究笔记，含条件性结论 · 内部验证"
     },
     {
       "file": "artifacts/small-principal-split-primes.md",
       "title": "变化的实二次域中小分裂素数的分布",
       "kind": "MD",
-      "status": "已有大筛定理的推论，待独立复核"
+      "status": "已有大筛定理的推论 · 内部验证"
     },
     {
       "file": "artifacts/monomial-norm-obstruction.md",
       "title": "Reiter 单项式范数方程的分类",
       "kind": "MD",
-      "status": "候选结果，证明与文献优先权待独立复核"
+      "status": "候选结果，文献优先权未核定 · 内部验证"
     },
     {
       "file": "artifacts/bounded-gap-regulator.md",
