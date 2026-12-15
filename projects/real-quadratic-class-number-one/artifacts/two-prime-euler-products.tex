@@ -1,0 +1,596 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\Lthree}{\log_3}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Two principal primes, Euler products and an obstruction\\
+to a real quadratic class number one argument}
+\author{Research note for the \texttt{openaimath} project}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The infinitude question remains open in this investigation.
+We vary both parameters in a construction of two principal split
+primes. A sixth moment controls the contribution of intermediate
+primes even after removal of square factors. Without GRH the resulting bound is
+$h_D\ll\sqrt D/((\log D)^2\log_2 D\,\log_3 D)$. Under Dirichlet GRH this
+gives infinitely many fields with
+$h_D\ll\sqrt D/((\log D)^3\log_3 D)$, where $\log_3$ denotes the
+third iterated logarithm. The same bounds and principal splittings
+can coexist with growing $2$-rank. We also isolate what is missing
+in two proposed proofs of infinitude. These arguments are a draft
+for review. No priority or independent verification is claimed.
+\end{abstract}
+
+\section{The required threshold}
+Let $D>1$ be a positive fundamental discriminant, $K_D=\Q(\sqrt D)$,
+$h_D=|\Cl(\mathcal O_{K_D})|$ the ordinary class number,
+$\chi_D=(D/\cdot)$, and $R_D=\log\epsilon_D$ for a generator
+$\epsilon_D>1$ of the units modulo signs. Write $\log_j$ for the
+$j$-fold iterated natural logarithm. Dirichlet's class number formula is
+\begin{equation}\label{formula}
+  2h_D R_D=\sqrt D\,L(1,\chi_D).
+\end{equation}
+Consequently, if $h_D$ is odd, then
+\begin{equation}\label{target}
+ h_D=1\quad\Longleftrightarrow\quad R_D>\sqrt D\,L(1,\chi_D)/6.
+\end{equation}
+The strict inequality matters when $h_D=3$. For prime $D\equiv1\bmod4$
+the narrow class number is odd by genus theory, hence so is $h_D$.
+An infinite sequence of such primes satisfying \eqref{target} would
+suffice. The question also allows composite squarefree radicands.
+
+\begin{theorem}\label{main}
+For arbitrarily large $X$ there are at least $(\log X)^{1-o(1)}$
+distinct squarefree $D\equiv5\bmod8$ with $1<D\le X$ and
+the following properties, for some fixed prime $p\ne5$.
+\begin{enumerate}
+\item The primes $p,5$ split into principal prime ideals.
+All other primes up to $c\log_2 X/\log_3 X$ are inert, with an
+absolute $c>0$. We have $R_D\gg(\log D)^3$.
+\item Unconditionally, $h_D\ll\sqrt D/((\log D)^2\log_2 D\,\log_3 X)$.
+Under GRH for quadratic Dirichlet $L$-functions, the same fields satisfy
+\begin{equation}\label{bound}
+ L(1,\chi_D)\ll 1/\log_3 X,\qquad
+ h_D\ll\frac{\sqrt D}{(\log D)^3\log_3 D}.
+\end{equation}
+\item If the moving binary forms inequality in \cite{abc} holds, then
+$\log D\asymp\log X$. This hypothesis is used only for this size assertion.
+\end{enumerate}
+One may additionally require
+\begin{equation}\label{obstruction}
+  \dim_{\F_2} \Cl(\mathcal O_{K_D})/2\Cl(\mathcal O_{K_D})
+      \gg \frac{\log_2 X}{(\log_3 X)^2},
+\end{equation}
+possibly changing $p$ and the sequence of $X$. Omitting that extra
+requirement makes no assertion of odd class number.
+\end{theorem}
+
+The construction adapts Yamamoto \cite{yam} and the two-prime
+draft \cite{feng}. We give the details, including the simultaneous
+choice of the auxiliary primes. The distinction between the number
+of fields and the bound on each class number is important. For
+example, Bernardini \cite{ber} obtains
+$h_D\ll\sqrt D/((\log D)^2\log_2 D)$ in a much larger family
+unconditionally. Our added conditions concern the splitting of
+primes, the regulator, and the possible $2$-rank.
+
+\section{A progression with two prescribed principal primes}
+Let $M$ be a large integer. Put
+\[
+ B=\frac{\log M}{\log_2 M},\qquad
+ W=4\prod_{3\le\ell\le 2B}\ell,\qquad
+ L=\lcm_{\ell\le 2B}(\ell-1)\cdot\prod_{r\in\cR}r,
+\]
+where $\ell,r$ range over primes and $\cR\subset (B,2B]$ will be
+specified. Both $W$ and $L$ are $M^{o(1)}$ by Chebyshev's bound.
+
+\subsection{Local conditions}
+Write $\lambda_\ell$ for the Legendre symbol, extended by zero,
+and $F_s(x)=(x^2+s-5)^2-4sx^2$.
+We choose a fixed set $\cP$ of $200$ distinct primes $p\equiv1\bmod20$
+and a class $a\bmod W$ satisfying the following for large $M$.
+\begin{itemize}
+\item $a\equiv3\bmod4$, $a\equiv2\bmod5$, and $a\not\equiv0,1\bmod\ell$
+for odd $\ell\le2B$.
+\item For every $p\in\cP$, $\lambda_p(a)=-1$ and
+$\lambda_\ell(F_p(a))=-1$ for odd $\ell\le B$ other than $p,5$.
+\item For the optional assertion choose disjoint sets
+$\cR_p\subset(B,2B]$, each consisting of $\gg B/\log B$ primes.
+Require $F_p(a)=0\bmod r$ at a simple root for each $r\in\cR_p$.
+Put $\cR=\bigcup_p\cR_p$. In the basic version take every set empty.
+\end{itemize}
+
+Here is the local verification. For $\ell$ larger than an absolute
+$H$ and a set $S$ of at most $200$ nonzero residues, one can choose
+$x\notin\{0,1\}$ with $\lambda_\ell(x)=-1$ and
+$\lambda_\ell(F_s(x))=-1$ for all $s\in S$. Indeed, for
+$\varnothing\ne S'\subset S$ put $G(x)=\prod_{s\in S'}(x^2-s)$.
+Then $\prod_{s\in S'}F_s(x)=G(x-\sqrt5)G(x+\sqrt5)$.
+The roots of $G$ are simple, and its nonempty root set has size
+less than $\ell$. It cannot be invariant under translation by
+$2\sqrt5$, which has order $\ell$. Thus the product is not a square
+over the algebraic closure. Including an extra factor $x$ always
+gives odd degree. Expand the product of the factors
+$(1-\lambda_\ell(\cdot))/2$ and apply the Weil bound for
+multiplicative character sums to each nonconstant term. After
+discarding zeros and $1$, the count is
+$\ell/2^{|S|+1}+O_{200}(\sqrt\ell)>0$ for $H$ large enough.
+
+For odd $\ell\le H$, $\ell\ne5$, choose $s_\ell\ne0$ with
+$\lambda_\ell(F_{s_\ell}(-1))=-1$. This is possible because
+$F_s(-1)=(s-6)^2-20$ has character sum $-1$ over $s$
+(count the factorizations of $20$), and $F_0(-1)=16$.
+Choose the $200$ primes above $H$ in the common progression
+$p\equiv s_\ell\bmod\ell$, $p\equiv1\bmod20$, by Dirichlet's theorem.
+Use $a=-1\bmod\ell$ at the indicated small primes. For $H<\ell\le B$
+use the preceding construction with $S$ the distinct nonzero
+reductions of $\cP$. This includes the condition on $a$ at $\ell=p$.
+
+For the optional assertion take primes $r\equiv1\bmod (20\prod_{p\in\cP}p)$
+in $(B,2B]$ and divide them as evenly as possible among the $200$
+sets. The prime number theorem for this fixed progression gives the
+required sizes. The four roots $\pm\sqrt p\pm\sqrt5$ are in $\F_r$
+and are distinct and nonzero for large $M$. Choose one different
+from $1$. At unused primes in this interval choose $-1$.
+The Chinese remainder theorem now gives $a$.
+
+\subsection{Auxiliary primes}
+We need many primes $b\equiv a\bmod W$ with $(b-1)/2$ free of
+small prime factors. In the optional case exclude, for each
+$r\in\cR_p$, the unique lift of $a\bmod r$ to a zero of $F_p\bmod r^2$.
+This last exclusion is imposed on $b$, without enlarging $W$.
+We show that on an unbounded sequence of $M$ the surviving primes
+$b$ with $\sqrt M<b\le M$ and least prime factor of $(b-1)/2$
+greater than $M^{1/12}$ number at least
+\begin{equation}\label{bcount}
+ \gg \frac{M}{\varphi(W)(\log M)^2}.
+\end{equation}
+
+For clarity we state the precise distribution input. Write
+$\psi(M;m,u)=\sum_{v\le M,\ v\equiv u\bmod m}\Lambda(v)$
+and $\psi(M)=\sum_{v\le M}\Lambda(v)$.
+On an unbounded sequence of $M$, for $q_0=W/2$,
+\begin{equation}\label{bv}
+ \sum_{\substack{m<M^{5/12}\\ q_0\mid m}}
+  \max_{(u,m)=1}\left|\psi(M;m,u)-\frac{\psi(M)}{\varphi(m)}\right|
+  \ll \frac{M}{\varphi(q_0)(\log M)^6}.
+\end{equation}
+Indeed use \cite[Lemma 4.1 and Theorem 4.2]{bfm} with
+$\delta=1/12$, $C=6$ and a sufficiently small fixed $\epsilon>0$.
+The common divisor is squarefree, $q_0<M^\epsilon$ and
+$P^+(q_0)\le 2B<M^{\epsilon/\log_2 M}$. To account for the
+exceptional factor in that theorem take $T=M^{2\epsilon}$,
+$P=T^{1/\log_2 T}$ and a zero-region constant $c_*/4$ with $c_*$
+admissible in their lemma. If an exceptional character existed at
+every sufficiently large integer $M$, its real zero would still be
+in the larger region with constant $c_*$ at $M+1$, since
+$\log P(M+1)/\log P(M)\to1$. Both conductor restrictions are
+monotone there. Uniqueness with constant $c_*$ would make those
+characters identical for all large $M$, contrary to the lemma's
+$\log(\mathrm{conductor})\gg\log_2 T$. This gives the claimed
+sequence. Under Dirichlet GRH the standard estimate for
+$\psi(M;m,u)$ also gives \eqref{bv} directly for every large $M$.
+
+
+Apply the dimension-one linear sieve \cite[Lemma 14]{mer} to the
+weights $\Lambda(v)$ on $j=(v-1)/2$ for $v\le M$, $v\equiv a\bmod W$.
+Take level $M^{1/3}$ and sieve to $z=M^{1/12}$.
+The mass is normalized by $\psi(M)/\varphi(W)$.
+For squarefree $d$ coprime to $W$, $d\mid j$ gives one reduced
+class modulo $Wd$, of relative density $1/\varphi(d)$.
+For $(d,W)>1$ the condition is impossible. Hence
+$g(\ell)=1/(\ell-1)$ outside $W$ and zero on its prime factors.
+Mertens' theorem gives the sieve dimension bound
+$\prod_{w\le\ell<v}(1-g(\ell))^{-1}
+\le(\log v/\log w)(1+O(1/\log w))$
+by comparison with all odd primes, and
+$V=\prod_{\ell\le z}(1-g(\ell))\gg1/\log M$.
+The total remainder is bounded by \eqref{bv}.
+Since $s=4$ and $f_{\rm lin}(4)>0$, the surviving weight is
+$\gg V\psi(M)/\varphi(W)$.
+
+For each excluded lift at $r$ apply the upper sieve at the same
+level to the corresponding class modulo $Wr$. The prime support
+and hence $g,V$ are unchanged. Its surviving weight is
+$\ll V\psi(M)/(r\varphi(W))+O(M/(\varphi(W)(\log M)^6))$
+since $Wrd<M^{5/12}$ and \eqref{bv} applies for each fixed $r$.
+Sum over $\cR$, using $\sum_{B<r\le2B}1/r\ll1/\log B$ and
+$|\cR|=O(\log M)$. The loss is of smaller order.
+Discard prime powers of exponent at least two and $v\le\sqrt M$,
+of total weight $O(\sqrt M\log^2 M)$, then divide by $\log M$.
+This proves \eqref{bcount}.
+
+By reciprocity, every $p\in\cP$ and also $5$ are nonsquares modulo
+each such $b$. If no $p$ generates $\F_b^\times$, each index
+$[\F_b^\times:\langle p\rangle]$ is odd and has a prime divisor
+$>M^{1/12}$. At most twelve such primes divide $b-1$, so some
+thirteen candidates lie in one subgroup of size $\le Y=M^{11/12}$.
+For fixed distinct candidates $v_1,\ldots,v_{13}$, set
+$J=\lfloor Y^{1/13}\rfloor$. Two of the $(J+1)^{13}>Y$ products
+$\prod v_i^{e_i}$ with $0\le e_i\le J$ then agree modulo $b$.
+After cancellation, $b$ divides one of $O(Y)$ nonzero integers
+$\prod v_i^{\max(d_i,0)}-\prod v_i^{\max(-d_i,0)}$
+with $0\ne d\in[-J,J]^{13}\cap\Z^{13}$.
+Their logarithmic sizes are $O_{\cP}(J)$, so at most
+$O_{\cP}(Y^{14/13})=O_{\cP}(M^{77/78})$ primes occur.
+The number of subsets is fixed. Discarding these exceptions and
+using pigeonhole gives a single $p$ generating for a set $\cB$
+of $b$ still satisfying \eqref{bcount}. Pass to a subsequence of $M$
+to keep $p$ fixed.
+
+\subsection{The exponent and the field}
+Set $N=M^2$. For each $b\in\cB$, write $5\equiv p^j\bmod b$, with
+$j$ odd. Take the integers $n$ in $[N,4N/3]$ satisfying
+\begin{equation}\label{crt}
+  n\equiv0\bmod L,\qquad n\equiv 1-j\bmod (b-1).
+\end{equation}
+As $(b-1,L)=2$, these form a progression of period $L(b-1)/2$
+with at least $M^{1-o(1)}$ terms. Put
+\[
+ t=b+(p-5p^n)/b,\quad u=-t,\quad A=t^2-4p=f^2D,
+ \quad D\ \text{squarefree},\quad f>0.
+\]
+Here $t$ is an odd integer by \eqref{crt}, and $u\asymp p^n/b$.
+In particular $A>0$, $A\equiv D\equiv5\bmod8$, and
+$1<D\le X=\exp(4N\log p)$ for large $M$. At odd primes
+$\ell\le B$ other than $5,p$,
+$b^2A\equiv F_p(b)\bmod\ell$ is a nonsquare. Thus $f$ is a unit
+there and the same sign holds for $D$. Also $2$ is inert.
+For each $r\in\cR_p$, $r(r-1)\mid L$ gives $p^n=1\bmod r^2$.
+By exclusion of the unique bad lift, $r$ divides $A$, hence $D$,
+exactly once. Gauss genus theory gives narrow $2$-rank
+$\omega(D)-1$, with $\omega$ the number of distinct prime factors.
+Passage to the ordinary group loses at most one dimension.
+This proves \eqref{obstruction} in the optional construction.
+
+The algebraic integer $\theta=(t+\sqrt A)/2$ has norm $p$
+and trace $t\equiv b\ne0\bmod p$. The ideal it generates and its
+conjugate are distinct primes of norm $p$.
+Moreover $N_{K_D/\Q}(\theta-b)=5p^n$, so exactly one prime of norm
+$5$ occurs to exponent one, and the other factors lie above $p$.
+The trace $t-2b$ is nonzero modulo $5$, since
+$b(t-2b)\equiv p-b^2\equiv-3\bmod5$.
+Thus $5$ splits and division by the principal factors above $p$
+shows principality above $5$. This argument takes place in the
+maximal order, including when $f>1$.
+
+\paragraph{Distinctness across both parameters.}
+Suppose pairs $(b,n),(c,m)$ with $m\ge n$ give the same $D$.
+For each pair set $\gamma_{b,n}=(u+\sqrt A)/2$, of norm $p$,
+and let $v=p^{m-n}$. In the common real embedding form the integer
+$\xi=c\gamma_{c,m}-vb\gamma_{b,n}$ of $K_D$. Its trace is
+$v(b^2+p)-(c^2+p)$ and
+$|\bar\xi|\ll M^2vp^{-n}$, as $\bar\gamma_{b,n}=p/\gamma_{b,n}$.
+Consequently $|N_{K_D/\Q}\xi|\ll M^4p^{2(m-n)-n}=o(1)$,
+so $\xi=0$. Taking norms gives $c=vb$ and hence $m=n,c=b$,
+because $b,c$ are primes larger than $p$.
+
+\section{A sixth moment for intermediate primes}
+Set $T=M^{1/20}$. We will keep at least half of the $b\in\cB$
+and at least half of the exponents for each retained $b$, such that
+\begin{equation}\label{shortsum}
+ \sum_{2B<\ell\le U}\frac{\chi_D(\ell)}{\ell}\le 3
+ \qquad (2B\le U\le T).
+\end{equation}
+For any positive integer $k$, even without the second congruence
+in \eqref{crt}, put
+\[
+ H_{k}(x)=(x^2+p-5p^{Lk})^2-4px^2,\quad
+ Z_\ell(x,k)=\lambda_\ell(H_k(x))+\one_{\ell\mid H_k(x)},\quad
+ S(x,k)=\sum_{2B<\ell\le T}\frac{Z_\ell(x,k)}{\ell}.
+\]
+When $x=b$ and $n=Lk$ is admissible, $H_k(b)=b^2f^2D$.
+Thus $\chi_D(\ell)\le Z_\ell(b,k)$ even when $\ell\mid f$.
+
+For each $k$ and $\ell$ in the sum,
+$\av_{x\bmod\ell}Z_\ell(x,k)=O(\ell^{-1/2})$ uniformly.
+Indeed the roots in the algebraic closure are
+$\pm\sqrt p\pm\sqrt{5p^{Lk}}$. Both radicands are nonzero.
+Even if the two radicands agree, there remain two simple roots.
+The Weil bound therefore applies, with at most four zeros to add.
+For independent uniform residues $x_\ell\bmod\ell$, the sum of
+the weighted means is $O(B^{-1/2})$. The centered sixth moment is
+$O(B^{-3})$. In the expansion every surviving index occurs at
+least twice, and for a pattern of $j\le3$ distinct indices with
+multiplicities $e_i\ge2$, $\sum e_i=6$, its contribution is
+\[
+ \ll \prod_{i=1}^j\sum_{\ell>2B}\ell^{-e_i}
+ \ll B^{j-6}.
+\]
+The uncentered sixth moment is therefore also $O(B^{-3})$.
+
+Let $\mathcal A=\{1\le x\le M:x\equiv a\bmod W\}$.
+For a fixed ordered sextuple of primes the modulus given by the
+product of its distinct members is coprime to $W$ and at most $T^6$.
+The uniform distribution on $\mathcal A$ thus incurs an error
+$O(T^6/|\mathcal A|)$ per bounded product. Summing with weights gives
+\begin{equation}\label{avgx}
+ \av_{x\in\mathcal A}S(x,k)^6
+ \ll B^{-3}+\frac{T^6}{|\mathcal A|}(1+\log T)^6
+ \ll B^{-3}.
+\end{equation}
+
+The progression of $k=n/L$ depends on $b$. To remove this dependence,
+let $Q=\lcm_{2B<\ell\le T}(\ell-1)$, used only as a finite period.
+Each product in the sixth power has a period $q\mid Q$ in $k$
+of size at most $T^6$, by Fermat's theorem. The step
+$(b-1)/2$ is coprime to $q$ since all its prime factors exceed
+$M^{1/12}>T$. Each complete block of $q$ consecutive terms of the
+progression thus gives the uniform mean over $k\bmod Q$ for this
+product. With $K_b\gg M/L$ terms in the progression, the total
+error from incomplete blocks is
+$O(T^6(1+\log T)^6/K_b)=o(1)$ uniformly in $b$.
+It follows by positivity, \eqref{avgx} and \eqref{bcount} that
+\[
+ \av_{b\in\cB}\av_{n\ {\rm as\ in}\ \eqref{crt}} S(b,n/L)^6
+ \le \frac{|\mathcal A|}{|\cB|}
+      \av_{k\bmod Q}\av_{x\in\mathcal A} S(x,k)^6+o(1)
+ \ll (\log M)^2 B^{-3}+o(1)=o(1).
+\]
+Represent residue zero by $Q$ when taking this average.
+The same proof applies to $S$ truncated at any $U\le T$, with
+the same error bounds. Use the endpoints $(2B)^{2^j}\le T$
+for integers $j\ge0$, together with $T$. There are $O(\log_2 M)$
+endpoints, and even after multiplication by this factor the upper
+bound tends to zero, since the incomplete-block error is
+$O(M^{-7/10+o(1)})$ and $(\log M)^2 B^{-3}=(\log_2 M)^3/\log M$.
+The average of the sum of the sixth powers therefore tends to zero.
+For at least half the $b$, at least half of their exponents have
+all endpoint sums of absolute value at most one, by Markov's
+inequality applied twice. Between successive endpoints $V,V'$
+one has $\sum_{V<\ell\le V'}1/\ell\le\log2+o(1)$ by Mertens'
+theorem since $V'\le V^2$. This proves \eqref{shortsum}.
+We have retained $M^{2-o(1)}=(\log X)^{1-o(1)}$ distinct fields.
+We may discard $D\le M$ throughout at a cost of at most $M$ fields.
+
+
+\section{From prime sums to class numbers}
+Write $P_D(y)=\prod_{\ell\le y}(1-\chi_D(\ell)/\ell)^{-1}$.
+The prescribed signs through $B$ give
+$\log P_D(B)=-\log_2 B+O(1)$ by Mertens' theorem.
+The next interval to $2B$ contributes $O(1)$, and the terms of
+order two and higher in the logarithm have bounded total absolute
+value. Consequently \eqref{shortsum} gives
+\begin{equation}\label{pd}
+  P_D(y)\ll\frac1{\log B}\asymp\frac1{\log_3 X}
+  \qquad(2B\le y\le T).
+\end{equation}
+
+\paragraph{Unconditional completion.}
+Put $y=\min(T,\log D)$, which exceeds $2B$ since $D>M$.
+Also $\log y\gg\log_2 D$, since $\log D\le4M^2\log p$.
+For $P=\prod_{\ell\le y}\ell$, removing finitely many Euler factors gives
+\[
+ \frac{L(1,\chi_D)}{P_D(y)}=
+ \sum_{\substack{m\ge1\\(m,P)=1}}\frac{\chi_D(m)}m .
+\]
+The partial sums of the numerator on the right are
+$O(2^{\pi(y)}D)$ by inclusion-exclusion and periodicity of the
+nonprincipal character. Thus the tail after $D^3$ is $o(1)$,
+since $2^{\pi(y)}=D^{o(1)}$. The absolute sum up to $D^3$
+is bounded by
+\[
+ \prod_{y<\ell\le D^3}(1-1/\ell)^{-1}
+   \ll\frac{\log D}{\log y}.
+\]
+This proves $L(1,\chi_D)\ll\log D/(\log_2 D\,\log_3 X)$.
+
+\paragraph{Completion under quadratic Dirichlet GRH.}
+The standard explicit formula under GRH gives
+$\sum_{m\le v}\Lambda(m)\chi_D(m)\ll\sqrt v\,\log^2(Dv)$
+for $v\ge2$. Taking $Y=M^{12}$ and summing by parts against
+$1/(v\log v)$, the tail in the logarithm of $L$ is
+$O(Y^{-1/2}\log^2(DY))=o(1)$, uniformly for $D\le X$.
+Prime powers with exponent at least two contribute $O(1)$.
+Hence
+\[
+ \log L(1,\chi_D)
+   \le \log P_D(T)+\sum_{T<\ell\le Y}1/\ell+O(1)
+   \le -\log_2 B+O(1),
+\]
+since $\log Y/\log T=240$. Quadratic Dirichlet GRH follows from
+the stated Dedekind zeta assertion of \cite{erh} by
+$\zeta_{K_D}(s)=\zeta(s)L(s,\chi_D)$ for these discriminants.
+We use that assertion conditionally.
+
+\paragraph{Regulator.}
+For $q=p,5$ fix an algebraic integer $\alpha_q$ generating
+one prime above $q$. Set $s_q=\log(|\alpha_q|/\sqrt q)$
+in the chosen embedding. On the circle of circumference $R_D$
+place the points
+\[
+ i s_p+j s_5,\qquad
+ 0\le i\le\lfloor\log D/(8\log p)\rfloor,\quad
+ 0\le j\le\lfloor\log D/(8\log5)\rfloor .
+\]
+For a nonzero difference of index pairs choose factors $\alpha_q$
+or their conjugates according to the sign of the corresponding
+difference, raised to its absolute value. Multiply the product by a
+unit to obtain $\beta$ with $|\log(|\beta|/\sqrt m)|$ equal to
+the circular distance, where $m=|N_{K_D/\Q}\beta|\le D^{1/4}$.
+Unequal valuations at some conjugate pair make $\beta$ nonrational.
+Therefore
+\[
+ \sqrt D\le|\beta-\bar\beta|
+   \le 2D^{1/8}\exp\bigl(|\log(|\beta|/\sqrt m)|\bigr).
+\]
+The separation is at least $(3/8)\log D-\log2$.
+There are $\gg(\log D)^2$ points, so $R_D\gg(\log D)^3$,
+as in Yamamoto's criterion. The two assertions on $h_D$ now follow
+from \eqref{formula} and $D\le X$.
+
+\paragraph{Optional localization by the moving binary forms inequality.}
+Use Theorem B of \cite{abc} over $\Q$ with the quartic
+\[
+ F(U,V)=UV\big(((b^2+p)V-5U)^2-4pb^2V^2\big)
+ \quad\text{at}\quad (U:V)=(p^n:1).
+\]
+The two finite nonzero roots are distinct since $p>0$ and $b^2\ne p$.
+The form has logarithmic height $O(\log M)$ and its value is
+$p^n b^2 A$. The truncated finite-prime count in that theorem
+is at most $\log(p b f D)$, even if one must remove a content
+factor. For every fixed $\eta>0$ the inequality gives
+\[
+ (2-\eta)n\log p
+  \le \log(p b f D)+O_\eta(\log M)
+  \le n\log p+\tfrac12\log D+O_\eta(\log M)
+\]
+because $fD=\sqrt{AD}$ and $\sqrt A\ll p^n/b$.
+Since $\log D\le 2n\log p+O(1)$ we even get
+$\log D=(2+o(1))n\log p$. The unconditional argument never required
+this size comparison. This completes the proof of Theorem~\ref{main}.
+
+\section{What would suffice for infinitude?}
+For an application of the short-interval method in \cite{erh},
+fix a nonnegative $w\in C_c^\infty((0,1))$ of integral one.
+For $K=K_D$ write $S$ for the sum of $w((\ell-x)/x)\log\ell$
+over rational primes split in $K$ and $P$ for the subsum with
+principal factors. Under the smooth short-interval corollary of
+\cite{erh}, uniformly in $D$ and $x\ge2$,
+\[
+ S=x/2+O_w(\sqrt x\log(2D)),\qquad
+ P=x/(2h_D)+O_w(\sqrt x\log(2D)).
+\]
+Indeed apply that corollary at relative length one to the identity
+class first in $K/\Q$ and then in $H/\Q$, where $H$ is the ordinary
+Hilbert class field of $K$. The latter is Galois over $\Q$ by the
+uniqueness of the class field. A rational prime splits completely in
+$H$ precisely when it splits in $K$ with principal prime ideals.
+Here $[H:\Q]=2h_D$ and $|\mathrm{disc}(H)|=D^{h_D}$.
+The density factor $1/(2h_D)$ cancels the $h_D$ in the logarithmic
+error. For $x=C_w\log^2(2D)$ with $C_w$ sufficiently large, $S>0$
+and $|P/S-1/h_D|<1/8$. In particular
+\[
+ h_D=1\quad\Longleftrightarrow\quad P>3S/4.
+\]
+For odd $h_D$ the threshold can be lowered to $S/2$.
+The construction controls two fixed principal primes and excludes
+other splitting at a much smaller scale. It supplies no lower
+bound for $P$ at this scale.
+
+\paragraph{Two finite checks.}
+For the same norm identities, without imposing the sieve conditions,
+the following prime discriminants give examples.
+\[
+\begin{array}{rrrrrrr}
+\toprule
+p& b & n & t & D=t^2-4p & h_D & \text{nonprincipal split prime}\\
+\midrule
+59&21&2&-805&647789&3&7\\
+227&189&2&-1173&1375021&5&3\\
+\bottomrule
+\end{array}
+\]
+The accompanying script \texttt{check\_two\_prime\_examples.py}
+checks the factorizations and compares reduced cycles with an
+interval theta sum using the principal regulator. These calculations
+test the implication from two principal splittings alone.
+
+\paragraph{A sufficient distributional hypothesis.}
+Average over primes $D\equiv1\bmod4$, $D\le X$. If for every fixed
+odd prime $\ell$ the limiting upper mean of
+$|\Cl(\mathcal O_{K_D})[\ell]|-1$ is at most $1/\ell$, and if
+\[
+ \lim_{z\to\infty}\limsup_{X\to\infty}
+ \Pr_X(\text{some prime }\ell>z\text{ divides }h_D)=0,
+\]
+then the lower density of $h_D=1$ in this prime family is at least
+$1-\sum_{\ell\ {\rm odd\ prime}}1/(\ell(\ell-1))>1/2$.
+Indeed a prime divisor gives at least $\ell-1$ nonzero elements
+killed by $\ell$. Apply the union bound for $\ell\le z$, then
+the tail assumption. The strict inequality follows by comparison
+with the telescoping sum over all integers at least three.
+Neither hypothesis is established here. In particular, a statement
+about each fixed prime separately does not give the second one.
+
+
+\section{Source checks}
+The twelve December 11 TeX sources were screened at
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{\texttt{openai/math} revision \texttt{0a7d702ba75d}}.
+The deductions above use specific statements as hypotheses.
+\begin{itemize}
+\item The Leopoldt--Gross--Kuz'min paper obtains ranks of logarithm
+matrices after passage to characteristic zero. In its real quadratic
+example it takes a generator of a positive power of a prime ideal.
+The exponent may exceed one. Ranks alone cannot detect such a finite
+index. The $p$-adic Schanuel assertion also concerns algebraic
+relations, with no estimate of that index.
+\item The Vojta paper is related to the truncated count used above.
+The tensor geometry and adelic comparison papers provide height
+and local comparison methods. The papers on monodromy, Mumford--Tate,
+odd zeta values and effective Zilber--Pink concern period relations
+or special subvarieties. I found no application of their stated
+results that counts fields meeting \eqref{target}.
+\item In \cite[\S3.3(iv)--(v)]{nik2}, differentiation of a proposed
+summatory asymptotic does not produce the tail probability, and
+an asymptotic as $x\to\infty$ cannot be evaluated at $x=2$.
+There is also a direct check on (1.1) of that version. The coefficient
+of $s$ in the stated imaginary-quadratic generating series is nine
+(the nine imaginary quadratic fields of class number one), whereas
+$(1+s^2)(1-s^6)/(1-s)^8$ has coefficient eight.
+\item In \cite[(3.11)--(3.13)]{nik1}, adding roots of two separate
+nonlinear equations does not solve their sum at a common argument.
+There is a stronger conditional obstruction. For real algebraic
+irrational $\alpha$ and a positive algebraic unit $\epsilon\ne1$,
+the proposed equation $\alpha=\cos(2\pi\alpha)\log\epsilon$
+contradicts the Schanuel assertion in \cite{sc}. Indeed
+$2\pi i,2\pi i\alpha,\log\epsilon$ are rationally independent.
+The field they generate together with their exponentials has
+transcendence degree at least three under that assertion. But with
+$z=e^{2\pi i\alpha}$ the equation would give
+$(z^2+1)\log\epsilon=2\alpha z$, leaving transcendence degree
+at most two. Infinitely many units of a single field would also
+require a separate argument to give distinct fields.
+\end{itemize}
+
+\paragraph{Conclusion.}
+Even the upper bound in \eqref{bound} tends to infinity.
+The optional construction shows why having the indicated splittings,
+a large regulator on the logarithmic scale, and a small Euler product
+can be compatible with many nontrivial classes. A proof of the
+original question still requires an argument that eliminates
+\emph{every} nontrivial class for infinitely many fields.
+
+\begin{thebibliography}{99}
+\bibitem{yam} Y. Yamamoto, \emph{Real quadratic number fields with
+large fundamental units}, Osaka J. Math. 8 (1971), 261--270,
+\href{https://doi.org/10.18910/5199}{Theorems 3.1 and 3.2}.
+\bibitem{feng} Q. Feng, \emph{Two principal split primes and the least
+other noninert prime in real quadratic fields}, December 4, 2026,
+project draft, \texttt{principal-split-primes/main.tex}.
+\bibitem{ber} R. Bernardini, \emph{Upper bounds on class numbers of real
+quadratic fields}, \href{https://arxiv.org/abs/2506.21301v2}{arXiv:2506.21301v2}.
+\bibitem{bfm} W. Banks, T. Freiberg and J. Maynard, \emph{On limit
+points of the sequence of normalized prime gaps},
+\href{https://arxiv.org/abs/1404.5094}{arXiv:1404.5094}.
+\bibitem{mer} J. Merikoski, \emph{Limit points of normalized prime gaps},
+\href{https://arxiv.org/abs/1811.03008}{arXiv:1811.03008}.
+\bibitem{erh} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+main theorem and section on primes in short intervals, December 11, 2026.
+\bibitem{abc} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex}{\emph{The abc conjecture}}, moving binary forms, December 11, 2026.
+\bibitem{sc} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/build/main.tex}{\emph{Schanuel's conjecture}}, first theorem, December 11, 2026.
+\bibitem{nik1} I. Nikolaev, \emph{Lambert $W$-function and Gauss class number one conjecture},
+\href{https://arxiv.org/abs/2512.02232}{arXiv:2512.02232}.
+\bibitem{nik2} I. Nikolaev, \emph{Cohen--Lenstra heuristics and class number
+zeta function}, \href{https://arxiv.org/abs/2612.15733v1}{arXiv:2612.15733v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+{
+  "id": "small-principal-ideals",
+  "project": "real-quadratic-class-number-one",
+  "title": "Small principal ideals in real quadratic fields of prime discriminant",
+  "titleZh": "素数判别式实二次域中的小主理想",
+  "author": "Qian Feng",
+  "date": "2026-12-15",
+  "model": "GPT-6",
+  "framework": "Codex",
+  "status": "论文草稿 · 待独立审查",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "source": "my_paper/real-quadratic-class-number-one/small-principal-ideals/main.tex",
+  "sourcePdfMatch": true,
+  "costGroup": null
+}

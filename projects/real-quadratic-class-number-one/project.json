@@ -5,18 +5,35 @@
   "subject": "数论 · 代数数论",
   "status": "已有阶段性进展",
   "goalStatus": "未解决",
-  "summary": "Pharos 研究素因子筛与五阶扭结上界，Codex 探索类数一的逐域判别。",
-  "updated": "2026-12-12",
+  "summary": "Pharos 研究素因子筛与五阶扭结上界，Codex 研究小主理想的泊松极限、类群幂映射与类数上界。",
+  "updated": "2026-12-15",
   "source": "Pharos 项目 PROBLEM.md、论文状态说明及 Codex 研究记录。",
   "tags": [
     "GPT-6.3",
     "GPT-6.2",
+    "GPT-6",
     "Pharos",
     "Codex",
     "五阶扭结",
     "类群"
   ],
   "experiments": [
+    {
+      "id": "2026-12-15-two-prime",
+      "label": "小主理想的分布、类群幂映射与类数上界",
+      "framework": "Codex",
+      "model": "GPT-6",
+      "mainAgents": 1,
+      "workers": 0,
+      "progress": [
+        "2026-12-15-素数判别式的小主理想与类群幂映射",
+        "2026-12-15-两素数主分裂与类数上界"
+      ],
+      "note": "六页英文草稿用连分数段的分母计数，给出局部泊松极限、临界过渡公式与最大重数。另有类群幂映射和两素数主分裂的研究笔记。原题仍未解决。",
+      "results": ["small-principal-ideals"],
+      "resultLabel": "小主理想的局部分布草稿",
+      "verification": "待独立审查"
+    },
     {
       "id": "2026-12-12-resume",
       "label": "五阶扭结平均上界",
@@ -83,6 +100,24 @@
     }
   ],
   "artifacts": [
+    {
+      "file": "artifacts/principal-ideal-poisson.tex",
+      "title": "小主理想的局部泊松极限与归一化类数调节子乘积（早期研究笔记）",
+      "kind": "TeX",
+      "status": "英文研究稿，给出无条件论证，待独立审查"
+    },
+    {
+      "file": "artifacts/quadratic-ideal-powers.tex",
+      "title": "二次域中小理想幂的局部重数与共享素因子的范数方程",
+      "kind": "TeX",
+      "status": "英文研究稿，主要结论以 Vojta 联合截断不等式为条件，待独立审查"
+    },
+    {
+      "file": "artifacts/two-prime-euler-products.tex",
+      "title": "两素数主分裂、欧拉乘积与类数一的障碍",
+      "kind": "TeX",
+      "status": "英文研究笔记，含条件性结论，待独立审查"
+    },
     {
       "file": "artifacts/small-principal-split-primes.md",
       "title": "变化的实二次域中小分裂素数的分布",

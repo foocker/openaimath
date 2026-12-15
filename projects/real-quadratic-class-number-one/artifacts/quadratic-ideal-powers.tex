@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\aI}{\mathfrak a}
+\newcommand{\bI}{\mathfrak b}
+\newcommand{\cI}{\mathfrak c}
+\newcommand{\pI}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{A uniform bound for powers of small ideals\\
+in quadratic fields from truncated Vojta}
+\author{Research draft for the \texttt{openaimath} project}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume the rational-point case of truncated Vojta on powers of the
+three-pointed projective line. In a quadratic field of absolute
+discriminant $D$, fix an integer $m\ge1$ and one ideal class.
+We bound the number of primitive ideals supported on split primes
+whose $m$th powers belong to that class. For norms at most
+$D^{1/2-\delta}$ the bound is constant in imaginary fields and
+$O_{m,\delta}(1+R/\log D)$ in real fields with regulator $R$.
+It holds locally in each interval of length $\log D$ in the real
+logarithm coordinate, even with larger norms and a variable set of
+shared prime factors. A consequence is the pointwise bound
+$|\Cl(K)[m]|\ll_{m,\eps}D^\eps$ in both signatures.
+The argument uses no hypothesis on zeros of $L$-functions.
+\end{abstract}
+
+\section{Statement and scope}
+Let $\Delta$ be the signed fundamental discriminant of a quadratic
+field $K$, $D=|\Delta|$, and $G=\Cl(\OO_K)$ the ordinary ideal class
+group. A bar denotes conjugation. Write $\Nm\aI$ for the positive
+norm of an integral ideal and $N\alpha$ for the signed norm of an
+element. All ideals below are nonzero. We call an integral ideal
+primitive if no $(a)$, $a\in\Z$, $a>1$, divides it.
+In this paper a primitive ideal supported on split primes has
+$\gcd(\aI,\overline{\aI})=\OO_K$. It uses at most one of the two
+prime ideals over each rational split prime, with any exponent.
+For a set of rational primes $S$, put
+\[
+ P_S=\prod_{p\in S}p,\qquad
+ \rad_{S^c}(n)=\prod_{\substack{p\mid n\\p\notin S}}p
+ \quad (n\in\Z\setminus\{0\}).
+\]
+Write $\rad=\rad_{\varnothing^c}$.
+
+\begin{hypothesis}[Joint truncated inequality]\label{hyp}
+For each integer $k\ge1$ and rational $0<\eta<1$, there are a
+proper closed subset $Z\subset(\PP^1)^k$ and a constant $C$ such that
+for every rational tuple $x=(x_i)$ outside $Z$, with each
+$x_i=a_i/b_i$ in lowest terms and $a_i b_i(a_i-b_i)\ne0$,
+\begin{equation}\label{joint}
+ (1-\eta)\sum_{i=1}^k h(x_i)
+ \le \log\rad\left(\prod_{i=1}^k a_i b_i(a_i-b_i)\right)+C,
+ \qquad h(a/b)=\log\max(|a|,|b|).
+\end{equation}
+\end{hypothesis}
+This is a direct specialization of Theorem A of the December 11
+manuscript \cite{V}. Use the product over $\Q$, the reduced union
+of the pullbacks of $0,1,\infty$, and the ample bundle
+$\OO(1,\ldots,1)$. The boundary has simple normal crossings.
+Its sum with the canonical class is $\OO(1,\ldots,1)$.
+For rational points the discriminant term is zero. In the product
+model the finite places of contact are exactly the primes in
+\eqref{joint}, up to fixed exclusions. Each such prime contributes
+only once, even when many coordinates meet the boundary.
+All statements below invoking Hypothesis~\ref{hyp} are conditional.
+We have not independently verified the proof in \cite{V}.
+
+\begin{theorem}[Local bound on powers of ideals]\label{local}
+Assume Hypothesis~\ref{hyp}. Fix $m\ge1$, $A\ge1$, $B\ge0$,
+$0<\delta<1/2$, and $L>0$. Choose a set $S$ with $P_S\le D^B$
+and a class $c\in G$. Consider the primitive ideals supported on
+split primes satisfying
+\begin{equation}\label{conditions}
+ [\aI]^m=c,\qquad
+ \Nm\aI\le D^A,\qquad
+ \rad_{S^c}(\Nm\aI)\le D^{1/2-\delta}.
+\end{equation}
+In an imaginary quadratic field there are $O_{m,A,B,\delta,L}(1)$
+such ideals. In a real quadratic field choose one embedding,
+a fractional ideal $\bI$ representing $c^{-1}$, and generators
+$(\alpha_{\aI})=\bI\aI^m$. Put
+\begin{equation}\label{coord}
+ t(\aI)=\tfrac12\log|\alpha_{\aI}/\bar\alpha_{\aI}|
+                \pmod{R},\qquad R=\log\epsilon_K ,
+\end{equation}
+where $\epsilon_K>1$ generates the units modulo signs.
+Every interval of length $L\log D$ projected onto $\R/R\Z$ contains
+the coordinates of $O_{m,A,B,\delta,L}(1)$ such ideals, counting
+multiplicities. In particular, their total number is
+$O_{m,A,B,\delta}(1+R/\log D)$.
+\end{theorem}
+
+Changing a generator changes the real coordinate by a multiple of
+$R$. Changing $\bI$ translates all the coordinates by the same
+amount. The special case $S=\varnothing$, $\Nm\aI\le D^{1/2-\delta}$
+will suffice for the following consequence.
+
+\begin{corollary}[Quadratic torsion]\label{torsion}
+Assume Hypothesis~\ref{hyp}. For every fixed integer $m\ge1$ and
+every $\eps>0$, uniformly over quadratic fields of either signature,
+\[
+                |G[m]|\ll_{m,\eps}D^\eps,\qquad
+                G[m]=\{g\in G:g^m=1\}.
+\]
+\end{corollary}
+This is the quadratic case of the torsion conjecture discussed in
+\cite{PTBW}. An earlier announcement by Alp\"oge and a collaborator
+\cite{Alp} already states the torsion bound in all degrees with
+explicit constants. We make no priority claim for the corollary.
+Our interest is the uniform local assertion of Theorem~\ref{local}
+and a short deduction from \eqref{joint}. Neither the announced
+torsion theorem nor the previous project drafts enter the proof.
+The use of the unit coordinate is related to \cite[\S2]{CK}.
+
+\section{A uniform bound for norm equations}
+\begin{lemma}\label{grid}
+If $Z\subset(\PP^1)^k$ is proper closed, then $E^k\subset Z$
+for $E\subset\Q$ implies $|E|\le C_Z$.
+\end{lemma}
+\begin{proof}
+There is a nonzero polynomial vanishing on $Z$ in the affine
+chart, since that chart is dense. Take $C_Z$ to be its largest
+degree in any one variable. If $|E|>C_Z$, fixing $k-1$ variables
+in $E$ makes the remaining polynomial identically zero. Induction
+on the number of variables applied to the coefficients gives a
+contradiction. An empty affine intersection allows the polynomial $1$.
+\end{proof}
+
+\begin{theorem}[Shared prime factors in norm equations]\label{trace}
+Assume Hypothesis~\ref{hyp}. Fix $H>0$, $B_0\ge0$ and
+$0<\delta<1/2$. Uniformly in $\Delta$ and any finite set $S_0$
+of rational primes with $P_{S_0}\le D^{B_0}$, there are
+$O_{H,B_0,\delta}(1)$ triples of nonzero integers $(u,v,n)$ with
+\begin{align}
+ u^2-4n&=\Delta v^2,\qquad \gcd(u,n)=1,\label{pell}\\
+ M=\max(u^2,4|n|)&\le D^H,\qquad
+ \rad_{S_0^c}(n)\le D^{1/2-\delta}.\label{height}
+\end{align}
+\end{theorem}
+\begin{proof}
+Form the set $E$ of rational numbers $x=u^2/(4n)$ furnished by
+the triples. They avoid $0,1,\infty$. Since the common divisor of
+$u^2$ and $4n$ divides $4$, we have
+\[
+ \log M-\log4\le h(x)\le\log M.
+\]
+For each fixed $x$ the common divisor is one of $1,2,4$.
+For each choice the unreduced numerator and signed denominator
+are fixed since the numerator is positive. There are at most two
+choices of each sign for $u,v$, hence at most twelve triples per $x$.
+
+Take a tuple in $E^k$, allowing repetitions, and one triple for
+each entry. The primes occurring in its joint count belong to
+the prime divisors of
+$2\Delta P_{S_0}\prod_i u_i v_i\rad_{S_0^c}(n_i)$.
+Indeed $u_i^2-4n_i=\Delta v_i^2$, and reducing the fraction can
+only remove primes. The elementary bound
+\[
+ |u_i v_i|\le \sqrt{2}\,M_i D^{-1/2}
+\]
+holds for either sign of $\Delta$ and $n_i$. It follows that
+\begin{align}
+ \log\rad\left(\prod_i a_i b_i(a_i-b_i)\right)
+ &\le (1+B_0)\log D+\log2
+   +\sum_i\left(\log M_i-\delta\log D+\tfrac12\log2\right)\notag\\
+ &\le\sum_i h(x_i)+(1+B_0-k\delta)\log D+O(k).\label{saving}
+\end{align}
+Choose a fixed $k$ with $k\delta>2(1+B_0)$, then rational
+$0<\eta<\min(1,\delta/(2H))$. For any tuple outside the corresponding
+$Z$, \eqref{joint} and \eqref{saving} give
+\[
+ (k\delta-1-B_0)\log D
+ \le \eta\sum_i h(x_i)+O_{k,\eta}(1)
+ \le \eta kH\log D+O_{k,\eta}(1).
+\]
+The left coefficient is strictly larger than the right one.
+For all sufficiently large $D$ we must therefore have $E^k\subset Z$.
+Lemma~\ref{grid} gives a constant bound. For bounded $D$ the size
+restriction alone leaves boundedly many triples.
+\end{proof}
+
+The feature of \eqref{saving} that makes the argument work is the
+single term $(1+B_0)\log D$. Applying ordinary one-variable $abc$
+to each coordinate would charge the same shared primes $k$ times.
+
+\section{Proof of the local bound}
+\begin{proof}[Proof of Theorem~\ref{local}]
+In the real case fix an interval as in the statement. Choose
+generators so the values in \eqref{coord} lift to that interval,
+by multiplying by units. In the imaginary case take all the ideals
+and use arbitrary generators. We may suppose the set is nonempty.
+Choose one of its ideals $\aI_0$ and retain it throughout.
+For every other $\aI$ put
+\[
+ \gamma=\frac{\alpha_{\aI}}{\alpha_{\aI_0}}(\Nm\aI_0)^m,
+ \qquad
+ (\gamma)=(\aI\overline{\aI_0})^m.
+\]
+Thus $\gamma$ is integral. Divide by the largest positive integer
+dividing $\gamma$ in $\OO_K$, and denote the resulting element by
+$\beta$. Its ideal is primitive and still supported on split primes.
+For a split rational prime $p$ choose one $\pI\mid p$ and write
+\[
+ d_p(I)=\ord_{\pI}I-\ord_{\bar\pI}I .
+\]
+Then
+\begin{equation}\label{recover}
+ d_p((\beta))=m(d_p(\aI)-d_p(\aI_0)).
+\end{equation}
+The numbers $d_p$ determine a primitive ideal supported on split
+primes, by taking the positive and negative parts of each difference.
+Thus $(\beta)$ recovers $\aI$. Moreover $(\beta)$ cannot equal its
+conjugate, since that would give $\aI=\aI_0$.
+
+Write $u=\Tr\beta$, $v=(\beta-\bar\beta)/\sqrt\Delta$, $n=N\beta$.
+The integral basis gives $u,v\in\Z$ also for even $\Delta$.
+Neither is zero, as $\beta=\pm\bar\beta$ would contradict
+\eqref{recover}. If a prime divides $n$ it splits, and at exactly
+one prime above it $\beta$ has positive valuation. Its conjugate
+is a unit there, so that prime does not divide $u$. This proves
+\eqref{pell}. Further,
+\[
+ |n|\le(\Nm\aI\cdot\Nm\aI_0)^m\le D^{2Am}.
+\]
+In the real case $|\tfrac12\log|\beta/\bar\beta||\le L\log D$
+by construction. In the imaginary case the two absolute values
+coincide. In either case
+$\max(|\beta|,|\bar\beta|)\le D^L\sqrt{|n|}$, so
+$M\le D^{2Am+2L+2}$.
+Finally enlarge $S$ to $S_0$ by adjoining all primes dividing
+$\Nm\aI_0$. This costs only $P_{S_0}\le D^{B+A}$, independently
+of the number of ideals being compared. Every prime of $n$
+outside $S_0$ divides $\Nm\aI$. Hence
+$\rad_{S_0^c}(n)\le D^{1/2-\delta}$.
+Theorem~\ref{trace} bounds the number of triples uniformly.
+Each triple recovers $\beta=(u+v\sqrt\Delta)/2$ and therefore
+$\aI$. Add the one excluded ideal. Covering a period by
+$\lceil R/\log D\rceil$ intervals with $L=1$ gives the last claim.
+\end{proof}
+
+\paragraph{Why the fixed reference ideal matters.}
+If one charged the prime factors of both ideals separately in
+every comparison, two norms up to $D^{1/2-\delta}$ would cost
+as much as $(1-2\delta)\log D$ for each coordinate. This would
+exhaust the saving of $\tfrac12\log D$ for small $\delta$.
+A fixed $\aI_0$ has its entire support charged just once.
+
+\section{Small ideals without a zero hypothesis}
+\begin{lemma}\label{supply}
+For any fixed $7/16\le \theta\le 3/4$ and $Y=D^\theta$ the number
+of primitive ideals supported on split primes of norm at most $Y$
+is $Y D^{o(1)}$. In particular it is $\gg_{\theta,\rho}Y D^{-\rho}$
+for every $\rho>0$. The lower bound need not be effective.
+\end{lemma}
+\begin{proof}
+Let $\chi=(\Delta/\cdot)$, the primitive quadratic character of
+conductor $D$. The number of all ideals of norm at most $Y$ equals
+\[
+ I(Y)=\sum_{ab\le Y}\chi(b)
+\]
+by the factorization of the Dedekind zeta function. We use the
+classical Burgess bound with parameter two \cite{Bur},
+$|\sum_{b\le t}\chi(b)|\ll_\nu t^{1/2}D^{3/16+\nu}$
+for every $\nu>0$. Periodicity extends the estimate to $t>D$.
+Set $U=D^{13/32}$. For $b\le U$ replace
+$\lfloor Y/b\rfloor$ by $Y/b$ at cost $O(U)$, and extend the
+resulting character series to infinity by partial summation.
+For $b>U$ sum first over $b$ for each $a\le Y/U$. This gives
+\begin{align*}
+ I(Y)&=YL(1,\chi)+O_\nu\left(
+ U+YD^{3/16+\nu} U^{-1/2}
+ +D^{3/16+\nu}\sum_{a\le Y/U}(Y/a)^{1/2}\right)\\
+ &= YL(1,\chi)+O_\nu(YD^{-1/64+\nu}).
+\end{align*}
+The last line uses $U/Y\le D^{-1/32}$.
+By Siegel's theorem \cite{Sie} and the elementary upper bound
+$L(1,\chi)\ll\log(2D)$, $I(Y)=Y D^{o(1)}$ with a lower bound
+of the claimed type.
+
+Every integral ideal factors uniquely as
+$(a)\mathfrak r\cI$ with $a\ge1$, $\mathfrak r$ a product of distinct
+ramified prime ideals, and $\cI$ primitive supported on split primes.
+If $a>D^\lambda$ for fixed small $\lambda>0$, their number is at most
+\[
+ \sum_{a>D^\lambda} I(Y/a^2)\ll YD^{-\lambda}\log(2Y),
+\]
+using $I(t)\le\sum_{n\le t}\tau(n)$, where $\tau$ is the divisor
+function. This is $o(I(Y))$ by Siegel's theorem. For the other
+ideals each $\cI$ occurs at most $D^\lambda 2^{\omega(D)}$
+times, with $\omega(D)$ the number of distinct prime factors.
+Since $2^{\omega(D)}=D^{o(1)}$ and $\lambda$ is arbitrarily
+small, the conclusion follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{torsion}]
+Choose $0<\delta<\min(1/16,\eps/3)$ and use Lemma~\ref{supply}
+at $\theta=1/2-\delta$. Group these ideals by $[\aI]^m$.
+There are at most $|G|/|G[m]|$ possible values. Put $R_*=R$
+in the real case and $R_*=1$ in the imaginary case.
+Theorem~\ref{local}, with $S=\varnothing$, $A=L=1$ and $B=0$, gives
+\[
+ D^{1/2-\delta-o(1)}
+ \le \frac{|G|}{|G[m]|}\,O_{m,\delta}(1+R_*).
+\]
+The real regulator is at least $\log((1+\sqrt5)/2)$ by the
+trace of a fundamental unit. In both signatures the class number
+formula and $L(1,\chi)\ll\log(2D)$ give
+$|G|(1+R_*)\ll\sqrt D\log(2D)$.
+Thus $|G[m]|\ll_{m,\delta}D^{\delta+o(1)}$, as desired.
+\end{proof}
+
+\section{Optimality of the exponent and the class number one problem}
+\begin{theorem}[Failure above the square-root scale]\label{sharp}
+Fix $m\ge1$ and $0<\sigma\le1/4$. In each quadratic field of
+sufficiently large discriminant there is a class $c$ for which
+at least $D^{\sigma-o(1)}$ primitive ideals supported on split
+primes have norm $\le D^{1/2+\sigma}$ and $[\aI]^m=c$.
+In a real field they can all be chosen in a single interval of
+length $\log D$ in \eqref{coord}. This assertion is unconditional.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{supply} there are $D^{1/2+\sigma-o(1)}$ ideals.
+The number of classes times the number of intervals per class
+is $O(\sqrt D\log(2D))$ by the same class number formula, using
+one interval in the imaginary case. Apply the pigeonhole principle.
+\end{proof}
+
+Thus the exponent $1/2$ in the norm version of Theorem~\ref{local}
+is optimal up to the endpoint. This also applies to the radical
+cutoff if it is raised to $D^{1/2+\sigma}$ and the norm is allowed
+to range that high. For the real case the companion draft
+\emph{Small principal ideals in real quadratic fields of prime
+discriminant}, Theorem 2, gives examples even below $\sqrt D$
+by an arbitrary subpower factor. For fixed $m,L$ use a segment
+with $mb<L$, and take $m$th powers of its generators. All the
+ideals in that example are principal.
+
+\begin{corollary}[A necessary condition for class number one]\label{necessary}
+Assume Hypothesis~\ref{hyp}. Let $K$ be real quadratic, and let
+$S$ consist of rational split primes with $P_S\le D^B$. Write
+$F_S(A)$ for the number of vectors $(e_p)_{p\in S}\in\Z^S$ satisfying
+$\sum_{p\in S}|e_p|\log p\le A\log D$. If $h_K=1$, then
+\[
+ R\gg_{A,B} F_S(A)\log D
+\]
+for fixed $A\ge1$ and $B\ge0$.
+In fact the same conclusion holds when the classes of the primes
+above $S$ are killed by a fixed $m$, with a constant also depending on $m$.
+\end{corollary}
+\begin{proof}
+Choose one prime ideal above each $p$ and use it or its conjugate
+according to the sign of $e_p$, to exponent $|e_p|$.
+All resulting ideals have $m$th power principal.
+The radical outside $S$ is one. Theorem~\ref{local} gives
+$F_S(A)\ll_{m,A,B}1+R/\log D$.
+For a real fundamental unit $\epsilon_K$ one has
+$\sqrt D\le|\epsilon_K-\bar\epsilon_K|\le2\epsilon_K$,
+so $1\ll R/\log D$ after allowing bounded $D$.
+\end{proof}
+
+The local result does not bound the full order of $G$ by $D^{o(1)}$.
+A cyclic group of large prime order already has trivial $m$-torsion
+for any prescribed finite list of $m$ coprime to that order.
+For example, in the prime discriminant family $\Delta\equiv1\bmod4$,
+genus theory gives odd ordinary class number, so the class number
+formula gives the exact criterion
+\[
+ h_K=1\quad\Longleftrightarrow\quad
+ R>\tfrac16\sqrt D\,L(1,\chi).
+\]
+We do not prove that this strict inequality holds infinitely often.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{V}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+December 11, 2026, Theorem A and the discussion of products of lines
+and the three marks. The source is pinned to revision
+\texttt{0a7d702ba75d}.
+\bibitem{Alp}
+L. Alp\"oge and a collaborator,
+\href{https://alpo.ge/statements_only.tar.gz}{\emph{Statements only}},
+December 7, 2026, \texttt{ClassGroupsAndFields.lean},
+\texttt{ClassGroupTorsionWith} and \texttt{CountsFiveExponentials}.
+The archive consulted contains statements. We do not use a proof from it.
+\bibitem{PTBW}
+L. Pierce, C. Turnage-Butterbaugh and M. M. Wood,
+\emph{On a conjecture for
+$\ell$-torsion in class groups of number fields: from the perspective
+of moments}, Math. Res. Lett. 28 (2021),
+\href{https://arxiv.org/abs/1902.02008}{arXiv:1902.02008}.
+\bibitem{CK}
+S. Chan and P. Koymans,
+\emph{A new pointwise bound for $3$-torsion of class groups},
+\href{https://arxiv.org/abs/2505.00611}{arXiv:2505.00611}.
+\bibitem{Bur}
+D. A. Burgess, \emph{On character sums and $L$-series. II},
+Proc. London Math. Soc. (3) 13 (1963), 524--536.
+\bibitem{Sie}
+C. L. Siegel, \emph{\"Uber die Classenzahl quadratischer Zahlk\"orper},
+Acta Arith. 1 (1935), 83--86.
+\end{thebibliography}
+\end{document}

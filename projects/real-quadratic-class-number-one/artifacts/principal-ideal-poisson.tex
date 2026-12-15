@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\aI}{\mathfrak a}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\ex}{\mathrm e}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{Small principal ideals in real quadratic fields\\
+of prime discriminant\\[4pt]
+\large A local Poisson law and sharp bounds for exceptional clusters}
+\author{Research draft for the \texttt{openaimath} project}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a prime discriminant $p\equiv1\bmod 4$, we count primitive
+principal ideals in a specified segment of the real logarithm
+coordinate. At norm scale $\sqrt p/\log p$ the limit over $p$ is a
+Poisson process of intensity $12/\pi^2$ in normalized position and
+norm. It is asymptotically independent of the normalized product
+$2h_pR_p/\sqrt p$ of the ordinary class number and regulator.
+For a growing subpower factor $T$, we count prime discriminants
+with unusually many such ideals of norm at most $\sqrt p/T$.
+We obtain the leading term for the maximum multiplicity and a
+fixed-multiplicity asymptotic even for some polynomial $T$.
+All arguments here are unconditional.
+The distribution of the regulator separately remains open in this
+approach.
+\end{abstract}
+
+\section{Results}
+Take a prime $p\equiv1\bmod4$ and $K_p=\Q(\sqrt p)$, with
+$\sqrt p$ positive at the chosen embedding. Write $h_p$ for the
+ordinary class number, $R_p=\log\epsilon_p$ for the regulator
+and $\chi_p(n)=(p/n)$ for the Kronecker character. A nonzero
+integral ideal is primitive if it is not divisible by any $(d)$
+with $d\in\Z$, $d>1$. For a principal ideal $\aI=(\alpha)$ put
+\[
+ t_p(\aI)=\tfrac12\log|\alpha/\bar\alpha|\pmod{R_p},
+ \qquad 0\le t_p(\aI)<R_p .
+\]
+This is well-defined because units are $\pm\epsilon_p^j$.
+Use the two coordinates
+\begin{equation}\label{coords}
+ s_p(\aI)=\frac{t_p(\aI)}{\log p}-\frac14,\qquad
+ w_p(\aI)=\frac{\Nm\aI\log p}{\sqrt p}.
+\end{equation}
+Let $C_p(B)$ count primitive principal ideals with
+$(s_p,w_p)\in B$. For bounded $w_p$ these ideals are supported
+on split primes for large $p$. Indeed, primitivity excludes
+inert primes and the only ramified prime has norm $p$.
+
+\begin{theorem}[Local distribution]\label{main}
+Choose $p$ uniformly from the primes in $(X,2X]$ congruent to
+$1\bmod4$. Let $B_j=(a_j,b_j]\times(u_j,v_j]$, $1\le j\le r$,
+be fixed pairwise disjoint rectangles with
+\[
+ 0\le a_j<b_j<1/20,\qquad 0\le u_j<v_j<\infty .
+\]
+As $X\to\infty$,
+\[
+ \left((C_p(B_j))_{j=1}^r,\frac{2h_pR_p}{\sqrt p}\right)
+ \ \Longrightarrow\
+ \left((Z_j)_{j=1}^r,\mathcal L\right),\qquad
+ Z_j\sim\Poi\left(\frac{12}{\pi^2}|B_j|\right),
+ \qquad
+ \mathcal L=\prod_{\ell\ {\rm prime}}(1-\xi_\ell/\ell)^{-1}.
+\]
+The $Z_j$ and $\mathcal L$ are independent. The $\xi_\ell$
+are independent uniform signs. The assertion about the counts
+alone also holds in any fixed reduced progression refining
+$p\equiv1\bmod4$.
+\end{theorem}
+
+For example, for $0<b<1/20$ the minimum ideal norm in the
+segment $\tfrac14\log p<t_p\le(\tfrac14+b)\log p$, multiplied by
+$\log p/\sqrt p$, has limiting survival probability
+$\exp(-12b\lambda/\pi^2)$ at $\lambda\ge0$. Here and below
+the minimum concerns primitive principal ideals and an empty
+minimum is infinite. The segment lies strictly inside a period
+for large $p$ since $\sqrt p\le|\epsilon_p-\bar\epsilon_p|
+\le 2\epsilon_p$.
+
+\begin{theorem}[Rare and exceptional clusters]\label{sharp}
+Fix $0<b<1/20$, put $H=\log X$, and use the same prime sample.
+For $T=T(X)\ge4$ define
+\[
+ M_p(T)=\#\{\aI\text{ primitive principal}:
+ 0<s_p(\aI)\le b,\quad \Nm\aI\le\sqrt p/T\}.
+\]
+\begin{enumerate}
+\item Suppose $T/H\to\infty$, $\log T/H\to\theta\ge0$, and
+$k\ge1$ is fixed. If $(k-\tfrac12)\theta<b$, then
+\begin{equation}\label{rare}
+ \Prob(M_p(T)\ge k)\sim\frac1{k!}
+ \left(\frac{12}{\pi^2}
+ \left(b-(k-\tfrac12)\theta\right)\frac{H}{T}\right)^k .
+\end{equation}
+If $(k-\tfrac12)\theta>b$, the event is eventually impossible.
+At the exact critical power $T=X^{b/(k-1/2)}$,
+\begin{equation}\label{critical}
+ \Prob(M_p(T)\ge k)\sim\frac{2^k}{T^k}
+ \int_1^2\int_{\substack{u_1,\ldots,u_k\ge1\\
+                  u_1\cdots u_{k-1}\sqrt{u_k}\le x^b}}
+          \prod_{i=1}^k\frac{du_i}{u_i^2}\,dx .
+\end{equation}
+The empty product is one.
+\item Let $T\to\infty$, $\log T=o(H)$, and fix $0<\delta<b$.
+For integers $k\ge1$ with $kT\ge H$ and $k\log T\le(b-\delta)H$,
+\begin{equation}\label{moderate}
+ \log\Prob(M_p(T)\ge k)
+ =-k\log(kT/H)+O_{b,\delta}(k).
+\end{equation}
+In particular, for $0<\alpha<b$ and
+$k=\lceil\alpha H/\log T\rceil$ the number of primes with
+$M_p(T)\ge k$ is $X^{1-\alpha+o(1)}$.
+\item For every prime in the sample and every $T\ge4$,
+\[
+ M_p(T)\le 1+\frac{b\log p}{\log(T/2)}
+\]
+once $X$ is sufficiently large. Thus for $T\to\infty$ and
+$\log T=o(H)$ the maximum in the sample is
+$(b+o(1))H/\log T$.
+\end{enumerate}
+\end{theorem}
+
+For instance, take $T=\exp(\sqrt{\log X})$.
+There are $X^{1-\alpha+o(1)}$ prime discriminants in the sample
+with at least $\lceil\alpha\sqrt{\log X}\rceil$ ideals in the
+segment below the corresponding norm cutoff. Thus a uniform
+constant bound fails even this far below $\sqrt p$.
+For any fixed $m\ge1$ these same ideals have $[\aI]^m=1$
+and the logarithms for the generators $\alpha_{\aI}^m$
+belong to the projection of an interval of length $mb\log p$,
+where $(\alpha_{\aI})=\aI$. At the transition in part 1,
+\eqref{critical} specifies the exact power, without an additional
+slowly varying factor.
+
+\paragraph{Relation to class number one.}
+Genus theory gives odd $h_p$. By the class number formula,
+\[
+ h_p=1 \quad\Longleftrightarrow\quad
+ R_p>\tfrac16\sqrt p\,L(1,\chi_p).
+\]
+Theorem~\ref{main} concerns the product $h_pR_p$. Its independence
+assertion does not separate the factors. In particular it gives
+no density conclusion for the event $h_p=1$. This draft uses
+classical analytic and metric results. Its combination of the local
+ideal count, class number formula and exceptional examples awaits
+independent review and a literature check.
+
+\section{Distribution of a fractional part along primes}
+Write $e(x)=\exp(2\pi i x)$ and $z_p=\{(\sqrt p-1)/2\}$.
+We include an estimate with explicit exponents to specify the
+length of the segment that the proof reaches.
+
+\begin{lemma}\label{disc}
+For primes $p$ in $(X,2X]$ in a fixed reduced progression modulo
+$Q$, the discrepancy of $z_p$ over intervals in $[0,1]$ is at
+most $X^{-1/10+o(1)}$.
+\end{lemma}
+\begin{proof}
+We give the details using Vaughan's identity, the second derivative
+test and the Erd\H{o}s--Tur\'an inequality, in their standard forms
+\cite{IK,KN}. For $1\le h\le X^{1/10}$ put $F=h\sqrt X$.
+Uniformly for $X<W\le2X$ we claim
+\[
+ \sum_{\substack{X<n\le W\\ n\equiv a\bmod Q}}
+ \Lambda(n)e(h\sqrt n/2)\ll_Q X^{9/10+o(1)} .
+\]
+Set $U=V=X^{1/4}$. With subscripts denoting truncation and $*$ Dirichlet
+convolution, the identity used is
+\[
+ \Lambda=\Lambda_{\le V}+\mu_{\le U}*\log
+ -\mu_{\le U}*\Lambda_{\le V}*1
+ +(\mu_{>U}*1)*\Lambda_{>V}.
+\]
+The first term is absent. In the next two terms the outer variable
+$d$ is at most $UV$ with coefficients $\ll X^{o(1)}$. In the
+inner variable of size $X/d$ the second derivative is of order
+$F/(X/d)^2$. The progression gives at most one residue class when
+$(d,Q)=1$ and no term otherwise. By the second derivative test,
+allowing partial summation for the logarithm, the total is
+\[
+ \ll_Q X^{o(1)}\sum_{d\le UV}
+ \left(\sqrt F+\frac{X}{d\sqrt F}\right)
+ \ll_Q X^{4/5+o(1)} .
+\]
+In the last term take dyadic blocks $m\asymp M$, $n\asymp N$
+with $MN\asymp X$, $M\ge N\gg X^{1/4}$. Split both variables
+into residue classes modulo $Q$ and keep the constraint
+$X<mn\le W$. The weights in both variables are $\ll X^{o(1)}$.
+Apply Cauchy--Schwarz in $m$ and expand the inner square.
+For two distinct $n_1,n_2$ at distance $d$, the phase in $m$ has
+second derivative of absolute size $\asymp Fd/(NM^2)$, on an
+interval from the two product constraints. Thus for the block sum $S$,
+\begin{align*}
+ |S|^2
+ &\ll_Q X^{o(1)} M
+ \left(MN+N\sum_{1\le d\ll N}
+       \left(\sqrt{Fd/N}+M\sqrt{N/(Fd)}\right)\right)\\
+ &\ll_Q X^{2+o(1)}
+ \left(N^{-1}+\sqrt F/M+F^{-1/2}\right)
+ \ll_Q X^{9/5+o(1)}.
+\end{align*}
+This proves the claim. Remove higher prime powers and apply
+partial summation. The prime number theorem in a fixed progression
+gives normalized Fourier coefficients $\ll_Q X^{-1/10+o(1)}$.
+The shift by $-1/2$ contributes a constant phase. Erd\H{o}s--Tur\'an
+with cutoff $\lfloor X^{1/10}\rfloor$ proves the lemma.
+\end{proof}
+
+\section{A metric counting lemma}
+For $z\in(0,1)$ and $H=\log X$ consider the points
+\begin{equation}\label{metric}
+ \left(\frac{\log q}{H},\ Hq|k-qz|\right),
+ \qquad q\ge1,\quad k\in\Z,\quad (k,q)=1 .
+\end{equation}
+
+\begin{lemma}\label{metriclaw}
+For uniform Lebesgue $z$, the counts of \eqref{metric} in disjoint
+fixed bounded rectangles in the nonnegative quadrant tend jointly
+to independent Poisson counts of intensity $12/\pi^2$. The same
+holds for $z=z_p$ along any progression of Lemma~\ref{disc} if
+the right endpoints in the first coordinate are all $<1/20$.
+\end{lemma}
+\begin{proof}
+Write $z=[0;A_1,A_2,\ldots]$ with convergents $k_j/q_j$ starting
+with $0/1$. For bounded second coordinate, Legendre's criterion
+forces $k/q$ to be a convergent for large $X$. Conversely, use
+the exact identity
+\begin{equation}\label{cf}
+ q_j|k_j-q_jz|=
+ \frac{1}{[A_{j+1};A_{j+2},\ldots]+q_{j-1}/q_j},
+ \qquad q_{-1}=0.
+\end{equation}
+We recall the probabilistic argument, including the positions,
+to specify all normalizations. Under the invariant Gauss measure
+$d\nu=dz/((1+z)\log2)$ the digits are stationary and exponentially
+mixing in the relative sense \cite{Gal,GKR}. More precisely, events
+$E$ on the first $i$ digits and $F$ on digits from $i+d$ on satisfy
+\[
+ |\nu(E\cap F)-\nu(E)\nu(F)|\le C\rho^d\nu(E)\nu(F)
+ \quad(d\ge1,\ 0<\rho<1).
+\]
+Also $\nu(A_i\ge n)=\log(1+1/n)/\log2$. Put
+$\kappa=\pi^2/(12\log2)$. First count the auxiliary points
+\[
+       (\kappa j/H,\ H/A_{j+1}),\qquad j\ge0 .
+\]
+The chance that a given mark lies in $(u,v]$ is
+$(v-u)/(H\log2)+O_v(H^{-2})$, including $u=0$.
+In a mixed factorial moment of fixed total order $r\ge1$, the
+indices must all be distinct since the rectangles are disjoint.
+Among indices $O(H)$ there are $O_r(H^{r-1}\log H)$
+ordered tuples with a pair within $\log H$. Their probabilities
+are $O_r(H^{-r})$ by successive applications of the mixing
+bound. Constants here may depend on the rectangles. For the
+remaining tuples mixing gives the product of the probabilities
+up to relative error $o(1)$. A position interval of length $l$
+contains $lH/\kappa+O(1)$ indices. The factorial moments
+therefore tend to those of independent Poisson variables with
+means given by rectangle area divided by $\kappa\log2$.
+These moments determine the joint law.
+
+This argument gives the same convergence under Lebesgue measure.
+Indeed its density relative to $\nu$ is the bounded continuous
+function $(1+z)\log2$. Approximate it uniformly off rational
+endpoints by a function of finitely many initial digits, since
+the maximum cylinder length tends to zero. Discarding the first
+$\lceil\log H\rceil$ indices costs probability
+$O(\log H/H)$ under either measure. Mixing separates the
+remaining count events from the fixed initial digits. Then let
+the approximation error tend to zero.
+
+Finally $\log q_j/j\to\kappa$ almost surely. To see the constant,
+for the Gauss map $G(z)=\{1/z\}$, the product of the first $j$
+iterates starting at $z$ equals $(q_j+q_{j-1}G^j z)^{-1}$.
+Use ergodicity and
+$\int_0^1-\log z\,d\nu=\pi^2/(12\log2)$.
+Thus for $j\le C_1H$ the position error is uniformly $o(1)$
+almost surely. Such a range suffices by the Fibonacci lower bound
+for $q_j$. By \eqref{cf} the discrepancy between the two marks is
+$O(1/H)$ whenever either mark is bounded by a fixed constant,
+since then $A_{j+1}\gg H$. The probability of a point within a
+fixed thin strip about any rectangle edge is bounded in the limit
+by a constant times the strip width, by the auxiliary law.
+Shrinking the strips proves the Lebesgue assertion. Including
+or excluding the axis $q=1$ costs $O(1/H)$.
+
+To transfer the law, choose $b'<1/20$ larger than the position
+endpoints. For $q\le X^{b'}$ only $O(q+1)$ integers $k$ can
+contribute, and each pair cuts out at most two intervals in $z$
+per rectangle. Partitioning by all their endpoints gives
+$O(X^{2b'})$ intervals on which the count vector is constant.
+The endpoints can be assigned separately, or bounded by the
+same interval discrepancy. The probability of any event in the
+count vector changes by at most $X^{2b'-1/10+o(1)}=o(1)$
+by Lemma~\ref{disc}. This proves the second assertion.
+\end{proof}
+
+\section{From rational approximation to principal ideals}
+Put $f_p=\lfloor(\sqrt p-1)/2\rfloor$.
+The pair $(k,q)$ in \eqref{metric} for $z=z_p$ gives
+\begin{equation}\label{generator}
+ \alpha=k+qf_p+q(1+\sqrt p)/2,\qquad
+ \bar\alpha=k-qz_p=:r,\qquad \alpha=q\sqrt p+r .
+\end{equation}
+The coordinates in this integral basis have greatest common
+divisor $(k,q)$, so the ideal $(\alpha)$ is primitive precisely
+when $(k,q)=1$.
+
+Fix $b'$ strictly between $\max b_j$ and $1/20$.
+If $q\le X^{b'}$ and $w=Hq|r|$ is bounded, the signed field
+norm $N\alpha$ and the unreduced real coordinate $t$ satisfy
+\begin{align}
+ \frac{|N\alpha|\log p}{\sqrt p}
+ &=w\frac{\log p}{H}\left(1+\frac{r}{q\sqrt p}\right),\label{norm}\\
+ t=\tfrac12\log|\alpha/\bar\alpha|
+ &=\tfrac14\log p+\log q+\tfrac12\log(H/w)
+       +\tfrac12\log(1+r/(q\sqrt p)).\label{position}
+\end{align}
+For any fixed $0<\tau\le w\le C$, this places $t$ strictly
+between $0$ and $R_p$ for large $X$, and gives
+\[
+ s_p((\alpha))=\log q/H+o(1),\qquad
+ w_p((\alpha))=w+o(1)
+\]
+uniformly. Distinct such pairs give distinct ideals. A generator
+with positive first embedding and logarithm in $[0,R_p)$ is unique.
+
+Conversely choose this generator for an ideal counted in
+Theorem~\ref{main}. Since $t>\tfrac14\log p$,
+$\alpha>|\bar\alpha|$ and $|\bar\alpha/\alpha|\le p^{-1/2}$.
+It has form \eqref{generator} with
+\[
+ 1\le q=\frac{\alpha-\bar\alpha}{\sqrt p}
+ \le (1+p^{-1/2})e^t\sqrt{\Nm\aI}/\sqrt p
+ \ll p^{\max b_j}/\sqrt{\log p}\le X^{b'} .
+\]
+Also $q|r|=|N\alpha|(1-\bar\alpha/\alpha)/\sqrt p$, so $w$ is
+bounded. By Lemma~\ref{metriclaw}, the upper limiting probability
+of any pair with $q\le X^{b'}$ and $w\le\tau$ is $O(\tau)$.
+The same control applies to thin strips about rectangle edges.
+First let $X\to\infty$ and then shrink the strips and let
+$\tau\downarrow0$. This proves the asserted Poisson law for the
+counts, also in each fixed progression refining $p\equiv1\bmod4$.
+
+\section{Independence of the normalized product}
+The class number formula identifies $2h_pR_p/\sqrt p=L(1,\chi_p)$.
+Extend the random signs completely multiplicatively, writing
+$\xi(n)$ for the result. The prime number theorem in fixed
+progressions and the Chinese remainder theorem imply that for
+fixed $J$,
+\[
+ ((C_p(B_j))_j,\ \sum_{n\le J}\chi_p(n)/n)
+ \ \Longrightarrow\
+ ((Z_j)_j,\ \sum_{n\le J}\xi(n)/n)
+\]
+with independence on the right. Indeed, the symbols at odd
+primes $\ell\le J$ depend on $p\bmod\ell$, and the two allowed
+classes modulo $8$ give opposite signs at $2$. The same Poisson
+law holds for every one of the finitely many reduced classes.
+
+We give a tail argument to pass to $L(1,\chi_p)$ without a zero
+hypothesis. For $J\ge2$,
+\begin{equation}\label{squares}
+ \sum_{\substack{m,n>J\\mn\ {\rm square}}}\frac1{mn}
+ \ll \frac{\log(2J)}J.
+\end{equation}
+Write $m=da^2,n=db^2$ with squarefree $d$. For $d\le J$ the
+contribution per $d$ is $O(1/(Jd))$, and for $d>J$ it is
+$O(d^{-2})$. In particular the random series converges in
+$L^2$ to $\mathcal L$. Indeed, its restriction to integers
+supported on primes $\le J$ is the finite Euler product, and
+the omitted terms have second moment bounded by \eqref{squares}.
+The product also converges almost surely by convergence of
+$\sum_\ell\xi_\ell/\ell$ and absolute convergence of higher terms
+in its logarithm.
+
+Put $Y=(\log X)^4$ and $M=\lfloor\sqrt X(\log X)^3\rfloor$.
+The P\'olya--Vinogradov inequality and partial summation truncate
+$L(1,\chi_p)$ at $M$ with uniform error $O((\log X)^{-2})$.
+On $J<n\le Y$, expand the second moment over the prime sample.
+Square products contribute at most \eqref{squares}. For nonsquare
+$mn$ the character $(\,\cdot\,/mn)$ averages to zero over the
+reduced classes $\equiv1\bmod4$ modulo $8mn$, by varying a prime
+of odd exponent or the class modulo $8$. Siegel--Walfisz
+\cite{Dav} gives a total $o(1)$ for these terms, since the
+moduli are at most $8(\log X)^8$ and the weights sum to
+$O((\log Y)^2)$.
+
+On $Y<n\le M$, bound the sum of squares over the primes by the
+sum over all integers $X<d\le2X$ using $(d/n)$ in place of
+$\chi_p(n)$. After dividing by the prime sample size, square
+products cost $\ll(\log X)\log(2Y)/Y=o(1)$. For nonsquare $mn$
+the character in $d$ is nonprincipal of modulus dividing $8mn$.
+P\'olya--Vinogradov, with inclusion-exclusion for imprimitive
+characters, bounds the inner sum by $(mn)^{1/2} X^{o(1)}$.
+Hence the remaining contribution is
+\[
+ \ll X^{-1+o(1)}\left(\sum_{n\le M}n^{-1/2}\right)^2=o(1).
+\]
+Thus the limiting mean square truncation error is
+$O(\log(2J)/J)$. Letting $J\to\infty$ gives the full joint
+convergence of Theorem~\ref{main}, for instance by testing
+bounded Lipschitz functions.
+
+\section{Rare events at smaller norm scales}
+We prove Theorem~\ref{sharp}. In this section $k$ counts ideals,
+and $k_j/q_j$ denotes a convergent of $z_p$ or of a variable $z$.
+First take two distinct ideals counted by $M_p(T)$ with respective
+generators $\alpha,\beta$ as before. Their coefficient vectors
+in an integral basis are primitive and not rationally proportional.
+Their determinant is therefore a nonzero integer. With
+$d=|t_p((\alpha))-t_p((\beta))|$,
+\[
+ \sqrt p\le|\alpha\bar\beta-\bar\alpha\beta|
+ \le 2\sqrt{|N\alpha\,N\beta|}\,e^d
+ \le 2\sqrt p\,e^d/T .
+\]
+This proves the spacing bound in part 3. Moreover the first
+position has $t\ge\tfrac14\log p+\tfrac12\log T-O(1)$, since
+$q\ge1$ and $q\le(1+p^{-1/2})e^t\sqrt{|N\alpha|}/\sqrt p$.
+Thus $k$ points require
+$(k-\tfrac12)\log T\le b\log p+O(k)$, proving the impossibility
+assertion in part 1.
+
+\subsection{Comparison with large digits}
+In the rest of the proof $T\to\infty$. Each counted ideal gives
+a convergent by Legendre's criterion, since
+$q|r|\le (1+p^{-1/2})/T$ in \eqref{generator}.
+By \eqref{cf}, for any fixed $0<\eta<1/2$, every counted ideal
+has, for sufficiently large $X$,
+\begin{equation}\label{upperhit}
+ q_j\le 3X^b/\sqrt T,\qquad A_{j+1}\ge(1-\eta)T .
+\end{equation}
+Conversely, for fixed small $\gamma>0$, the conditions
+\begin{equation}\label{lowerhit}
+ q_j\le X^{b-\gamma}/\sqrt T,\qquad
+ (1+\eta)T\le A_{j+1}\le T X^\gamma
+\end{equation}
+suffice for a counted ideal. Indeed \eqref{cf} gives
+$q_j|r|\le1/((1+\eta)T)$ and
+$q_j|r|\ge1/(TX^\gamma+2)$.
+The norm bound follows from \eqref{generator}. The identity
+\[
+ t=\tfrac14\log p+\log q_j
+       -\tfrac12\log(q_j|r|)+\tfrac12\log(1+r/(q_j\sqrt p))
+\]
+puts the position in the required segment. These pairs give
+distinct ideals by the uniqueness of the chosen generator.
+
+We need relative accuracy for rare events. Conditional on the
+first $j$ digits under Lebesgue measure, $G^jz$ has density
+\[
+ \frac{1+u}{(1+ux)^2},\qquad u=q_{j-1}/q_j ,
+\]
+by the fractional linear inverse of $G^j$ on the cylinder
+(the interval with those first digits). This density is between
+$1/2$ and $2$, and the cylinder length is
+$1/(q_j(q_j+q_{j-1}))$. Thus for any fixed list of indices
+$j_1<\cdots<j_l$, requiring \eqref{upperhit} at all those indices
+cuts out a disjoint union of intervals of length
+$\gg 1/(Tq_{j_l}^2)\gg X^{-2b}$, by specifying the prefix
+through $j_l$ and the final digit range. The same holds for
+\eqref{lowerhit}. For either event, its probability under the
+prime sample is its Lebesgue probability times $1+o(1)$
+uniformly in the list, by Lemma~\ref{disc} applied separately
+to each interval. Empty events stay empty. Rational endpoints
+are immaterial. This also works when the threshold in
+\eqref{upperhit} is $T/2$.
+
+\subsection{The fixed multiplicity asymptotic}
+Assume the first case of part 1 and set
+$B=b-(k-\tfrac12)\theta>0$. For either choice of the digit
+range above, first disregard the denominators. For any fixed
+$k$ and any $0\le j_1<\cdots<j_k\le C H$ the probability that
+the $k$ digits satisfy just the digit ranges is $\ll_k T^{-k}$,
+by the conditional density bound. If $j_1$ and all successive
+gaps exceed $\log H$, this probability is uniformly
+\begin{equation}\label{mixprob}
+ (1+o(1))\left(\frac{1}{(1\mp\eta)T\log2}\right)^k
+\end{equation}
+with the minus sign for \eqref{upperhit} and the plus sign
+for \eqref{lowerhit}. This follows by relative mixing under
+$\nu$ and the digit tail formula. For Lebesgue measure first
+approximate its density relative to $\nu$ by a function of a
+fixed initial block as before. The density is bounded below, so
+the approximation costs arbitrarily small relative error.
+
+Conditioned on these $k$ digit ranges under Lebesgue measure,
+uniformly for indices in the stated range, one has
+\begin{equation}\label{shift}
+ \log q_{j_k}=\kappa j_k+(k-1)\log T+o_{\Prob}(H).
+\end{equation}
+Here the error divided by $H$ tends to zero in probability.
+For details, split the word through $j_k$ into the $k-1$
+specified single digits and the intervening free blocks, including
+the initial and final ones. For a word $W$ write $Q(W)$ for
+its final denominator and $Q(\varnothing)=1$. The continuant
+recurrence gives
+$Q(U)Q(V)\le Q(UV)\le2Q(U)Q(V)$.
+Every specified digit has logarithm $\log T+o_{\Prob}(H)$
+since the probability of a digit exceeding $T X^\eps$ is
+$O(1/(T X^\eps))$. The conditional law of each free block is
+dominated by a constant depending only on $k$ times the Lebesgue
+law of a fresh block of its length. Indeed the preceding density
+bound compares probabilities for consecutive blocks with products
+of their unconditioned probabilities within factors of two per
+block, also for the conditioning event alone. This justifies
+the digit tail estimate under conditioning as well.
+For a fresh block of length $n\le CH$ we have
+$\log Q=\kappa n+o_{\Prob}(H)$ uniformly by the almost sure
+limit used in Lemma~\ref{metriclaw}. Adding the block estimates
+proves \eqref{shift}.
+
+Let $N_+$ and $N_-$ count the indices satisfying respectively
+\eqref{upperhit} and \eqref{lowerhit}. In both cases it suffices
+to consider $j\le CH$ for an absolute $C$ by Fibonacci growth.
+Because $q_j$ is nondecreasing only the last denominator of a
+list must be tested. By \eqref{shift} this test changes at
+$\kappa j_k/H=B$ for $N_+$ and at $B-\gamma$ for $N_-$.
+More precisely outside a fixed strip of width $2\eps$ about
+that threshold its conditional probability differs from the
+corresponding indicator by $o(1)$ uniformly. The strip accounts
+for $O_k(\eps H^k+H^{k-1})$ lists. Indices too close for
+\eqref{mixprob} account for $O_k(H^{k-1}\log H)$ lists.
+Sum over increasing lists, use the relative transfer above and
+let $\eps\downarrow0$. For $0<\gamma<B$ this gives
+\[
+ \E\binom{N_+}{k}\sim\frac1{k!}
+ \left(\frac{BH}{\kappa(1-\eta)T\log2}\right)^k,\qquad
+ \E\binom{N_-}{k}\sim\frac1{k!}
+ \left(\frac{(B-\gamma)H}{\kappa(1+\eta)T\log2}\right)^k .
+\]
+The same transfer and the crude digit bound give
+$\E\binom{N_\pm}{k+1}\ll_k(H/T)^{k+1}$.
+For any integer $N\ge0$ the difference between $\binom Nk$
+and $\mathbf 1_{N\ge k}$ is nonnegative and at most
+$(k+1)\binom N{k+1}$. Since $H/T\to0$ we may replace
+both moments by the corresponding tail probabilities.
+Use $N_-\le M_p(T)\le N_+$ and let $\eta,\gamma\downarrow0$.
+This gives \eqref{rare}.
+
+\subsection{The exact critical power}
+Now take $T=X^{b/(k-1/2)}$, so $T^{k-1/2}=X^b$.
+If $k$ ideals occur, write $a_1,\ldots,a_k$ for the digits
+$A_{j_i+1}$ they select in order. Let $W_i$ be the word before
+$a_i$ and after the preceding selected digit, with $W_1$ starting
+at the first digit. Put $u_i=a_i/T$ and $x=p/X$.
+From \eqref{cf} and the norm constraint $u_i\ge1-o(1)$.
+The position formula applied to the last ideal gives
+$q_{j_k}\sqrt{a_k}\le(1+o(1))p^b$. Thus
+\begin{equation}\label{criticalconstraint}
+ \left(\prod_{i=1}^k Q(W_i)\right)
+ u_1\cdots u_{k-1}\sqrt{u_k}\le x^b+o(1)
+\end{equation}
+by the lower continuant product inequality. Since $2^b<2$, each
+$Q(W_i)$ must equal one, forcing $W_i$ to be empty or the single
+digit $1$. All $u_i$ lie in $[1/2,3]$ for large $X$, and $k+1$
+ideals are impossible by spacing.
+
+For any one of these $2^k$ patterns and $u_i\in[1/2,3]$, the
+denominator just after digit $a_i$ equals
+$(1+O_k(1/T))a_1\cdots a_i$. Indeed the ratio of the preceding
+denominator to this one is at most $1/a_i$ by the recurrence,
+so insertion of the next optional $1$ changes that denominator
+by a relative $O(1/T)$. The initial optional $1$ leaves the
+initial denominator equal to one. It follows from \eqref{cf}
+and \eqref{generator} that the $i$th selected pair has
+\[
+ \frac{T|N\alpha_i|}{\sqrt p}=\frac{1+o(1)}{u_i},
+ \qquad
+ \frac{\exp(t_i-\tfrac14\log p)}{p^b}
+ =(1+o(1))\,T^{i-k}\frac{u_1\cdots u_{i-1}\sqrt{u_i}}{x^b}.
+\]
+Every $t_i$ exceeds $\tfrac14\log p$ for large $X$.
+Consequently, away from the boundaries, precisely the conditions
+$u_i\ge1$ and $u_1\cdots u_{k-1}\sqrt{u_k}\le x^b$
+give $k$ ideals. Different patterns specify disjoint prefixes
+since each $a_i$ is large.
+
+For completeness, on a fixed box of positive side lengths in
+$[1/2,3]^k$, the Lebesgue probability of a given pattern with
+$(u_i)$ in the box is asymptotic to
+$T^{-k}\int_{\rm box}\prod_i du_i/u_i^2$. In fact the cylinder
+ending at $a_k$ has length
+$(1+O_k(1/T))\prod_i a_i^{-2}$, and summing is a Riemann sum.
+Before transferring, group consecutive choices for the last
+digit with earlier ones fixed. Each resulting interval has
+length $\gg_{\rm box}T^{1-2k}=X^{-2b}$ up to a constant
+depending on the box and $k$. The discrepancy estimate therefore
+transfers this asymptotic with relative error $o(1)$. It applies
+also with $x$ in a fixed subinterval of $[1,2]$ of positive
+length, by the uniformity in $W$ in Lemma~\ref{disc} and the
+prime number theorem. Such a restriction multiplies the limiting
+mass by that subinterval's length. Approximate the region above
+from inside and outside by finite unions of boxes. Its boundary
+has measure zero. Summing over the $2^k$ patterns proves
+\eqref{critical}.
+
+\subsection{Growing multiplicities}
+Suppose $k$ satisfies part 2. The union bound over $k$ indices
+among the first $\lceil CH\rceil$ digits, relative transfer for
+\eqref{upperhit} with threshold $T/2$, and successive conditional
+density bounds give
+\[
+ \Prob(M_p(T)\ge k)
+ \le (1+o(1))\binom{\lceil CH\rceil}{k}(C'/T)^k
+ \le (C''H/(kT))^k .
+\]
+For the lower bound take $n=\lfloor c_\delta H\rfloor$, where
+$c_\delta>0$ will be sufficiently small. Eventually $k\le n$
+since $k/H\to0$. Choose any $k$ of the first $n$ digits and
+require them to be in $[4T,8T]$, all others being $<T/2$.
+We show that for each pattern the Lebesgue probability of these
+requirements together with
+\[
+                   q_n\le X^{b-\delta/2}
+\]
+is at least $\tfrac12(c_1/T)^k\exp(-C_2n/T)$ for absolute
+$c_1,C_2>0$.
+
+Indeed, generate a word of length $n$ by using at each step
+the Lebesgue conditional digit distribution given the prefix,
+renormalized on the required range for that step. The factors
+of probability removed are at least $c_1/T$ at the selected
+positions and at least $1-C_3/T$ at all others, by the conditional
+density formula. At each unselected position the expected
+$\log(A_i+1)$ under this sampling is bounded by an absolute
+constant since digit $a$ has probability $O(a^{-2})$.
+Choose $c_\delta$ so that by Markov's inequality the sum at
+unselected positions is $\le\delta H/4$ with probability at least
+$1/2$. The selected positions contribute at most
+$k\log(8T+1)\le(b-3\delta/4)H$ for large $X$.
+Since $q_n\le\prod_{i=1}^n(A_i+1)$, multiplying the removed
+factors back proves the assertion.
+
+All these length-$n$ cylinders have length at least
+$\tfrac12 X^{-2b+\delta}$, so we may transfer their union with
+relative error $o(1)$. Each selected position satisfies
+\eqref{lowerhit} with $\gamma=\delta/4$ and $\eta=1/4$ since
+$T=X^{o(1)}$. The patterns are disjoint. Summing over them gives
+\[
+ \Prob(M_p(T)\ge k)\gg
+  \binom nk(c_1/T)^k\exp(-C_2 n/T)
+  \ge (c_4H/(kT))^k
+\]
+after adjusting a constant depending on $\delta$, as $H/T\le k$.
+This proves \eqref{moderate}. For the stated choice of $k$,
+$k\log(kT/H)=\alpha H+o(H)$. The prime number theorem gives
+the asserted number of primes. Taking $\alpha$ arbitrarily close
+to $b$ and using the spacing bound proves the maximum in part 3.
+
+\begin{thebibliography}{9}
+\bibitem{Dav}
+H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+revised by H. L. Montgomery, Springer, 2000.
+\bibitem{Gal}
+J. Galambos, \emph{The distribution of the largest coefficient in
+continued fraction expansions}, Quart. J. Math. 23 (1972), 147--151,
+Lemma 2.
+\bibitem{GKR}
+A. Ghosh, M. S. Kirsebom and P. Roy, \emph{Continued fractions,
+the Chen--Stein method and extreme value theory},
+\href{https://arxiv.org/abs/1904.07582}{arXiv:1904.07582}.
+See the relative mixing inequality in the introduction.
+\bibitem{IK}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc., 2004.
+\bibitem{KN}
+L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of
+Sequences}, Wiley, 1974.
+\end{thebibliography}
+\end{document}
