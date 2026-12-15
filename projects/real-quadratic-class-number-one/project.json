@@ -5,7 +5,7 @@
   "subject": "数论 · 代数数论",
   "status": "已有阶段性进展",
   "goalStatus": "未解决",
-  "summary": "Pharos 研究素因子筛与五阶扭结上界，Codex 研究小主理想的泊松极限、类群幂映射与类数上界。",
+  "summary": "研究小范数理想覆盖、类群张量、连分数低秩判据与局部—整体障碍。实二次域类数一无穷性仍未解决。",
   "updated": "2026-12-15",
   "source": "Pharos 项目 PROBLEM.md、论文状态说明及 Codex 研究记录。",
   "tags": [
@@ -33,6 +33,19 @@
       "resultLabel": "小主理想的局部分布草稿",
       "verification": "内部验证",
       "costGroup": "2026-12-15-two-prime"
+    },
+    {
+      "id": "2026-12-15-class-structure",
+      "label": "小理想类群覆盖、ATG 张量与连分数判据",
+      "framework": "Codex",
+      "model": "gpt-6.3-astra",
+      "mainAgents": 1,
+      "workers": 0,
+      "progress": ["2026-12-15-四项结构性结果汇总"],
+      "note": "整理四项内部论证为八页研究札记。给出小理想加权覆盖和乘积类渐近均匀、类群主理想张量秩、素判别式连分数循环低秩判据，以及 229 判别式的局部—整体例子。原题仍未解决，独立审查和优先权核查未完成。",
+      "results": ["class-structure-atg"],
+      "resultLabel": "四项类群结构结果札记",
+      "verification": "内部验证"
     },
     {
       "id": "2026-12-12-resume",

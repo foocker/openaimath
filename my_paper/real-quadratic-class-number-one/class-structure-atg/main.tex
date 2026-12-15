@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[hidelinks,pdftitle={Small ideal classes, arithmetic tensors, and a local--global obstruction},pdfauthor={Qian Feng}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Small Ideal Classes, Arithmetic Tensors,\\ and a Local--Global Obstruction}
+\author{Qian Feng}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We collect four structural results concerning the class group of a real
+quadratic field. First, a packing argument and a Burgess estimate give an
+explicit lower bound for the proportion of classes represented by
+primitive ideals of norm at most \(c\sqrt D\). Duke equidistribution then
+implies that the product class of two independently weighted small ideals
+is asymptotically uniform. Second, the resulting finite-group labels give
+an ideal-principality tensor whose flattening ranks and Gaussian cut value
+record the class number and its power quotients. Third, classical
+continued-fraction reduction yields a low-rank approximation criterion for
+class number one in prime discriminant. Fourth, in \(\mathbb Q(\sqrt{229})\)
+a specified nonprincipal ideal admits the same norm locally at every place,
+but not globally. These results do not prove that infinitely many real
+quadratic fields have class number one. They are presented as an internally
+checked research note; independent review and priority have not been
+established.
+\end{abstract}
+
+\section{Scope and notation}
+
+Let \(K=\Q(\sqrt D)\) be a real quadratic field of fundamental
+discriminant \(D>0\). Write \(G=\Cl(K)\) for the ordinary ideal class
+group, \(h=|G|\), and \(R=\log\epsilon\), where \(\epsilon>1\) generates
+the units modulo \(\{\pm1\}\). We use natural logarithms except for
+\(\log_2\) in the tensor and matrix sections. An integral ideal \(I\)
+is called primitive if it is not divisible by any rational integer
+\(a>1\), that is, there is no integral ideal \(J\) with \(I=(a)J\).
+
+The original infinitude problem remains open in this note. The four
+results below give information about class coverage, a tensor encoding,
+a finite-dimensional criterion, and a local--global obstruction. No
+claim is made that they form a proof strategy that closes the problem.
+
+\section{Weighted coverage by small primitive ideals}
+
+Fix \(0<c<1/2\), and let \(\A_c\) be the set of primitive integral
+ideals \(I\) of \(K\) with \(\N I\le c\sqrt D\). For \(I\in\A_c\), put
+\[
+ w(I)=\ac\frac{\sqrt D}{2\N I}.
+\]
+For \(g\in G\) define
+\[
+W_g=\sum_{\substack{I\in\A_c\\\operatorname{cl}(I)=g}}w(I),\qquad
+ s_D(c)=\frac{\sum_{g\in G}W_g}{hR},\qquad
+ S_c=\{[I]:I\in\A_c\}.
+\]
+
+\begin{theorem}[Weighted coverage]\label{thm:coverage}
+For every \(g\in G\), \(W_g\le R\). As \(D\to\infty\) through positive
+fundamental discriminants,
+\[
+s_D(c)=s(c)+o(1),\qquad
+s(c)=\frac6{\pi^2}\left(
+2c\ac\frac1{2c}+\arcsin(2c)\right).
+\]
+Consequently
+\[
+\frac{|S_c|}{h}\ge s_D(c)=s(c)+o(1).
+\]
+In particular \(s(1/7)>0.5104\).
+\end{theorem}
+
+\begin{proof}
+We first prove the packing bound. Fix \(g\in G\) and an integral ideal
+\(J\) in class \(-g\). For each \(I\in\A_c\) with \([I]=g\), choose a
+generator \(\beta_I\) of \(JI\). Then \(\beta_I\in J\). It is primitive
+as a vector of the rank-two lattice \(J\), since \(\beta_I\in aJ\)
+would imply \(I\subseteq(a)\), contrary to primitivity of \(I\).
+
+Associate the point
+\[
+t_I=\frac12\log\left|\frac{\beta_I}{\overline{\beta_I}}\right|
+\pmod R
+\]
+on the circle of circumference \(R\). Multiplication by a unit changes
+this coordinate by an integer multiple of \(R\). If \(I_1\ne I_2\),
+the corresponding primitive vectors are linearly independent over
+\(\Q\). Indeed, proportional primitive lattice vectors agree up to
+sign, which would give the same ideal class representative \(I_1=I_2\).
+
+The determinant pairing of \(J\) gives
+\[
+\sqrt D\,\N J
+ \le |\beta_{I_1}\overline{\beta_{I_2}}
+          -\overline{\beta_{I_1}}\beta_{I_2}|.
+\]
+Writing \(n_i=\N I_i\), the two real embeddings and the definition of
+\(t_I\) give
+\[
+|\beta_{I_1}\overline{\beta_{I_2}}
+          -\overline{\beta_{I_1}}\beta_{I_2}|
+ \le 2\N J\sqrt{n_1n_2}\cosh(t_{I_1}-t_{I_2}).
+\]
+Choose lifts at minimum circular distance. Since
+\(f(x)=\ac(e^x)\) is concave on \(x>0\), this implies
+\[
+\operatorname{dist}(t_{I_1},t_{I_2})
+ \ge f\!\left(\frac{\log(\sqrt D/(2n_1))
+                         +\log(\sqrt D/(2n_2))}{2}\right)
+ \ge\frac{w(I_1)+w(I_2)}2.
+\]
+Thus the circular arcs centered at \(t_I\) of length \(w(I)\) have
+disjoint interiors. Also \(w(I)\le R\), since
+\(\sqrt D\le|\epsilon-\bar\epsilon|\le2\cosh R\).
+Summing the arc lengths proves \(W_g\le R\).
+
+We next estimate the total weight. Let \(P_D(t)\) count primitive
+integral ideals of norm at most \(t\), and let
+\(\chi_D=(D/\cdot)\). Uniformly for
+\(D^{15/32}\le t\le\sqrt D\), one has
+\begin{equation}\label{eq:primitive-count}
+P_D(t)=\frac{tL(1,\chi_D)}{\zeta(2)}+O(tD^{-1/128}).
+\end{equation}
+Here is the standard short-interval derivation with the exponents
+recorded. The number of all ideals of norm at most \(y\) is
+\[
+I_D(y)=\sum_{ab\le y}\chi_D(b).
+\]
+Burgess's estimate with parameter \(2\) gives
+\(\sum_{b\le z}\chi_D(b)\ll z^{1/2}D^{3/16+\eta}\).
+For \(y\ge D^{7/16}\), split the sum at \(U=D^{13/32}\), use partial
+summation below \(U\), and reverse the order of summation above \(U\).
+This yields
+\[
+I_D(y)=yL(1,\chi_D)+O_\eta(yD^{-1/64+\eta}).
+\]
+Every ideal has a unique rational integer content, so Möbius inversion
+gives
+\[
+P_D(t)=\sum_{a\le\sqrt t}\mu(a)I_D(t/a^2).
+\]
+Use the preceding asymptotic for \(a\le D^{1/64}\), and the elementary
+bound \(I_D(y)\ll y\log(2y)\) for the remaining terms. Taking
+\(\eta=1/256\) and absorbing logarithms proves
+\eqref{eq:primitive-count}.
+
+Put \(f_0(x)=\ac(1/(2x))\). The contribution from
+\(\N I\le D^{15/32}\) is
+\(O(D^{15/32}\log^2(2D))\). Partial summation of
+\eqref{eq:primitive-count} therefore gives
+\[
+\sum_{I\in\A_c}w(I)
+=\frac{\sqrt D L(1,\chi_D)}{\zeta(2)}
+   \int_0^c f_0(x)\,dx
+ +O_c\!\left(D^{1/2-1/128}
+       +D^{15/32}\log^2(2D)\right).
+\]
+Integration by parts yields
+\[
+\int_0^c f_0(x)\,dx
+=c\ac\frac1{2c}+\frac12\arcsin(2c).
+\]
+The real quadratic class number formula is
+\(2hR=\sqrt D L(1,\chi_D)\). Siegel's lower bound for
+\(L(1,\chi_D)\) absorbs the displayed error after division by \(hR\).
+This proves \(s_D(c)=s(c)+o(1)\). At \(c=1/7\), the elementary bounds
+\[
+\ac(7/2)=\log\frac{7+3\sqrt5}{2}>1.9248,\qquad
+\arcsin(2/7)>\frac27+\frac16\left(\frac27\right)^3
++\frac3{40}\left(\frac27\right)^5>0.28974
+\]
+and \(\pi<3.14160\) give \(s(1/7)>0.5104\). The inequalities follow
+from the elementary convergent series for logarithms and arcsines.
+Finally \(W_g\le R\) implies
+\(|S_c|R\ge\sum_gW_g\), proving the support bound.
+\end{proof}
+
+\begin{theorem}[Asymptotic uniformity of pair classes]\label{thm:pair}
+For every fixed \(0<c<1/2\),
+\[
+\frac1h\sum_{g\in G}\left(\frac{W_g}{R}-s(c)\right)^2=o(1).
+\]
+Choose \(I,J\in\A_c\) independently with probability proportional
+to \(w\). Then, uniformly in \(g\in G\),
+\[
+\Pr([IJ]=g)=\frac{1+o(1)}h.
+\]
+The same relative-uniformity statement holds after pushing forward
+to any quotient of \(G\).
+\end{theorem}
+
+\begin{proof}
+We give the lattice-flow argument for the variance assertion. Let
+\(G^+\) be the narrow class group, and choose an integral ideal in
+each narrow class. Embedding these ideals by their two real embeddings
+and rescaling to covolume one gives the closed diagonal orbits in the
+lattice space. Let \(\sigma_{g^+}\) be normalized orbit measure and put
+\(\tau_D=(h^+)^{-1}\sum_{g^+\in G^+}\sigma_{g^+}\). Duke's
+equidistribution theorem gives \(\tau_D\to\sigma\), Haar probability;
+see \cite{Duke,ELMV}. The natural map \(G^+\to G\) has fibers of size
+one or two. When a fiber has size two, its two orbits are related by
+reflection in one coordinate. The test function below, and each of its
+diagonal time averages, is invariant under this reflection. Thus its
+average over the narrow classes agrees with its average over the
+ordinary classes. All the closed orbits for fixed \(D\) have the same
+period, so equal-weight averaging agrees with normalized arclength on
+their union.
+
+For a covolume-one lattice \(L\), let \(f(L)\) be the indicator that
+there is a primitive vector \((x,y)\in L\) such that
+\[
+x^2+y^2<1,\qquad |xy|\le c.
+\]
+There is at most one such vector up to sign: two independent vectors
+of Euclidean norm less than one would have determinant of absolute
+value less than one. For \(I\) in class \(g\), a primitive generator
+\(\beta\in J_gI\) yields such a vector along the diagonal orbit on an
+interval of length \(w(I)\). The relation is
+\[
+|xy|=\frac{\N I}{\sqrt D},\qquad
+x^2+y^2=\frac{2\N I}{\sqrt D}\cosh(2(t+t_I)).
+\]
+The test is invariant under coordinate sign changes, so over the full
+closed orbit, including the possible sign component, its integral
+equals \(W_g/R\). Therefore \(\sigma_{g^+}(f)=W_g/R\), where \(g\) is
+the ordinary class below \(g^+\). The boundary of the vector test has
+Haar measure zero, hence \(\tau_D(f)\to\sigma(f)\). Since each ordinary
+class has the same number of narrow lifts,
+\(\tau_D(f)=h^{-1}\sum_gW_g/R=s_D(c)\). Theorem~\ref{thm:coverage}
+gives \(\sigma(f)=s(c)\).
+
+For \(L_0>0\), put
+\(f_{L_0}(x)=L_0^{-1}\int_0^{L_0}f(xa_t)\,dt\), where \(a_t\)
+denotes the diagonal flow. Invariance and Jensen give
+\[
+\frac1{h^+}\sum_{g^+\in G^+}|\sigma_{g^+}(f)-\sigma(f)|^2
+ \le \tau_D\!\left(|f_{L_0}-\sigma(f)|^2\right).
+\]
+For fixed \(L_0\) the right side converges to its Haar counterpart.
+The discontinuity set has Haar measure zero by Fubini and the fact
+that the boundary curves in the displayed vector test have planar
+measure zero. Letting \(L_0\to\infty\), ergodicity of the diagonal
+flow and the mean ergodic theorem make the Haar counterpart tend to
+zero. The equal number of narrow lifts and their identical \(f\)-averages
+identify this with the ordinary-class variance. Since
+\(\sigma(f)=s(c)\), the variance assertion follows.
+
+Now put \(T=\sum_gW_g\) and \(e_g=hW_g/T-1\). Then
+\(h^{-1}\sum_ge_g^2=o(1)\) and \(\sum_ge_g=0\). A direct convolution
+calculation gives
+\[
+\left|h\Pr([IJ]=g)-1\right|
+=\left|\frac1h\sum_{x\in G}e_xe_{g-x}\right|
+\le\frac1h\sum_xe_x^2=o(1),
+\]
+uniformly in \(g\). Summing over cosets proves the quotient assertion.
+\end{proof}
+
+\section{A tensor that records class-group quotients}
+
+Fix \(c\in(0,1/2)\), and let \(\mathcal B=\A_c\times\A_c\).
+For \(u=(I,J)\in\mathcal B\), write \(I_u=IJ\). For an integer
+\(m\ge1\), define
+\[
+T_m(u,v,w)=
+\one\{(I_uI_vI_w)^m\text{ is principal}\}.
+\]
+
+\begin{theorem}[Flattening ranks and Gaussian cut value]\label{thm:tensor}
+For all sufficiently large \(D\), every nontrivial flattening of
+\(T_m\) has rank
+\[
+r=|mG|=\frac{h}{|G[m]|}
+\]
+over every field. Place three factors at the vertices of a unit
+equilateral triangle in \(\R^2\). For the Gaussian cut functional
+\[
+\mathcal H(T;x)=\frac{\sqrt{2\pi}}2\,
+ \mathbb E_{g\sim N(0,I_2)}
+ \int_{\R}\log_2 r_T(\{j:g\cdot x_j>t\})\,dt,
+\]
+where \(r_T(S)\) is the flattening rank across \(S\mid S^c\),
+one has
+\[
+\mathcal H(T_m;x)=\frac32\log_2 r.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:pair}, the label
+\(u\mapsto m[I_u]\) takes every value in \(mG\) for sufficiently
+large \(D\). Set \(A=mG\), so \(|A|=r\). The tensor is obtained by
+repeating coordinates of the group tensor
+\[
+U(a,b,d)=\one\{a+b+d=0\},\qquad a,b,d\in A.
+\]
+Selecting one index over each label gives a section of each coordinate
+map. Thus repetition does not change any flattening rank. In the
+flattening of \(U\), rows indexed by \(a\in A\) have disjoint nonempty
+supports, so the rank is \(r\) over every field. Symmetry handles all
+nontrivial cuts.
+
+For a code tensor, the cut rank is
+\[
+r_U(S)=\frac{|\pi_S C|\,|\pi_{S^c}C|}{|C|},
+\quad
+C=\{(a,b,d)\in A^3:a+b+d=0\}.
+\]
+For every nontrivial cut this equals \(r\). Hence the integrand in
+\(\mathcal H\) is \(\log_2r\) for thresholds between the minimum and
+maximum of the three projected vertex coordinates, and is zero
+outside that interval. Its integral is the Gaussian width of the
+triangle. The expected Gaussian width of a planar convex body is
+its perimeter divided by \(\sqrt{2\pi}\); the unit equilateral
+triangle has perimeter \(3\). Multiplying by \(\sqrt{2\pi}/2\)
+gives \(3/2\), as claimed.
+\end{proof}
+
+\begin{remark}
+The tensor entries ask whether an ideal product is principal. Thus
+the rank formula explains how the class group is encoded, while it
+does not remove the global principality problem in constructing the
+tensor.
+\end{remark}
+
+\section{Continued fractions and a low-rank criterion}
+
+Let \(p\equiv1\pmod4\) be prime. Define
+\[
+S_p=\left\{(a,b)\in\Z_{>0}^2:
+b<\sqrt p,\quad
+\sqrt p-b<2a<\sqrt p+b,\quad
+4a\mid p-b^2\right\}.
+\]
+For \(x=(a,b)\in S_p\), put
+\[
+k=\left\lfloor\frac{\sqrt p+b}{2a}\right\rfloor,\qquad
+b'=2ak-b,\qquad
+F(a,b)=\left(\frac{p-(b')^2}{4a},b'\right).
+\]
+The inequalities are the standard reducedness conditions for
+\((\sqrt p+b)/(2a)\); \(F\) is its continued-fraction step.
+
+\begin{proposition}[Cycle count]\label{prop:cycles}
+The map \(F\) permutes \(S_p\), and its cycles are the
+\(\mathrm{SL}_2(\Z)\)-equivalence classes of primitive indefinite
+binary quadratic forms of discriminant \(p\). In particular the number
+of cycles is the narrow class number \(h^+(\Q(\sqrt p))\), which equals
+the ordinary class number \(h(\Q(\sqrt p))\) for prime discriminant \(p\).
+\end{proposition}
+
+\begin{proof}
+The stated inequalities are equivalent to the quadratic irrational
+\((\sqrt p+b)/(2a)>1\) having conjugate in \((-1,0)\). The map
+\(F\) is \(x\mapsto1/(x-\lfloor x\rfloor)\), which preserves this
+reduced set and is periodic on quadratic irrationals. The associated
+lattice has basis \(a,(\sqrt p+b)/2\), with discriminant \(p\).
+A continued-fraction step is an integral change of basis, and the
+classical reduction theorem identifies each periodic cycle with one
+proper equivalence class under \(\mathrm{SL}_2(\Z)\). The proper form
+classes correspond to narrow ideal classes, so their number is the
+narrow class number \(h^+(\Q(\sqrt p))\); see \cite[Chapter 3]{Buell}.
+For prime discriminant, narrow genus theory has just one genus, since
+\(p\) has one prime-discriminant factor. Thus every narrow class is a
+square. Squaring is then surjective on the finite narrow class group,
+so that group has odd order. The narrow class number is either \(h\) or
+\(2h\), with the latter case occurring exactly when there is no unit of
+norm \(-1\). Since \(h^+\) is odd, it must equal \(h\). This proves the
+assertion using ordinary class number.
+\end{proof}
+
+Let \(n=|S_p|\), let \(P\) be the permutation matrix of \(F\), and set
+\[
+M=\frac1n\sum_{j=0}^{n-1}P^j,\qquad
+B=\lceil\log_2 n\rceil,\qquad Q=2B+2.
+\]
+
+\begin{lemma}[Two-error determinant bound]\label{lem:two-error}
+Suppose \(M\) is a real contraction fixing a subspace of dimension
+\(h\). If
+\[
+M=Z+2^QG+E,\qquad
+2^BZ\in M_n(\Z),\quad G\in M_n(\Z),\quad
+\|E\|_{\op}\le\eta<1,
+\]
+then
+\[
+\rk Z\ge
+h\,\frac{Q-\log_2(1+\eta)}{Q+B}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set \(A=M-E=Z+2^QG\), \(s=\rk A\), and \(r=\rk Z\). Since \(M\)
+is the identity on the specified \(h\)-dimensional space and
+\(\|E\|_{\op}<1\), \(A\) is injective there, so \(s\ge h\).
+Assume \(r<s\). Choose a nonzero \(s\)-by-\(s\) minor of \(A\).
+Its determinant has absolute value at most \((1+\eta)^s\), since
+the corresponding submatrix has operator norm at most
+\(\|A\|_{\op}\le1+\eta\). Expand the determinant multilinearly
+in its rows, choosing rows from \(Z\) or \(2^QG\). A term with more
+than \(r\) rows from \(Z\) vanishes. Every other term is an integer
+multiple of \(2^{Q(s-r)-Br}\). Therefore the nonzero determinant
+has absolute value at least this quantity. Comparing bounds and
+rearranging gives
+\[
+r\ge s\,\frac{Q-\log_2(1+\eta)}{Q+B}
+ \ge h\,\frac{Q-\log_2(1+\eta)}{Q+B}.
+\]
+If \(r\ge s\), the asserted lower bound is immediate.
+\end{proof}
+
+\begin{theorem}[A low-rank criterion for \(h=1\)]\label{thm:criterion}
+For the matrix \(M\) above, the following are equivalent:
+\begin{enumerate}
+\item \(h=1\).
+\item There exist \(Z,E\in\R^{n\times n}\) and
+\(G\in\Z^{n\times n}\) such that
+\[
+M=Z+2^QG+E,\qquad 2^BZ\in M_n(\Z),\qquad \rk Z\le2,
+\qquad \|E\|_{\op}\le\frac12.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The average \(M\) is a contraction because it is an average of
+permutation matrices. It fixes every vector that is constant on each
+cycle of \(F\), an \(h\)-dimensional subspace. Lemma~\ref{lem:two-error}
+with \(\eta=1/2\) shows
+\[
+\rk Z\ge h\,
+\frac{2B+2-\log_2(3/2)}{3B+2}>\frac{2h}{3},
+\]
+where the last inequality follows from \(2>3\log_2(3/2)\).
+If \(\rk Z\le2\), then \(h<3\). Genus theory gives that the class
+number for prime discriminant \(p\) is odd, so \(h=1\).
+
+Conversely, if \(h=1\), \(F\) is one cycle of length \(n\) and
+\(M=J/n\), where \(J\) is the all-ones matrix. Let \(z\) be a nearest
+multiple of \(2^{-B}\) to \(1/n\), set \(Z=zJ\), and take \(G=0\).
+Then \(\rk Z=1\), \(2^BZ\) is integral, and
+\[
+\|M-Z\|_{\op}=n|1/n-z|
+ \le n2^{-B-1}\le\frac12.
+\]
+Take \(E=M-Z\).
+\end{proof}
+
+\begin{remark}
+In general \(M\) need not have rank \(h\). The argument uses only that
+\(M\) is a contraction and fixes the \(h\)-dimensional space of
+cycle-constant vectors. The decomposition in the theorem is an exact
+existence criterion, not an efficient algorithm: no bound or search
+method for the integer matrix \(G\) is provided here.
+\end{remark}
+
+\section{A local--global obstruction at discriminant 229}
+
+Let \(K=\Q(\sqrt{229})\), \(\omega=(11+\sqrt{229})/2\), and
+\[
+\mathfrak p=(3,\omega).
+\]
+Substituting the odd integers \(b=1,3,\ldots,15\) into the reducedness
+inequalities and divisibility condition gives the exact state set
+below. Its three cycles are
+\[
+S_{229}=\{(1,15),(3,11),(5,13),(9,7),(3,13),(9,11),(5,7)\},
+\]
+namely
+\[
+((1,15)),\quad ((3,11),(5,13),(9,7)),\quad
+((3,13),(9,11),(5,7)).
+\]
+Thus the reduction theorem gives \(h(\Q(\sqrt{229}))=3\), and
+\((3,11)\) represents the class of \(\mathfrak p\).
+
+\begin{proposition}\label{prop:229}
+The ideal \(\mathfrak p\) is nonprincipal and has norm \(3\). For
+every place \(v\) of \(\Q\), there exists
+\[
+\beta_v\in\mathfrak p\otimes_{\Z}\Z_v
+\quad\text{with}\quad
+N_{K_v/\Q_v}(\beta_v)=3,
+\]
+with the natural real-algebra interpretation at \(v=\infty\).
+There is no global \(\beta\in\mathfrak p\) with \(N_{K/\Q}(\beta)=3\).
+\end{proposition}
+
+\begin{proof}
+The minimal polynomial of \(\omega\) is \(X^2-11X-27\), which
+factors modulo \(3\) as \(X(X+1)\). Thus \(3\) splits and
+\(\mathfrak p\) has norm \(3\).
+
+At \(v=3\), identify \(K\otimes\Q_3=\Q_3\times\Q_3\) so that
+\(\mathfrak p\otimes\Z_3=3\Z_3\times\Z_3\); then \((3,1)\) has norm
+\(3\) and belongs to the completed ideal. At \(v=229\), the ideal
+is the full local ring. Since \(71^2\equiv3\pmod{229}\), Hensel's
+lemma gives \(x\in\Z_{229}\) with \(x^2=3\). The scalar \(x\in K_{229}\)
+has norm \(x^2=3\). At every other finite prime, the quadratic
+extension is unramified or split and \(3\) is a unit. Norms from
+units of an unramified quadratic extension are surjective, and the
+split case is immediate. At the real place, the algebra is
+\(\R\times\R\) and \((3,1)\) has norm \(3\).
+
+It remains to rule out a global solution. The unit
+\[
+\epsilon=\frac{15+\sqrt{229}}2,\qquad N(\epsilon)=-1,\qquad
+\epsilon>1
+\]
+is integral. If an integral \(\beta=(x+y\sqrt{229})/2\) had norm
+\(\pm3\), multiplying by a power of \(\epsilon\) and by \(-1\) if
+needed would arrange \(1\le|\beta|<\epsilon\) in the first real
+embedding. Then \(|\bar\beta|=3/|\beta|\le3\), and
+\[
+|y|\sqrt{229}=|\beta-\bar\beta|<\epsilon+3<19.
+\]
+Hence \(y\in\{-1,0,1\}\). The norm equation would require
+\(x^2\in\{12,241,217,-12\}\), none of which is a square. Thus no
+integral element has norm \(\pm3\). A global \(\beta\in\mathfrak p\)
+of norm \(3\) would generate an ideal of norm \(3\) contained in
+\(\mathfrak p\), hence equal to \(\mathfrak p\), a contradiction.
+\end{proof}
+
+\section{Conclusion and verification status}
+
+The four results describe different kinds of class-group information.
+Small primitive ideals cover a positive asymptotic proportion of
+classes, and pairs have asymptotically uniform product class.
+The corresponding principal-relation tensor retains the sizes of
+\(mG\) in its cut ranks. For prime discriminant, continued-fraction
+cycles give the class number, and the determinant argument yields an
+exact low-rank approximation criterion for \(h=1\). Finally,
+\(D=229\) shows that local norm-solvability alone cannot prove
+principality.
+
+None of these statements proves that \(h=1\) for infinitely many
+real quadratic fields. In particular, no construction of the
+low-rank decomposition for infinitely many primes is known, and the
+tensor's entries themselves involve global principality. The
+calculations and theorem proofs in this note were checked internally;
+the application of Duke equidistribution and the classical reduction
+dictionary have not received independent review. Literature priority
+is also unresolved. The newness of the combined presentation is not
+claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Burgess}
+D. A. Burgess, \emph{On character sums and $L$-series. II},
+Proc. London Math. Soc. (3) 13 (1963), 524--536.
+
+\bibitem{Buell}
+D. A. Buell, \emph{Binary Quadratic Forms}, Springer, 1989.
+
+\bibitem{Duke}
+W. Duke, \emph{Hyperbolic distribution problems and half-integral
+weight Maass forms}, Invent. Math. 92 (1988), 73--90.
+
+\bibitem{ELMV}
+M. Einsiedler, E. Lindenstrauss, P. Michel and A. Venkatesh,
+\emph{The distribution of closed geodesics on the modular surface,
+and Duke's theorem}, arXiv:1109.0413.
+
+\bibitem{Perron}
+O. Perron, \emph{Die Lehre von den Kettenbr\"uchen},
+3rd ed., Teubner, 1954.
+
+\bibitem{Siegel}
+C. L. Siegel, \emph{\"Uber die Classenzahl quadratischer Zahlk\"orper},
+Acta Arith. 1 (1935), 83--86.
+
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, 11 December 2026,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{TeX source}.
+The Gaussian cut formula is in Appendix A.
+\end{thebibliography}
+\end{document}
