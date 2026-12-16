@@ -1,0 +1,1415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183858}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
+\fancyhead[R]{\small\color{ink}\runningtitle}
+\fancyfoot[L]{\footnotesize Working paper \(\cdot\) December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}\newcommand{\N}{\operatorname{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Dcal}{\mathcal D}
+\numberwithin{equation}{section}
+
+\newcommand{\runningtitle}{The one-fifth threshold}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\G}{G_D}
+\newcommand{\erfc}{\operatorname{erfc}}
+\title{The one-fifth threshold for principal split primes}
+\author{Real quadratic class number project}
+\date{16 December 2026}
+\hypersetup{pdftitle={The one-fifth threshold for principal split primes},
+  pdfauthor={Real quadratic class number project}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the mean proportion of principal split primes on a
+family with class number coprime to six. We recover the reciprocal
+class number and the class-one indicator by signed linear sums on
+$|x^2-Dz^2|=4$ up to a logarithmic radius arbitrarily close to
+one fifth of the class number times the regulator. This fraction
+is optimal for the underlying integer identities. Replacing the
+scale by a character sum of length $X^{1/3}$ costs
+$O_\varepsilon(X^{-1/48+\varepsilon})$ in mean absolute error.
+A second reduction removes the class-number screening. We also
+give a fixed-prime test with a short Euler product outside an
+exceptional set of size $X^{1/A+o(1)}$ for any fixed $A>1$.
+We compare it to an ideal-class census on
+$1\,857\,957$ discriminants. We do not establish the required
+asymptotic lower bound. This working note awaits independent review.
+\end{abstract}
+
+\section{The question and the gap}
+
+Let $D>1$ be a positive fundamental discriminant,
+$K_D=\Q(\sqrt D)$, $G_D=\Cl(K_D)$ the ordinary ideal class group
+and $h_D=|G_D|$. We use natural logarithms. Write
+\[
+ R_D=\log\epsilon_D,\quad \chi_D(n)=(D/n),\quad
+ \LL_D=L(1,\chi_D),\quad H_D=\sqrt D\,\LL_D=2h_D R_D,
+\]
+where $\epsilon_D>1$ generates the units modulo signs, and the
+last equality is the analytic class number formula.
+For $X<D\le2X$ put $L=\log X$ and $u=1/(1+\e^2)$.
+Let $\E$ consist of the $D\equiv13,37\pmod{60}$ of either form
+\[
+ D\text{ prime},\qquad
+ D=rs,\quad X^u\le r<s,\quad r,s\text{ primes }\equiv3\pmod4.
+\]
+Write $\F=\{D\in\E:3\nmid h_D\}$.
+The dyadic condition is understood in both sets. Genus theory makes
+$h_D$ odd on $\E$. Indeed a prime discriminant has a single
+prime-discriminant factor. For $D=rs$ the narrow group has 2-rank
+one and no unit has norm $-1$ by reduction modulo $r$. The ordinary
+group has odd order by ordinary genus theory, since $D$ admits no
+factorization into two positive fundamental discriminants $>1$.
+The prime number theorem in progressions gives
+$|\E|\sim X/(4L)$, as detailed in \cite{Polynomial}.
+
+Take $Y=X^\alpha$ for any fixed $\alpha>0$, or $Y=L^8$. For rational
+primes $q\in(Y,2Y]$ let $S_D$ count the split primes and $P_D$ the
+ones splitting into principal prime ideals. Put $p_D=P_D/S_D$ when
+$S_D>0$ and use zero for all ratios with zero denominator. For
+$\mathcal B\subseteq\E$ write
+\[
+ \theta_{\mathcal B}
+    =\frac{\#\{D\in\mathcal B:h_D=1\}}{|\mathcal B|}.
+\]
+We work with means of per-field ratios. The desired estimate is
+\begin{equation}\label{eq:goal}
+ \limsup_{X\to\infty}\ \av_{D\in\F} p_D>\frac15.
+\end{equation}
+This would imply a positive upper proportion of class-one fields
+in $\F$, and hence infinitely many. For infinitude alone, Section~\ref{sec:angles} needs only a positive
+mean increment between two windows. Section~\ref{sec:pell} gives
+a sufficient condition for \eqref{eq:goal} as the mean of a bounded
+weighted sum over unit solutions. Section~\ref{sec:sharp} gives
+an equivalent mean problem at nearly the shortest possible support
+for these linear identities. Section~\ref{sec:smooth} gives
+a separate test using only the prime 3. These mean estimates remain
+open.
+
+\subsection*{Inputs and a threshold without class-number screening}
+One external input from the project is the cubic-field bound of
+\cite{Six}. Let $H_3(D)$ be the number of subgroups of index three
+of $G_D$. The bound for the modulus one case is
+\begin{equation}\label{eq:cubic}
+ \av_{D\in\E} H_3(D)\le c+o(1),\qquad
+ c=\frac{744647652246155676565485384343}
+            {2130140539397871000000000000000}.
+\end{equation}
+It uses the normalization $X/(4L)\sim|\E|$. In particular
+$|\F|/|\E|\ge 1-c-o(1)>0.6501$ for all sufficiently large $X$.
+We use this prior draft as an input where indicated. The exact
+identities below and the finite census are independent of it.
+
+\begin{proposition}\label{prop:threshold}
+Assuming \eqref{eq:cubic},
+\begin{align}
+ \theta_{\F} &\ge \frac54\left(\av_{\F}p_D-\frac15\right)-o(1),
+       \label{eq:screened}\\
+ \theta_{\E} &\ge \frac54\left(\av_{\E}p_D-
+                   \left(\frac15+\frac{2c}{15}\right)\right)-o(1).
+       \label{eq:unscreened}
+\end{align}
+The sufficient threshold on $\E$ is $0.24661023617760\ldots$.
+Here $\E$ can be chosen by prime factors and congruences alone.
+\end{proposition}
+\begin{proof}
+On $\F$ a nontrivial class number is at least five, so
+$\one_{h_D=1}\ge(5/4)(1/h_D-1/5)$. On $\E$ the inequality
+\begin{equation}\label{eq:basic}
+ \one_{h_D=1}\ge\frac54(1/h_D-1/5)-H_3(D)/6
+\end{equation}
+also handles $h_D=3$, where $H_3(D)=1$. For $h_D\ge5$ the
+right side is nonpositive. The prime estimate of
+Lemma~\ref{lem:angle} below allows $p_D$ in place of $1/h_D$ on
+averaging over either family. Apply \eqref{eq:cubic}.
+\end{proof}
+
+At the level of \eqref{eq:basic} the threshold is sharp using
+only oddness and the mean upper bound for $H_3$. Abstract
+distributions with masses $c$ at 3 and $1-c$ at 5 give equality
+and have no mass at 1. This does not construct a distribution of
+quadratic fields.
+
+\subsection{What a sieve for index-five subgroups would give}
+\label{sec:selberg}
+The following calculation is conditional and is separate from the
+other reductions. Write $J_5(D)=(|G_D[5]|-1)/4$ for the number of
+subgroups of index five. Indeed the nonzero homomorphisms to
+$\Z/5\Z$ have four representatives per kernel and
+$|G_D/5G_D|=|G_D[5]|$. Let $\mathcal A$ consist of all positive
+fundamental discriminants $X<D\le2X$ congruent to $13$ or $37$
+modulo $60$, with no restriction on the number of prime factors.
+Write
+\[
+ \delta=\frac1{30}\prod_{p\ge7}(1-p^{-2}),\qquad
+ S(d)=\sum_{\substack{D\in\mathcal A\\d\mid D}}J_5(D),\qquad
+ g(d)=\prod_{p\mid d}\frac1{p+1}.
+\]
+We use only squarefree $d$ prime to $30$. For each fixed $d$,
+the predicted value of $S(d)$ is $\delta X g(d)/20$.
+In fact the density of $\mathcal A$ is $\delta$ by the squarefree
+sieve, and conditional on local fundamentality at $p\ge7$ the
+probability of $p\mid D$ is $1/(p+1)$. The predicted mean $1/20$
+would follow from the mean $6/5$ of the companion draft
+\cite{MeanFive} with fixed local conditions. There is no uniformity
+in $d$ in that statement.
+
+\begin{proposition}[A sufficient level of distribution]\label{prop:level}
+Let $0<\xi<2u$ be fixed. Suppose that
+$S(1)\le(\delta/20+o(1))X$ and that
+\begin{equation}\label{eq:level}
+ \sum_{\substack{d\le X^\xi\\(d,30)=1}}
+ \mu^2(d)3^{\omega(d)}
+ \left|S(d)-S(1)g(d)\right|
+       =o(X/\log X),
+\end{equation}
+where $\mu$ is the M\"obius function and $\omega$ counts distinct
+prime divisors. Then
+\[
+ \av_{\E} J_5(D)\le \frac1{20\xi}+o(1).
+\]
+With \eqref{eq:cubic}, the family
+$\mathcal F_{30}=\{D\in\E:(h_D,30)=1\}$ has relative size in
+$\E$ at least $1-c-1/(20\xi)-o(1)$. In particular $\xi=1/12$
+would give a lower limit of at least $0.4-c=0.050423\ldots$.
+\end{proposition}
+\begin{proof}
+Put $z=X^{\xi/2}$ and let $\mathcal R$ denote the squarefree integers
+$r\le z$ prime to $30$. Set $G(z)=\sum_{r\in\mathcal R}1/r$.
+Define weights supported on $\mathcal R$ by
+\[
+ \lambda_d g(d)=
+ \frac{1}{G(z)}\sum_{\substack{r\in\mathcal R\\d\mid r}}
+       \frac{\mu(r/d)\mu(r)}{r}.
+\]
+Then $\lambda_1=1$, and $|\lambda_d|\le1$. Indeed the numerator
+of $|\lambda_d|$ after cancelling $g(d)$ is
+\[
+ \prod_{p\mid d}(1+1/p)
+ \sum_{\substack{m\le z/d\\(m,30d)=1}}\frac{\mu^2(m)}m\le G(z),
+\]
+by expanding the product. As $1/g((d,e))=\sum_{r\mid(d,e)}r$,
+inversion over multiples gives
+\[
+ \sum_{d,e}\lambda_d\lambda_e g([d,e])
+  =\sum_{r\in\mathcal R} r
+       \left(\sum_{r\mid d}\lambda_dg(d)\right)^2
+  =\frac1{G(z)},
+\]
+where $[d,e]$ is the least common multiple.
+Every $D\in\E$ has no prime factor at most $z$ because $\xi/2<u$.
+By positivity and \eqref{eq:level},
+\[
+ \sum_{D\in\E}J_5(D)
+ \le \sum_{D\in\mathcal A}J_5(D)
+       \left(\sum_{d\mid D}\lambda_d\right)^2
+ =\frac{S(1)}{G(z)}+o(X/\log X).
+\]
+Here a squarefree least common multiple $n\le z^2$ occurs at most
+$3^{\omega(n)}$ times. Expanding
+$\mu^2(m)=\sum_{a^2\mid m}\mu(a)$ in $G(z)$ and summing reciprocals
+prime to $30$ gives
+\[
+ G(z)=\frac4{15}\prod_{p\ge7}(1-p^{-2})\log z+O(1).
+\]
+Thus the main term is at most $(1+o(1))X/(80\xi\log X)$.
+Divide by $|\E|\sim X/(4\log X)$ and use
+$\one_{5\mid h_D}\le J_5(D)$ and \eqref{eq:cubic}.
+\end{proof}
+
+The absolute error sum in \eqref{eq:level} is stronger than
+necessary. The proof uses only an upper bound $o(X/\log X)$
+for the signed combination of the remainders with coefficients
+$\lambda_d\lambda_e$ at $[d,e]$. Centering at the actual mass $S(1)$
+allows an unspecified $o(X)$ in the estimate of the total.
+For $d>1$ fixed-modulus limits alone do not yield this sieve.
+
+If $\xi>1/(20(1-c))=0.076873\ldots$ in Proposition~\ref{prop:level},
+then on $\mathcal F_{30}$ a nontrivial class number is at least seven.
+By Lemma~\ref{lem:angle}, a mean principal proportion with upper
+limit exceeding $1/7$ on this family would imply infinitude.
+Without testing class numbers in the prime sum, the pointwise bound
+\[
+ \frac1{h_D}\le\frac17+\frac67\one_{\{h_D=1\}}
+       +\frac4{21}H_3(D)+\frac2{35}J_5(D)
+\]
+on $\E$ would instead give the sufficient threshold
+$1/7+4c/21+1/(350\xi)$ for the upper limit of $\av_\E p_D$.
+At $\xi=1/12$ this is $0.2437289\ldots$. Both the distribution
+estimate and the required lower bound on the prime proportion are open.
+
+\section{Generators, repetitions and distinct primes}\label{sec:angles}
+
+For a principal split prime $q$ fix one of the two prime ideals
+$\pr$ and a generator $\gamma$. Put
+\[
+ t(\gamma)=\frac12\log|\gamma/\bar\gamma|,\qquad
+ \vartheta_q=t(\gamma)/R_D\pmod1 .
+\]
+The other prime corresponds to $-\vartheta_q$.
+For $a>0$ define the finite number
+\[
+ N_{D,q}(a)=\#\left\{(x,z)\in\Z_{>0}^2:
+   |x^2-Dz^2|=4q,\quad
+   0<\log\frac{x+z\sqrt D}{2\sqrt q}<\frac{a H_D}{4}\right\}.
+\]
+We use only unramified split primes $q$. For $a$ rational no
+endpoint is hit. Indeed if $t(\gamma)/R_D$ were rational,
+$(\gamma/\bar\gamma)^n$ would be a unit for some $n>0$, contradicting
+$\pr^n\ne\bar\pr^{\,n}$.
+
+\begin{lemma}\label{lem:lifts}
+For $a>0$ rational, a nonprincipal split prime gives $N_{D,q}(a)=0$.
+Otherwise
+\[
+ N_{D,q}(a)=\#\{n\in\Z:|\vartheta_q+n|<a h_D/2\}
+       \ \in\ \{\lfloor a h_D\rfloor,\lceil a h_D\rceil\}.
+\]
+In particular $N_{D,q}(1)=h_D$ for every principal split prime.
+\end{lemma}
+\begin{proof}
+Each solution gives $\beta=(x+z\sqrt D)/2$ in the maximal order,
+by the congruence modulo 4. Then $\beta>0$, $|\N\beta|=q$, and
+$t(\beta)=\log(\beta/\sqrt q)>0$. Conversely, modulo sign,
+generators of $\pr$ have $t$-coordinates $R_D(\vartheta_q+n)$.
+For each negative coordinate take the conjugate and choose sign so
+the first embedding is positive. For a positive coordinate only
+the sign choice is needed. The first embedding now exceeds the
+absolute value of the second, which makes both $x$ and $z$ positive.
+As $\pr\ne\bar\pr$ these transformations biject the individual
+lifts and positive solutions. The interval for $n$ has length
+$a h_D$, with no endpoint hit.
+\end{proof}
+
+Set
+\[
+ F_D(a)=\#\{Y<q\le 2Y:q\text{ split},\ N_{D,q}(a)>0\},\qquad
+ U_D(a)=\sum_{q\ {\rm split}}N_{D,q}(a)
+\]
+where the sum uses the same range. Thus $F_D(a)=P_D$ as soon as
+$a h_D\ge1$, and $U_D(1)=h_D P_D$. For $\F$, a strictly positive
+increment $F_D(2/5)-F_D(1/5)$ certifies $h_D=1$ in every finite
+block. For $\E$ use $F_D(1/2)-F_D(1/3)$. For single lifts on
+$\F$, $N_{D,q}(2/5)=1$ implies $h_D=1$ since otherwise every
+principal prime has at least two lifts. The analogous width on
+$\E$ is $2/3$.
+
+\begin{lemma}[Additive angular estimate]\label{lem:angle}
+For either choice of $Y$, outside $O_\alpha(X^{2/5})$ exceptional
+fields of $\E$, $S_D>0$ and simultaneously for every rational $a>0$,
+\begin{equation}\label{eq:angular}
+ p_D=1/h_D+O(\Delta_X),\qquad
+ F_D(a)/S_D=\min(a,1/h_D)+O(\Delta_X),
+\end{equation}
+where $\Delta_X=X^{-\eta_\alpha}$ for some $\eta_\alpha>0$ when
+$Y=X^\alpha$, and $\Delta_X=L^{-1/8}\log L$ when $Y=L^8$.
+\end{lemma}
+
+\begin{proof}
+We include the details since the angular parameter extends the
+project's estimate for ordinary ideal classes. Let
+$P=\pi(2Y)-\pi(Y)$, $e(t)=\exp(2\pi it)$. The character
+$(\gamma)\mapsto e(t(\gamma)/R_D)$ on principal fractional ideals
+extends to a unitary Hecke character $\xi_D$ on fractional ideals,
+unramified at the finite places. One can take roots in the circle
+group while extending over the cyclic factors of $G_D$. For
+$\omega=\psi\xi_D^k$, $\psi\in\widehat G_D$ and $0\le k\le K$,
+omit the trivial character. Quadratic automorphic induction gives a
+cuspidal representation of $\mathrm{GL}_2/\Q$ with arithmetic
+conductor $D$, analytic conductor $\ll X(3+K/R_D)^2$ and prime
+coefficients $\lambda_\omega(q)$ of modulus $\le2$.
+Indeed conjugation inverts $\omega$, and $\omega$ is distinct
+from its inverse by oddness when $k=0$ and the infinity type
+$\pm i\pi k/R_D$ otherwise. See \cite[Section 2]{Intervals}.
+At split primes the coefficient is
+$\omega(\pr)+\omega(\bar\pr)$, and at inert primes it is zero.
+
+Let $B>0$ be the target bias and choose $j$ and $K$ as follows.
+For $Y=L^8$ take
+\[
+ B=L^{-1/8},\qquad K=\lceil B^{-1}\rceil,\qquad
+ j=\left\lceil\frac{(12/5)L}{\log(2Y)}\right\rceil .
+\]
+For $Y=X^\alpha$ take $j=\lceil4/\alpha\rceil$,
+$\nu=\min(\alpha,1)/(100j)$,
+$B=X^{-\nu}$ and $K=\lceil B^{-1}\rceil$.
+In either case $j^2/(B^2 P)=o(1)$ and $L=o(PB)$.
+
+Suppose that $M$ fields have some $\omega$ as above with
+$|T_\omega|>PB$, where
+$T_\omega=\sum_{Y<q\le2Y}\lambda_\omega(q)$. Select just one
+such representation per field. Their arithmetic conductors
+distinguish them. Write $N=(2Y)^j$ and let $b_n$ count ordered
+$j$-tuples of distinct primes in the range with product $n$.
+Then $\sum|b_n|^2\le j!P^j$ and
+\[
+ \left|\sum_{n\le N}b_n\lambda_\omega(n)\right|
+     \ge (1-o(1))|T_\omega|^j.
+\]
+In fact the inner sum equals $j!$ times the coefficient of $t^j$
+in $\prod_q(1+t\lambda_\omega(q))$. Factor off
+$\exp(T_\omega t)$. The remaining exponential has logarithm whose
+degree $r\ge2$ coefficients have modulus $\le P2^r/r$, and whose
+constant and linear terms vanish. The relative error after
+coefficient extraction is at most
+\[
+ \exp\left(P\sum_{r\ge2}\frac{(2j/|T_\omega|)^r}{r}\right)-1=o(1),
+\]
+using $j!/(j-m)!\le j^m$. This controls the growing $j$ as well.
+
+Pascadi--Thorner \cite[Theorem 1.1]{PT} at analytic conductor
+$Q\ll X(3+K)^2$ now gives
+\begin{equation}\label{eq:amplify}
+ M\ll X^{o(1)} j! B^{-2j}(2Y/P)^j(1+Q^2 M/N).
+\end{equation}
+For $Y=L^8$, $\log j\le\log L+O(1)$,
+$\log(2Y/P)=O(\log\log L)$ and $j=(3/10+o(1))L/\log L$.
+The prefactor is at most $X^{3/8+o(1)}$ while
+$Q^2/N\ll X^{-2/5+o(1)}$. For polynomial $Y$ the prefactor is
+at most $X^{2j\nu+o(1)}$ and $Q^2/N\ll X^{-2+4\nu}$.
+In both cases the term in $M$ can be absorbed. The same calculation
+for $\chi_D$, using the primitive multiplicative large sieve
+and complete multiplicativity, gives $S_D=P/2+O(PB)$ outside
+$O(X^{2/5})$ fields. The $O(L)$ ramified primes are harmless.
+
+Place mass $1/(2S_D)$ at the angles of each of the two principal
+prime ideals above each principal split prime. Its total mass is
+$p_D$. Ideal-class orthogonality expresses its $k$th Fourier
+coefficient as the sum of the corresponding split-prime traces of
+$\psi\xi_D^k$, divided by $2h_D S_D$. Thus $p_D=1/h_D+O(B)$
+and every nonzero frequency $|k|\le K$ is $O(B)$. The
+Erd\H{o}s--Tur\'an inequality, or the degree $K$ Selberg
+polynomials \cite{Vaaler}, gives discrepancy
+$O(1/K+B\log(2K))$ from uniform mass $p_D$. The symmetric interval
+has relative length $\min(a h_D,1)$, proving \eqref{eq:angular}
+after a possible reduction of $\eta_\alpha$.
+\end{proof}
+
+\begin{corollary}\label{cor:increment}
+For the two families,
+\begin{align}
+ \theta_{\E}
+   &= 6\av_{\E}\frac{F_D(1/2)-F_D(1/3)}{S_D}+o(1),\label{eq:deltaE}\\
+ \theta_{\F}
+   &= 5\av_{\F}\frac{F_D(2/5)-F_D(1/5)}{S_D}+o(1).\label{eq:deltaF}
+\end{align}
+For the second formula one can use \eqref{eq:cubic} for the size
+of $\F$. In either formula the finite, unscaled increment is
+nonnegative and vanishes identically when $h_D>1$ on its family.
+Moreover the number of fields with a positive increment differs
+from the number of class-one fields by $O(X^{2/5})$ in each family,
+without using the cubic bound for this counting assertion.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:lifts} proves the vanishing statement. When $h_D=1$,
+Lemma~\ref{lem:angle} gives normalized increment $1/6+O(\Delta_X)$
+or $1/5+O(\Delta_X)$ respectively outside its exceptional set.
+Both are positive for large $X$ there. The ratios are bounded by
+one for all fields.
+\end{proof}
+
+These identities involve distinct primes. For raw counts the factor
+$h_D$ in $U_D(1)=h_D P_D$ prevents multiplication of the additive
+error in Lemma~\ref{lem:angle} by $h_D$ without a further estimate.
+In the range $\alpha>10/7$, the relative estimate in
+\cite[Corollary 1.2]{Intervals} gives $U_D(a)/S_D=a+O_a(X^{-\eta})$
+for fixed $a>0$ outside a power-saving exceptional set. This main
+term is independent of the class number.
+
+\section{A finite test with the prime 3}\label{sec:three}
+
+As $D\equiv1\bmod3$ on $\E$, the prime 3 always splits. With
+$t(x,z)=\log((x+z\sqrt D)/(2\sqrt3))$ let
+\[
+ \mathcal R_D=\{(x,z)\in\Z_{>0}^2:|x^2-Dz^2|=12\},\qquad
+ n_D(T)=\#\{(x,z)\in\mathcal R_D:t(x,z)<T/2\}.
+\]
+The argument applies to any positive fundamental discriminant with
+3 split. Lemma~\ref{lem:lifts} gives
+\begin{equation}\label{eq:exact3}
+ n_D(H_D/2)=
+ \begin{cases}h_D,&\text{if 3 splits principally},\\0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Consequently $h_D=1$ if and only if $n_D(H_D/2)=1$, with no
+oddness assumption. Notice that the input on the left can be
+computed without a fundamental unit.
+
+\begin{proposition}\label{prop:integer3}
+Assume further that $D\ge513$ and $h_D$ is odd. For any integer $b$
+such that
+\begin{equation}\label{eq:b}
+ H_D\le4(b-1)\log 2,\qquad 2b\log 2\le H_D,
+\end{equation}
+we have
+\[
+ h_D=1\quad\Longleftrightarrow\quad
+    \#\{(x,z)\in\mathcal R_D:x<2^b\}\in\{1,2\}.
+\]
+Each solution comes from a convergent $p_i/q_i$ of the ordinary
+continued fraction of $\sqrt D$, with $(x,z)=(p_i,q_i)$ or
+$(2p_i,2q_i)$.
+\end{proposition}
+\begin{proof}
+Here $x\ge22$ and $z\sqrt D=\sqrt{x^2\pm12}$, whence
+$x/2<\exp(t(x,z))<x$. By \eqref{eq:b} the indicated count is at
+least $n_D(H_D/2)$ and at most $n_D(H_D)$. For a principal split
+prime these are exactly $h_D$ and $2h_D$ by Lemma~\ref{lem:lifts}.
+A nonprincipal prime gives zero. Oddness supplies the asserted gap.
+
+The gcd $g$ of $x,z$ satisfies $g^2\mid12$, so $g=1$ or 2. Since
+\[
+ \left|\sqrt D-\frac{x}{z}\right|
+ =\frac{12}{z^2(\sqrt D+x/z)}
+ \le\frac{12}{z^2(\sqrt D+\sqrt{D-12})}<\frac1{2(z/g)^2},
+\]
+Legendre's convergent criterion proves the last assertion.
+\end{proof}
+
+This is an exact test of finite size. In the relevant range the
+number of bits in the allowed $x$ can be of order $\sqrt D$.
+There is no assertion of polynomial time in the input bit length.
+
+\begin{corollary}[A short Euler product]\label{cor:euler3}
+Fix $A>1$. For $X<D\le 2X$ put
+\begin{align*}
+ \widehat H_D&=\sqrt D\prod_{p\le(\log(2X))^A}
+          (1-\chi_D(p)/p)^{-1},&
+ b_D&=\lfloor\widehat H_D/2\rfloor,\\
+ M_D&=\#\{(x,z)\in\mathcal R_D:x<2^{b_D}\},&
+ B_D&=\one_{\{1\le M_D\le 2\}} .
+\end{align*}
+For every subset $\mathcal B$ of the positive fundamental
+discriminants in this interval with $h_D$ odd and $\chi_D(3)=1$,
+\begin{equation}\label{eq:euler3}
+ \sum_{D\in\mathcal B}|B_D-\one_{\{h_D=1\}}|
+       \le X^{1/A+o(1)}.
+\end{equation}
+In particular this holds for $\E$ without testing $3\nmid h_D$.
+\end{corollary}
+\begin{proof}
+By \cite[Proposition 3.2]{Lam}, apart from at most $X^{1/A+o(1)}$
+positive fundamental discriminants, $H_D/\widehat H_D=
+1+O_A(1/\log\log X)$. Apply the estimate with upper limit $2X$,
+adding the endpoint if necessary. Moreover $H_D\ge 2R_D\ge
+\log D-O(1)$ since $\epsilon_D+\epsilon_D^{-1}\ge\sqrt D$.
+Thus $(b_D-1)\log 2/H_D$ and $b_D\log 2/H_D$ both tend uniformly
+to $(\log 2)/2\in(1/4,1/2)$ off the exceptional set. This proves
+\eqref{eq:b} for large $X$. Proposition~\ref{prop:integer3}
+gives equality of the indicators there, before restriction to
+any subfamily.
+\end{proof}
+
+For example, $A=3$ suffices for the exceptional set to be
+$o(|\mathcal B|)$ if $|\mathcal B|\gg\sqrt X/(\log X)^C$ with
+$C$ fixed. Such families also occur in the bounded prime cluster
+construction of \cite{Clusters}, where one may impose splitting at
+both 3 and 5. They are then disjoint from $\E$, on which 5 is inert.
+Only the fixed-prime argument is being transferred here.
+For infinitude it would suffice to prove, along an unbounded sequence
+of $X$ and for some fixed $\delta>0$,
+\[
+ \#\{D\in\mathcal B:M_D\ge1\}
+ -\#\{D\in\mathcal B:M_D\ge3\}\gg X^{1/A+\delta}.
+\]
+This is a question about the first and third solutions ordered by
+$x$. No lower bound of this strength is proved here.
+
+\section{A linear statistic of unit solutions}\label{sec:pell}
+
+We can remove the screening condition $3\nmid h_D$ from the input
+to a sufficient test for \eqref{eq:goal}. It also removes the prime
+range $(Y,2Y]$. The test uses every solution up to a specified height
+in a single weighted sum.
+
+Write $v_+=\max(v,0)$. In this section put
+\[
+ \mathcal U_D=\{(x,z)\in\Z_{>0}^2: |x^2-Dz^2|=4\},\qquad
+ t_u(x,z)=\log\frac{x+z\sqrt D}{2}.
+\]
+The values of $t_u$, without repetitions, are $nR_D$ for $n\ge1$.
+Indeed these are exactly the units $>1$ in the chosen embedding.
+For $w\ge5$ put
+\[
+ L_w(D)=\prod_{p\le w}(1-\chi_D(p)/p)^{-1},\qquad
+ A_w(D)=\frac{\sqrt D}2 L_w(D),\qquad
+ \rho_w(D)=\frac{L_w(D)}{\LL_D}.
+\]
+Take $c_1=-4,c_2=-4,c_3=4,c_4=-1$. Our main statistic is
+\begin{equation}\label{eq:Q}
+ Q_D=1+\frac14\sum_{(x,z)\in\mathcal U_D}
+       \sum_{k=1}^4 c_k\left(k-\frac{4t_u(x,z)}{A_{47}(D)}\right)_+^3 .
+\end{equation}
+Only solutions with $t_u<A_{47}(D)\ll\sqrt D$ contribute. The
+coefficients have both signs. The total always lies in $[0,1]$.
+
+\begin{theorem}\label{thm:Q}
+For either choice of $Y$ in Section 1,
+\begin{equation}\label{eq:Qtransfer}
+ \frac1{|\E|}\sum_{D\in\F}(p_D-1/5)
+ \ \ge\ \av_{\E} Q_D-\frac15-10^{-42}-o(1).
+\end{equation}
+In particular
+$\limsup\av_{\E} Q_D>1/5+10^{-42}$ implies \eqref{eq:goal}
+along a subsequence with $|\F|\gg|\E|$.
+This implication does not use the prior cubic-field bound
+\eqref{eq:cubic}. The numerical constant concerns the choice
+$w=47$. It does not give a rate for the $o(1)$.
+\end{theorem}
+
+\subsection{Two identities for truncated powers}
+
+For any $A>0$ put $\lambda=A/R_D$ and define
+\begin{align}
+ G(\lambda)&=1+\frac14\sum_{(x,z)\in\mathcal U_D}\sum_{k=1}^4
+            c_k(k-6t_u(x,z)/A)_+^3,\label{eq:G}\\
+ B(\lambda)&=1-\frac12\sum_{(x,z)\in\mathcal U_D}\sum_{k=1}^4
+            c_k(k-6t_u(x,z)/A)_+ .\label{eq:B}
+\end{align}
+The dependence on $D$ and $A$ is only through $\lambda$, since
+$t_u/A=n/\lambda$. In particular $Q_D=G(3A_{47}(D)/(2R_D))$.
+For $d\in[0,1/2]$ define
+\begin{equation}\label{eq:pieces}
+\begin{array}{c|c|c}
+ d & g(d) & b(d)\\\hline
+ {[0,1/4]} & d^3 & d\\
+ {[1/4,1/3]} & d^3-(4d-1)^3/4 & 3d-1/2\\
+ {[1/3,1/2]} & 3s^2(1-4s),\quad s=1/2-d & 3s .
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:pieces}
+With $a=\lambda/6$ and $d=\operatorname{dist}(a,\Z)$,
+\begin{equation}\label{eq:periodic}
+ G(\lambda)=g(d)/a^3,\qquad B(\lambda)=b(d)/a.
+\end{equation}
+In particular for all $\lambda>0$,
+\begin{equation}\label{eq:bounded}
+ 0\le G(\lambda)\le \min(1,4/\lambda^3),\qquad
+ G(\lambda)\le B(\lambda)\le 3/2.
+\end{equation}
+Both functions are one on $0<\lambda\le 3/2$.
+At every positive odd integer $h$ the values are
+\begin{equation}\label{eq:selector}
+ G(h)=\frac{\one_{3\nmid h}}{h^3},\qquad
+ B(h)=\frac{\one_{3\nmid h}}{h}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $b_2(t)=t^2-t$ and $b_4(t)=t^2(t-1)^2$. Telescoping
+$b_j(t+1)-b_j(t)=jt^{j-1}$ gives
+\[
+ \sum_{n\ge1}(k-n/a)_+^{j-1}
+       =\frac{b_j(ka)-b_j(\{ka\})}{j a^{j-1}}\qquad(j=2,4).
+\]
+The four sums $\sum c_k k^i$ for $i=1,2,3,4$ are
+$-4,0,8,0$. Hence
+\[
+ G(\lambda)=-\frac{1}{16a^3}\sum_k c_k b_4(\{ka\}),
+ \qquad B(\lambda)=\frac{1}{4a}\sum_k c_k b_2(\{ka\}).
+\]
+The periodic functions $b_j(\{\cdot\})$ are even, so replace $a$
+by $d$ inside the braces. The terms $4d$ and $3d$ cross 1 at
+the indicated breakpoints. This gives \eqref{eq:pieces} by
+substitution. At $h$ odd we have $d=1/6$ or $1/2$ according as
+$3\nmid h$ or $3\mid h$, proving \eqref{eq:selector}.
+
+On the first two pieces $0\le g\le d^3\le d^2 b$. On the third,
+$g/b=s(1-4s)\le d^2/2$ when $s>0$, since
+$d^2-2s(1-4s)=(1/2-3s)^2$. Also $g\le d^3$ there by monotonicity
+from $d=1/3$. In all three pieces $b\le3d/2$. We have $d\le a$.
+The maximum of $g$ is $g(1/3)=1/54$, since on the middle piece
+$g'=3(d^2-(4d-1)^2)\ge0$, and the last piece is decreasing.
+These facts give \eqref{eq:bounded}. For $\lambda\le3/2$ the
+two sums are empty up to zero terms.
+\end{proof}
+
+The identity \eqref{eq:selector} makes $B$ at $A=H_D/2$ an exact
+linear expression for the screened reciprocal class number on
+$\E$. There is also an exact expression for the screening condition.
+The number of unit solutions with $|t_u-H_D/6|<L/10$ equals
+$\one_{3\mid h_D}$ for all large $X$. Indeed the center is
+$h_D R_D/3$, its distance to the unit lattice is either zero or
+$R_D/3$, and $R_D\ge L/2-O(1)$. The two identities therefore
+express the left side of \eqref{eq:Qtransfer}, up to $o(1)$, by
+linear sums on unit solutions. The short local scale in
+\eqref{eq:Q} avoids the need to locate such a narrow interval.
+
+\subsection{Stability when the scale is computed locally}
+
+\begin{lemma}\label{lem:tails}
+For $D$ uniform in $\E$, the following upper bounds hold for
+$\rho=\rho_{47}(D)$, each up to an additive $o(1)$,
+\[
+\begin{array}{c|rrrr}
+ \text{event}&\rho<5/9 &\rho<7/12 &\rho<2/3 &\rho>3/2\\\hline
+ \text{bound}&10^{-42}&10^{-30}&10^{-12}&10^{-12}\\
+ \text{moment order}&640&450&200&200 .
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed $w\ge5$, $\sigma=\pm1$, positive integer $m$ and $y>1$,
+\begin{equation}\label{eq:prob}
+ \Pr_{\E}(\rho_w^\sigma>y)
+ \le y^{-m}\prod_{p>w}
+       \frac{(1-1/p)^{\sigma m}+(1+1/p)^{\sigma m}}{2}+o(1).
+\end{equation}
+Here are details to avoid requiring bounds on high inverse moments
+on exceptional fields. By \cite[Lemma 2.1]{Polynomial}, outside
+$O(XL^{-10})$ fields both $\LL_D$ and $\LL_D^{-1}$ are approximated
+to $O(L^{-2})$ by their Dirichlet series truncated at $L^K$, for a
+sufficiently large fixed $K$. The truncations are $O_K(\log L)$
+everywhere. Apply Markov's inequality on the good set. Replacing
+the required power by the $m$th power of its truncation times the
+appropriate factor $L_w^{\sigma m}$ and then reinstating the
+omitted terms costs $o(1)$ in the normalized moment.
+
+For fixed $w$, $L_w^{\sigma m}$ is a bounded function of a fixed
+list of signs for all large $X$. Expand it in the products of these
+signs. By the Siegel--Walfisz calculation in
+\cite[Section 6]{Polynomial}, the mean of a product of characters
+with argument $\le L^{Km+O_w(1)}$ is the expectation in the
+independent random sign model with $\chi(3)=1$, $\chi(5)=-1$,
+to arbitrary inverse logarithmic precision. This precision suffices
+since the absolute sum of the coefficients is $O_{w,m}((\log L)^m)$.
+One may extend the expected series to infinity. Outside the fixed
+primes only terms with even total local exponent contribute, so
+the sum of absolute values of the surviving terms converges by
+the local majorants $1+O_m(p^{-2})$. At the fixed primes absolute
+convergence is elementary. At $p\le w$ the local factors cancel,
+and the rest give \eqref{eq:prob}. This argument treats the
+exceptional set by its size alone.
+
+For reproducibility, put $N=10^5$. The omitted product over $p>N$
+is at most
+\[
+ \exp\left(\frac{m^2+m\one_{\sigma=-1}}{2N}\right).
+\]
+Indeed its factors are
+$(1-p^{-2})^{\sigma m/2}\cosh(m\operatorname{arctanh}(1/p))$.
+Use $\log\cosh u\le u^2/2$,
+$\operatorname{arctanh}(x)^2\le x^2/(1-x^2)$ for $0\le x<1$,
+and $\sum_{n>N}1/(n^2-1)\le1/N$. The middle inequality follows
+from $x=\tanh v$ and $v\le\sinh v$.
+For $\sigma=-1$ use $y=9/5,12/7,3/2$, and for $\sigma=1$ use
+$y=3/2$. Including this tail bound, upper endpoints from interval
+arithmetic are respectively
+\[
+ 7.9760\cdot10^{-43},\quad 3.8530\cdot10^{-31},\quad
+ 3.2082\cdot10^{-13},\quad 1.4760\cdot10^{-13}.
+\]
+The accompanying \texttt{check\_unit\_weights.py} computes all
+four products with 144-bit Arb arithmetic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Q}]
+When $\rho\ge5/9$, the argument $\lambda'=3\rho h_D/2$ of $G$ in
+$Q_D$ is at least $5h_D/6$. For $h_D=1$ use $G\le1$. For $h_D\ge5$
+we have
+\[
+ G(\lambda')\le4(6/5)^3h_D^{-3}\le1/h_D .
+\]
+For $h_D=3$, $\lambda'\ge5/2$. On $[5/2,3]$ the function $G$
+is decreasing by the last case of \eqref{eq:pieces}, so there
+$G(\lambda')\le G(5/2)=24/125<1/5$. For $\lambda'\ge3$ use
+$4/27<1/5$. Thus in all cases
+\[
+ Q_D-1/5\le\one_{3\nmid h_D}(1/h_D-1/5)+\one_{\rho<5/9}.
+\]
+Average over $\E$. Lemma~\ref{lem:angle} permits the replacement
+of $1/h_D$ by $p_D$ with error $o(1)$ when the normalizing factor
+is $1/|\E|$. Lemma~\ref{lem:tails} gives \eqref{eq:Qtransfer}.
+If the right side stays above a positive constant along a sequence,
+then $|\F|/|\E|$ does also, as $p_D\le1$. Division by this fraction
+proves the stated implication.
+\end{proof}
+
+\begin{corollary}[Lower and upper weights for class number one]\label{cor:weights}
+In the following averages put $G=G(\rho h_D)$ and $B=B(\rho h_D)$,
+evaluated by \eqref{eq:G}--\eqref{eq:B} at $A=A_{47}(D)$.
+Then
+\begin{align}
+ \theta_{\E}&\ge\av_{\E}(2G-B)-10^{-12}-o(1),\label{eq:weighttwo}\\
+ \theta_{\E}&\ge\av_{\E}(4G-3B)-10^{-30}-o(1),\label{eq:weightfour}\\
+ \theta_{\E}&\le\av_{\E}G+10^{-12}+o(1).\label{eq:upperweight}
+\end{align}
+All three expressions use only $t_u<2A_{47}(D)/3$. A positive
+limsup for either lower bound would give infinitely many fields.
+\end{corollary}
+\begin{proof}
+Both lower weights are at most one by \eqref{eq:bounded}.
+For $\lambda\ge2$ we have $2G(\lambda)\le B(\lambda)$.
+Indeed for $d\ge1/3$ use $2g\le d^2 b$. For $d<1/3$ we must
+have $a\ge2/3$, so $d/a\le1/2$ suffices. For
+$7/4\le\lambda\le2$, put $y=4-6/\lambda\ge4/7$. Then
+$4G-3B=1-y^3-3y/2\le0$. Thus the first lower weight is
+nonpositive whenever $h_D\ge3$ and $\rho\ge2/3$, the second
+whenever $h_D\ge3$ and $\rho\ge7/12$.
+Finally $G(\rho)=1$ when $\rho\le3/2$.
+Now use Lemma~\ref{lem:tails}.
+\end{proof}
+
+\begin{remark}
+The two lower weights have a useful separation from the constant
+in \eqref{eq:goal}. A positive mean after the small error in
+\eqref{eq:weighttwo} or \eqref{eq:weightfour} suffices for the
+infinitude problem itself. A mean exceeding $1/5$ after the error
+also suffices for \eqref{eq:goal}, since the class-one fields
+belong to $\F$ and have $p_D=1$ whenever $S_D>0$.
+\end{remark}
+
+\section{Linear identities with short support}\label{sec:sharp}
+
+We now give a different reduction in which the class-one indicator
+and the reciprocal class number are recovered exactly at the true
+scale. The only class-number information used to select the weight
+is the known coprimality condition on the family. The support lengths
+are fractions of $H_D/2$ on the logarithmic axis. The corresponding
+integer sizes can still be exponential in $\sqrt D$.
+
+For a continuous, even function $f$ supported on $[-1/2,1/2]$ put
+\begin{equation}\label{eq:grid}
+ \mathcal T_D(f;A)=f(0)+2\sum_{(x,z)\in\mathcal U_D} f(t_u(x,z)/A)
+              =\sum_{n\in\Z}f(nR_D/A) \qquad (A>0).
+\end{equation}
+For $A\le0$ use the value zero. Take the following three functions
+on $|v|\le1/2$, extending them by zero outside. In the third line
+$\|\cdot\|$ denotes distance to the nearest integer.
+\begin{align}
+ f_1(v)&=(\cos(2\pi v)+\cos(4\pi v))/2,\notag\\
+ f_R(v)&=1-8|v|+12v^2,\label{eq:base}\\
+ f_S(v)&=\big(9f_R(v)-f_R(\|3v\|)\big)/8.\notag
+\end{align}
+They are continuous, have integral zero and take the value one at
+zero. Define two linear operators on such functions by
+\begin{align}
+ T_3 f(v)&= f(2v)+f(4v-1)+f(4v+1), \label{eq:c3}\\
+ T_5 f(v)&= f(2v)+f(3v)-f(6v)+f(6v-1)+f(6v+1).
+                                                          \label{eq:c5}
+\end{align}
+The argument in each term is on the real line, without reduction
+modulo one. For $\ell=3,5$ write
+\[
+ q_3=4,\quad q_5=6,\quad
+ a_{\ell,m}=\frac1\ell+\left(\frac12-\frac1\ell\right)q_\ell^{-m}
+ \qquad (m=0,1,\ldots).
+\]
+
+\begin{theorem}[Exact identities]\label{thm:sharp}
+For $D\in\E$ use $\ell=3$. For $D\in\F$ either $\ell=3$ or
+$\ell=5$ is allowed. With $A_*=H_D/2=h_D R_D$ and any $m\ge0$,
+\begin{equation}\label{eq:threeselect}
+ \begin{aligned}
+ \mathcal T_D(T_\ell^m f_1;A_*)&=\one_{h_D=1},\\
+ \mathcal T_D(T_\ell^m f_R;A_*)&=1/h_D,\\
+ \mathcal T_D(T_\ell^m f_S;A_*)&=\one_{3\nmid h_D}/h_D .
+ \end{aligned}
+\end{equation}
+These sums use only $t_u<a_{\ell,m}A_*$. The limiting support
+radius $1/\ell$ is optimal among continuous weights on the normalized
+unit grid valid for every integer $h$ with no prime factor below
+$\ell$. This optimality concerns the integer identities.
+\end{theorem}
+
+\begin{proof}
+For odd $h$ the integers $|n|<h/2$ form a complete residue system.
+Both exponentials of frequencies 1 and 2 sum to zero unless $h=1$.
+For the second function use
+\[
+ \sum_{|n|<h/2}|n|=(h^2-1)/4,\qquad
+ \sum_{|n|<h/2}n^2=h(h^2-1)/12
+\]
+to obtain $\sum_{n\in\Z}f_R(n/h)=1/h$. Multiplication by 3 on the
+grid visits the grid of denominator $h/g$ with multiplicity
+$g=(3,h)$. Thus the third sum equals $(9-g^2)/(8h)$.
+
+For $T_3$ the subgrids in the three sums have numerators
+$2n,4n-h,4n+h$. For odd $h$ these partition the integers. For
+$T_5$ the first three terms count integers divisible by 2 or 3
+exactly once. If $(h,6)=1$, the remaining two progressions
+$6n\pm h$ partition the other integers. Hence for either operator
+\[
+ \sum_{n\in\Z}(T_\ell f)(n/h)=\sum_{n\in\Z}f(n/h).
+\]
+The operators preserve evenness and the integral, by change of
+variable. On our supports they preserve the value at zero.
+A radius $b\le1/2$ is replaced by at most
+$\max(b/2,(1+b)/q_\ell)=(1+b)/q_\ell$. Iterating proves the
+claimed support bound. Finally, at radius $\le1/\ell$ continuity
+and compact support force the grid sums at $h=1$ and $h=\ell$
+both to equal $f(0)$. Each required pair of values in
+\eqref{eq:threeselect} is different.
+\end{proof}
+
+For example, on $\F$ the radius is $1/4$ after one step and
+$5/24$ after two. For a fixed integer $h$ one can even stop at
+$|n|/h\le1/\ell$, including the endpoint. Choose $m$ with
+$a_{\ell,m}-1/\ell<1/(\ell h)$. No further grid point lies in
+the support. This last observation may also use a known upper
+bound on $h$.
+
+\subsection{A scale from a short character sum}
+
+The exact scale in Theorem~\ref{thm:sharp} can be replaced in the
+mean by a polynomially short sum, with a power saving even as the
+support shrinks to the limiting fraction. Put
+\[
+ \widetilde A_D=\frac{\sqrt D}{2}
+                \sum_{n\le X^\tau}\frac{\chi_D(n)}n,\qquad
+ m_\ell=\left\lceil\frac{\tau\log X}{4\log q_\ell}\right\rceil ,
+ \qquad 0<\tau\le 1/3 .
+\]
+For $\ell=3,5$ use $\mathcal B_3=\E$ and $\mathcal B_5=\F$.
+Write $J_1(h)=\one_{h=1}$, $J_R(h)=1/h$ and
+$J_S(h)=\one_{3\nmid h}/h$ for odd $h$.
+
+\begin{theorem}\label{thm:approx}
+For $i=1,R,S$, every subset $\mathcal A\subseteq\mathcal B_\ell$,
+and $0\le m\le m_\ell$,
+\begin{equation}\label{eq:sharpmean}
+\frac1{|\E|}\sum_{D\in\mathcal A}
+  \left|\mathcal T_D(T_\ell^m f_i;\widetilde A_D)-J_i(h_D)\right|
+     \ll_{\tau,\eps} X^{-\tau/16+\eps}.
+\end{equation}
+For $m=m_\ell$ the support in $t_u/\widetilde A_D$ has radius
+at most $1/\ell+O(X^{-\tau/4})$.
+\end{theorem}
+
+\begin{proof}
+We first record the relative precision of the short sum. For
+$|b_n|\le\tau_0(n)^2$, where $\tau_0$ is the divisor function,
+and $1\le U<V\le X$,
+\begin{equation}\label{eq:PVsquare}
+ \sum_{\substack{X<D\le2X\\D\equiv1\ (4)}}
+  \left|\sum_{U<n\le V} b_n\chi_D(n)/n\right|^2
+       \ll_\eps X^\eps (X/U+V).
+\end{equation}
+The sum includes nonfundamental $D$, with the Kronecker symbol.
+For nonsquare $kl$, the character sum is
+$O_\eps((kl)^{1/2+\eps})$ by P\'olya--Vinogradov, including
+imprimitive factors, as in \cite[Lemma 2.1]{Polynomial}.
+For squares write $k=da^2,l=db^2$ with $d$ squarefree.
+Taking out $(kl)^{-1/2+\eps}\le U^{-1+2\eps}$ leaves a
+convergent majorant, using the divisor bound with a smaller
+exponent. Decreasing the intermediate exponents gives
+\eqref{eq:PVsquare}.
+
+Put $C_D=\sum_{n\le X^{2/3}}\chi_D(n)/n$.
+For fundamental $D$, $|\LL_D-C_D|\ll X^{-1/6}L$ by
+P\'olya--Vinogradov. Thus the mean over $\E$ of the absolute
+error in the short sum for $\LL_D$ is
+$O_\eps(X^{-\tau/2+\eps})$, by \eqref{eq:PVsquare} and
+$|\E|\asymp X/L$. For a lower bound on $\LL_D$ multiply $C_D$
+by $\sum_{n\le X^{1/6}}\mu(n)\chi_D(n)/n$. In the product the
+terms of index at most $X^{1/6}$ give one. The remainder has
+length at most $X^{5/6}$ and coefficients bounded as in
+\eqref{eq:PVsquare}. Hence except for $O_\eps(X^{5/6+\eps})$
+fields the product is within $1/4$ of one. Since the second factor
+is $O(L)$ we have $\LL_D\gg 1/L$ there. It follows that
+\begin{equation}\label{eq:scaleerror}
+ \av_\E\min(1,|\widetilde A_D/A_*-1|)
+     \ll_{\tau,\eps} X^{-\tau/2+\eps}.
+\end{equation}
+
+Here is the stability estimate that allows high multiplicity
+in the grid. Write $\operatorname{Var}$ for total variation on
+$\R$. For piecewise smooth compactly supported $g$ of integral zero,
+\[
+ \left|\sum_{n\in\Z}g(n/\lambda)\right|
+       \le\operatorname{Var}(g)\qquad(\lambda>0).
+\]
+Compare each sample to the mean over the interval of length
+$1/\lambda$ to its right. For $g=T_\ell^m f_i$, differentiation
+with respect to $\log\lambda$ gives the grid sum of
+$-v g'(v)$ away from finitely many breakpoints on each compact
+range of $\lambda$. This new function has integral zero by
+integration by parts. We have
+\[
+ \operatorname{Var}(g)+\operatorname{Var}(v g'(v))
+   \ll \operatorname{Var}(g)+\operatorname{Var}(g')
+   \ll s_\ell^m,\qquad s_3=10,\quad s_5=23.
+\]
+Indeed the sum of the absolute slopes of the affine arguments is
+$2+4+4$ or $2+3+6+6+6$ in one step. One-sided derivatives may
+be used at the breakpoints. Continuity of the grid sum now gives
+\[
+ |\mathcal T_D(g;A)-\mathcal T_D(g;A_*)|
+   \ll s_\ell^m\min(1,|A/A_*-1|),
+\]
+using the derivative bound within a factor of two and the
+variation bound otherwise. This includes $A\le0$ by convention.
+Since $s_\ell^4\le q_\ell^7$ for both operators,
+$s_\ell^{m_\ell}\ll X^{7\tau/16}$. Combine
+\eqref{eq:scaleerror} with Theorem~\ref{thm:sharp}.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+Set $\tau=1/3$. For $Y=X^\alpha$ with fixed $\alpha>0$ there
+exists $\eta=\eta_\alpha>0$ such that
+\begin{align}
+ \frac1{|\E|}\sum_{D\in\F}p_D
+ &=\frac1{|\E|}\sum_{D\in\F}
+       \mathcal T_D(T_5^{m_5} f_R;\widetilde A_D)+O_\alpha(X^{-\eta})
+                   \label{eq:RF}\\
+ &=\av_\E \mathcal T_D(T_3^{m_3} f_S;\widetilde A_D)
+                         +O_\alpha(X^{-\eta}).\label{eq:SE}
+\end{align}
+For $Y=L^8$ the errors are $O(L^{-1/8}\log L)$.
+In particular a limsup above $1/5$ for the last mean suffices
+for \eqref{eq:goal}, without the cubic-field input. Assuming
+\eqref{eq:cubic}, the exact target \eqref{eq:goal} is equivalent to
+\begin{equation}\label{eq:equivF}
+ \limsup_{X\to\infty}\av_{D\in\F}
+      \mathcal T_D(T_5^{m_5}f_R;\widetilde A_D)>\frac15 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:angle} and Theorem~\ref{thm:approx}.
+The second mean includes only terms of size $O(1)$ up to an
+error tending to zero in mean absolute value. If its limsup is
+above $1/5$, \eqref{eq:SE} itself forces $|\F|\gg|\E|$ along a
+subsequence. For the equivalence divide \eqref{eq:RF} by
+$|\F|/|\E|$, bounded below by \eqref{eq:cubic}.
+\end{proof}
+
+For this choice of $\tau$, the support radius is
+$1/3+O(X^{-1/12})$ for $T_3$ and $1/5+O(X^{-1/12})$ for $T_5$.
+The test \eqref{eq:equivF} uses the screened family and has the
+smaller support. The sufficient test \eqref{eq:SE} does not require
+even identifying that family. The weights in both tests have signs.
+The estimates above approximate their means but do not show the
+required lower bound.
+
+\section{A bounded test from a single split prime}\label{sec:smooth}
+
+Here is a second way to avoid large multiplicities, this time using
+the equation of Section~\ref{sec:three}. It gives a two-sided
+approximation of arbitrary accuracy with a fixed finite list of
+local factors. Write $\widehat f(y)=\int_\R f(v)e(-yv)\dd v$.
+For $j=1,2$ choose an even real Schwartz function $f_j$ whose
+Fourier transform is smooth, supported in
+$3j/4<|y|<5j/4$, and equals $j/(2|y|)$ for
+$9j/10\le|y|\le11j/10$. Such functions are obtained by smooth
+cutoffs in the Fourier variable. Both have integral zero.
+
+For any scale $A>0$ set
+\[
+ Z_j(D,A)=\sum_{(x,z)\in\mathcal R_D} f_j(t(x,z)/A).
+\]
+For a principal prime above 3 put $\lambda=A/R_D$. Folding as in
+Lemma~\ref{lem:lifts} and using evenness, Poisson summation gives
+\begin{equation}\label{eq:folded}
+ Z_j(D,A)=\sum_{n\in\Z} f_j((n+\vartheta_3)/\lambda)
+        =\lambda\sum_{k\in\Z}\widehat f_j(k\lambda)e(k\vartheta_3).
+\end{equation}
+A nonprincipal prime gives zero. When $9/10\le A/(h_D R_D)\le11/10$,
+a class number at least three forces $\lambda\ge 27/10$ and
+both sums vanish. For $h_D=1$ precisely $k=\pm j$ remain in
+\eqref{eq:folded}, giving $Z_j=\cos(2\pi j\vartheta_3)$. Thus in
+this band of scales
+\begin{equation}\label{eq:cos}
+ 2Z_1^2-Z_2=\one_{h_D=1},\qquad
+ \tfrac7{16}\one_{h_D=1}\le Z_1^2+Z_2^2\le2\one_{h_D=1}.
+\end{equation}
+For the lower bound use $\min_{0\le u\le1}(u+(2u-1)^2)=7/16$.
+
+To obtain compact support take an even smooth cutoff $\phi$ equal
+to one on $[-1,1]$ and zero outside $[-2,2]$, and a smooth even
+function $\psi$ supported in $[-1,1]$ of integral one. For $M\ge1$
+replace $f_j$ by
+\[
+ f_{j,M}(v)=f_j(v)\phi(v/M)-
+             \psi(v)\int_\R f_j(s)\phi(s/M)\dd s .
+\]
+Denote the resulting sum at $A=A_w(D)$ by $Z_{j,w,M}$.
+It is important to restore the zero integral. For any mean-zero
+Schwartz function $g$ and any $\lambda>0$ one has
+\[
+ \left|\sum_{n\in\Z}g((n+\theta)/\lambda)\right|
+   \le\int_\R |g'(s)|\dd s .
+\]
+Compare each value to the mean on the interval of length
+$1/\lambda$ to its right and sum the variations. Since
+$\|(f_j-f_{j,M})'\|_1\ll_J M^{-J}$ for every fixed $J$,
+the sums are uniformly bounded for all fields, and truncation
+costs $O_J(M^{-J})$ independently of $h_D$.
+
+\begin{proposition}\label{prop:smooth}
+For fixed $w\ge5$, $M\ge1$ and any fixed $J>0$,
+\[
+ \theta_{\E}=\av_{\E}(2Z_{1,w,M}^2-Z_{2,w,M})+
+     O_J(M^{-J}+\exp(-c_1 w\log w))+o_{w,M}(1)
+\]
+for an absolute $c_1>0$. The sum of the two squares in
+\eqref{eq:cos} satisfies the corresponding mean inequalities
+with the same orders of error.
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:prob} for $y=10/9$ and $11/10$ with the appropriate
+signs. The log of the product is
+$O((m^2+m)/(w\log w))$ by the prime number theorem and the same
+tail estimate as in Lemma~\ref{lem:tails}. Choose the integer $m$
+near a sufficiently small positive multiple of $w\log w$, with
+bounded $w$ absorbed by the implied constant. We first let $X$
+tend to infinity for fixed $w,m$. The contribution of fields
+outside the band is bounded by their proportion times an absolute
+constant depending only on the chosen functions. Apply
+\eqref{eq:cos} on the other fields and the uniform truncation
+estimate.
+\end{proof}
+
+For fixed $w,M$ the formula involves $t(x,z)\ll_{w,M}\sqrt D$.
+The input comprises a fixed number of quadratic symbols and the
+solutions of a norm equation. It still allows $x,z$ exponentially
+large in $\sqrt D$.
+
+\section{Finite checks}\label{sec:checks}
+
+We used all $D$ in $\E(2^j)$ for $9\le j\le26$. The lower
+factor bound $X^u$ is reset in each block. For the prime test
+we used $Y=X^{3/5}$ and compared fifth powers to the exact
+integer endpoints. All $S_D$ were positive. Means below are
+means of ratios, rounded only after the summation. The fifth
+column is the screened prime ratio and the last column the
+screened class-one proportion.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$j$ & $|\E|$ & $|\F|$ & $\#(h_D=1)$ &
+ $\av_\F p_D$ & $\av_\F h_D^{-1}$ & $\theta_\F$\\
+\midrule
+16 & 1319 & 1176 & 1067 & 0.9188465 & 0.9208399 & 0.9073129\\
+20 & 18110 & 15584 & 14018 & 0.9129948 & 0.9135218 & 0.8995123\\
+23 & 131659 & 112420 & 101022 & 0.9122860 & 0.9125331 & 0.8986123\\
+24 & 235451 & 200950 & 180938 & 0.9138937 & 0.9140461 & 0.9004130\\
+25 & 458187 & 390013 & 350966 & 0.9135522 & 0.9136634 & 0.8998828\\
+26 & 892010 & 757746 & 682004 & 0.9136470 & 0.9137309 & 0.9000430\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last block ends at $D=134\,217\,728$. It contains $15\,718$
+fields of $\F$ with $h_D>1$ but $p_D>1/5$. There are $32\,007$
+such fields over all blocks. In the last block, the mean of
+$U_D(2/5)/S_D$ on the nontrivial fields of $\F$ is $0.3925882$,
+whereas the corresponding distinct-prime mean is $0.1360980$.
+On all of $\F$ in this block the distinct-prime slope
+in \eqref{eq:deltaF} is $0.9009996$. Only $0.0008608$ of the
+split primes on average had a representation with
+$1\le z\le X^{1/8}$. This particular cutoff is outside the precise
+asymptotic range of \cite[Theorem 1.1]{Polynomial}.
+
+Across all 18 blocks the counts are $1\,857\,957$ fields in $\E$,
+$1\,581\,840$ in $\F$, and $1\,423\,999$ of class number one.
+The nonzero-increment tests in \eqref{eq:deltaE}
+and \eqref{eq:deltaF} detect $1\,423\,973$ and $1\,423\,980$
+fields respectively. All 19 misses in the second test have
+$j\le13$. There are no false positives.
+
+\subsection{Two computations of the class-one set}
+
+The first computation uses the ordinary ideal classes. For odd
+fundamental $D$ use the lattice
+$I(a,b)=[a,(b+\sqrt D)/2]$, $4a\mid D-b^2$.
+Represent reduced states by $0<b<\sqrt D$ and
+$\sqrt D-b<2a<\sqrt D+b$. The step is
+\[
+ k=\left\lfloor\frac{\sqrt D+b}{2a}\right\rfloor,\quad
+ b'=2ak-b,\quad a'=(D-b'^2)/(4a),\qquad
+ I(a',b')=\frac{\sqrt D+b'}{2a}I(a,b).
+\]
+The last equality follows by multiplying the two generators
+and changing the integral basis. The usual continued-fraction
+reduction identifies the unoriented ideal classes with the
+cycles of this step \cite{Buell}. Equivalently the ratio
+$(\sqrt D+b)/(2a)$ is replaced by the reciprocal of its
+fractional part. Two irrational ratios have the same tail exactly
+when they are equivalent under $\mathrm{GL}_2(\Z)$. Both signs of
+the determinant are allowed. A reduced ratio is purely periodic.
+
+Start the principal cycle with $a=1$. By Minkowski's bound every
+ordinary class contains an ideal of norm at most $\sqrt D/2$.
+Removing its integer content gives a primitive ideal. For every
+$a\le\sqrt D/2$ each admissible $b\bmod 2a$ has a unique reduced
+representative in $(\sqrt D-2a,\sqrt D)$. Enumerating these roots
+and all cycles they meet counts the classes. For split primes use
+a root modulo $q$, made odd by adding $q$ if necessary, and
+reduce to a cycle. This gives $P_D$ by membership in the principal
+cycle. Multipliers around this cycle yield the fundamental unit,
+and their logarithmic coordinates give the prime positions.
+
+The second computation takes only $D$ from each row and uses
+Proposition~\ref{prop:integer3}. For clarity, the theta
+transformation for the primitive even character gives
+\begin{equation}\label{eq:theta}
+ H_D=\sum_{n\ge1}\chi_D(n) V(n^2/D),\qquad
+ V(v)=\frac{\erfc(\sqrt{\pi v})}{\sqrt v}+E_1(\pi v),
+\end{equation}
+where $E_1(t)=\int_t^\infty e^{-s}\dd s/s$. Split the Mellin
+integral of $\sum_{n\ge1}\chi_D(n)e^{-\pi n^2 t/D}$ at $t=1$ and
+use the substitution $t\mapsto1/t$ on the first part. At $s=1$
+the two integrals give the two terms of $V$.
+The absolute tail after $N$ is bounded by
+\[
+ \frac{D^2 e^{-\pi N^2/D}}{\pi^2 N^3}.
+\]
+Indeed $V(n^2/D)\le 2D e^{-\pi n^2/D}/(\pi n^2)$, and in
+the integral from $N$ onwards use $x^{-2}\le x/N^3$.
+Take $N=2(\lfloor\sqrt D\rfloor+1)$ for a bound below
+$\sqrt D/10^6$. Since $V$ is decreasing, enclosing its values
+at the $30\,721$ nodes $2^e(1+i/1024)$, $-27\le e\le2$,
+$0\le i<1024$, and at 8 suffices to enclose every term.
+The table was formed with Arb \cite{Arb} and directed integer
+bounds at scale $2^{32}$. Select $b$ by \eqref{eq:b} using the
+enclosure for $H_D$ and bounds for $\log 2$.
+
+In the continued fraction of $\sqrt D$ the absolute norm of the
+$i$th convergent is the next complete denominator,
+$|p_i^2-Dq_i^2|=Q_{i+1}$. This follows by writing $\sqrt D$ as
+the fractional linear transformation of the next complete
+quotient and using $|p_i q_{i-1}-p_{i-1}q_i|=1$. We need
+$Q_{i+1}=12$ or $3$ with $p_i<2^b$ or $2^{b-1}$ respectively.
+We enclose the two current numerators with integer intervals
+at a common power-of-two scale. Each rescaling rounds the
+endpoints outwards. The program stops with an error on an
+ambiguous comparison. There were no such failures.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Number of solutions & 0 & 1 & 2 & $\ge3$\\
+\midrule
+Fields & 343941 & 1423724 & 275 & 90017\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle two columns agree field by field with the class-one
+set of the first computation. The second used $28\,080\,457\,568$
+theta terms and $5\,171\,879\,744$ convergent steps, including
+the stopping steps. For $1\,594$ selected fields we repeated
+the test with full-size numerators and denominators and a longer,
+directly evaluated theta series. Separately, for $2\,989$ fields
+we tested the cutoff in \eqref{eq:exact3} itself. The counts
+were zero in 488 cases, one in $2\,423$, and multiple in 78.
+All agreed with \eqref{eq:exact3} and the reference classification.
+
+\subsection{Interval checks on prime positions and unit weights}
+
+For each split prime the initial computation was repeated with
+the conjugate root and integer intervals for the logarithms.
+This check shares the underlying reduction theory. In units of
+$2^{44}$ times a base-two logarithm, each step uses the signed
+quantity
+\[
+ \operatorname{sgn}(b')\big(2\log_2(\sqrt D+|b'|)
+                           -\log_2|D-b'^2|\big),
+\]
+which is twice the natural logarithmic coordinate divided by
+$\log 2$. To approximate $\log_2(v)$ for integer $v>0$, normalize
+$v=2^e(k/65536)(1+y)$ with $65536\le k<131072$ and
+$0\le y<2^{-16}$. Write $J=2^{44}$. The mantissa is truncated
+at scale $J$ before division by $k/65536$. This gives an integer
+$z$ with $z\le Jy<z+2$. Use an Arb table for the first factor,
+and $y-y^2/2$ for $\log(1+y)$ with remainder at most $y^3/3$.
+The approximation of $J\log_2(v)$ costs less than eight integer
+units. Indeed in natural logs the truncation and the rounding of
+the quadratic term cost at most three units, the Taylor tail at
+most $2^{-4}/3$. Division by $\log 2$ uses its reciprocal rounded
+down at scale $2^{32}$ with one further rounding of the product.
+This adds at most $1+2^{-4}$ units, and the table adds at most one.
+The scaled square root is rounded down and contributes less than
+one more unit per logarithm. Thus 27 units per step suffice.
+
+We propagated the errors through reduction modulo the period and
+through the comparisons with the rational widths. The distance
+to the nearest integer is a Lipschitz function of constant one,
+so a tie in selecting a nearest integer in an approximation
+does not invalidate the estimate. The minimum floor of the
+ratio of the tested clearance to its error bound was 11, at
+$D=10\,456\,777$. All the angular columns agreed, over
+$3\,062\,091\,906$ split pairs of which $2\,506\,607\,864$
+were principal. Intersecting the interval for $H_D/(2R_D)$
+with the positive odd integers left exactly the previously
+computed $h_D$ for every field. In a separate sample of
+$1\,084$ fields, explicit integer generators for $170\,477$
+principal prime pairs were checked by taking norms.
+
+For the weights of Section~\ref{sec:pell} we used the period
+intervals in \eqref{eq:periodic} and Arb. In $495$ fields we
+also evaluated the sums directly on the Pell solutions obtained
+from full-size convergents. This gave the same solution counts
+and overlapping intervals. The following are per-field means
+over $\E$ rounded to six decimal places.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$j$ & $4G-3B$ & $2G-B$ & $\theta_\E$ & $G$ & $Q_D$\\
+\midrule
+24 & 0.682044 & 0.741477 & 0.768474 & 0.771193 & 0.771732\\
+25 & 0.678721 & 0.738741 & 0.765989 & 0.768751 & 0.769325\\
+26 & 0.676730 & 0.737166 & 0.764570 & 0.767384 & 0.767975\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all 18 blocks $2/3<\rho_{47}<3/2$ in every field.
+These are finite checks. The asymptotic probability estimates
+in Lemma~\ref{lem:tails} alone would give no such finite guarantee.
+
+\subsection{Short character sums and the cost of reducing the support}
+
+For each of the $476$ different class numbers observed (maximum
+$2\,157$), we checked the signed integer grid partitions in
+Theorem~\ref{thm:sharp} at iterations zero through three wherever
+applicable. All $3\,116$ checks passed. We also evaluated the
+compressed weights for every field at $\widetilde A_D$ with
+$\tau=1/3$, using exact rational sums with a common denominator,
+$615\,229\,174$ character values, interval periods, and 144-bit
+Arb arithmetic. In a sample of $495$ fields we recomputed the
+short sums from individual Legendre symbols and enumerated the
+units by full continued-fraction convergents without using the period.
+
+The table gives means for $X=2^{26}$. The last column averages
+absolute differences field by field. The exact column uses the
+ideal-class census. The short column uses the indicated weight
+and the first $406$ terms of the character series.
+\begin{center}\small
+\begin{tabular}{cccrrr}
+\toprule
+Family & weight & radius & exact & short & mean absolute error\\
+\midrule
+$\E$ & $T_3 f_S$   & $3/8$   & 0.776198 & 0.816034 & 0.062293\\
+$\E$ & $T_3^2 f_S$ & $11/32$ & 0.776198 & 0.878687 & 0.197808\\
+$\F$ & $T_5 f_R$   & $1/4$   & 0.913731 & 0.915402 & 0.024995\\
+$\F$ & $T_5^2 f_R$ & $5/24$  & 0.913731 & 0.931823 & 0.085055\\
+$\F$ & $T_5 f_1$   & $1/4$   & 0.900043 & 0.899411 & 0.033593\\
+$\F$ & $T_5^2 f_1$ & $5/24$  & 0.900043 & 0.913969 & 0.124005\\
+\bottomrule
+\end{tabular}
+\end{center}
+At these sizes the smaller support amplifies error in the scale.
+For $\F$ the second iteration is already beyond $m_5$ in
+Theorem~\ref{thm:approx} at this $X$. The theorem gives no numerical
+accuracy guarantee at a specified finite size.
+
+\subsection{The short Euler product at 3}
+
+We tested Corollary~\ref{cor:euler3} with $A=3$ on the same
+18 blocks $X=2^j$, $9\le j\le26$. The cutoff and the count $M_D$
+use $D$ and $j$ alone. The ordinary class number enters only in
+the comparison. We counted $2\,484\,217$ solutions on $\E$.
+An independent implementation using rational products, integer
+square roots and full convergents repeated the counts on a sample
+of 858 fields. In a separate test we used that implementation on
+every $D=p(p+120)$ in these blocks with $p\equiv3\bmod4$ and both
+factors prime. In this second sample 3 and 5 both split.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Sample & Fields & $h_D=1$ & $B_D=1$ & Disagreements\\
+\midrule
+$\E$ & $1\,857\,957$ & $1\,423\,999$ & $1\,423\,999$ & 0\\
+Gap 120 & 304 & 241 & 241 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $(D,b_D,M_D,h_D)$ equals $(889,46,1,1)$,
+$(10561,178,0,3)$ and $(46129,333,4,3)$ in the second sample.
+The last two cases explain why testing only for existence can
+fail. See the \href{https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/euler-three-checks.json}{block data}
+and \href{https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_euler_three.py}{verification code}.
+The observed agreement is finite. There is no assertion that
+the fixed gap 120 occurs infinitely often.
+
+\subsection{The extra exclusion at 5}
+In the same census of $\E$, $90\,033$ class numbers were divisible
+by five and $13\,433$ by fifteen. Thus $1\,505\,240$ fields
+belonged to $\mathcal F_{30}$. We computed the fifth powers of all
+ordinary classes for the $3\,624$ fields with $25\mid h_D$.
+For other fields the class number already determines $|G_D[5]|$.
+There were $130$ fields with 5-rank at least two. In total
+$\sum_{\E}J_5(D)=90\,683$ across the 18 blocks. See the
+\href{https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/screened-five-checks.json}{counts by block} and
+\href{https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_screened_five.py}{group calculation}.
+These data do not establish \eqref{eq:level}.
+
+\section{What remains to prove}
+
+The positivity required in \eqref{eq:goal} has not been proved.
+For the screened family, \eqref{eq:equivF} reduces the issue to
+a single signed mean at support radius $1/5+O(X^{-1/12})$.
+For a sufficient test with a fixed list of local factors and no
+class-number screening, it would be enough to show
+\[
+ \limsup_{X\to\infty}\frac{1}{|\E|}\sum_{D\in\E}
+   \sum_{(x,z)\in\mathcal U_D}\sum_{k=1}^4
+    c_k\left(k-\frac{4t_u(x,z)}{A_{47}(D)}\right)_+^3
+       >-\frac{16}{5}+4\cdot10^{-42}.
+\]
+For each $D$ the unsigned number of summands can be large.
+Taking absolute values term by term loses the cancellation in
+Lemma~\ref{lem:pieces}. The available estimates for short returns
+of the unit orbit only reach a small fraction of the logarithmic
+length in this expression. The data do not close this gap.
+We make no claim of priority for the reductions or of an
+independent audit of the proofs.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Six} Q. Feng, \href{https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/coprime-to-six/}{\emph{Real quadratic class numbers coprime
+to six in arithmetic progressions}}, project draft, 4 December 2026.
+See the mean bound for index-three subgroups in Section 3.
+\bibitem{Polynomial} \href{https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/principal-primes-polynomial-height/}{\emph{Principal split primes at polynomial
+height in real quadratic fields}}, companion working paper,
+December 2026.
+\bibitem{Intervals} \href{https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/prime-ideal-intervals/}{\emph{Prime ideals in short logarithmic intervals
+in real quadratic fields}}, companion working paper, December 2026.
+\bibitem{PT} A. Pascadi and J. Thorner,
+\emph{Large sieves for $\mathrm{GL}_n$ and applications},
+\href{https://arxiv.org/abs/2508.14888v3}{arXiv:2508.14888v3},
+6 December 2026.
+\bibitem{Vaaler} J. D. Vaaler, Some extremal functions in Fourier
+analysis, \emph{Bull. Amer. Math. Soc.} \textbf{12} (1985), 183--216.
+\bibitem{Buell} D. A. Buell, \emph{Binary Quadratic Forms},
+Springer, 1989. See indefinite forms, ideals and reduction.
+\bibitem{Lam} Y. Lamzouri, \emph{Extreme values of class numbers
+of real quadratic fields},
+\href{https://arxiv.org/abs/1501.01003v2}{arXiv:1501.01003v2}.
+\bibitem{Clusters} Real quadratic class number project,
+\href{https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/odd-prime-clusters/}{\emph{Small odd class numbers from bounded prime clusters}},
+working paper, 16 December 2026.
+\bibitem{MeanFive} Real quadratic class number project,
+\href{https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/mean-real-quadratic-five-torsion/}{\emph{The mean of $5$-torsion in real quadratic class groups}},
+working paper, 16 December 2026.
+\bibitem{Arb} F. Johansson, Arb, efficient arbitrary-precision
+midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.}
+\textbf{66} (2017), 1281--1292. Computations used python-flint 0.9.0.
+\end{thebibliography}
+\end{document}

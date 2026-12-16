@@ -1,0 +1,171 @@
+{
+  "orders": {
+    "T": 768,
+    "fields_with_multiplicity": 6038,
+    "maximal_order": 4657,
+    "nonmaximal_order": 1381,
+    "even_class_number": 3213,
+    "negative_generator_norm": 3019,
+    "max_conductor": 333,
+    "reductions": 30190,
+    "negative_norm_input": 12340,
+    "nontrivial_content": 14082,
+    "max_j": 697,
+    "by_norm": {
+      "-30": {
+        "fields": 204,
+        "parameters": 204,
+        "largest_multiplicity": 1
+      },
+      "-15": {
+        "fields": 409,
+        "parameters": 409,
+        "largest_multiplicity": 1
+      },
+      "-12": {
+        "fields": 256,
+        "parameters": 256,
+        "largest_multiplicity": 1
+      },
+      "-6": {
+        "fields": 256,
+        "parameters": 256,
+        "largest_multiplicity": 1
+      },
+      "-5": {
+        "fields": 613,
+        "parameters": 614,
+        "largest_multiplicity": 2
+      },
+      "-4": {
+        "fields": 384,
+        "parameters": 384,
+        "largest_multiplicity": 1
+      },
+      "-3": {
+        "fields": 512,
+        "parameters": 512,
+        "largest_multiplicity": 1
+      },
+      "-2": {
+        "fields": 384,
+        "parameters": 384,
+        "largest_multiplicity": 1
+      },
+      "2": {
+        "fields": 384,
+        "parameters": 384,
+        "largest_multiplicity": 1
+      },
+      "3": {
+        "fields": 512,
+        "parameters": 512,
+        "largest_multiplicity": 1
+      },
+      "4": {
+        "fields": 383,
+        "parameters": 384,
+        "largest_multiplicity": 2
+      },
+      "5": {
+        "fields": 614,
+        "parameters": 614,
+        "largest_multiplicity": 1
+      },
+      "6": {
+        "fields": 256,
+        "parameters": 256,
+        "largest_multiplicity": 1
+      },
+      "12": {
+        "fields": 256,
+        "parameters": 256,
+        "largest_multiplicity": 1
+      },
+      "15": {
+        "fields": 409,
+        "parameters": 409,
+        "largest_multiplicity": 1
+      },
+      "30": {
+        "fields": 204,
+        "parameters": 204,
+        "largest_multiplicity": 1
+      }
+    },
+    "h_histogram": {
+      "1": 2245,
+      "2": 1614,
+      "3": 334,
+      "4": 845,
+      "5": 96,
+      "6": 202,
+      "7": 47,
+      "8": 239,
+      "9": 39,
+      "10": 49,
+      "11": 12,
+      "12": 66,
+      "13": 10,
+      "14": 32,
+      "15": 11,
+      "16": 47,
+      "17": 5,
+      "18": 6,
+      "19": 4,
+      "20": 17,
+      "21": 1,
+      "22": 8,
+      "23": 4,
+      "24": 17,
+      "26": 5,
+      "27": 4,
+      "28": 8,
+      "30": 5,
+      "31": 1,
+      "32": 10,
+      "34": 1,
+      "35": 1,
+      "36": 8,
+      "37": 1,
+      "38": 2,
+      "39": 1,
+      "40": 4,
+      "41": 1,
+      "42": 2,
+      "43": 1,
+      "44": 3,
+      "45": 3,
+      "46": 3,
+      "48": 1,
+      "51": 1,
+      "52": 3,
+      "54": 1,
+      "56": 3,
+      "62": 1,
+      "66": 1,
+      "68": 1,
+      "70": 1,
+      "75": 1,
+      "78": 1,
+      "80": 2,
+      "84": 1,
+      "88": 1,
+      "90": 1,
+      "92": 1,
+      "116": 1,
+      "127": 1,
+      "147": 1
+    }
+  },
+  "support": {
+    "nonconstant_curves": 10706,
+    "resultant_and_norm_checks": 42960,
+    "constant_norm_curves": 34
+  },
+  "valuations": {
+    "fractional_root_valuations": 21735,
+    "integral_root_valuations": 2028
+  },
+  "limitation": "Exact finite examples only. They do not bound the asymptotic exceptional set."
+}

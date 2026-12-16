@@ -1,0 +1,149 @@
+{
+  "arithmetic": {
+    "prime_limit": 7000,
+    "maximum_gap": 384,
+    "cross_check_D": 1200000,
+    "pairs": 5422,
+    "odd_class_number": 5422,
+    "principal_square_roots": 5422,
+    "square_root_generator_norm_negative": 2521,
+    "second_class_number_implementation": 1286,
+    "square_root_generator_norm_positive": 2901,
+    "h_histogram": {
+      "1": 4189,
+      "3": 642,
+      "5": 203,
+      "7": 86,
+      "9": 77,
+      "11": 45,
+      "13": 28,
+      "15": 28,
+      "17": 16,
+      "19": 11,
+      "21": 11,
+      "23": 8,
+      "25": 7,
+      "27": 5,
+      "29": 6,
+      "31": 3,
+      "33": 4,
+      "35": 2,
+      "37": 4,
+      "39": 4,
+      "43": 3,
+      "45": 4,
+      "47": 3,
+      "49": 2,
+      "53": 2,
+      "55": 1,
+      "57": 1,
+      "59": 1,
+      "61": 1,
+      "63": 1,
+      "65": 2,
+      "67": 2,
+      "69": 1,
+      "75": 2,
+      "77": 2,
+      "81": 1,
+      "85": 1,
+      "87": 1,
+      "91": 2,
+      "103": 1,
+      "121": 1,
+      "123": 1,
+      "131": 1,
+      "133": 1,
+      "145": 1,
+      "201": 1,
+      "369": 1,
+      "375": 1,
+      "429": 1
+    },
+    "precision_j_histogram": {
+      "0": 5416,
+      "2": 6
+    },
+    "examples": {
+      "smallest_displayed_ratio": {
+        "p": 5851,
+        "q": 6163,
+        "D": 36059713,
+        "g": 78,
+        "h": 375,
+        "R_approx": 17.387785575351163,
+        "ratio_approx": 1.181522151026426,
+        "square_root_norm": 78,
+        "unit_trace_bits": 26
+      },
+      "largest_class_number": {
+        "p": 5651,
+        "q": 5939,
+        "D": 33561289,
+        "g": 72,
+        "h": 429,
+        "R_approx": 23.329025907781496,
+        "ratio_approx": 1.5701611083338771,
+        "square_root_norm": -72,
+        "unit_trace_bits": 34
+      },
+      "largest_regulator": {
+        "p": 6791,
+        "q": 6911,
+        "D": 46932601,
+        "g": 30,
+        "h": 1,
+        "R_approx": 19645.93550996465,
+        "ratio_approx": 1008.7098348503765,
+        "square_root_norm": 30,
+        "unit_trace_bits": 28344
+      }
+    }
+  },
+  "cube": {
+    "exhaustive_subsets": 65808,
+    "random_block_configurations": 320,
+    "concentrated_block_configurations": 16
+  },
+  "example": {
+    "modulus": 22869058724,
+    "residue": 7012523343,
+    "local": [
+      {
+        "ell": 79,
+        "choices": 4,
+        "residue": 21
+      },
+      {
+        "ell": 83,
+        "choices": 4,
+        "residue": 4
+      },
+      {
+        "ell": 89,
+        "choices": 6,
+        "residue": 10
+      },
+      {
+        "ell": 97,
+        "choices": 6,
+        "residue": 8
+      },
+      {
+        "ell": 101,
+        "choices": 7,
+        "residue": 19
+      }
+    ],
+    "translate": 7052230127478119,
+    "primes": [
+      7052230127478119,
+      7052230127478143,
+      7052230127478167,
+      7052230127478191
+    ],
+    "cross_products": 4,
+    "status": "toy CRT example only, with no asymptotic claim"
+  },
+  "limitation": "Finite arithmetic and combinatorial checks only. Regulator comparisons use exact integers. Decimals are illustrative."
+}

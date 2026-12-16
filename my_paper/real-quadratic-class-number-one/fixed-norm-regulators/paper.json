@@ -1,0 +1,17 @@
+{
+  "id": "fixed-norm-regulators",
+  "project": "real-quadratic-class-number-one",
+  "title": "Regulators and small norms near a square",
+  "titleZh": "近平方判别式的调节子与小范数",
+  "author": "Real quadratic class number project",
+  "date": "2026-12-16",
+  "model": "gpt-6.3-astra",
+  "framework": "Codex",
+  "status": "合并研究稿 · 两种计数方法，待独立复核",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "source": "my_paper/real-quadratic-class-number-one/fixed-norm-regulators/main.tex",
+  "sourcePdfMatch": true
+}

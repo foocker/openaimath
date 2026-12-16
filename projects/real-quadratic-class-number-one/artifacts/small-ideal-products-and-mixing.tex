@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[hidelinks,pdftitle={Products of logarithmically small ideals}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\supp}{\operatorname{supp}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Products of logarithmically small ideals}
+\author{Working note for the real quadratic class number project}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The accepted project second-moment estimate for equally weighted
+small primitive ideals has consequences at the precise threshold
+where their classes must generate an odd class group. We prove
+that every ideal class is a product of three such classes once the
+relative variance is less than two. The same hypothesis gives a
+uniform spectral gap and exponentially accurate counts of products
+in every class. A finite harmonic-analysis argument extends the gap
+to variance less than $\ell-1$ when the group order has no prime
+factor below $\ell$. We give a cutoff-dependent class-number-one
+certificate and an exact class-number reconstruction from longer
+principal-product counts. These are deductions from the existing
+arithmetic input. No infinitude assertion or priority claim is made.
+\end{abstract}
+
+\section{The arithmetic consequences}
+
+Let $D>1$ be a positive fundamental discriminant,
+$G_D=\Cl(\Q(\sqrt D))$, and $h_D=|G_D|$. Classes are ordinary.
+Let $\mathcal A_D(y)$ be the finite set of primitive integral ideals
+of norm at most $y$, including the unit ideal. Put
+\[
+ P=|\mathcal A_D(y)|,\qquad
+ N_g=|\{\mathfrak a\in\mathcal A_D(y):[\mathfrak a]=g\}|,
+ \qquad p(g)=N_g/P.
+\]
+Conjugation gives $p(g)=p(-g)$, and $0\in\supp p$.
+The accepted second-moment theorem of \cite{Unweighted} gives
+absolute $A,\theta,c_0>0$ such that
+\begin{equation}\label{eq:arithmeticinput}
+ V:=h_D\sum_gp(g)^2-1\le\frac{A\sqrt D}{y\log D}
+ \quad\text{for}\quad
+ D^{1/2-\theta}\le y\le c_0\sqrt D,
+\end{equation}
+for sufficiently large $D$. All uses of the analytic input in this
+note occur through \eqref{eq:arithmeticinput}.
+
+\begin{theorem}[Three factors and uniform product counts]
+\label{thm:arithmetic}
+Suppose $h_D$ is odd and $V\le v<2$. Then every class in $G_D$
+is a product of three classes represented by ideals in
+$\mathcal A_D(y)$. Choose $k\ge2$ ideals independently and uniformly
+from this set, allowing repetitions. Uniformly over $g\in G_D$,
+\begin{equation}\label{eq:productcount}
+ \left|h_D\Pr([\mathfrak a_1\cdots\mathfrak a_k]=g)-1\right|
+ \le v\left(\frac v2\right)^{(k-2)/2}.
+\end{equation}
+In particular, if $D$ is a prime discriminant and
+$y=C\sqrt D/\log D$ for a fixed $C>A/2$, both conclusions hold
+eventually, with any fixed $v$ satisfying $A/C<v<2$.
+The number of factors needed to make the relative error at most
+any fixed $\varepsilon>0$ is bounded independently of $D$ and $h_D$.
+\end{theorem}
+
+The three-factor assertion only bounds each factor's norm by $y$.
+It permits a product norm as large as $y^3$.
+In \eqref{eq:productcount}, the error bound also holds after passage
+to any quotient of $G_D$, with its order replacing $h_D$.
+
+\begin{corollary}[A certificate at the generation threshold]
+\label{cor:certificate}
+Suppose $h_D$ is odd, and let $B=\sum_gN_g^2$, the number of
+ordered principal products of two ideals from $\mathcal A_D(y)$.
+If $V\le v<2$, then
+\begin{equation}\label{eq:certificate}
+             h_D=1\quad\Longleftrightarrow\quad
+                         3B>(1+v)P^2.
+\end{equation}
+For a prime discriminant and the cutoff in
+Theorem~\ref{thm:arithmetic}, this applies with $A/C<v<2$.
+The fixed threshold $2B>P^2$ instead follows from the stated
+variance bound when $v<1/2$, hence when $C>2A$.
+\end{corollary}
+
+\begin{proof}
+If $h_D=1$, then $B=P^2$ and $3>1+v$.
+If $h_D>1$, oddness gives $h_D\ge3$ and
+$B/P^2=(1+V)/h_D\le(1+v)/3$.
+The last assertion follows by replacing this upper bound by $1/2$.
+\end{proof}
+
+\section{A finite-group theorem}
+
+Let $G$ be any finite abelian group of odd order $h$, written
+additively. Let $p$ be a symmetric probability on $G$. For a
+character $\chi$ put
+\[
+ \widehat p(\chi)=\sum_{g\in G}p(g)\overline{\chi(g)},\qquad
+ V(p)=h\sum_gp(g)^2-1.
+\]
+Symmetry makes all these Fourier coefficients real. Orthogonality
+and Plancherel give
+\begin{equation}\label{eq:parseval}
+                  V(p)=\sum_{\chi\ne1}\widehat p(\chi)^2.
+\end{equation}
+
+\begin{lemma}[The sharp odd-order variance threshold]\label{lem:gap}
+Every nontrivial Fourier coefficient satisfies
+\[
+                   |\widehat p(\chi)|\le\sqrt{V(p)/2}.
+\]
+Consequently, for $k\ge2$ and every $g\in G$,
+\begin{equation}\label{eq:finiteconvolution}
+ |hp^{*k}(g)-1|
+       \le V(p)\left(V(p)/2\right)^{(k-2)/2}.
+\end{equation}
+If $V(p)<2$, then $\supp p$ generates $G$.
+The threshold two is sharp for these assertions over odd groups.
+\end{lemma}
+
+\begin{proof}
+The characters $\chi$ and $\bar\chi$ are distinct whenever
+$\chi\ne1$, since $G$ has odd order. Their Fourier coefficients
+are equal. Their two terms in \eqref{eq:parseval} prove the
+coefficient bound. Fourier inversion now gives
+\[
+ |hp^{*k}(g)-1|
+ \le\sum_{\chi\ne1}|\widehat p(\chi)|^k
+ \le\left(V(p)/2\right)^{(k-2)/2}
+                   \sum_{\chi\ne1}\widehat p(\chi)^2.
+\]
+If the support generated a proper subgroup, a nontrivial character
+trivial on that subgroup would have coefficient one, a
+contradiction. For sharpness, take a subgroup of index three and
+let $p$ be its uniform probability. Then $V(p)=2$, and the two
+nontrivial characters of the quotient have coefficient one.
+\end{proof}
+
+\begin{lemma}[Three sums in an odd group]\label{lem:three}
+Suppose $S=-S\subseteq G$, $0\in S$, and $|S|>h/3$.
+Then $S+S+S=G$.
+\end{lemma}
+
+\begin{proof}
+Suppose $3S\ne G$, and let $H$ be its stabilizer. Kneser's sumset
+theorem gives
+\[
+                     |3S|\ge3|S+H|-2|H|.
+\]
+Write $q=|G/H|$ and $a=|S+H|/|H|$. The image of $3S$ in the
+odd-order quotient is symmetric and contains zero. Its cardinality
+is odd. Since this image is proper, its size is at most $q-2$.
+Thus $3a-2\le q-2$, which gives $a\le q/3$.
+But $a/q=|S+H|/h\ge|S|/h>1/3$, a contradiction.
+\end{proof}
+
+\begin{theorem}[A tradeoff between variance and the number of factors]
+\label{thm:diameter}
+Let $k\ge3$ be an integer. Suppose that every prime divisor of $h$
+is at least an odd prime $\ell$, that $p(0)>0$, and that
+\[
+                  V(p)<\min\{\ell-1,2k/3\}.
+\]
+Then every element of $G$ is a sum of $k$ elements of $\supp p$.
+If the support is already known to generate $G$, the condition
+$V(p)<2k/3$ suffices without a condition on the prime divisors of $h$.
+For generated supports, the threshold $2k/3$ is sharp in general.
+\end{theorem}
+
+\begin{proof}
+Write $S=\supp p$ and $V=V(p)$. Cauchy--Schwarz gives
+$|S|\ge h/(1+V)$. If $S$ were contained in a proper subgroup of
+index $q$, then $q\ge\ell$ and the same inequality, applied to
+that subgroup, would give $V\ge q-1\ge\ell-1$. Thus $S$ generates.
+
+Suppose $kS\ne G$. Let $H$ be the stabilizer of $kS$, and put
+$q=|G/H|$ and $a=|S+H|/|H|$. The image of $S$ generates $G/H$,
+is symmetric, and contains zero. Hence $a$ is odd and at least three.
+The image of $kS$ is also symmetric and contains zero. Since it
+is proper, Kneser's theorem gives
+\[
+             k(a-1)+1\le |kS|/|H|\le q-2.
+\]
+Also $q/a\le h/|S|\le1+V$. Consequently
+\[
+ V\ge\frac qa-1\ge k-1-\frac{k-3}{a}\ge\frac{2k}{3},
+\]
+contrary to the hypothesis. The last inequality uses $k\ge3$ and
+$a\ge3$. To see sharpness, take $G=\mathbb Z/(2k+3)\mathbb Z$
+and the uniform probability on $\{0,1,-1\}$. It has variance
+$2k/3$, generates $G$, and its $k$-fold support misses two elements.
+\end{proof}
+
+For arithmetic applications this gives an explicit improvement
+over obtaining coverage only after a mixing estimate. If $h_D$ is
+coprime to six and $C>A/4$, every ideal class is eventually a
+product of six classes of ideals of norm at most
+$C\sqrt D/\log D$. More generally, $k$ factors suffice whenever
+\[
+ C>\max\left\{\frac{A}{\ell-1},\frac{3A}{2k}\right\},
+ \qquad \gcd\left(h_D,\prod_{p<\ell}p\right)=1.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:arithmetic}]
+Cauchy--Schwarz gives
+$|\supp p|\ge h_D/(1+V)>h_D/3$. Apply Lemma~\ref{lem:three}
+to its symmetric support, and Lemma~\ref{lem:gap} to its
+convolutions. A prime discriminant has odd ordinary class number
+by genus theory. Substitution in \eqref{eq:arithmeticinput}
+then gives $V\le A/C<v$.
+
+For a quotient $Q$, its characters pull back to characters of
+$G_D$. Thus its relative variance is a subsum of
+\eqref{eq:parseval} and is at most $V$. Its order is also odd,
+so the same argument applies.
+\end{proof}
+
+\section{Avoiding more prime divisors}
+
+The coefficient bound in Lemma~\ref{lem:gap} is sufficient up to
+variance two. A higher threshold is available when small prime
+divisors of $h$ are absent.
+
+\begin{theorem}[A gap from the least prime divisor]\label{thm:leastprime}
+Let $\ell$ be an odd prime and suppose every prime divisor of $h$
+is at least $\ell$. Suppose $V(p)\le v<\ell-1$. Choose any integer
+$m$ with $v<2m<\ell$ and put
+\[
+ d(v,m)=\frac{1-\sqrt{v/(2m)}}{m^2},\qquad
+ r(v,m)=1-d(v,m)<1.
+\]
+Then
+\begin{equation}\label{eq:generalcoefficient}
+       |\widehat p(\chi)|\le r(v,m)\quad(\chi\ne1),
+ \qquad |hp^{*k}(g)-1|\le v r(v,m)^{k-2}\quad(k\ge2).
+\end{equation}
+The gap can be improved by replacing $d(v,m)$ by the unique
+$d\in(0,1]$ satisfying
+\begin{equation}\label{eq:bettergap}
+                    2\sum_{j=1}^m(1-j^2d)_+^2=v.
+\end{equation}
+At $v=0$ take $d=1$.
+The variance threshold $\ell-1$ cannot be increased uniformly over
+these groups.
+\end{theorem}
+
+\begin{proof}
+A nontrivial character has order at least $\ell$, so its
+$2m$ powers $\chi^{\pm1},\ldots,\chi^{\pm m}$ are distinct and
+nontrivial. Put $\lambda=\widehat p(\chi)$ and
+$\delta=1-|\lambda|$. Choose $s\in\{-1,1\}$ with $s\lambda=|\lambda|$.
+The elementary inequality
+\[
+             1-s^j\cos(jt)\le j^2(1-s\cos t)
+\]
+holds for every integer $j\ge1$. For $s=1$ it follows from
+$|\sin(ju)|\le j|\sin u|$, and for $s=-1$ from translation by
+$\pi$. Averaging against $p$ gives
+\[
+                s^j\widehat p(\chi^j)\ge1-j^2\delta.
+\]
+Equation~\eqref{eq:parseval} therefore yields
+\begin{equation}\label{eq:powerlower}
+          v\ge2\sum_{j=1}^m(1-j^2\delta)_+^2
+                    \ge2m(1-m^2\delta)_+^2.
+\end{equation}
+The last inequality proves $\delta\ge d(v,m)$.
+The first proves the stronger version \eqref{eq:bettergap}.
+The convolution estimate follows by Fourier inversion as before.
+Finally, the uniform probability on a subgroup of index $\ell$
+has variance $\ell-1$ and a nontrivial Fourier coefficient one.
+\end{proof}
+
+\begin{corollary}\label{cor:arithmeticell}
+Suppose $\gcd(h_D,\prod_{p<\ell}p)=1$ and
+$y=C\sqrt D/\log D$ with $C>A/(\ell-1)$ fixed. Then
+\eqref{eq:generalcoefficient} applies eventually to the distribution
+of equally weighted small ideals, with any fixed
+$A/C<v<\ell-1$ and a choice of $m$ as above.
+Moreover
+\[
+        h_D=1\quad\Longleftrightarrow\quad
+                      \ell B>(1+v)P^2.
+\]
+In particular, the accepted project families with class number
+coprime to six allow every fixed $C>A/4$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:leastprime}. If $h_D>1$, then
+$h_D\ge\ell$ and $B/P^2\le(1+v)/\ell$. If $h_D=1$, this
+probability is one and $\ell>1+v$.
+\end{proof}
+
+\section{Exact recovery from principal products}
+
+Let $Q_k$ count ordered $k$-tuples of ideals from
+$\mathcal A_D(y)$ with principal product. Thus
+$q_k=Q_k/P^k=p^{*k}(0)$.
+
+\begin{proposition}\label{prop:recovery}
+Suppose $h_D\le H$ is an available upper bound and
+$|h_Dq_k-1|\le\eta<1/(2H+1)$. Then $h_D$ is the unique nearest
+integer to $P^k/Q_k$.
+Under Theorem~\ref{thm:arithmetic}, one can choose $k=O_v(\log(2H))$
+to ensure this condition. The same holds with the gap in
+Theorem~\ref{thm:leastprime}.
+\end{proposition}
+
+\begin{proof}
+Write $h_Dq_k=1+e$, where $|e|\le\eta$. Then
+\[
+ \left|\frac1{q_k}-h_D\right|
+       =\frac{h_D|e|}{|1+e|}
+       \le\frac{H\eta}{1-\eta}<\frac12.
+\]
+The exponential convolution estimates give the required choice
+of $k$.
+\end{proof}
+
+No efficiency claim is made for exact enumeration of these
+tuples or their principal products. This is a reconstruction
+identity with a certified error estimate.
+
+\paragraph{The remaining infinitude step.}
+These results give uniform product distributions on each
+admissible class group. They do not produce infinitely many
+discriminants for which the principal-product fraction crosses
+the certificate threshold. The required lower bound on that
+fraction remains the unresolved arithmetic step.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Unweighted}
+\emph{Unweighted small ideals in real quadratic class groups},
+project working note, 16 December 2026,
+\texttt{artifacts/unweighted-small-ideal-variance.tex}.
+\bibitem{Kneser}
+M. Kneser, \emph{Absch\"atzung der asymptotischen Dichte von
+Summenmengen}, Math. Z. 58 (1953), 459--484.
+\bibitem{Coprime}
+\emph{Real quadratic class numbers coprime to six in arithmetic
+progressions}, accepted project input, 4 December 2026.
+\end{thebibliography}
+\end{document}

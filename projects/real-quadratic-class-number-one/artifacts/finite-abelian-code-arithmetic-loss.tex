@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\pii}{\pi}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Finite Abelian Codes and Arithmetic Loss}
+\author{Qian Feng\\\small Internal research note for \texttt{openaimath}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We isolate the part of Arithmetic Tensor Geometry that is genuinely
+stable under finite abelian code presentations.  For a subgroup
+\(C\leq A_1\times\cdots\times A_k\), the placed code tensor
+\(T_C=\sum_{c\in C}\bigotimes_j e_{c_j}\) has a cut-rank formula
+\[
+ r_C(S)=\frac{|\pi_S C|\,|\pi_{S^c}C|}{|C|}.
+\]
+The Gaussian cut integral computes its geometric value.  Using only
+integral changes of basis, joint convexity and the ordinary tap bound,
+the same value is obtained by every local functional in the simultaneous
+adelic comparison theorem.  Thus all standard finite abelian code
+tensors have zero adelic loss, even in residue characteristic dividing
+\(|C|\).  We then prove an independent positive-loss statement for a
+two-point arithmetic matrix.  Its loss is exactly the logarithm of the
+Smith-factor partition function, and its first-order coefficient is the
+mean \(p\)-adic Smith valuation.  This identifies the precise missing
+input for a class-number application: ideal relations must produce
+non-rank-one local coefficient blocks.  The note does not claim a new
+bound for real quadratic class numbers.
+\end{abstract}
+
+\section{Code tensors and cut ranks}
+
+Let \(A_1,\ldots,A_k\) be finite abelian groups and let
+\[
+ C\leq A_1\times\cdots\times A_k.
+\]
+For \(c=(c_1,\ldots,c_k)\in C\), write \(e_{c_j}\) for the standard
+basis vector in \(V_j=\mathbb Q^{A_j}\).  At points
+\(x_1,\ldots,x_k\in\mathbb R^d\), define
+\[
+ T_C(x)=\sum_{c\in C}e_{c_1}\otimes\cdots\otimes e_{c_k}.
+ \tag{1}
+\]
+For \(S\subseteq[k]\), put \(C_S=\pi_S C\).
+
+\begin{lemma}[The block-rank identity]\label{lem:block}
+Over every field \(F\), the flattening of \(T_C\) across
+\(S\mid S^c\) has rank
+\[
+ r_C(S)=\frac{|C_S|\,|C_{S^c}|}{|C|}.             \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+The rows that occur are indexed by \(C_S\), and the columns by
+\(C_{S^c}\).  Two rows have intersecting supports precisely when their
+difference is the \(S\)-projection of an element of \(C\) with zero
+\(S\)-coordinate.  Hence the nonzero matrix is a disjoint union of
+all-one blocks.  Each block has rank one over every field.  The number
+of blocks is the number of cosets of
+\(\pi_{S^c}(\ker(\pi_S|_C))\) in \(C_{S^c}\), namely
+\[
+ \frac{|C_{S^c}|}{|\ker(\pi_S|_C)|}
+ =\frac{|C_S|\,|C_{S^c}|}{|C|}.
+\]
+\end{proof}
+
+For a finite set \(X\subset\mathbb R^d\), write
+\[
+ W(X)=\frac12\int_{S^{d-1}}h_X(u)\,d\theta(u),\qquad
+ h_X(u)=\max_{x\in X}u\cdot x,
+\]
+in the planar normalization used below.  For \(g\sim N(0,I_d)\), set
+\(S(g,t)=\{j:g\cdot x_j>t\}\).
+
+\begin{theorem}[Gaussian cut formula]\label{thm:cut}
+For the geometric functional associated with the simultaneous adelic
+comparison, with natural logarithms,
+\[
+ H(T_C(x))
+ =\frac{\sqrt{2\pi}}2\,\mathbb E_g
+   \int_{\mathbb R}\log r_C(S(g,t))\,dt .        \tag{3}
+\]
+The formula is unchanged by translating \(C\) to an affine coset.
+\end{theorem}
+\begin{proof}
+For a fixed \(g\), order the coordinates by decreasing \(g\cdot x_j\).
+Successive projections of the subgroup \(C\) give digit alphabets of
+sizes
+\[
+ m_j=\frac{|C_{S_{j-1}\cup\{j\}}|}{|C_{S_{j-1}}|},
+ \qquad \prod_jm_j=|C|.
+\]
+The corresponding coordinate labels are readable from one standard
+basis symbol.  The cut rank in (2) is the number of states between the
+prefix and suffix.  Summing the digit lengths over the thresholds
+\(t\), and then averaging over \(g\), gives (3).  This is the
+Lovász-extension proof of the cut formula.  The block-rank lemma
+ensures that the rank is field-independent.
+\end{proof}
+
+\section{Local zero loss for standard code tensors}
+
+Let \(\cP_{p,\lambda}\) be a local functional supplied by the
+simultaneous adelic comparison theorem, at a prime \(p\) and scale
+\(\lambda>0\).  It uses the valuation
+\(\lambda\log|\cdot|_p^{-1}\), and all integral maps have
+non-increasing value.
+
+\begin{lemma}[Integral code extrusion]\label{lem:extrusion}
+Let \(v\in\mathbb R^d\).  Duplicate every codeword of \(T_C(x)\) at
+the translated points \(x_j+v\), and call the tensor \(T_C^{\{0,v\}}(x)\).
+Then, for the geometric functional and for every \(\cP_{p,\lambda}\),
+\[
+ \cP_{p,\lambda}(T_C^{\{0,v\}}(x))
+ =\cP_{p,\lambda}(T_C(x))+\|v\|\log |C|.          \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+The upper bound follows from joint convexity and the wire estimate.
+For the reverse bound, chain \(n\) copies translated by \(iv\).
+At each interior layer apply the integral bijection
+\((c_{i-1},c_i)\mapsto(c_{i-1},c_i-c_{i-1})\) on the standard
+basis registers.  The differences are independent codewords.  The
+end registers carry one common codeword across distance \(n\|v\|\);
+all other factors are \(n-1\) copies of the original tensor.  The
+additional changes occur in a bounded neighborhood of the original
+points, independently of \(n\).  Divide by \(n\) and let \(n\to\infty\).
+\end{proof}
+
+\begin{lemma}[Integral digit extrusion]\label{lem:digits}
+Fix an order of the coordinates.  The digit maps in the proof of
+Theorem~\ref{thm:cut} can be implemented by coordinate permutations,
+projections and inclusions over \(\Z\).  Thus the ordered digit
+construction and its inverse are valid for every local functional
+\(\cP_{p,\lambda}\), including \(p\mid |A_j|\).
+\end{lemma}
+\begin{proof}
+For each feasible prefix, the possible next symbols form a coset of
+the same subgroup \(K_j\leq A_j\).  Choose once and for all a bijection
+from each coset to a digit set of size \(|K_j|\).  Such a bijection is
+a permutation of standard basis vectors.  Prefix decoding is a
+permutation on the direct sum of the prefix blocks.  Permutations,
+coordinate inclusions and projections have entries in \(\Z\), and so
+do their inverses on their images.  No division by \(|A_j|\) or by
+\(|C|\) is used.
+\end{proof}
+
+\begin{theorem}[Local code equality]\label{thm:local}
+For every finite abelian code \(C\), every placement \(x\), every prime
+\(p\), every \(\lambda>0\), and every local functional
+\(\cP_{p,\lambda}\) furnished by the simultaneous comparison theorem,
+\[
+ \cP_{p,\lambda}(T_C(x))=H(T_C(x)).               \tag{5}
+\]
+The same statement holds for a translated affine coset of \(C\).
+\end{theorem}
+\begin{proof}
+The upper inequality is the local--geometric comparison.  For the
+reverse inequality, perform the digit construction in each open
+projection-order chamber.  Send the digit of coordinate \(j\) to the
+vertex corresponding to the chamber, using integral coordinate maps.
+Every vertex receives enough prefix digits to recover the complete
+codeword.  Erasing the temporary registers leaves a shared label of
+size \(|C|\).  Apply the ordinary tap bound to each copy.  The sum of
+the width increments is the support-function integral in (3).
+The resulting lower bound is exactly the right side of (3), which is
+\(H(T_C(x))\).  Lemma~\ref{lem:extrusion} permits the chamber copies
+to be sent to infinity, and Lemma~\ref{lem:digits} shows that this
+argument has no hidden division at \(p\).  The same proof works for
+an affine coset after a local basis translation.
+\end{proof}
+
+\begin{corollary}[The three-leg tensor]\label{cor:three}
+For \(A\) finite abelian and
+\[
+ U_A=\sum_{a+b+c=0}[a]_{x_1}[b]_{x_2}[c]_{x_3},
+\]
+where the \(x_i\) are the vertices of a centered unit equilateral
+triangle,
+\[
+ \cP_{p,\lambda}(U_A)=H(U_A)=\frac32\log|A|.      \tag{6}
+\]
+\end{corollary}
+\begin{proof}
+Across every nontrivial cut, (2) gives rank \(|A|\).  The integral in
+(3) is the mean width of the unit equilateral triangle times
+\(\log|A|\).  Its perimeter is \(3\), so the normalized width is
+\(3/2\).
+\end{proof}
+
+\section{A positive arithmetic defect}
+
+We now leave standard code tensors and retain coefficients.  Let \(R\)
+be a discrete valuation ring with residue characteristic \(p\), and
+let \(M\in M_q(R)\) be nonsingular.  Place its row and column legs at
+two points of distance \(\ell>0\).  Let
+\[
+ d_1,\ldots,d_q\in R,\qquad
+ d_1\mid\cdots\mid d_q
+\]
+be the Smith factors of \(M\), with \(a_j=\val(d_j)\).
+
+\begin{theorem}[Smith partition function]\label{thm:smith}
+For the opening-matrix local functional,
+\[
+ H(M)=\ell\log q,\qquad
+ \cP_{p,\lambda}(M)
+ =\ell\log\left(\sum_{j=1}^q e^{-\lambda a_j\log p/\ell}\right).
+ \tag{7}
+\]
+Consequently
+\[
+ H(M)-\cP_{p,\lambda}(M)
+ =\ell\log\frac{q}{\sum_jp^{-\lambda a_j/\ell}},
+ \tag{8}
+\]
+and
+\[
+ \lim_{\lambda\downarrow0}
+ \frac{H(M)-\cP_{p,\lambda}(M)}{\lambda}
+ =\frac{\log p}{q}\sum_{j=1}^qa_j.               \tag{9}
+\]
+The loss is positive exactly when some Smith factor is divisible by \(p\).
+\end{theorem}
+\begin{proof}
+Local unimodular row and column operations preserve both functionals.
+They reduce \(M\) to \(\operatorname{diag}(d_1,\ldots,d_q)\).  This is
+a direct sum of \(q\) scalars at two points.  The geometric value is
+\(\ell\log q\), while the local direct-sum axiom gives the logarithm
+of the sum of \(p^{-\lambda a_j}\), multiplied by \(\ell\).
+Differentiating at zero gives (9).  Strict positivity in (8) is
+equivalent to some \(a_j>0\).
+\end{proof}
+
+\begin{corollary}[A weighted two-symbol code]\label{cor:weighted}
+For \(q\ge2\), the matrix
+\[
+ M_{q,m}=\operatorname{diag}(1,\ldots,1,p^m)
+\]
+has
+\[
+ H(M_{q,m})-\cP_{p,\lambda}(M_{q,m})
+ =\ell\log\frac{q}{q-1+p^{-m\lambda/\ell}},
+\quad
+ D_p=\frac{m\log p}{q}.                           \tag{10}
+\]
+Thus a coefficient pattern with one \(p^m\)-divisible Smith direction
+has a positive local defect despite all entries being integral and at
+least one entry being a unit.
+\end{corollary}
+
+\section{Arithmetic interpretation}
+
+\begin{proposition}[The determinant channel]\label{prop:determinant}
+Let \(M\in M_q(\mathbb Z)\) be nonsingular and place its two legs at
+distance one.  The sum of its first-order local defects over all
+rational primes is exactly
+\begin{equation}\label{eq:det-channel}
+ \sum_p D_p=\frac1q\sum_p v_p(\det M)\log p
+             =\frac1q\log|\det M|.
+\end{equation}
+For a number field \(K\), the corresponding normalized identity is
+\[
+ \sum_{\mathfrak p} n_{\mathfrak p}D_{\mathfrak p}
+ =\frac{1}{q[K:\mathbb Q]}
+   \log|\operatorname{Norm}_{K/\mathbb Q}(\det M)|.
+\]
+\end{proposition}
+\begin{proof}
+For a square matrix, the sum of the valuations of its Smith factors
+is the valuation of its determinant.  Apply (9) at each prime and
+sum the valuations.  The number-field identity is the same statement
+with the normalized product formula.
+\end{proof}
+
+For an integral matrix \(M\) over a number field, let \(a_{p,j}\) be
+the Smith valuations at the rational prime \(p\), after averaging the
+places above \(p\) as in the simultaneous comparison theorem.  Its
+first-order defects satisfy the global bound
+\[
+ \sum_p \frac{\log p}{q}\sum_{j=1}^q a_{p,j}
+ \ \leq\ h_\infty(M),                              \tag{11}
+\]
+with the normalized archimedean Frobenius height \(h_\infty\).
+This follows by summing (9) in the adelic comparison inequality.
+
+Suppose a class-group experiment produces an integral relation matrix
+\(M_D\), whose rows and columns are indexed by small ideals and whose
+entries are normalized generators of principal products.  Formula
+(11) would yield a new class-number bound if one could prove
+\[
+ \sum_{p}\frac{\log p}{q}\sum_j a_{p,j}
+ \ \geq\ \Psi(D,h(\mathbb Q(\sqrt D)))              \tag{12}
+\]
+with \(\Psi(D,h)\) increasing in \(h\).  Standard unweighted code
+tensors do not satisfy (12): Lemma~\ref{lem:block} makes every
+nonzero block an all-one block, whose nonzero Smith factor is a unit.
+Thus the required arithmetic information must enter through
+normalized ideal generators or through a non-rank-one local coefficient
+block.
+
+\begin{remark}[Exact open gap]
+Theorems~\ref{thm:local} and \ref{thm:smith} are complementary.
+The first says that combinatorial class-group codes alone have no
+adelic loss.  The second says exactly how a coefficient pattern can
+create loss.  Proving a lower bound of the form (12) for a canonical
+small-ideal relation matrix is the unresolved step needed for a
+class-number theorem.  No claim of an infinitude result is made.
+\end{remark}
+
+\section{Verification and source relation}
+
+The code-rank identity can be checked by enumerating finite abelian
+groups and subgroups.  The Smith formula is checked by the diagonal
+example in \texttt{check\_code\_arithmetic.py}.  The proofs above use
+the joint convexity and ordinary tap bound of
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry},
+but the code-rank calculation and the Smith partition function are
+written independently here.  The Gaussian cut formula is the finite
+abelian-code specialization of the cut argument in the Arithmetic
+Tensor Geometry appendix.  No independent audit of the source
+papers or priority claim is intended.
+
+\begin{thebibliography}{4}
+\bibitem{S}
+OpenAI, \emph{Simultaneous adelic comparison and arithmetic tensor
+geometry}, 14 December 2026, pinned TeX commit
+\texttt{d8a83e95f2784780115951f4e26343f0de305676}.
+\bibitem{A}
+OpenAI, \emph{Arithmetic tensor geometry}, 11 December 2026, pinned
+TeX commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+\bibitem{R}
+S.~Riasat, \emph{On Primitive Divisor Multiplicities of Lucas
+Sequences}, arXiv:2611.20650v1.
+\bibitem{ELMV}
+M.~Einsiedler, A.~Lindenstrauss, P.~Michel and A.~Venkatesh,
+\emph{Distribution of periodic torus orbits and Duke's theorem for
+quadratic forms}, 2011 TeX version.
+\end{thebibliography}
+\end{document}

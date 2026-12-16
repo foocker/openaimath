@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Six-factor coverage from rough class-group quotients}
+\author{Research note for the real quadratic class number project}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finite abelian group of order coprime to $30$, and let
+$p$ be a symmetric probability measure on $G$ whose support contains
+the identity. Write $V=|G|\sum_g p(g)^2-1$. We prove the sharp
+criterion $V<14/3\Rightarrow6\supp(p)=G$. The constant is attained
+by the uniform measure on $\{-1,0,1\}\subset\mathbb Z/17\mathbb Z$.
+Using the accepted unweighted small-ideal variance estimate in the
+project, this improves the six-factor small-ideal cutoff from
+$C>A/4$ to $C>3A/14$ for fields whose class numbers are coprime to
+$30$. A sharper quotient calculation gives cutoff $C>5A/24$ when
+the class number has no prime divisor below $19$. The class-number-one
+infinitude problem remains open.
+\end{abstract}
+
+\section{A sharp sumset criterion}
+
+For an odd prime $\ell$, call an integer $q>1$ $\ell$-rough if it
+is odd and every prime divisor of $q$ is at least $\ell$. Define
+\[
+ Q_\ell(n)=\min\{q\ge n:q\text{ is }\ell\text{-rough}\},
+ \qquad
+ T_{k,\ell}=\inf_{\substack{a\ge3\\a\text{ odd}}}
+ \left(\frac{Q_\ell(k(a-1)+3)}{a}-1\right).
+\]
+Every quotient of a group whose order has no prime divisor below
+$\ell$ again has this property.
+
+\begin{lemma}[Kneser--Cauchy bound]\label{lem:general}
+Let $k\ge3$, let $G$ be a finite abelian group of odd order, and
+let $p$ be a symmetric probability measure on $G$ with $p(0)>0$.
+If $S=\supp(p)$ generates $G$ but $kS\ne G$, then, for some odd
+$a\ge3$ and some odd divisor $q>1$ of $|G|$,
+\[
+ V\ge \frac qa-1,\qquad q\ge k(a-1)+3,
+ \qquad V=|G|\sum_{g\in G}p(g)^2-1.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $H=\operatorname{Stab}(kS)$ and $q=|G/H|$. Since $kS\ne G$,
+$H$ is proper. The image $\bar S$ of $S$ in $G/H$ generates the
+quotient. It is symmetric and contains zero, so its cardinality
+$a$ is odd and at least three. The image $k\bar S$ is proper and
+has trivial stabilizer. Kneser's theorem yields
+\[
+ |k\bar S|\ge k(a-1)+1.
+\]
+It is symmetric and contains zero in an odd-order group, hence has
+odd cardinality. Since it is proper, $q-|k\bar S|\ge2$. This gives
+$q\ge k(a-1)+3$.
+
+Push $p$ to $G/H$, obtaining $\bar p$. For each coset $C$ of $H$,
+Cauchy--Schwarz gives
+\[
+ \bar p(C)^2=\left(\sum_{g\in C}p(g)\right)^2
+ \le |H|\sum_{g\in C}p(g)^2.
+\]
+Summing over cosets shows
+\[
+ q\sum_{x\in G/H}\bar p(x)^2-1\le V.
+\]
+The measure $\bar p$ is supported on $a$ points, so another
+Cauchy--Schwarz inequality gives $q\sum_x\bar p(x)^2\ge q/a$.
+Combining the inequalities proves the claim.
+\end{proof}
+
+\begin{theorem}[Sharp variance threshold for $k$-fold coverage]
+\label{thm:general}
+Let $k\ge3$, let $G$ be a finite abelian group with no prime
+divisor of $|G|$ below the odd prime $\ell$, and let $p$ be
+symmetric with $p(0)>0$. Put
+\[
+ S=\supp(p),\qquad V=|G|\sum_{g\in G}p(g)^2-1.
+\]
+If $V<\min\{\ell-1,T_{k,\ell}\}$, then $kS=G$. This is the
+best possible uniform strict-variance threshold for these groups
+and measures.
+\end{theorem}
+
+\begin{proof}
+First $S$ must generate $G$. Otherwise its image in a nontrivial
+quotient is concentrated at zero. The quotient order is at least
+$\ell$, so the push-forward Cauchy--Schwarz inequality in the proof
+of Lemma~\ref{lem:general} gives $V\ge\ell-1$.
+
+If $kS\ne G$, Lemma~\ref{lem:general} supplies an odd $a\ge3$
+and an $\ell$-rough quotient order $q\ge k(a-1)+3$. Hence
+\[
+ V\ge q/a-1\ge Q_\ell(k(a-1)+3)/a-1\ge T_{k,\ell},
+\]
+contrary to the hypothesis.
+
+For sharpness, the measure concentrated at zero on
+$\mathbb Z/\ell\mathbb Z$ has $V=\ell-1$ and fails coverage. For
+any number larger than $T_{k,\ell}$, the definition of the
+infimum gives an odd $a\ge3$ and an $\ell$-rough $q\ge
+k(a-1)+3$ with $q/a-1$ below that number. Take
+$G=\mathbb Z/q\mathbb Z$ and the uniform measure on
+$S=\{-(a-1)/2,\ldots,(a-1)/2\}$. It generates $G$, has
+$V=q/a-1$, and $kS$ has exactly $k(a-1)+1<q$ elements.
+This proves optimality of the stated threshold.
+\end{proof}
+
+\begin{corollary}[Large least prime divisor]\label{cor:largeell}
+Let $A_\ell$ be the least odd integer at least $\sqrt\ell$. For
+fixed $k\ge3$ and all sufficiently large $\ell$ in terms of $k$,
+\[
+ k-1-\frac{k-3}{A_\ell+2}\le T_{k,\ell}\le k-1,
+ \qquad T_{k,\ell}=k-1+O_k(\ell^{-1/2})
+ \quad(\ell\to\infty).
+\]
+In particular, if the least prime divisor of $|G|$ tends to
+infinity, the sharp variance threshold for $k$-fold coverage tends
+to $k-1$.
+\end{corollary}
+
+\begin{proof}
+Let $A$ be the least odd integer at least $\sqrt\ell$. For odd
+$a\le A$, every $\ell$-rough $q>1$ is at least $\ell$, so
+$Q_\ell(k(a-1)+3)/a-1\ge\ell/A-1$. For odd $a>A$, the general
+bound $Q_\ell(k(a-1)+3)\ge k(a-1)+3$ gives
+\[
+ Q_\ell(k(a-1)+3)/a-1\ge k-1-(k-3)/(A+2).
+\]
+For fixed $k$ and sufficiently large $\ell$, the first lower bound
+is larger than the second, so
+$T_{k,\ell}\ge k-1-(k-3)/(A+2)$.
+
+To see $T_{k,\ell}\le k-1$, let $q$ run through primes tending
+to infinity, all eventually at least $\ell$, and let $a$ be the
+largest odd integer with $k(a-1)+3\le q$. Then
+$Q_\ell(k(a-1)+3)\le q$ and $a=q/k+O_k(1)$, so the corresponding
+quotients tend to $k-1$. Taking the infimum proves the upper bound.
+Finally $A=\sqrt\ell+O(1)$, giving the asserted asymptotic.
+\end{proof}
+
+\begin{corollary}[Six-factor thresholds increase to five]
+\label{cor:thresholdlimit}
+As $\ell$ increases through odd primes, $T_{6,\ell}$ is
+nondecreasing, is always strictly below $5$, and tends to $5$.
+Consequently, when the least prime divisor of $|G|$ is at least
+$7$, the sharp threshold in Theorem~\ref{thm:general} is
+$T_{6,\ell}$ and rises to $5$ as $\ell\to\infty$.
+\end{corollary}
+
+\begin{proof}
+If $\ell_1\le\ell_2$, every $\ell_2$-rough integer is
+$\ell_1$-rough, so $Q_{\ell_2}(n)\ge Q_{\ell_1}(n)$ and
+$T_{6,\ell_2}\ge T_{6,\ell_1}$. The limit follows from
+Corollary~\ref{cor:largeell}.
+
+By Dirichlet's theorem, choose a prime $q\ge\max\{\ell,17\}$
+with $q\equiv5\pmod{12}$, and put $a=(q+1)/6$, an odd integer
+at least three. Then $6(a-1)+3=q-2<q$ and
+$Q_\ell(6(a-1)+3)\le q$. It follows that
+\[
+ T_{6,\ell}\le q/a-1=5-1/a<5.
+\]
+For $\ell\ge7$, we have $\ell-1\ge6>T_{6,\ell}$, so the
+threshold is exactly $T_{6,\ell}$.
+\end{proof}
+
+\begin{theorem}[Six factors when the order is coprime to $30$]
+\label{thm:six}
+Let $G$ be a finite abelian group with $\gcd(|G|,30)=1$, and let
+$p$ be symmetric with $p(0)>0$. With $S$ and $V$ as above,
+\[
+                    V<14/3\quad\Longrightarrow\quad6S=G.
+\]
+The constant $14/3$ is sharp.
+\end{theorem}
+
+\begin{proof}
+Every prime divisor of $|G|$ is at least $7$, so $T_{6,7}$ is the
+generated-support threshold. For odd $a\ge9$, the bound $q\ge
+6a-3$ gives $q/a-1\ge5-3/a\ge14/3$. For $a=3,5,7$, the least
+$7$-rough integers at least $6a-3$ are respectively $17,29,41$.
+The corresponding values of $q/a-1$ are $14/3,24/5,34/7$.
+Thus $T_{6,7}=14/3$. Since $\ell-1=6$, the general theorem
+proves coverage.
+
+Sharpness is attained on $G=\mathbb Z/17\mathbb Z$ with the
+uniform measure on $\{-1,0,1\}$. Its variance is $14/3$ and its
+six-fold sumset has $13$ elements.
+\end{proof}
+
+\begin{corollary}[A second sharp cutoff]\label{cor:ell19}
+If every prime divisor of $|G|$ is at least $19$, then
+\[
+                 V<\frac{24}{5}\quad\Longrightarrow\quad6S=G.
+\]
+This threshold is sharp uniformly over these groups.
+\end{corollary}
+
+\begin{proof}
+For $k=6$ and $\ell=19$, the rough quotient threshold is
+$T_{6,19}=24/5$. To compute it, the universal bound
+$q\ge6a-3$ implies $q/a-1\ge5-3/a\ge24/5$ for $a\ge15$.
+For the remaining odd values $a=3,5,7,9,11,13$, the least
+$19$-rough orders at least $6a-3$ are $19,29,41,53,67,79$.
+The corresponding lower bounds $q/a-1$ are
+$16/3,24/5,34/7,44/9,56/11,66/13$. Their minimum is $24/5$,
+attained at $a=5$ and $q=29$. Theorem~\ref{thm:general} applies
+because $24/5<18$.
+
+For sharpness take $G=\mathbb Z/29\mathbb Z$ and the uniform
+measure on $S=\{-2,-1,0,1,2\}$. It has $V=29/5-1=24/5$,
+whereas $6S=\{-12,-11,\ldots,11,12\}$ has $25$ elements.
+\end{proof}
+
+\begin{remark}
+The condition on the order matters. In $\mathbb Z/5\mathbb Z$,
+the point mass at zero has variance $4$ and its six-fold sum is not
+the whole group. Thus the coprimality with $5$ cannot be dropped
+while retaining the threshold $14/3$.
+\end{remark}
+
+\section{Application to small ideal classes}
+
+Let $D>1$ be a positive fundamental discriminant,
+$G_D=\Cl(\Q(\sqrt D))$, and let $\mathcal A_D(y)$ be the set of
+primitive integral ideals of norm at most $y$, including the unit
+ideal. Write $P=|\mathcal A_D(y)|$, and let $p$ be the class
+distribution of a uniformly chosen ideal in this set. It is
+symmetric and has $p(0)>0$. The accepted project estimate supplies
+an absolute constant $A>0$ such that
+\[
+ V=h_D\sum_{g\in G_D}p(g)^2-1
+ \le \frac{A\sqrt D}{y\log D}
+ \quad\left(D^{1/2-\theta}\le y\le c_0\sqrt D\right)
+\]
+for fixed positive $\theta,c_0$ and all sufficiently large $D$.
+If $N_g$ denotes the number of ideals in class $g$, define
+\[
+ B_D(y)=\sum_{g\in G_D}N_g^2
+ =\#\{(\mathfrak a,\mathfrak b)\in\mathcal A_D(y)^2:
+                         [\mathfrak a\mathfrak b]=1\}.
+\]
+Then $B_D(y)/P^2=\sum_g p(g)^2$.
+
+\begin{corollary}\label{cor:arithmetic}
+Assume $\gcd(h_D,30)=1$ and set
+\[
+                         y=C\frac{\sqrt D}{\log D}
+\]
+for a fixed constant $C>3A/14$. For all sufficiently large such
+$D$, every ideal class is the product of six classes represented
+by primitive integral ideals of norm at most $y$.
+The constant $3A/14$ is the threshold delivered by
+Theorem~\ref{thm:six}, and is smaller than the earlier $A/4$
+threshold for six-factor coverage under the weaker condition
+$\gcd(h_D,6)=1$.
+\end{corollary}
+
+\begin{proof}
+For the stated $y$, the accepted variance estimate gives
+$V\le A/C<14/3$ for all sufficiently large $D$. Apply
+Theorem~\ref{thm:six} to $G_D$ and the small-ideal distribution.
+The lower and upper restrictions on $y$ hold eventually because
+$y=D^{1/2-o(1)}$ and $y=o(\sqrt D)$.
+\end{proof}
+
+\begin{corollary}\label{cor:ell19arith}
+Assume every prime divisor of $h_D$ is at least $19$ and take
+$y=C\sqrt D/\log D$ with fixed $C>5A/24$. For all sufficiently
+large such $D$, every ideal class is a product of six classes
+represented by primitive integral ideals of norm at most $y$.
+\end{corollary}
+
+\begin{proof}
+The accepted variance estimate gives $V\le A/C<24/5$ eventually.
+Apply Corollary~\ref{cor:ell19}.
+\end{proof}
+
+\begin{corollary}[Exact principal-pair test]\label{cor:pairtest}
+Let $\mathcal A$ be any finite conjugation-stable family of integral
+ideals, containing the unit ideal. Let $P=|\mathcal A|$ and let
+$B$ count ordered pairs $(\mathfrak a,\mathfrak b)\in\mathcal A^2$
+with $[\mathfrak a\mathfrak b]=1$. If the class-group order has no
+prime divisor below $\ell$ and the induced distribution satisfies
+$V<v<\ell-1$, then
+\[
+ h=1\quad\Longleftrightarrow\quad
+                \ell B>(1+v)P^2.
+\]
+In particular, under $V<14/3$ and $\gcd(h,30)=1$ this is the
+integer test $21B>17P^2$. Under $V<24/5$ and no prime divisor
+of $h$ below $19$, it is $95B>29P^2$. For the small-ideal family,
+take $P=P_D(y)$ and $B=B_D(y)$ as defined above.
+\end{corollary}
+
+\begin{proof}
+Conjugation symmetry gives $B/P^2=\sum_g p(g)^2=(1+V)/h$.
+If $h=1$, this ratio is at least $1$. If $h>1$, then $h\ge\ell$
+and $B/P^2<(1+v)/\ell<1$. This proves the equivalence.
+Substituting $(\ell,v)=(7,14/3)$ and $(19,24/5)$ gives the stated
+integer inequalities.
+\end{proof}
+
+The conclusion is a representation statement, not a bound on the
+norm of a single representative: the six ideals may have product
+norm as large as $y^6$. In particular, it does not improve the
+Minkowski bound for one ideal in each class. Nor does the current
+argument establish that infinitely many real quadratic fields have
+class number with no prime divisor below $7$ or $19$, or that any
+field in the corollaries has class number one.
+
+\end{document}

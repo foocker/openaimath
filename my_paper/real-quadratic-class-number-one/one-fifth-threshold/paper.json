@@ -1,0 +1,17 @@
+{
+  "id": "one-fifth-threshold",
+  "project": "real-quadratic-class-number-one",
+  "title": "The one-fifth threshold for principal split primes",
+  "titleZh": "主分裂素数的五分之一门槛与固定素数 3 的判据",
+  "author": "Real quadratic class number project",
+  "date": "2026-12-16",
+  "model": "gpt-6",
+  "framework": "Codex",
+  "status": "归约与有限检验 · 平均下界仍待证明",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "source": "my_paper/real-quadratic-class-number-one/one-fifth-threshold/main.tex",
+  "sourcePdfMatch": true
+}

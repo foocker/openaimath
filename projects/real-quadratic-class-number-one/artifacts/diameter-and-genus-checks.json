@@ -1,0 +1,228 @@
+{
+  "fields": {
+    "bound": 100000,
+    "odd_primes_through": 251,
+    "fields": 30394,
+    "even_class_number_fields": 17960,
+    "nontrivial_quadratic_characters": 28636,
+    "split_rational_prime_occurrences": 460001,
+    "genus_prime_comparisons": 727601,
+    "fields_with_separated_nontrivial_patterns": 17960,
+    "two_rank_histogram": {
+      "1": 13370,
+      "2": 4220,
+      "3": 368,
+      "4": 2
+    },
+    "examples": [
+      {
+        "D": 4620,
+        "h": 8,
+        "factorizations": [
+          [
+            5,
+            924
+          ],
+          [
+            12,
+            385
+          ],
+          [
+            21,
+            220
+          ],
+          [
+            28,
+            165
+          ],
+          [
+            33,
+            140
+          ],
+          [
+            44,
+            105
+          ],
+          [
+            60,
+            77
+          ]
+        ],
+        "split_primes": 26,
+        "signatures": 7
+      },
+      {
+        "D": 7980,
+        "h": 8,
+        "factorizations": [
+          [
+            5,
+            1596
+          ],
+          [
+            12,
+            665
+          ],
+          [
+            21,
+            380
+          ],
+          [
+            28,
+            285
+          ],
+          [
+            57,
+            140
+          ],
+          [
+            60,
+            133
+          ],
+          [
+            76,
+            105
+          ]
+        ],
+        "split_primes": 28,
+        "signatures": 7
+      },
+      {
+        "D": 8840,
+        "h": 8,
+        "factorizations": [
+          [
+            5,
+            1768
+          ],
+          [
+            8,
+            1105
+          ],
+          [
+            13,
+            680
+          ],
+          [
+            17,
+            520
+          ],
+          [
+            40,
+            221
+          ],
+          [
+            65,
+            136
+          ],
+          [
+            85,
+            104
+          ]
+        ],
+        "split_primes": 28,
+        "signatures": 7
+      },
+      {
+        "D": 9240,
+        "h": 8,
+        "factorizations": [
+          [
+            5,
+            1848
+          ],
+          [
+            21,
+            440
+          ],
+          [
+            24,
+            385
+          ],
+          [
+            33,
+            280
+          ],
+          [
+            56,
+            165
+          ],
+          [
+            77,
+            120
+          ],
+          [
+            88,
+            105
+          ]
+        ],
+        "split_primes": 28,
+        "signatures": 7
+      },
+      {
+        "D": 9660,
+        "h": 8,
+        "factorizations": [
+          [
+            5,
+            1932
+          ],
+          [
+            12,
+            805
+          ],
+          [
+            21,
+            460
+          ],
+          [
+            28,
+            345
+          ],
+          [
+            60,
+            161
+          ],
+          [
+            69,
+            140
+          ],
+          [
+            92,
+            105
+          ]
+        ],
+        "split_primes": 26,
+        "signatures": 7
+      }
+    ]
+  },
+  "walks": {
+    "adjacent_walk_point_checks": 72072,
+    "averaged_walk_point_checks": 72072
+  },
+  "deletions": {
+    "oriented_subsets_above_threshold": 29267,
+    "threshold_counterexamples": 16,
+    "maximum_directed_diameters": {
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4,
+      "6": 3,
+      "7": 6,
+      "8": 4,
+      "9": 4,
+      "10": 4,
+      "11": 10,
+      "12": 4,
+      "13": 12,
+      "14": 4,
+      "15": 5,
+      "16": 4,
+      "17": 16
+    }
+  },
+  "arithmetic": "Exact integer checks, using project ordinary class labels",
+  "limitation": "Finite comparisons do not verify the asymptotic prime estimates."
+}

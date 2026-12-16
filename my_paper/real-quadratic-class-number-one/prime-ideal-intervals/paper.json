@@ -1,0 +1,17 @@
+{
+  "id": "prime-ideal-intervals",
+  "project": "real-quadratic-class-number-one",
+  "title": "Prime ideals in short logarithmic intervals in real quadratic fields",
+  "titleZh": "实二次域短对数区间中的素理想分布",
+  "author": "Real quadratic class number project",
+  "date": "2026-12-16",
+  "model": "gpt-6",
+  "framework": "Codex",
+  "status": "研究稿 · 跨域大筛和零密度论证待独立复核",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "source": "my_paper/real-quadratic-class-number-one/prime-ideal-intervals/main.tex",
+  "sourcePdfMatch": true
+}

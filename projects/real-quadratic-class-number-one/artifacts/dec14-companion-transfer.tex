@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\title{What the three 14 December companion papers transfer\\
+to the real quadratic class-number-one problem}
+\author{Qian Feng\\\small Internal research note for \texttt{openaimath}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This note records a TeX-level transfer test from the three new
+companion manuscripts in \texttt{openai/math} to the problem of real
+quadratic fields of class number one.  The absolute-spectral height
+paper supplies a local two-layer inequality, the simultaneous adelic
+comparison paper supplies joint convexity and a sharp tap bound, and
+the Erd\H{o}s--Mollin--Walsh paper supplies an explicit lower bound
+for simple prime factors.  They do not prove that
+\(h(\mathbb Q(\sqrt D))=1\) infinitely often.  Two limited consequences
+are isolated.  Using the progression theorem in the cited
+Erdős--Mollin--Walsh manuscript, traces of powers of a fundamental unit
+give infinitely many distinct odd primes and, for each such prime,
+an infinite conductor tower whose ring class number is constant.
+Second, the zero-sum tensor on three vertices of an equilateral
+triangle has the geometric value predicted by Arithmetic Tensor
+Geometry, including at primes dividing the alphabet size.  The latter
+identity gives no class-number bound by itself.
+\end{abstract}
+
+\section{Scope and source audit}
+The three sources are cited by their pinned TeX commit
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676}{\texttt{d8a83e95f2784780115951f4e26343f0de305676}}.
+The source labels below are labels in those files.
+\begin{center}
+\begin{tabular}{p{.25\linewidth}p{.30\linewidth}p{.35\linewidth}}
+\toprule
+Source & usable statement & obstruction here\\
+\midrule
+Absolute spectral height &
+Theorem \texttt{thm:opening}, with \(b_3(c,d)\), detects a double
+zero or pole at an unramified prime &
+A Pell or ideal-power parameter usually has only a simple local layer.\\
+Simultaneous adelic comparison &
+Theorem \texttt{thm:A3}, Lemma \texttt{lem:A-convex}, and Proposition
+\texttt{prop:B2} give a common functional, joint convexity, and a tap
+bound &
+The zero-sum class-group tensor has zero adelic loss.\\
+Erd\H{o}s--Mollin--Walsh &
+Theorem \texttt{A:progression} and Corollary \texttt{A:simple} give
+growth of \(P(N)=\prod_{p\parallel N}p\) &
+Simple primes give conductor towers and order information, not
+principality in the maximal order.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The external TeX manuscript by S.~Riasat,
+\emph{On Primitive Divisor Multiplicities of Lucas Sequences},
+arXiv:2611.20650v1, was also read.  Its abundance theorem is
+conditional on rational \(abc\) for a fixed Lucas sequence.  It
+supports the trace mechanism below but does not remove the
+class-group obstruction.
+
+\section{A trace sequence and a conductor-tower theorem}
+Let \(K=\Q(\sqrt D)\) have positive fundamental discriminant \(D\),
+let \(\eps>1\) be a fundamental unit, and put \(R=\log\eps\).
+For an even positive integer \(n\), set
+\[
+ V_n=\operatorname{Tr}(\eps^n)=\eps^n+\eps^{-n}.
+\]
+The norm of \(\eps^n\) is one, so there is an integer \(y_n\) with
+\begin{equation}\label{eq:pell}
+ V_n^2-Dy_n^2=4.
+\end{equation}
+Put \(g_n=\gcd(V_n,2)\), \(N_n=V_n/g_n\), and \(B_n=2/g_n\).
+Then \((N_n,B_n)=1\) and
+\[
+ g_n^2(N_n^2-B_n^2)=Dy_n^2. \tag{\ref{eq:pell}'}
+\]
+For \(m\geq1\), write \(P(m)=\prod_{p\parallel m}p\), and let \(S_n\)
+be the product over odd primes in \(P(N_n)\).
+
+\begin{lemma}[Simple factors of the Pell trace]\label{lem:simple}
+Let \(n=2^j\), \(j\geq1\), and let \(p\) be an odd prime with
+\(p\parallel V_n\).  Then \(p\nmid D\), and in
+\(\OO_K/p\OO_K\) the element \(z=\eps/\bar\eps\) has order \(2n\).
+In particular \(p\equiv\pm1\pmod {2n}\), with the sign determined by
+the splitting of \(p\) in \(K\).
+\end{lemma}
+\begin{proof}
+If \(p\mid D\), \eqref{eq:pell} gives \(V_n^2\equiv4\pmod p\), which
+is impossible for an odd divisor of \(V_n\).  Thus \(z\) is a unit and
+\(p\mid V_n\) is \(z^n\equiv-1\).  The order divides \(2n\) and does
+not divide \(n\).  When \(n\) is a power of two this forces \(2n\).
+The residue-field group has order \(p-1\) in the split case and
+\(p+1\) in the inert case.
+\end{proof}
+
+\begin{lemma}[Lifting of the unit index]\label{lem:lifting}
+Under the hypotheses of Lemma~\ref{lem:simple}, the least positive
+integer \(e_a\) for which \(\eps^{e_a}\in\Z+p^a\OO_K\) is
+\[
+ e_a=2n\,p^{a-1}. \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Since \(p\nmid D\), reduction is unramified.  The congruence
+\(\eps^e\in\Z+p^a\OO_K\) is equivalent to
+\(z^e\equiv1\pmod {p^a}\).  Since \(p\parallel V_n\),
+\[
+ v_p(z^{2n}-1)=v_p(z^n+1)=1.
+\]
+The binomial lifting argument for an odd prime gives
+\(\operatorname{ord}_{p^a}(z)=2np^{a-1}\).
+\end{proof}
+
+\begin{theorem}[Ring-class towers from simple traces]\label{thm:tower}
+For \(p\) as in Lemma~\ref{lem:simple}, let
+\(\OO_{p^a}=\Z+p^a\OO_K\).  For every \(a\geq1\),
+\begin{equation}\label{eq:ringclass}
+ h(\OO_{p^a})=
+ h(K)\,\frac{p-\left(\frac Dp\right)}{2n}.
+\end{equation}
+The right side is independent of \(a\).  If simple odd factors occur
+for infinitely many powers \(n=2^j\), these primes are distinct and
+give infinitely many conductor towers.
+\end{theorem}
+\begin{proof}
+The standard ring-class formula is
+\[
+ h(\OO_f)=h(K)\,
+ \frac{f}{[\OO_K^\times:\OO_f^\times]}
+ \prod_{q\mid f}\left(1-\frac{(\frac Dq)}q\right).
+\]
+For \(f=p^a\), Lemma~\ref{lem:lifting} gives the unit index
+\(2np^{a-1}\), which yields \eqref{eq:ringclass}.  Distinct powers
+of two give distinct orders \(2n\), so a prime cannot occur twice.
+\end{proof}
+
+\subsection{What the progression theorem adds}
+In this subsection write \(\Delta\) for the field discriminant (the
+letter \(D\) in the first paragraph), reserving \(D=B_n\) for the
+step in the progression theorem.
+The progression theorem of the Erd\H{o}s--Mollin--Walsh source is
+used here as stated in that manuscript.  Apply it with \(N=N_n\) and
+step \(D=B_n\).  Equation \((\ref{eq:pell}')\) implies
+\[
+ P(N_n^2-B_n^2)\leq 2\Delta. \tag{3}
+\]
+Every odd simple factor on the left divides \(\Delta\), and the
+possible factor at \(2\) is at most \(2\).
+Let
+\[
+ b_*=1+\sqrt{5/8},\quad
+ Y=2-\frac2{b_*},\quad
+ \rho=\frac{8b_*}{3}-\frac1{b_*},\quad
+ A=Y-\frac{\rho}{6}.
+\]
+The largest constant in the rows of Theorem \texttt{A:progression}
+is \(C_2=16.35881\).  Together with (3), this gives
+\begin{equation}\label{eq:source-bound}
+ \frac{A}{Y}\log N_n-\frac{\rho}{2Y}\log \Delta
+ -\frac{C_2}{Y}-\left(1+\frac{4\rho}{3Y}\right)\log2<\log S_n,
+\end{equation}
+where \(C_2=16.35881\) is a valid uniform choice.  Numerically,
+\[
+ \frac AY=0.20419137\ldots,\qquad
+ \frac{\rho}{2Y}=2.38742589\ldots .
+\]
+Since \(N_n\geq\eps^n/2\), \(\sqrt\Delta\leq2\eps\), and
+\(R\geq\log((1+\sqrt5)/2)>0.48\), the elementary estimates in
+\eqref{eq:source-bound} give the following convenient form.
+
+\begin{corollary}[Abundance of simple trace factors]\label{cor:abundance}
+Assume Theorem \texttt{A:progression} of the cited manuscript.
+For every \(n=2^j\geq512\),
+\begin{equation}\label{eq:abundance}
+ \log S_n>(0.204\,n-53)R.
+\end{equation}
+In particular \(S_n>1\), and the sets of primes in \(S_n\), as \(j\)
+varies, are pairwise disjoint.  Hence this application gives
+infinitely many primes satisfying the hypotheses of
+Theorem~\ref{thm:tower}.
+\end{corollary}
+\begin{proof}
+Insert the numerical values into \eqref{eq:source-bound}.
+Use \(\log N_n\geq nR-\log2\) and
+\(\log\Delta\leq2R+2\log2\), and absorb the remaining absolute constants
+using \(R>0.48\).  Rounding down gives \eqref{eq:abundance}.
+\end{proof}
+
+\begin{remark}
+This is a result about non-Wieferich trace factors and nonmaximal
+orders.  Equation \eqref{eq:ringclass} does not imply \(h(K)=1\).
+Even if the ring class number in a tower is known, the factor
+\((p-(D/p))/(2n)\) can be compensated by a nontrivial \(h(K)\).
+This is the exact point where the transfer stops.
+\end{remark}
+
+\section{The three-leg tensor has no adelic loss}
+Let \(A\) be a finite abelian group of cardinality \(r\), and let
+\(x_1,x_2,x_3\) be the vertices of a centered unit equilateral
+triangle.  Put
+\[
+ U_A=\sum_{a+b+c=0}
+ [a]_{x_1}[b]_{x_2}[c]_{x_3}. \tag{4}
+\]
+For \(S\subset\mathbb R^2\), use
+\[
+ W(S)=\frac12\int_0^{2\pi}
+ \max_{x\in S}(\cos\theta,\sin\theta)\cdot x\,d\theta .
+\]
+For the unit equilateral triangle, \(W(\{x_1,x_2,x_3\})=3/2\).
+
+\begin{proposition}[Zero loss for the zero-sum tensor]\label{prop:zero-loss}
+Let \(\Pi_\lambda\) be any local tensor functional in the sense of
+the simultaneous adelic comparison source, at any prime and positive
+scale \(\lambda\).  Then
+\begin{equation}\label{eq:zero-loss}
+ \Pi_\lambda(U_A)=\frac32\log r.
+\end{equation}
+The same identity holds for the geometric functional.  Repeating
+labels by an integral coordinate map gives the corresponding identity
+for a quotient of \(A\), including an image \(mG\) in a finite class
+group \(G\).
+\end{proposition}
+
+\begin{proof}
+The upper bound follows from the simultaneous comparison theorem.
+Over the algebraic closure, Fourier changes of variables identify
+(4) with a diagonal shared-label tensor.  The change has fixed
+nonzero denominators, so the geometric value is \(W(X)\log r\), and
+the local functional is at most this value.  This use of Fourier is
+only an upper bound and does not claim that the change is integral at
+a prime dividing \(r\).
+
+For the reverse inequality use integral joint convexity and the
+ordinary tap bound.  Translate the three copies of every label to
+\(x_j-tx_i\), \(i=1,2,3\), and call the tensor \(U_t\).  These
+lemmas give
+\[
+ \Pi_\lambda(U_t)\leq\Pi_\lambda(U_A)+2tW(X)\log r. \tag{5}
+\]
+Fix \(L>2\).  For each label \(j\), add taps at the two points
+\(-(t+L)x_i\), \(i\neq j\).  At either new point the two other
+labels determine the missing label by \(a+b+c=0\).  Integral
+reversible coordinate changes and deletion of old taps leave a
+shared label of size \(r^2\).  Proposition \texttt{prop:B2} therefore
+gives
+\[
+ 2(t+L)W(X)\log r\leq\Pi_\lambda(U_t)+
+ \sum_{j=1}^3\bigl(W(A_j(t)\cup B_j)-W(A_j(t))\bigr)\log r, \tag{6}
+\]
+where \(A_j(t)=\{x_j-tx_i:1\leq i\leq3\}\) and
+\(B_j=\{-(t+L)x_i:i\ne j\}\).
+For almost every direction \(u\), let \(i\) be the unique index with
+\(u\cdot x_i=\min_k u\cdot x_k\), and put \(v=-u\cdot x_i\).
+The sum of the three width increments in (6) converges to
+\((2L-1)v\).  It is uniformly bounded, so dominated convergence and
+\(\frac12\int v\,d\theta=W(X)\) apply.  Combining (5) and (6), then
+letting \(t\) tend to infinity, yields
+\[
+ 2(t+L)W(X)\leq\Pi_\lambda(U_A)+2tW(X)+(2L-1)W(X),
+\]
+and hence \(\Pi_\lambda(U_A)\geq W(X)\log r\).  Since \(W(X)=3/2\),
+this proves \eqref{eq:zero-loss}.
+\end{proof}
+
+\begin{remark}[Why this does not prove class number one]
+For the class-group tensor
+\[
+ T_m(u,v,w)=\mathbf1\{(I_uI_vI_w)^m\text{ is principal}\},
+\]
+the label set is a quotient \(mG\).  Proposition~\ref{prop:zero-loss}
+shows that its three-leg zero-sum presentation has exactly the
+geometric value \(\frac32\log|mG|\).  The value is insensitive to
+whether \(G\) is trivial.  A class-number argument therefore needs
+an additional asymmetry, such as a certified small-ideal coverage
+bound that forces a principal relation, or a genuinely positive
+adelic loss.  The companion tensor theorem supplies neither by
+itself.
+\end{remark}
+
+\section{Relation with the spectral-height paper}
+For a split prime \(q\nmid D\) and a principal relation
+\[
+ \mathfrak q^m=(\alpha),\qquad x=\alpha/\bar\alpha,
+\]
+the two places above \(q\) have an absolute valuation \(m\log q\).
+At an unramified place the local derivative layer in the spectral
+height paper is
+\[
+ d=(m-1+[q\mid m])\log q .
+\]
+Thus a simple relation \(m=1\) contributes no positive \(b_3\)-layer.
+For \(m\geq3\), the crude inequality
+\(b_3(c,d)\leq(\sqrt3-1)c\), together with the two opposite
+\(q\)-adic places, leaves a positive margin once \(q^m\geq16\).
+The exceptional \(q=2,m=3\) case also has a positive margin.
+This particular two-layer test therefore does not exclude ideal
+powers or force principality.  It is a barrier calculation, not a
+class-number theorem.
+
+\section{Conclusion and verification status}
+The transfer gives three limited conclusions.
+\begin{enumerate}
+\item Using the progression theorem of the cited manuscript, the
+traces \(\Tr(\eps^{2^j})\) have simple odd
+factors for every sufficiently large \(j\).  Each factor yields an
+infinite conductor tower with the constant ring-class number
+\eqref{eq:ringclass}.
+\item The zero-sum three-leg class-group tensor has exact value
+\(\frac32\log|mG|\) for the local and geometric functionals.  This is
+a zero-loss identity, not a class-number bound.
+\item The spectral-height inequality identifies why a direct Pell or
+ideal-power substitution has too little local multiplicity.
+\end{enumerate}
+The finite checks in \texttt{check\_dec14\_companion.py} verify the
+Pell identity, power-of-two simple-factor disjointness in small trace
+sequences, and the ring-class formula for \(D=5,8,12\) at the first
+two conductor levels.  They are arithmetic checks, not an independent
+audit of the source theorem.  The infinitude of real quadratic fields
+of ordinary class number one remains open in this note.  No priority
+claim or independent audit of the three manuscripts is made.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+OpenAI, \emph{Absolute spectral height inequalities on the projective
+line}, 14 December 2026.
+\newblock \url{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex}.
+\bibitem{S}
+OpenAI, \emph{Simultaneous adelic comparison and arithmetic tensor
+geometry}, 14 December 2026.
+\newblock \url{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}.
+\bibitem{E}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in
+powerful progressions}, 14 December 2026.
+\newblock \url{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex}.
+\bibitem{R}
+S.~Riasat, \emph{On Primitive Divisor Multiplicities of Lucas
+Sequences}, arXiv:2611.20650v1, 2026.
+\end{thebibliography}
+\end{document}

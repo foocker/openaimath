@@ -5,8 +5,8 @@
   "subject": "数论 · 代数数论",
   "status": "已有阶段性进展",
   "goalStatus": "未解决",
-  "summary": "研究小范数理想覆盖、类群张量、连分数低秩判据与局部—整体障碍。实二次域类数一无穷性仍未解决。",
-  "updated": "2026-12-15",
+  "summary": "实二次域五阶扭结平均值 6/5 的研究稿、固定范数的调节子与类数矩、有界素数簇中的奇类数上界、小理想分布与覆盖。类数一无穷性仍未解决。",
+  "updated": "2026-12-16",
   "source": "Pharos 项目 PROBLEM.md、论文状态说明及 Codex 研究记录。",
   "tags": [
     "GPT-6.3",
@@ -17,6 +17,102 @@
     "类群"
   ],
   "experiments": [
+    {
+      "id": "2026-12-16-principal-prime-distribution",
+      "label": "主分裂素数的短区间分布、高度计数与固定素数判据",
+      "framework": "Codex",
+      "model": "gpt-6",
+      "progress": [
+        "2026-12-16-principal-prime-distribution"
+      ],
+      "note": "三篇相互关联但结论各自独立的研究稿，分别处理短对数区间中的主分裂比例、多项式高度下可见的主分裂素数比例，以及固定素数 3 范数方程与类数一的有限尺度归约。平均下界仍未证明，类数一无穷性未解决。",
+      "results": [
+        "prime-ideal-intervals",
+        "principal-primes-polynomial-height",
+        "one-fifth-threshold"
+      ],
+      "resultLabel": "三篇主分裂素数研究稿",
+      "verification": "研究稿与有限检验；解析估计待独立复核，关键平均下界仍未证明",
+      "start": "2026-12-16",
+      "end": "2026-12-16"
+    },
+    {
+      "id": "2026-12-16-mean-real-quadratic-five-torsion",
+      "label": "固定局部条件下实二次域五阶扭结的平均值",
+      "framework": "Codex",
+      "mainAgents": 1,
+      "workers": 0,
+      "progress": [
+        "2026-12-16-mean-real-quadratic-five-torsion"
+      ],
+      "note": "每个普通五阶扭结类有五个单位标记，主类有一个标记在有界尺度消失。使用 Pagano 的格点矩、五次相位消去和局部体积结果，推导固定局部条件下的均值 6/5 及 5 不整除类数的相对下密度 19/20。",
+      "results": [
+        "mean-real-quadratic-five-torsion"
+      ],
+      "resultLabel": "中间定理研究稿",
+      "verification": "内部推导，依赖 Pagano 2026 年 12 月稿的计数定理。整数和符号检验通过，待独立复核",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "id": "2026-12-16-bounded-average-five-torsion",
+      "label": "实二次域五阶扭结的有界平均",
+      "framework": "Codex",
+      "mainAgents": 1,
+      "workers": 0,
+      "progress": [
+        "2026-12-16-bounded-average-five-torsion"
+      ],
+      "note": "在项目的有符号双关系中保留判别式约束，重叠素数多提升一位同余。把最短差分向量送入配对三次式格子，使用 Pagano 定理 C.18(i) 得到 O(X) 的五阶扭结总量和表示参数的幂次尾界。",
+      "results": [
+        "bounded-average-five-torsion"
+      ],
+      "resultLabel": "中间定理研究稿",
+      "verification": "内部推导及精确整数检验，依赖 Pagano 的格点定理，待独立复核",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "id": "2026-12-16-near-square-regulators",
+      "label": "固定范数的调节子、奇类数上界与有向直径",
+      "framework": "Codex",
+      "mainAgents": 1,
+      "workers": 0,
+      "progress": [
+        "2026-12-16-near-square-regulators",
+        "2026-12-16-odd-class-numbers-from-prime-clusters",
+        "2026-12-16-all-discriminant-bounded-diameter"
+      ],
+      "note": "通过固定范数元素降低实嵌入高度，在固定素数上估计行列式的整除量。非平方范数情形用平方筛，一般情形用结式和素因子限制。配合有界素数簇，得到至少 √X/(log X)^C 个由两个相距有界的素数组成的奇类数判别式，类数上界的单重对数分母指数提高至 5/2，另有迭代对数因子。另稿用项目诱导特征大筛推广类群的有向直径结论。类数一无穷性未解决。",
+      "results": [
+        "fixed-norm-regulators",
+        "odd-prime-clusters",
+        "split-prime-diameter"
+      ],
+      "resultLabel": "???????",
+      "verification": "内部推导及有限整数检验，文献优先权待核定",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "id": "2026-12-16-unweighted-variance",
+      "label": "小理想二阶矩、有限乘积覆盖与格点精确方差",
+      "framework": "Codex",
+      "mainAgents": 1,
+      "workers": 0,
+      "progress": [
+        "2026-12-16-unweighted-variance-and-exact-lattice-kernel",
+        "2026-12-16-rough-quotient-sixfold-coverage",
+        "2026-12-16-short-prime-word-length"
+      ],
+      "note": "接受现有 Duke 估计和普通理想类字典作为工作前提，得到无权方差界、乘积谱隙，以及依类数小素因子排除条件而定的锐 Kneser 六因子覆盖。类数与 30 互素时方差阈值为 14/3，所有类数素因子至少 19 时为 24/5，并得到对应的主理想有序对判据。有限扫描 D<=100000 得到10053个类数一和34个非平凡适用类群，后者六重覆盖均核实。条件性推论没有建立所需类数组合有无穷多个。另有独立格点精确方差核及小单位稀疏碰撞定理。固定半数主乘积判据的截止条件已修正为 C>2A。算术扫描、整数卷积检验与 Haar 模拟均已运行。原题尚未解决，未核定文献优先权。",
+      "results": [
+        "logarithmic-small-ideals",
+        "primitive-lattice-exact-variance",
+        "small-unit-ideal-collisions",
+        "small-ideal-products"
+      ],
+      "resultLabel": "小理想二阶矩与精确方差研究稿",
+      "verification": "内部证明与精确整数检验；类群输入按用户指示接受",
+      "model": "gpt-6.3-astra"
+    },
     {
       "id": "2026-12-15-two-prime",
       "label": "小主理想的分布、类群幂映射与类数上界",
@@ -29,7 +125,9 @@
         "2026-12-15-两素数主分裂与类数上界"
       ],
       "note": "六页英文草稿用连分数段的分母计数，给出局部泊松极限、临界过渡公式与最大重数。另有类群幂映射和两素数主分裂的研究笔记。原题仍未解决。",
-      "results": ["small-principal-ideals"],
+      "results": [
+        "small-principal-ideals"
+      ],
       "resultLabel": "小主理想的局部分布草稿",
       "verification": "内部验证",
       "costGroup": "2026-12-15-two-prime"
@@ -41,9 +139,15 @@
       "model": "gpt-6.3-astra",
       "mainAgents": 1,
       "workers": 0,
-      "progress": ["2026-12-15-四项结构性结果汇总"],
-      "note": "整理四项内部论证为八页研究札记。给出小理想加权覆盖和乘积类渐近均匀、类群主理想张量秩、素判别式连分数循环低秩判据，以及 229 判别式的局部—整体例子。原题仍未解决，独立审查和优先权核查未完成。",
-      "results": ["class-structure-atg"],
+      "progress": [
+        "2026-12-15-四项结构性结果汇总",
+        "2026-12-15-三篇新TeX迁移复核",
+        "2026-12-15-有限阿贝尔码与算术损失"
+      ],
+      "note": "整理四项内部论证，复核三篇新 TeX 的迁移，并将三腿张量扩展为有限阿贝尔码。得到码张量零损失恒等式和带 Smith 因子的正算术损失公式。原题仍未解决，独立审查和优先权核查未完成。",
+      "results": [
+        "class-structure-atg"
+      ],
       "resultLabel": "四项类群结构结果札记",
       "verification": "内部验证"
     },
@@ -67,7 +171,9 @@
         "2026-12-12-1436-模五测试的连接与局限",
         "2026-12-12-1503-论文完成与暂停"
       ],
-      "results": ["average-five-torsion"],
+      "results": [
+        "average-five-torsion"
+      ],
       "resultLabel": "五阶扭结上界草稿",
       "verification": "内部验证",
       "tokensShared": true,
@@ -107,12 +213,182 @@
         "2026-12-12-1716-类数判别的显式误差与复核"
       ],
       "note": "两种算法对 9957 个正基本判别式给出的类数一致。单项式范数方程的草稿给出除子与导子同余刻画，并计算无重根二次情形的常数平方类。类数一的无穷性仍未解决。",
-      "results": ["monomial-norm-equation"],
+      "results": [
+        "monomial-norm-equation"
+      ],
       "resultLabel": "单项式范数方程草稿",
       "verification": "内部验证"
     }
   ],
   "artifacts": [
+    {
+      "file": "artifacts/mean-real-quadratic-five-torsion.pdf",
+      "title": "实二次类群的五阶扭结平均值",
+      "kind": "PDF",
+      "status": "在所引 Pagano 稿件的计数输入下，推得固定局部条件下的平均值 6/5。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/mean-real-quadratic-five-torsion.tex",
+      "title": "实二次类群的五阶扭结平均值（源码）",
+      "kind": "TeX",
+      "status": "在所引 Pagano 稿件的计数输入下，推得固定局部条件下的平均值 6/5。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/mean-five-torsion-checks.json",
+      "title": "实二次类群的五阶扭结平均值（检验记录）",
+      "kind": "JSON",
+      "status": "有限整数检验通过，未据此推断渐近结论。"
+    },
+    {
+      "file": "artifacts/bounded-average-five-torsion.pdf",
+      "title": "实二次域五阶扭结的有界平均",
+      "kind": "PDF",
+      "status": "使用 Pagano 定理 C.18(i) 除去旧稿全部对数损失。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/bounded-average-five-torsion.tex",
+      "title": "实二次域五阶扭结的有界平均（源码）",
+      "kind": "TeX",
+      "status": "使用 Pagano 定理 C.18(i) 除去旧稿全部对数损失。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/bounded-five-torsion-checks.json",
+      "title": "实二次域五阶扭结的有界平均（检验记录）",
+      "kind": "JSON",
+      "status": "有限整数检验通过，未据此推断渐近结论。"
+    },
+    {
+      "file": "artifacts/nonsquare-norms-near-a-square.pdf",
+      "title": "近平方判别式中的小非平方范数与奇类数界",
+      "kind": "PDF",
+      "status": "调节子下界为对数的 5/2 次方除以二重对数的平方根。结合素数簇给出奇类数上界。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/nonsquare-norms-near-a-square.tex",
+      "title": "近平方判别式中的小非平方范数与奇类数界（源码）",
+      "kind": "TeX",
+      "status": "调节子下界为对数的 5/2 次方除以二重对数的平方根。结合素数簇给出奇类数上界。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/nonsquare-norm-checks.json",
+      "title": "近平方判别式中的小非平方范数与奇类数界（检验记录）",
+      "kind": "JSON",
+      "status": "有限整数检验通过，未据此推断渐近结论。"
+    },
+    {
+      "file": "artifacts/units-in-quadratic-orders-of-fixed-norm.pdf",
+      "title": "固定范数的二次整环中的小元素与单位",
+      "kind": "PDF",
+      "status": "含全部固定阶类数矩上界，最大整环无需奇偶性条件。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/units-in-quadratic-orders-of-fixed-norm.tex",
+      "title": "固定范数的二次整环中的小元素与单位（源码）",
+      "kind": "TeX",
+      "status": "含全部固定阶类数矩上界，最大整环无需奇偶性条件。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/fixed-norm-order-checks.json",
+      "title": "固定范数的二次整环中的小元素与单位（检验记录）",
+      "kind": "JSON",
+      "status": "有限整数检验通过，未据此推断渐近结论。"
+    },
+    {
+      "file": "artifacts/odd-class-numbers-from-prime-clusters.pdf",
+      "title": "有界素数簇中的小奇类数",
+      "kind": "PDF",
+      "status": "任意固定大小的两组素数，其全部交叉乘积同时具有奇类数和小 L 值。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/odd-class-numbers-from-prime-clusters.tex",
+      "title": "有界素数簇中的小奇类数（源码）",
+      "kind": "TeX",
+      "status": "任意固定大小的两组素数，其全部交叉乘积同时具有奇类数和小 L 值。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/odd-prime-cluster-checks.json",
+      "title": "有界素数簇中的小奇类数（检验记录）",
+      "kind": "JSON",
+      "status": "有限整数检验通过，未据此推断渐近结论。"
+    },
+    {
+      "file": "artifacts/all-discriminant-bounded-diameter.pdf",
+      "title": "实二次类群的有向直径与素数删选",
+      "kind": "PDF",
+      "status": "采用项目诱导类群特征大筛，覆盖偶类数和任意定向。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/all-discriminant-bounded-diameter.tex",
+      "title": "实二次类群的有向直径与素数删选（源码）",
+      "kind": "TeX",
+      "status": "采用项目诱导类群特征大筛，覆盖偶类数和任意定向。内部研究稿，待独立复核。"
+    },
+    {
+      "file": "artifacts/diameter-and-genus-checks.json",
+      "title": "实二次类群的有向直径与素数删选（检验记录）",
+      "kind": "JSON",
+      "status": "有限整数检验通过，未据此推断渐近结论。"
+    },
+    {
+      "file": "artifacts/small-prime-subgroup-index.tex",
+      "title": "小素理想与剩余类群商",
+      "kind": "TeX",
+      "status": "接受项目分析输入的研究稿，已生成 PDF"
+    },
+    {
+      "file": "artifacts/unweighted-small-ideal-variance.tex",
+      "title": "无权小理想二阶矩与主乘积判据",
+      "kind": "TeX",
+      "status": "接受项目 Duke 估计和普通理想类字典的研究稿，已生成 PDF"
+    },
+    {
+      "file": "artifacts/primitive-lattice-exact-variance.tex",
+      "title": "本原格点占用时间的精确方差",
+      "kind": "TeX",
+      "status": "独立的 Haar 随机格点定理，含收敛级数与数值检验，已生成 PDF"
+    },
+    {
+      "file": "artifacts/small-unit-ideal-collisions.tex",
+      "title": "小单位二次域中的稀疏理想类碰撞",
+      "kind": "TeX",
+      "status": "使用 Burgess 估计与 Siegel 下界的算术定理，已生成 PDF"
+    },
+    {
+      "file": "artifacts/small-ideal-products-and-mixing.tex",
+      "title": "小理想的有限乘积覆盖与统一谱隙",
+      "kind": "TeX",
+      "status": "接受项目二阶矩输入，含独立有限群证明与整数卷积检验，已生成 PDF"
+    },
+    {
+      "file": "artifacts/rough-quotient-sixfold-coverage.tex",
+      "title": "粗类群商上的锐六因子覆盖与主理想对判据",
+      "kind": "TeX",
+      "status": "Kneser–方差定理与粗素因子阈值，给出条件性小理想推论，有限域类群扫描与整数检验通过，已生成 PDF"
+    },
+    {
+      "file": "artifacts/rough-quotient-class-group-checks.json",
+      "title": "粗类群商六因子覆盖的有限域扫描",
+      "kind": "JSON",
+      "status": "D≤100000 的精确类数/方差/主理想对及覆盖检验，截止整数由浮点数选取"
+    },
+    {
+      "file": "artifacts/check_rough_quotient_class_groups.py",
+      "title": "粗类群商小理想覆盖的复核脚本",
+      "kind": "Python",
+      "status": "整数类群运算、精确有理方差与第二类数实现交叉复核"
+    },
+    {
+      "file": "artifacts/dec14-companion-transfer.tex",
+      "title": "三篇新 TeX 对实二次类数问题的迁移复核",
+      "kind": "TeX",
+      "status": "英文研究札记，含条件性导子塔结果与零损失张量定理 · 内部验证"
+    },
+    {
+      "file": "artifacts/finite-abelian-code-arithmetic-loss.tex",
+      "title": "有限阿贝尔码与正算术损失",
+      "kind": "TeX",
+      "status": "英文研究札记，给出一般码的 cut-rank 公式和 Smith 损失公式 · 内部验证"
+    },
     {
       "file": "artifacts/principal-ideal-poisson.tex",
       "title": "小主理想的局部泊松极限与归一化类数调节子乘积（早期研究笔记）",
@@ -154,6 +430,78 @@
       "title": "研究 fact：对数幂五阶扭结上界",
       "kind": "MD",
       "status": "项目内部 verifier 接受；独立复核待完成"
+    },
+    {
+      "file": "artifacts/check_mean_five_torsion.py",
+      "title": "五阶扭结候选均值的精确算术复核程序",
+      "kind": "Python",
+      "status": "整数与符号检查，不验证外部解析输入"
+    },
+    {
+      "file": "artifacts/check_bounded_five_torsion.py",
+      "title": "五阶扭结总量界的有限算术复核程序",
+      "kind": "Python",
+      "status": "有限精确检查，不替代 Pagano 格点估计"
+    },
+    {
+      "file": "artifacts/check_nonsquare_norms.py",
+      "title": "非平方范数筛选的复核程序",
+      "kind": "Python",
+      "status": "有限实例复核"
+    },
+    {
+      "file": "artifacts/check_fixed_norm_orders.py",
+      "title": "固定范数整环单位计算的复核程序",
+      "kind": "Python",
+      "status": "有限实例复核"
+    },
+    {
+      "file": "artifacts/check_odd_prime_clusters.py",
+      "title": "有界素数簇与奇类数判据的复核程序",
+      "kind": "Python",
+      "status": "有限实例复核，不验证渐近筛法"
+    },
+    {
+      "file": "artifacts/check_diameter_and_genus.py",
+      "title": "有向直径与属论条件的复核程序",
+      "kind": "Python",
+      "status": "有限群和算术实例复核"
+    },
+    {
+      "file": "artifacts/one-fifth-checks.json",
+      "title": "五分之一门槛与固定素数 3 的有限检验",
+      "kind": "JSON",
+      "status": "有限样本与独立类数枚举对照，不构成渐近证明"
+    },
+    {
+      "file": "artifacts/one-fifth-checks-large.json",
+      "title": "固定素数 3 判据的大样本检验",
+      "kind": "JSON",
+      "status": "扩展有限样本，不推出无穷性"
+    },
+    {
+      "file": "artifacts/window-interval-checks.json",
+      "title": "主分裂素数对数区间的数值核验",
+      "kind": "JSON",
+      "status": "有限计算不验证跨域大筛"
+    },
+    {
+      "file": "artifacts/extended-prime-norm-checks.json",
+      "title": "多项式高度主分裂素数的去重记录",
+      "kind": "JSON",
+      "status": "有限计算记录，不验证渐近主项"
+    },
+    {
+      "file": "artifacts/short-main-term-intervals.json",
+      "title": "多项式高度计数的积分主项区间",
+      "kind": "JSON",
+      "status": "数值积分核对"
+    },
+    {
+      "file": "artifacts/short-prime-norm-checks.json",
+      "title": "短素数范数方程的有限检验",
+      "kind": "JSON",
+      "status": "有限整数检验"
     }
   ]
 }

@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[hidelinks,pdftitle={Small prime ideals and residual class-group quotients}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Small prime ideals and residual class-group quotients}
+\author{Working note for the real quadratic class number project}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We take the raw packet variance estimate and the ideal-class dictionary
+in the project's logarithmic coverage note as working inputs. Keeping
+their power-saving errors gives absolute constants $A,\theta>0$ such
+that prime ideals of norm at most $y\ge D^{1/2-\theta}$ generate a
+subgroup of index at most $1+A\sqrt D/(y\log D)$ in the ordinary
+class group of a real quadratic field of fundamental discriminant $D$.
+The same argument gives a support lower bound that matches, up to
+constants, the project's upper bound along a low-regulator family.
+We give consequences for unramified abelian extensions, the number of
+additional generators, and weighted tests for principality. These are
+deductions from the stated inputs. Their literature priority is not
+asserted. The infinitude of real quadratic fields of class number one
+is not proved here.
+\end{abstract}
+
+\section{Statements}
+
+Let $D>0$ be a nonsquare fundamental discriminant, let
+$K_D=\Q(\sqrt D)$, and put $G_D=\Cl(K_D)$ and $h_D=|G_D|$.
+All class groups are ordinary. Define
+\[
+ \mathcal A_D(y)=\{\mathfrak a\subseteq\mathcal O_{K_D}
+       \text{ primitive integral}:\N\mathfrak a\le y\},\qquad
+ S_D(y)=\{[\mathfrak a]:\mathfrak a\in\mathcal A_D(y)\},
+\]
+where primitive means not divisible by a rational ideal $(n)$,
+$n>1$. Write the class group additively and set
+\[
+ H_D(y)=\langle[\mathfrak p]:\mathfrak p\text{ prime},\
+                                      \N\mathfrak p\le y\rangle.
+\]
+For $y\ge1$ one has $H_D(y)=\langle S_D(y)\rangle$. Indeed,
+every small integral ideal factors into primes of no larger norm,
+and the only prime ideals that fail to be primitive lie over inert
+rational primes and are principal.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $A>0$, $\theta>0$, and $c_0>0$
+with the following property, conditional only on the project inputs
+in Section~\ref{sec:inputs}. For all sufficiently large fundamental
+$D$ and all
+\begin{equation}\label{eq:range}
+ D^{1/2-\theta}\le y\le c_0\sqrt D,
+\end{equation}
+there is a probability $p_{D,y}$ on $G_D$, supported on $S_D(y)$,
+such that
+\begin{equation}\label{eq:var}
+ V_D(y):=h_D\sum_{g\in G_D}p_{D,y}(g)^2-1
+                       \le \frac{A\sqrt D}{y\log D}.
+\end{equation}
+In particular,
+\begin{align}
+ \frac{|S_D(y)|}{h_D}
+       &\ge\frac1{1+A\sqrt D/(y\log D)},\label{eq:support}\\
+ [G_D:H_D(y)]
+       &\le1+\frac{A\sqrt D}{y\log D}.\label{eq:index}
+\end{align}
+The constants need not be effective. The theorem asserts no
+specific numerical value of $\theta$ or $A$.
+\end{theorem}
+
+In particular, for every fixed $a>1$ and sufficiently large $D$,
+\begin{equation}\label{eq:logindex}
+ [G_D:H_D(\sqrt D/(\log D)^a)]
+                       \le1+A(\log D)^{a-1}.
+\end{equation}
+This controls a quotient at scales where the fraction of individually
+represented classes can tend to zero.
+
+\begin{theorem}\label{thm:matching}
+There are infinitely many positive fundamental discriminants $D$
+with regulator $R_D=\tfrac12\log D+O(1)$. Along any such sequence,
+for every fixed $a>1$,
+\begin{equation}\label{eq:matching}
+ \left(\frac1A+o(1)\right)(\log D)^{1-a}
+ \le\frac{|S_D(\sqrt D/(\log D)^a)|}{h_D}
+ \le\left(\frac1{\zeta(2)}+o(1)\right)(\log D)^{1-a}.
+\end{equation}
+More generally, uniformly when
+\[
+ D^{1/2-\theta}\le y\le c_0\sqrt D,
+ \qquad \frac{y\log D}{\sqrt D}\longrightarrow0,
+\]
+one has
+\begin{equation}\label{eq:matchinggeneral}
+ \left(\frac1A+o(1)\right)\frac{y\log D}{\sqrt D}
+ \le\frac{|S_D(y)|}{h_D}
+ \le\left(\frac1{\zeta(2)}+o(1)\right)
+                                      \frac{y\log D}{\sqrt D}.
+\end{equation}
+We may take the same $A$ as in Theorem~\ref{thm:main} after
+enlargement. Any constant valid in \eqref{eq:var} throughout this
+range must satisfy $A\ge\zeta(2)$.
+\end{theorem}
+
+\section{The accepted analytic inputs}\label{sec:inputs}
+
+This note uses the raw estimates in
+\emph{Logarithmically shrinking ideals in real quadratic class groups}
+\cite{Coverage}. We record precisely the inputs used to extend its
+stated range. For $0<c\le c_0$, there are nonnegative numbers
+$s_{D,c}(g)=\sigma_g(f_c)$ and a mean $m_c$ such that
+\begin{align}
+ m_c&\asymp c\log(1/c),\label{eq:mean}\\
+ \frac1{h_D}\sum_g|s_{D,c}(g)-m_c|^2
+    &\ll\frac{m_c\log(1/c)}{\log D}
+                   +D^{-\eta}c^{-M_2},\label{eq:raw}\\
+ M_{D,c}:=\frac1{h_D}\sum_gs_{D,c}(g)
+    &=m_c+O(D^{-\delta}c^{-M_0}),\label{eq:packetmean}\\
+ s_{D,c}(g)>0&\quad\Longrightarrow\quad
+                                    g\in S_D(c\sqrt D).
+                                    \label{eq:dictionary}
+\end{align}
+Here $\delta,\eta>0$ and $M_0,M_2\ge0$ are fixed absolute
+constants. The raw variance is \cite[Lemma 2.1]{Coverage}, and
+\eqref{eq:dictionary} is its ideal-class dictionary. The latter
+expresses $s_{D,c}(g)$ as $R_D^{-1}$ times a sum of nonnegative
+norm-dependent ideal weights.
+
+For the upper bound in Theorem~\ref{thm:matching} we also use
+\cite[Section 5]{Coverage}, which records
+\begin{equation}\label{eq:count}
+ P_D(y):=|\mathcal A_D(y)|
+   =\frac{yL(1,\chi_D)}{\zeta(2)}+O(yD^{-1/128}),
+             \qquad D^{15/32}\le y\le\sqrt D.
+\end{equation}
+The present note treats these estimates as premises and supplies
+the subsequent deductions. It does not re-prove the analytic inputs.
+
+\begin{lemma}\label{lem:power}
+Choose $\theta>0$ such that
+\begin{equation}\label{eq:theta}
+ \theta<\min\left\{\frac1{32},\
+              \frac{\delta}{2(M_0+1)},\
+              \frac{\eta}{2(M_2+2)}\right\}.
+\end{equation}
+Then, uniformly for $D^{-\theta}\le c\le c_0$, the numbers
+\[
+              p_{D,c\sqrt D}(g)
+                   =\frac{s_{D,c}(g)}{h_DM_{D,c}}
+\]
+are well-defined probabilities for sufficiently large $D$ and
+satisfy \eqref{eq:var}.
+\end{lemma}
+
+\begin{proof}
+Write $\ell_c=\log(1/c)$, with $c_0<1$ fixed so that
+$\ell_c$ is bounded below by a positive constant. Equations
+\eqref{eq:mean} and \eqref{eq:packetmean} give
+\[
+ \left|\frac{M_{D,c}}{m_c}-1\right|
+   \ll D^{-\delta}c^{-(M_0+1)}\ell_c^{-1}
+   \ll D^{-\delta/2}.
+\]
+Thus $M_{D,c}>0$ and $M_{D,c}\asymp m_c$ uniformly. Variance
+around the actual mean is minimized at that mean, so
+\begin{align*}
+ h_D\sum_gp_{D,c\sqrt D}(g)^2-1
+ &=\frac1{h_DM_{D,c}^2}\sum_g|s_{D,c}(g)-M_{D,c}|^2\\
+ &\ll\frac1{c\log D}
+           +D^{-\eta}c^{-(M_2+2)}\ell_c^{-2}\\
+ &\ll\frac1{c\log D}+D^{-\eta/2}.
+\end{align*}
+The last error is absorbed by $1/(c\log D)$, since
+$c\le c_0$. This proves the variance bound with an absolute
+constant. Equation~\eqref{eq:dictionary} gives the claimed support.
+\end{proof}
+
+\section{Finite-group concentration and quotients}
+
+For a probability $p$ on a finite group $G$, $|G|=h$, put
+\[
+             V_G(p)=h\sum_{g\in G}p(g)^2-1.
+\]
+The next elementary identity is useful even without arithmetic.
+
+\begin{lemma}\label{lem:subgroup}
+Let $H\le G$ have index $q$. If $p$ is supported in $H$, then
+\begin{equation}\label{eq:decomposition}
+            V_G(p)=q-1+qV_H(p).
+\end{equation}
+Consequently $q\le1+V_G(p)$, with equality exactly when $p$ is
+uniform on $H$. For any probability $p$ on $G$,
+\begin{equation}\label{eq:supportlemma}
+            |\supp p|\ge\frac{h}{1+V_G(p)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $h=q|H|$, the equality follows directly from the definition.
+For the support assertion, Cauchy--Schwarz gives
+$1\le|\supp p|\sum_gp(g)^2$.
+\end{proof}
+
+Applying Lemmas~\ref{lem:power} and \ref{lem:subgroup} with
+$H=H_D(y)$ proves Theorem~\ref{thm:main}.
+
+There is also a version allowing mass outside a subgroup.
+
+\begin{proposition}\label{prop:mass}
+Let $H\le G$ have index $q>1$, and set $r=p(H)$. Then
+\begin{equation}\label{eq:mass}
+             V_G(p)\ge\frac{(qr-1)^2}{q-1},
+ \qquad
+             r\le\frac{1+\sqrt{(q-1)V_G(p)}}q.
+\end{equation}
+The first bound is sharp for each $r\in[0,1]$. Equality holds
+when $p$ is constant on $H$ and on $G\setminus H$.
+\end{proposition}
+
+\begin{proof}
+Apply Cauchy--Schwarz separately to $H$ and its complement to get
+\[
+ h\sum_gp(g)^2\ge qr^2+\frac{q(1-r)^2}{q-1}.
+\]
+Subtracting one gives \eqref{eq:mass}. The equality condition
+comes from the two Cauchy--Schwarz inequalities.
+\end{proof}
+
+\begin{corollary}\label{cor:certificate}
+Suppose that every possible nontrivial order of $G_D$ is at least
+$m\ge2$. Under \eqref{eq:range}, put $B=A\sqrt D/(y\log D)$.
+If
+\begin{equation}\label{eq:certificate}
+           p_{D,y}(0)>\frac{1+\sqrt{(m-1)B}}m,
+\end{equation}
+then $h_D=1$. For a prime discriminant $D\equiv1\pmod4$ one
+may take $m=3$.
+\end{corollary}
+
+\begin{proof}
+If $h_D>1$, apply Proposition~\ref{prop:mass} to $H=\{0\}$.
+For fixed $B\ge0$ the function
+$(1+\sqrt{(q-1)B})/q$ is decreasing for real $q\ge2$.
+Its derivative has numerator
+$-1+\sqrt B(2-q)/(2\sqrt{q-1})\le-1$.
+Thus $q=h_D\ge m$ contradicts \eqref{eq:certificate}.
+For prime discriminants genus theory gives odd ordinary class number.
+\end{proof}
+
+In particular, after choosing $C$ with $A/C<2$, a principal
+weight exceeding $(1+\sqrt{2A/C})/3$ at
+$y=C\sqrt D/\log D$ certifies class number one in the prime
+discriminant family. The needed principal weight is additional
+arithmetic information. This note does not establish its occurrence
+for infinitely many discriminants.
+
+\section{Proof of the matching-order statement}
+
+The square-free-values theorem for quadratic polynomials gives
+infinitely many $n$ with $D=4n^2+1$ square-free. Such a $D$ is
+fundamental, and $2n+\sqrt D$ is a unit of norm $-1$. Hence
+\[
+             R_D\le\log(2n+\sqrt D)=\tfrac12\log D+O(1).
+\]
+For any fundamental unit $\epsilon>1$, write
+$\epsilon=(a+b\sqrt D)/2$ with integer $b\ne0$. Then
+\[
+       \sqrt D\le|\epsilon-\bar\epsilon|
+                    \le\epsilon+\epsilon^{-1},
+\]
+giving the reverse inequality $R_D\ge\tfrac12\log D-O(1)$.
+
+The analytic class number formula and \eqref{eq:count} give
+\begin{equation}\label{eq:perclass}
+ \frac{P_D(y)}{h_D}
+    =\frac{2R_Dy}{\zeta(2)\sqrt D}(1+o(1)).
+\end{equation}
+The relative error is uniform in the stated counting range, by
+Siegel's lower bound for $L(1,\chi_D)$. Our choice $\theta<1/32$
+puts the whole range \eqref{eq:range} inside that range.
+Since $|S_D(y)|\le P_D(y)$, along the low-regulator sequence
+\eqref{eq:perclass} proves the upper bound in
+\eqref{eq:matchinggeneral}. If
+$u_D=y\log D/\sqrt D\to0$, \eqref{eq:support} gives
+\[
+       \frac{|S_D(y)|}{h_D}\ge\frac{u_D}{u_D+A}
+                                      =(A^{-1}+o(1))u_D.
+\]
+This proves \eqref{eq:matchinggeneral} and then
+\eqref{eq:matching}.
+
+Finally every probability supported on $S_D(y)$ satisfies
+\[
+        V_G(p)+1\ge\frac{h_D}{|S_D(y)|}
+          \ge\frac{\zeta(2)+o(1)}{u_D}.
+\]
+Combining this with $V_G(p)\le A/u_D$ and letting $u_D\to0$
+proves $A\ge\zeta(2)$, completing Theorem~\ref{thm:matching}.
+
+\section{Additional generators and class fields}
+
+\begin{corollary}\label{cor:extra}
+There is an absolute $C>0$ for which the following holds.
+For $y$ in \eqref{eq:range}, let
+$q=[G_D:H_D(y)]$. At most $\lfloor\log_2q\rfloor$ additional
+prime ideals of norm at most $C\sqrt D/\log D$ suffice to
+generate $G_D$ together with $H_D(y)$. If $h_D$ is odd, at
+most $\lfloor\log_3q\rfloor$ suffice. In particular, with
+$y=\sqrt D/(\log D)^a$, $a>1$ fixed, at most
+\[
+          \left\lfloor\log_2(1+A(\log D)^{a-1})\right\rfloor
+                   =O_a(\log\log D)
+\]
+additional prime ideals suffice.
+\end{corollary}
+
+\begin{proof}
+Choose $C>A$. At $Y=C\sqrt D/\log D$, \eqref{eq:index}
+gives $[G_D:H_D(Y)]<2$, so $H_D(Y)=G_D$. If $y\ge Y$
+there is nothing to add. Otherwise the images of the primes of
+norm at most $Y$ generate $G_D/H_D(y)$. Choose an image outside
+the subgroup already generated until the quotient is exhausted.
+Every strict enlargement multiplies the order by at least two,
+or by at least three in an odd-order group. Their product divides
+$q$, which proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:classfield}
+Let $L/K_D$ be an everywhere unramified abelian extension of
+degree $q>1$, including splitting at real places. If all prime ideals
+of norm at most $y$ split completely in $L$, with $y$ in
+\eqref{eq:range}, then
+\begin{equation}\label{eq:classfield}
+                         q\le1+\frac{A\sqrt D}{y\log D}.
+\end{equation}
+Consequently there is a prime ideal that fails to split completely
+in $L$ and has norm at most
+\begin{equation}\label{eq:least}
+        \max\left\{D^{1/2-\theta},\
+                    \frac{2A\sqrt D}{(q-1)\log D}\right\}
+\end{equation}
+for all sufficiently large $D$. Such a prime can be chosen over
+a split or ramified rational prime. In particular, when $h_D>1$
+there is a nonprincipal prime ideal with norm bounded by
+\eqref{eq:least} with $q=h_D$.
+\end{corollary}
+
+\begin{proof}
+The Artin map identifies $\operatorname{Gal}(L/K_D)$ with a
+quotient of $G_D$. Complete splitting of all the specified primes
+puts $H_D(y)$ in its kernel. Therefore $q$ divides
+$[G_D:H_D(y)]$, and \eqref{eq:index} proves
+\eqref{eq:classfield}.
+
+Let $Y$ be the expression in \eqref{eq:least}. Uniformly in
+$q\ge2$, one has $Y\le c_0\sqrt D$ for sufficiently large $D$.
+If all primes of norm at most $Y$ split completely, then
+\[
+             q\le1+\frac{A\sqrt D}{Y\log D}
+                      \le1+\frac{q-1}{2}<q,
+\]
+a contradiction. An inert rational prime generates its prime
+ideal and therefore has trivial Artin image. Applying the result
+to the ordinary Hilbert class field proves the final assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:leastdivisor}
+Suppose $h_D>1$, and let $\ell_D$ be its least prime divisor.
+Then prime ideals of norm at most
+\[
+          \max\left\{D^{1/2-\theta},\
+                 \frac{2A\sqrt D}{(\ell_D-1)\log D}\right\}
+\]
+generate $G_D$ for sufficiently large $D$.
+\end{corollary}
+
+\begin{proof}
+The index of any proper subgroup is a divisor of $h_D$ greater
+than one, hence at least $\ell_D$. Apply \eqref{eq:index} at
+the displayed bound to obtain an index at most
+$1+(\ell_D-1)/2<\ell_D$.
+\end{proof}
+
+\section{Two-factor coverage inside a generated subgroup}
+
+There is a useful stability consequence when the index approaches
+the bound in Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:inside}
+In the notation of Theorem~\ref{thm:main}, put
+$H=H_D(y)$ and $q=[G_D:H]$. Regard $p=p_{D,y}$ as a
+probability on $H$. Then
+\begin{equation}\label{eq:internal}
+             V_H(p)\le\frac{1+A\sqrt D/(y\log D)}q-1.
+\end{equation}
+If
+\[
+                    q>\frac{1+A\sqrt D/(y\log D)}2,
+\]
+then every element of $H$ is a sum of two classes in $S_D(y)$.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:internal} follows from
+\eqref{eq:decomposition}. For any probability on a finite group
+of order $k$, with errors $e_x=kp(x)-1$, Cauchy--Schwarz gives
+\[
+ \left|k(p*p)(g)-1\right|
+ =\left|\frac1k\sum_xe_xe_{g-x}\right|\le V_H(p).
+\]
+Under the stated hypothesis, \eqref{eq:internal} makes the
+right side less than one. Thus $p*p$ is positive everywhere on
+$H$, and its support is contained in $S_D(y)+S_D(y)$.
+\end{proof}
+
+\section{Exact computations and the remaining arithmetic task}
+
+The accompanying program
+\texttt{check\_small\_prime\_subgroups.py} computes ordinary
+class groups by reduced quadratic ideals and multiplies their
+classes by integer Hermite normal forms. Its self-test through
+$D\le4096$ compares 8,765 class products in 1,247 fields with
+the project's independent SymPy implementation. Every comparison
+agrees. These finite computations do not establish the asymptotic
+constants in the theorems.
+
+For example $D=4{,}000{,}001$ has $h_D=198$. The strict prime
+generation filtration is
+\[
+\begin{array}{c|ccc}
+ \text{new prime norm}&2&5&11\\
+ \hline
+ \text{generated subgroup order}&33&99&198.
+\end{array}
+\]
+At $y=\sqrt D/(\log D)^2$, the integer norm cutoff is eight.
+Only nine classes have a primitive representative below this
+cutoff, while the subgroup they generate has order 99 and index
+two. At $y=\sqrt D/(\log D)^{3/2}$, the cutoff is 33, only
+35 classes are represented, and their classes generate the whole
+group. These examples illustrate why representation of individual
+classes and generation of the class group have different behavior.
+
+The results above reduce the number of classes left in a quotient
+and quantify how much principal weight would force triviality.
+To solve the original infinitude problem one still needs an
+arithmetic construction or distribution theorem producing
+infinitely many $D$ with trivial class group. In particular,
+neither principality of all the small prime ideals nor the
+principal-mass threshold in Corollary~\ref{cor:certificate} has
+been established here for infinitely many $D$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Coverage}
+\emph{Logarithmically shrinking ideals in real quadratic class groups},
+project working note, 16 December 2026,
+\texttt{artifacts/logarithmic-class-coverage.tex}.
+\end{thebibliography}
+\end{document}

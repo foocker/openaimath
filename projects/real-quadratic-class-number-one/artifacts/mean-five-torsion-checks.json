@@ -1,0 +1,635 @@
+{
+  "chart": {
+    "both_negative": 13194,
+    "both_traces_nonzero": 16530,
+    "coprime": 15157,
+    "different_contents": 811,
+    "negative_a": 13862,
+    "negative_b": 13821,
+    "one_content_nontrivial": 5290,
+    "pairs": 16534,
+    "scaled": 1377
+  },
+  "complete_sums": {
+    "first_character_evaluations": 272280,
+    "full_first_sums": 10,
+    "full_second_sums": 10,
+    "second_character_evaluations": 73600
+  },
+  "congruences": {
+    "cubic_lattice_maps": 20000,
+    "frequency_splits": 20000,
+    "nontrivial_splits": 18308
+  },
+  "gauss": {
+    "gauss_phase_and_symbol": 2390,
+    "gauss_squares": 20
+  },
+  "generators": {
+    "both_negative": 9307,
+    "both_traces_nonzero": 20000,
+    "coprime": 14319,
+    "different_contents": 0,
+    "marking_0": 4038,
+    "marking_1": 3930,
+    "marking_2": 3984,
+    "marking_3": 4021,
+    "marking_4": 4027,
+    "negative_a": 13406,
+    "negative_b": 13327,
+    "one_content_nontrivial": 0,
+    "pairs": 20000
+  },
+  "local": {
+    "primes": [
+      {
+        "examples": {
+          "1": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          },
+          "12": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "13": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "17": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          },
+          "21": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "24": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "25": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          },
+          "28": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "29": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "33": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          },
+          "37": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "40": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "41": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          },
+          "44": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "45": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "49": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          },
+          "5": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "53": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "56": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "57": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          },
+          "60": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "61": {
+            "admissible": 4096,
+            "primitive": 4096,
+            "torus": "3/4"
+          },
+          "8": {
+            "admissible": 3072,
+            "primitive": 6144,
+            "torus": "1"
+          },
+          "9": {
+            "admissible": 12288,
+            "primitive": 12288,
+            "torus": "1/4"
+          }
+        },
+        "fibre": "9/16",
+        "fundamental_values": 24,
+        "modulus": 64,
+        "p": 2,
+        "total": "27/128"
+      },
+      {
+        "examples": {
+          "1": {
+            "admissible": 12,
+            "primitive": 12,
+            "torus": "2/3"
+          },
+          "12": {
+            "admissible": 4,
+            "primitive": 8,
+            "torus": "2"
+          },
+          "5": {
+            "admissible": 6,
+            "primitive": 6,
+            "torus": "4/3"
+          }
+        },
+        "fibre": "64/81",
+        "fundamental_values": 3,
+        "modulus": 3,
+        "p": 3,
+        "total": "512/729"
+      },
+      {
+        "examples": {
+          "1": {
+            "admissible": 30,
+            "primitive": 30,
+            "torus": "4/5"
+          },
+          "12": {
+            "admissible": 20,
+            "primitive": 20,
+            "torus": "6/5"
+          },
+          "20": {
+            "admissible": 12,
+            "primitive": 24,
+            "torus": "2"
+          },
+          "4": {
+            "admissible": 30,
+            "primitive": 30,
+            "torus": "4/5"
+          },
+          "8": {
+            "admissible": 20,
+            "primitive": 20,
+            "torus": "6/5"
+          }
+        },
+        "fibre": "576/625",
+        "fundamental_values": 5,
+        "modulus": 5,
+        "p": 5,
+        "total": "13824/15625"
+      },
+      {
+        "examples": {
+          "1": {
+            "admissible": 56,
+            "primitive": 56,
+            "torus": "6/7"
+          },
+          "13": {
+            "admissible": 42,
+            "primitive": 42,
+            "torus": "8/7"
+          },
+          "17": {
+            "admissible": 42,
+            "primitive": 42,
+            "torus": "8/7"
+          },
+          "28": {
+            "admissible": 24,
+            "primitive": 48,
+            "torus": "2"
+          },
+          "4": {
+            "admissible": 56,
+            "primitive": 56,
+            "torus": "6/7"
+          },
+          "5": {
+            "admissible": 42,
+            "primitive": 42,
+            "torus": "8/7"
+          },
+          "9": {
+            "admissible": 56,
+            "primitive": 56,
+            "torus": "6/7"
+          }
+        },
+        "fibre": "2304/2401",
+        "fundamental_values": 7,
+        "modulus": 7,
+        "p": 7,
+        "total": "110592/117649"
+      },
+      {
+        "examples": {
+          "1": {
+            "admissible": 132,
+            "primitive": 132,
+            "torus": "10/11"
+          },
+          "13": {
+            "admissible": 110,
+            "primitive": 110,
+            "torus": "12/11"
+          },
+          "17": {
+            "admissible": 110,
+            "primitive": 110,
+            "torus": "12/11"
+          },
+          "21": {
+            "admissible": 110,
+            "primitive": 110,
+            "torus": "12/11"
+          },
+          "25": {
+            "admissible": 132,
+            "primitive": 132,
+            "torus": "10/11"
+          },
+          "29": {
+            "admissible": 110,
+            "primitive": 110,
+            "torus": "12/11"
+          },
+          "4": {
+            "admissible": 132,
+            "primitive": 132,
+            "torus": "10/11"
+          },
+          "44": {
+            "admissible": 60,
+            "primitive": 120,
+            "torus": "2"
+          },
+          "5": {
+            "admissible": 132,
+            "primitive": 132,
+            "torus": "10/11"
+          },
+          "8": {
+            "admissible": 110,
+            "primitive": 110,
+            "torus": "12/11"
+          },
+          "9": {
+            "admissible": 132,
+            "primitive": 132,
+            "torus": "10/11"
+          }
+        },
+        "fibre": "14400/14641",
+        "fundamental_values": 11,
+        "modulus": 11,
+        "p": 11,
+        "total": "1728000/1771561"
+      },
+      {
+        "examples": {
+          "1": {
+            "admissible": 182,
+            "primitive": 182,
+            "torus": "12/13"
+          },
+          "12": {
+            "admissible": 182,
+            "primitive": 182,
+            "torus": "12/13"
+          },
+          "16": {
+            "admissible": 182,
+            "primitive": 182,
+            "torus": "12/13"
+          },
+          "20": {
+            "admissible": 156,
+            "primitive": 156,
+            "torus": "14/13"
+          },
+          "24": {
+            "admissible": 156,
+            "primitive": 156,
+            "torus": "14/13"
+          },
+          "28": {
+            "admissible": 156,
+            "primitive": 156,
+            "torus": "14/13"
+          },
+          "32": {
+            "admissible": 156,
+            "primitive": 156,
+            "torus": "14/13"
+          },
+          "36": {
+            "admissible": 182,
+            "primitive": 182,
+            "torus": "12/13"
+          },
+          "4": {
+            "admissible": 182,
+            "primitive": 182,
+            "torus": "12/13"
+          },
+          "5": {
+            "admissible": 156,
+            "primitive": 156,
+            "torus": "14/13"
+          },
+          "52": {
+            "admissible": 84,
+            "primitive": 168,
+            "torus": "2"
+          },
+          "8": {
+            "admissible": 156,
+            "primitive": 156,
+            "torus": "14/13"
+          },
+          "9": {
+            "admissible": 182,
+            "primitive": 182,
+            "torus": "12/13"
+          }
+        },
+        "fibre": "28224/28561",
+        "fundamental_values": 13,
+        "modulus": 13,
+        "p": 13,
+        "total": "4741632/4826809"
+      },
+      {
+        "examples": {
+          "1": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          },
+          "12": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "13": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          },
+          "16": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          },
+          "20": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "24": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "28": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "32": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          },
+          "36": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          },
+          "4": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          },
+          "40": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "44": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "48": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "5": {
+            "admissible": 272,
+            "primitive": 272,
+            "torus": "18/17"
+          },
+          "68": {
+            "admissible": 144,
+            "primitive": 288,
+            "torus": "2"
+          },
+          "8": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          },
+          "9": {
+            "admissible": 306,
+            "primitive": 306,
+            "torus": "16/17"
+          }
+        },
+        "fibre": "82944/83521",
+        "fundamental_values": 17,
+        "modulus": 17,
+        "p": 17,
+        "total": "23887872/24137569"
+      },
+      {
+        "examples": {
+          "1": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "12": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "13": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "16": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "17": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "21": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "25": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "29": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "33": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "37": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "4": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "41": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "45": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "49": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "5": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          },
+          "53": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "76": {
+            "admissible": 180,
+            "primitive": 360,
+            "torus": "2"
+          },
+          "8": {
+            "admissible": 342,
+            "primitive": 342,
+            "torus": "20/19"
+          },
+          "9": {
+            "admissible": 380,
+            "primitive": 380,
+            "torus": "18/19"
+          }
+        },
+        "fibre": "129600/130321",
+        "fundamental_values": 19,
+        "modulus": 19,
+        "p": 19,
+        "total": "46656000/47045881"
+      }
+    ],
+    "summary": {
+      "fundamental_values": 99,
+      "norm_admissible_forms": 170928,
+      "primitive_forms": 196012
+    }
+  },
+  "phases": {
+    "composite_k": 5844,
+    "negative_frequency": 10039,
+    "negative_jacobi_product": 9979,
+    "trials": 20000
+  },
+  "scope": "Exact finite identities and local counts only. No asymptotic claim is verified.",
+  "seed": 20261216,
+  "symbolic": {
+    "archimedean_jacobian": "-2*u*u'/(v^3*w)",
+    "cube_form_identities": 12,
+    "marking_index": 5,
+    "quadrant_jacobian": -1,
+    "real_mass_over_zeta2_squared": 5
+  },
+  "trials": 20000
+}

@@ -5,7 +5,7 @@ const root = resolve('projects');
 // This directory contains generated copies only, never source research files.
 rmSync(resolve('public/files/projects'), { recursive: true, force: true });
 rmSync(resolve('public/files/papers'), { recursive: true, force: true });
-const allowed = new Set(['.md','.tex','.pdf','.json','.csv','.bib','.txt']);
+const allowed = new Set(['.md','.tex','.pdf','.json','.csv','.bib','.txt','.py','.cpp']);
 for (const entry of readdirSync(root, { withFileTypes: true })) {
   const directory = join(root, entry.name);
   if (!entry.isDirectory() || !existsSync(join(directory,'project.json'))) continue;

@@ -44,9 +44,44 @@ export function safeFile(directory: string, relative: string) {
   return real;
 }
 const renderer = unified().use(remarkParse).use(remarkMath).use(remarkRehype).use(rehypeKatex).use(rehypeStringify);
-async function document(directory: string, file: string, id: string, title: string): Promise<Document> {
+function normalizeLatexDelimiters(markdown: string) {
+  const protectedParts: string[] = [];
+  const protect = (value: string) => `\u0000OMM${protectedParts.push(value) - 1}\u0000`;
+  let source = markdown.replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\r?\n[\s\S]*?^ {0,3}\1[ \t]*$/gm, protect);
+  source = source.replace(/(`+)[\s\S]*?\1/g, protect);
+  source = source
+    .replace(/\\\[([\s\S]*?)\\\]/g, (_match, body: string) => `\n$$\n${body.trim()}\n$$\n`)
+    .replace(/\\\(([\s\S]*?)\\\)/g, (_match, body: string) => body.includes('\n') ? `\n$$\n${body.trim()}\n$$\n` : `$${body}$`);
+  return source.replace(/\u0000OMM(\d+)\u0000/g, (_match, index: string) => protectedParts[Number(index)]);
+}
+async function renderMarkdown(markdown: string) {
+  return String(await renderer.process(normalizeLatexDelimiters(markdown)));
+}
+function projectDocumentLinks(html: string, projectId: string, sourceFile: string) {
+  return html.replace(/href="([^"]+)"/g, (attribute, href: string) => {
+    if (/^(?:https?:|mailto:|#|\/)/i.test(href)) return attribute;
+    const hashAt = href.indexOf('#');
+    const suffix = hashAt >= 0 ? href.slice(hashAt) : '';
+    const relative = hashAt >= 0 ? href.slice(0, hashAt) : href;
+    const target = path.posix.normalize(path.posix.join(path.posix.dirname(sourceFile.replaceAll('\\', '/')), relative));
+    let destination: string | null = null;
+    if (target.startsWith('artifacts/')) {
+      destination = url(`files/projects/${projectId}/${target.split('/').map(encodeURIComponent).join('/')}`);
+    } else if (target.startsWith('papers/')) {
+      const paperId = target.split('/')[1];
+      if (paperId) destination = url(`projects/${projectId}/papers/${encodeURIComponent(paperId)}/`);
+    } else {
+      const note = target.match(/^progress\/(.+)\.md$/);
+      if (note?.[1]) destination = url(`projects/${projectId}/notes/${encodeURIComponent(note[1])}/`);
+      else if (target === 'problem.md' || target === 'research.md') destination = url(`projects/${projectId}/notes/${target.slice(0, -3)}/`);
+    }
+    return destination ? `href="${destination}${suffix}"` : attribute;
+  });
+}
+async function document(directory: string, projectId: string, file: string, id: string, title: string): Promise<Document> {
   const raw = fs.readFileSync(safeFile(directory, file), 'utf8');
-  return { id, title, file, html: String(await renderer.process(raw)), date: id.match(/^\d{4}-\d{2}-\d{2}/)?.[0] };
+  const rendered = await renderMarkdown(raw);
+  return { id, title, file, html: projectDocumentLinks(rendered, projectId, file), date: id.match(/^\d{4}-\d{2}-\d{2}/)?.[0] };
 }
 export async function getProjects(): Promise<Project[]> {
   if (!fs.existsSync(root)) return [];
@@ -59,9 +94,9 @@ export async function getProjects(): Promise<Project[]> {
     for (const artifact of meta.artifacts) safeFile(directory, artifact.file);
     const papers=await getPapers(meta.id);
     const documents = await Promise.all([
-      document(directory, 'problem.md', 'problem', '问题原文'),
-      document(directory, 'research.md', 'research', '研究卡片'),
-      ...fs.readdirSync(path.join(directory, 'progress')).filter(f => f.endsWith('.md')).sort().reverse().map(f => document(directory, `progress/${f}`, f.replace(/\.md$/, ''), f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-(?:\d{4}-)?/, ''))),
+      document(directory, meta.id, 'problem.md', 'problem', '问题原文'),
+      document(directory, meta.id, 'research.md', 'research', '研究卡片'),
+      ...fs.readdirSync(path.join(directory, 'progress')).filter(f => f.endsWith('.md')).sort().reverse().map(f => document(directory, meta.id, `progress/${f}`, f.replace(/\.md$/, ''), f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-(?:\d{4}-)?/, ''))),
     ]);
     const usage = fs.existsSync(path.join(directory, 'usage.json')) ? JSON.parse(fs.readFileSync(path.join(directory, 'usage.json'), 'utf8')) : null;
     return { ...meta, directory, documents, usage, papers } as Project;
@@ -119,7 +154,7 @@ export async function getPapers(projectId?:string):Promise<Paper[]> {
       }
       const readme=fs.readFileSync(safeFile(paperDir,meta.markdown),'utf8');
       const report=meta.cost?{amount:meta.cost.amount,currency:meta.cost.currency}:undefined;
-      records.push({...meta,costGroup:meta.costGroup,cost:report,directory:paperDir,readmeHtml:String(await renderer.process(readme))});
+      records.push({...meta,costGroup:meta.costGroup,cost:report,directory:paperDir,readmeHtml:await renderMarkdown(readme)});
     }
   }
   return records.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));

@@ -1,0 +1,17 @@
+{
+  "id": "logarithmic-small-ideals",
+  "project": "real-quadratic-class-number-one",
+  "title": "Small ideals, variance and class-group quotients",
+  "titleZh": "小理想的无权方差、类群覆盖与子群指数",
+  "author": "Real quadratic class number project",
+  "date": "2026-12-16",
+  "model": "gpt-6.3-astra",
+  "framework": "Codex",
+  "status": "合并研究稿 · 以文中所列的有效 Duke 估计为输入",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "source": "my_paper/real-quadratic-class-number-one/logarithmic-small-ideals/main.tex",
+  "sourcePdfMatch": true
+}

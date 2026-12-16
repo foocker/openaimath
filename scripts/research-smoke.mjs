@@ -33,7 +33,13 @@ try {
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const go=async(path='')=>{await page.goto(base+path);await page.evaluate(()=>document.fonts.ready)};
-  const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
+  const fit=async()=>{
+    const overflow=await page.evaluate(()=>({
+      width:document.documentElement.scrollWidth,
+      elements:[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,4).map(el=>({tag:el.tagName,cls:el.className,id:el.id,right:Math.round(el.getBoundingClientRect().right),text:el.textContent?.trim().slice(0,70),parents:(()=>{const a=[];for(let n=el;n&&a.length<6;n=n.parentElement){const r=n.getBoundingClientRect(),s=getComputedStyle(n);a.push({tag:n.tagName,cls:n.className,width:Math.round(r.width),right:Math.round(r.right),overflowX:s.overflowX})}return a})()}))
+    }));
+    assert(overflow.width<=await page.evaluate(()=>innerWidth+1),`Page overflow ${JSON.stringify(overflow)}`);
+  };
   const projectPath = new URL('projects/'+projectId+'/',base).pathname;
   const projectLink = page.locator('a[href="'+projectPath+'"]');
   const projectRows = page.locator('.run-table tbody').filter({has:projectLink});
@@ -58,6 +64,7 @@ try {
   assert.equal(await codex.locator('.run-result').innerText(),'单项式范数方程草稿');
   assert.equal(await codex.locator('.run-check').innerText(),'内部验证');
   assert.equal(await smallIdeals.locator('.run-model').innerText(),'gpt-6.3-astra');
+  assert.equal(await run('2026-12-16-principal-prime-distribution').locator('.run-model').innerText(),'gpt-6');
   assert.equal(await smallIdeals.locator('.run-check').innerText(),'内部验证');
   assert.equal(await smallIdeals.locator('.run-cost').innerText(),'¥15');
   assert(!(await page.locator('#model-filter option').allTextContents()).includes('GPT-6'));
@@ -117,7 +124,19 @@ try {
   assert.equal(await page.locator('#run-2026-12-04-initial .result-list li').count(),5);
   assert.equal(await page.locator('#run-2026-12-12-resume .result-list li').count(),1);
   assert.match(await page.locator('#cost-records').innerText(),/1,200/);
+  assert.match(await page.locator('#cost-records').innerText(),/280/);
   assert.equal(await page.locator('#cost-records summary').filter({hasText:/¥15$/}).count(),1);
+  const roundCost=page.locator('#cost-records details').filter({has:page.locator('summary').filter({hasText:'本轮研究与网页归档'})});
+  assert.equal(await roundCost.count(),1);await roundCost.locator('summary').click();
+  assert.match(await roundCost.innerText(),/gpt-6\.3-astra/);
+  await go('projects/real-quadratic-class-number-one/notes/2026-12-16-principal-prime-distribution/');
+  assert(await page.locator('.prose .katex-display').count()>0);
+  assert(await page.locator('.prose .katex').count()>1);
+  const renderedMath=await page.locator('.prose').innerHTML();
+  assert(!renderedMath.includes('\\(')&&!renderedMath.includes('\\['));
+  for(const link of await page.locator('.prose a').evaluateAll(els=>els.map(a=>a.href).filter(href=>href.startsWith(location.origin+'/openaimath/'))))
+    assert.equal((await page.request.get(link)).status(),200,`Broken project note link ${link}`);
+  await go('projects/real-quadratic-class-number-one/');
   const paperLinks=await page.locator('.result-list a').evaluateAll(els=>els.map(a=>a.href));
   for(const link of paperLinks){const response=await page.request.get(link);assert.equal(response.status(),200);}
   await go('papers/');assert.equal(await page.locator('.paper-card').count(),paperCount);

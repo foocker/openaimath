@@ -1,0 +1,353 @@
+{
+  "bound": 100000,
+  "fundamental_discriminants_examined": 30364,
+  "class_number_one_fields": 10053,
+  "eligible_groups_with_least_prime_factor_at_least_19_and_V_below_24_over_5": 10087,
+  "principal_pair_test_passed": 10053,
+  "nontrivial_eligible_groups_with_verified_sixfold_coverage": 34,
+  "cutoff": "floor(2*sqrt(D)/log(D)); float only selects y",
+  "all_variances_and_inequalities": "exact rational/integer arithmetic",
+  "class_numbers": "cross-checked with ordinary_classes",
+  "examples": [
+    {
+      "D": 14401,
+      "class_number": 43,
+      "least_prime_factor": 43,
+      "y": 25,
+      "P": 61,
+      "B": 105,
+      "V": "794/3721",
+      "support_size": 41
+    },
+    {
+      "D": 15409,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 25,
+      "P": 64,
+      "B": 234,
+      "V": "175/2048",
+      "support_size": 19
+    },
+    {
+      "D": 18229,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 27,
+      "P": 25,
+      "B": 41,
+      "V": "154/625",
+      "support_size": 17
+    },
+    {
+      "D": 23593,
+      "class_number": 23,
+      "least_prime_factor": 23,
+      "y": 30,
+      "P": 41,
+      "B": 85,
+      "V": "274/1681",
+      "support_size": 23
+    },
+    {
+      "D": 24337,
+      "class_number": 37,
+      "least_prime_factor": 37,
+      "y": 30,
+      "P": 49,
+      "B": 77,
+      "V": "64/343",
+      "support_size": 35
+    },
+    {
+      "D": 30801,
+      "class_number": 23,
+      "least_prime_factor": 23,
+      "y": 33,
+      "P": 66,
+      "B": 208,
+      "V": "107/1089",
+      "support_size": 23
+    },
+    {
+      "D": 30977,
+      "class_number": 23,
+      "least_prime_factor": 23,
+      "y": 34,
+      "P": 33,
+      "B": 57,
+      "V": "74/363",
+      "support_size": 21
+    },
+    {
+      "D": 31333,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 34,
+      "P": 25,
+      "B": 37,
+      "V": "78/625",
+      "support_size": 19
+    },
+    {
+      "D": 38569,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 37,
+      "P": 81,
+      "B": 383,
+      "V": "716/6561",
+      "support_size": 19
+    },
+    {
+      "D": 39801,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 37,
+      "P": 56,
+      "B": 174,
+      "V": "85/1568",
+      "support_size": 19
+    },
+    {
+      "D": 44097,
+      "class_number": 23,
+      "least_prime_factor": 23,
+      "y": 39,
+      "P": 62,
+      "B": 176,
+      "V": "51/961",
+      "support_size": 23
+    },
+    {
+      "D": 44101,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 39,
+      "P": 29,
+      "B": 49,
+      "V": "90/841",
+      "support_size": 19
+    },
+    {
+      "D": 49281,
+      "class_number": 29,
+      "least_prime_factor": 29,
+      "y": 41,
+      "P": 74,
+      "B": 208,
+      "V": "139/1369",
+      "support_size": 29
+    },
+    {
+      "D": 49393,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 41,
+      "P": 73,
+      "B": 309,
+      "V": "542/5329",
+      "support_size": 19
+    },
+    {
+      "D": 54753,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 42,
+      "P": 42,
+      "B": 100,
+      "V": "34/441",
+      "support_size": 19
+    },
+    {
+      "D": 55561,
+      "class_number": 37,
+      "least_prime_factor": 37,
+      "y": 43,
+      "P": 116,
+      "B": 394,
+      "V": "561/6728",
+      "support_size": 37
+    },
+    {
+      "D": 56857,
+      "class_number": 29,
+      "least_prime_factor": 29,
+      "y": 43,
+      "P": 67,
+      "B": 191,
+      "V": "1050/4489",
+      "support_size": 27
+    },
+    {
+      "D": 61669,
+      "class_number": 23,
+      "least_prime_factor": 23,
+      "y": 45,
+      "P": 39,
+      "B": 75,
+      "V": "68/507",
+      "support_size": 23
+    },
+    {
+      "D": 67409,
+      "class_number": 23,
+      "least_prime_factor": 23,
+      "y": 46,
+      "P": 59,
+      "B": 177,
+      "V": "10/59",
+      "support_size": 23
+    },
+    {
+      "D": 68281,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 46,
+      "P": 97,
+      "B": 511,
+      "V": "300/9409",
+      "support_size": 19
+    },
+    {
+      "D": 70229,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 47,
+      "P": 23,
+      "B": 35,
+      "V": "136/529",
+      "support_size": 17
+    },
+    {
+      "D": 70429,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 47,
+      "P": 39,
+      "B": 87,
+      "V": "44/507",
+      "support_size": 19
+    },
+    {
+      "D": 72901,
+      "class_number": 29,
+      "least_prime_factor": 29,
+      "y": 48,
+      "P": 43,
+      "B": 71,
+      "V": "210/1849",
+      "support_size": 29
+    },
+    {
+      "D": 78401,
+      "class_number": 47,
+      "least_prime_factor": 47,
+      "y": 49,
+      "P": 63,
+      "B": 119,
+      "V": "232/567",
+      "support_size": 39
+    },
+    {
+      "D": 78681,
+      "class_number": 29,
+      "least_prime_factor": 29,
+      "y": 49,
+      "P": 82,
+      "B": 248,
+      "V": "117/1681",
+      "support_size": 29
+    },
+    {
+      "D": 84193,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 51,
+      "P": 95,
+      "B": 517,
+      "V": "42/475",
+      "support_size": 19
+    },
+    {
+      "D": 86201,
+      "class_number": 29,
+      "least_prime_factor": 29,
+      "y": 51,
+      "P": 53,
+      "B": 113,
+      "V": "468/2809",
+      "support_size": 27
+    },
+    {
+      "D": 90289,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 52,
+      "P": 125,
+      "B": 857,
+      "V": "658/15625",
+      "support_size": 19
+    },
+    {
+      "D": 91813,
+      "class_number": 23,
+      "least_prime_factor": 23,
+      "y": 53,
+      "P": 29,
+      "B": 41,
+      "V": "102/841",
+      "support_size": 23
+    },
+    {
+      "D": 93637,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 53,
+      "P": 27,
+      "B": 47,
+      "V": "164/729",
+      "support_size": 17
+    },
+    {
+      "D": 94321,
+      "class_number": 37,
+      "least_prime_factor": 37,
+      "y": 53,
+      "P": 89,
+      "B": 243,
+      "V": "1070/7921",
+      "support_size": 37
+    },
+    {
+      "D": 97141,
+      "class_number": 19,
+      "least_prime_factor": 19,
+      "y": 54,
+      "P": 44,
+      "B": 118,
+      "V": "153/968",
+      "support_size": 19
+    },
+    {
+      "D": 97753,
+      "class_number": 31,
+      "least_prime_factor": 31,
+      "y": 54,
+      "P": 67,
+      "B": 165,
+      "V": "626/4489",
+      "support_size": 29
+    },
+    {
+      "D": 99401,
+      "class_number": 29,
+      "least_prime_factor": 29,
+      "y": 54,
+      "P": 79,
+      "B": 239,
+      "V": "690/6241",
+      "support_size": 29
+    }
+  ]
+}

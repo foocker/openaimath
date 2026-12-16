@@ -1,0 +1,17 @@
+{
+  "id": "mean-real-quadratic-five-torsion",
+  "project": "real-quadratic-class-number-one",
+  "title": "The mean of 5-torsion in real quadratic class groups. Signed relations, units and an application of Pagano's theta estimate",
+  "titleZh": "实二次域五阶扭结的候选均值 6/5",
+  "author": "Real quadratic class number project",
+  "date": "2026-12-16",
+  "model": "gpt-6.3-astra",
+  "framework": "Codex",
+  "status": "加强稿 · 含外部计数输入，待独立审查",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "source": "my_paper/real-quadratic-class-number-one/mean-real-quadratic-five-torsion/main.tex",
+  "sourcePdfMatch": true
+}

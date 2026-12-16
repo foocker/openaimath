@@ -1,0 +1,1305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,mathtools,booktabs}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{194C58}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The mean of real quadratic 5-torsion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
+\fancyhead[R]{\small\color{ink}The mean of 5-torsion}
+\fancyfoot[L]{\footnotesize Working paper \(\cdot\) December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\one}{\mathbf1}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\ddd}{\mathrm d}
+\newcommand{\ev}{\mathrm e}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\discset}{\mathcal D}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\title{The mean of \(5\)-torsion in real quadratic class groups\\
+\large Signed relations, units and an application of Pagano's theta estimate}
+\author{Real quadratic class number project}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We deduce the real quadratic mean $6/5$ from the paired-cubic and
+quintic theta estimates in the December 2026 manuscript of Pagano.
+The result permits finitely many local conditions on the fundamental
+discriminant. In real signature, the two relations on generators have
+index five on the unit exponents. We count all five markings on each
+ordinary class killed by five using pairs of primitive vectors in real
+lattices. One marking of the principal class disappears from the count.
+We control escape to the cusp by a weighted signed-relation estimate.
+For the squarefactor sieve we pass to two quintic generators in possibly
+different orders, avoiding any loss from their unit indices.
+\end{abstract}
+
+\section{Result and dependencies}
+For each prime $p$ let $\calF_p\subset\Z_p$ consist of the locally
+fundamental discriminants. For odd $p$ the condition is $p^2\nmid D$.
+At $2$ it is $D\equiv1\bmod 4$ or $D\equiv8,12\bmod 16$.
+Choose compact open subsets $\calA_p\subseteq\calF_p$, nonempty and
+equal to $\calF_p$ away from a fixed finite set. Write
+\[
+ \calF_\calA(X)=\{1<D\le X:D\in\Z,\ D\in\calA_p\ \text{for every }p\},
+ \qquad \delta_\calA=\prod_p\vol(\calA_p),
+\]
+with $\vol(\Z_p)=1$. Then $\#\calF_\calA(X)\sim\delta_\calA X$ by
+the Chinese remainder theorem and the estimate
+$\sum_{p>P}\lfloor X/p^2\rfloor\ll X/P$. In the unrestricted case
+$\delta_\calA=3/\pi^2$. Let $t_D=\#\Cl(\Q(\sqrt D))[5]$, using the
+ordinary class group.
+
+\begin{theorem}\label{thm:main}
+With the counting inputs specified below one has
+\[
+ \lim_{X\to\infty}\frac{\sum_{D\in\calF_\calA(X)}t_D}
+                         {\#\calF_\calA(X)}=\frac65 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:density}
+In every such family the lower relative density of $D$ for which
+$5\nmid h_D$ is at least $19/20$. For each $m\ge1$ the upper relative
+density of $D$ with $5$-rank at least $m$ is at most $1/(5(5^m-1))$.
+\end{corollary}
+\begin{proof}
+On the latter set $t_D-1\ge5^m-1$. Use $m=1$ for the first assertion.
+\end{proof}
+
+We use the following inputs with their given statements. The results
+of \cite{P} are those of the manuscript identified by its Git blob in
+the bibliography. The passage to real quadratic fields below makes no
+use of a limiting mean in imaginary signature.
+\begin{itemize}
+\item The weighted count of signed integral tuples in
+\cite[Proposition 2.1]{B}, which uses \cite[Theorem C.18(i)]{P}.
+We recall the conditions below. The class-to-tuple construction
+originates in \cite{F}.
+\item The lattice and exponential-sum bounds
+\cite[Lemma C.16(i), Theorems C.18, C.31 and 5.7]{P}. Section~\ref{sec:analytic}
+states the precise application to a smooth weight on signed coordinates.
+This section follows the transformations in \cite[\S6.5]{P} and gives
+the tail argument in the fixed-scale setting needed here.
+\item Pagano's algebraic identities for two glued cubes, the coprime
+lift and the local measure calculation
+\cite[\S3, Lemma 4.13 and Appendix B]{P}. These calculations concern
+polynomial identities and $p$-adic conditions. We spell out the
+changes for signed leading coefficients and the real discriminant.
+\end{itemize}
+The analytic cancellation in Theorem 5.7 of \cite{P} is essential to this
+proof of the mean. The boundedness result in \cite{B} does not require it.
+
+\subsection{Outline}
+For each $D$, an ordinary class killed by five carries five markings.
+The resulting $5t_D$ objects have pairs of unimodular lattices attached
+to them. A primitive-vector test on both lattices counts
+$5t_D-1$ objects on average, up to an error tending to zero as the
+test expands. The missing marking is the one given by the two unit
+generators $1,1$ on the identity ideals. The real integral of the test
+is $5\zeta(2)^2$. The product of the finite densities is
+$\delta_\calA/\zeta(2)^2$. Thus the mean of $5t_D-1$ is five.
+
+\section{Markings and the two lattices}\label{sec:lattices}
+For $\theta\ne0$ in a real quadratic field, put
+\[
+ \lambda(\theta)=\tfrac12\log|\theta_1/\theta_2|,\qquad
+ c_D(\theta)=(\theta-\bar\theta)/\sqrt D ,
+\]
+where $\theta_i$ denote its two real embeddings in the order determined
+by $\sqrt D>0$. We use signed norms for elements and positive norms for
+ideals. A primitive integral ideal is one not divisible by a rational
+integer $>1$.
+
+Fix an ordinary class $C$ with $C^5=1$. Choose integral ideals $I_0,J_0$
+representing $C,C^2$ respectively. Choose generators
+\[
+ (\alpha_0)=I_0^2\bar J_0,\qquad(\beta_0)=I_0J_0^2.
+\]
+Let $\U=\OO_D^\times$. A marking is a choice of this pair of
+generators modulo the action
+\begin{equation}\label{eq:units}
+ (\alpha_0,\beta_0)\longmapsto
+ (\epsilon^2\bar\eta\,\alpha_0,\epsilon\eta^2\beta_0),\qquad
+ (\epsilon,\eta)\in\U^2 .
+\end{equation}
+On the signs the action is surjective. On the free unit exponents its
+matrix is
+\[
+ L=\begin{pmatrix}2&-1\\1&2\end{pmatrix},\qquad \det L=5 .
+\]
+Consequently there are exactly five markings, whether or not there is
+a unit of norm $-1$. Replacing $I_0,J_0$ by $x_0 I_0,y_0J_0$ transports
+the pair by the same formula with $x_0,y_0$ in place of the units.
+This identifies the markings independently of the choices.
+
+For a marking $m$ take a representative and solve
+$L(A,B)^{\mathsf t}=(\lambda(\alpha_0),\lambda(\beta_0))^{\mathsf t}$.
+For $x\in I_0^{-1}$, $y\in J_0^{-1}$ form the vectors
+\begin{equation}\label{eq:vectors}
+ \mathbf x=D^{-1/4}\sqrt{\N I_0}\,(e^A x_1,e^{-A} x_2),\qquad
+ \mathbf y=D^{-1/4}\sqrt{\N J_0}\,(e^B y_1,e^{-B} y_2).
+\end{equation}
+Their two lattices $\Lambda_1(m),\Lambda_2(m)$ are unimodular by the
+ideal covolume formula. Changing representatives at most reflects their
+coordinate axes. For primitive nonzero vectors put
+\begin{equation}\label{eq:gens}
+ I=x I_0,\quad J=y J_0,\quad
+ \alpha=x^2\bar y\,\alpha_0,\qquad \beta=xy^2\beta_0 .
+\end{equation}
+The ideals are primitive and integral. Define
+\[
+ a=\sgn(\N\beta)\N I,\qquad b=\sgn(\N\alpha)\N J .
+\]
+Then $\N\alpha=a^2b$, $\N\beta=ab^2$. The absolute values satisfy
+\begin{align}
+ \frac{|a|}{\sqrt D}&=|\mathbf x_1\mathbf x_2|,&
+ \frac{|b|}{\sqrt D}&=|\mathbf y_1\mathbf y_2|,\notag\\
+ \frac{|\alpha_i|}{D^{3/4}}&=|\mathbf x_i|^2|\mathbf y_{3-i}|,&
+ \frac{|\beta_i|}{D^{3/4}}&=|\mathbf x_i|\,|\mathbf y_i|^2 .
+ \label{eq:monomials}
+\end{align}
+Also $\lambda(\alpha),\lambda(\beta)$ are obtained by applying $L$ to
+$\frac12\log|\mathbf x_1/\mathbf x_2|,\frac12\log|\mathbf y_1/\mathbf y_2|$.
+In particular the absolute vector coordinates are recovered from
+$a,b,D,\alpha,\beta$.
+
+\begin{lemma}\label{lem:orbit}
+For fixed $D$, pairs of primitive nonzero vectors as above, taken
+modulo independent signs and over all marked classes, correspond
+bijectively to data
+\[
+ (I,J,\alpha,\beta),\qquad
+ (\alpha)=I^2\bar J,\quad(\beta)=IJ^2,
+\]
+with primitive integral $I,J$, modulo independent signs of the generators.
+\end{lemma}
+\begin{proof}
+The relations force $[I]^5=1$ and $[J]=[I]^2$. Given the data, write
+$I=xI_0,J=yJ_0$. Divide the generators by $x^2\bar y,xy^2$
+respectively. All choices of $x,y$ give the same marking. After fixing
+its representative one can adjust the two multipliers by units to
+obtain \eqref{eq:gens} up to signs. Two such choices differ by units
+whose free exponents lie in the kernel of $L$, hence by signs.
+\end{proof}
+
+\subsection{The test}
+Fix a nonnegative $W\in C_c^\infty(\R^2)$ even in each variable,
+supported away from the axes and with $\int W=2\zeta(2)$. For $T\ge1$
+put
+\[
+ W_T(z)=T^{-2} W(z/T),\qquad
+ E_T(\Lambda)=\frac12\sum_{z\in\Lambda_{\prim}} W_T(z).
+\]
+We use the elementary facts
+\begin{equation}\label{eq:primitive}
+ E_T(\Lambda)\ll_W 1,\qquad
+ E_T(\Lambda)=1+o_{\epsilon,W}(1)\quad(T\to\infty)
+ \quad\text{if }\lambda_1(\Lambda)\ge\epsilon>0 ,
+\end{equation}
+uniformly for unimodular planar lattices with the stated minimum.
+Indeed take a shortest vector of length $s\ll1$ and a second basis
+vector with projection of length $1/s$ orthogonal to it and parallel
+component at most $s/2$. In a disk of radius $O_W(T)$, the central
+row has at most two primitive points. The other $O_W(Ts)$ rows have
+$O_W(1+T/s)$ points each. For $s\ge\epsilon$ the basis and inverse
+matrix are uniformly bounded. Counting the ordinary lattice sum on
+a mesh by integrating on fundamental parallelograms gives an error
+$O_{\epsilon,W}(T/d+1)$ for the weight $W(dz/T)$ at each
+$d\ll_{\epsilon,W}T$. M\"obius inversion and the normalization of $W$
+give the second assertion, with error $O_{\epsilon,W}(T^{-1}\log(2T))$.
+
+In what follows put $Q=X^{1/4}$ and work on the interval $X<D\le2X$.
+Write $\sum_D^{\calA}$ for this interval with the prescribed local
+conditions. Define
+\[
+ \mathcal S_T(X)=\sum_D^{\calA}\sum_m E_T(\Lambda_1(m))E_T(\Lambda_2(m)).
+\]
+By Lemma~\ref{lem:orbit} each summand can be unfolded into the data
+of that lemma, with weight $W_T(\mathbf x)W_T(\mathbf y)$.
+
+\section{Controlling the cusp}\label{sec:cusp}
+For generators in Lemma~\ref{lem:orbit} define
+\[
+ v=c_D(\alpha),\quad w=c_D(\beta),\quad
+ s=c_D(\alpha\beta/b),\qquad r=c_D(\alpha\bar\beta/a).
+\]
+When $vw\ne0$ fix signs so that $v,w>0$. The traces $u,u'$ satisfy
+\begin{equation}\label{eq:traces}
+ u=(bs-ar)/w,\quad u'=(bs+ar)/v,\quad
+ bv^2-aw^2=sr,\quad D=(u^2-4a^2b)/v^2 .
+\end{equation}
+Consequently $a,v,w,s,r$ determine both generators and $D$.
+They also recover the ideals as the unique fifth roots of
+$(\alpha^2\beta/b^2)$ and $(\beta^2\bar\alpha/a^2)$.
+For bounded vectors in \eqref{eq:vectors} all these tuples have
+$|a|,|b|,|s|,|r|\ll Q^2$, $v,w\ll Q$. For the products in $s,r$,
+the normalized absolute embedding sizes, after division by $D$, are
+$|\mathbf x_i|^3|\mathbf y_i|$ and
+$|\mathbf x_i||\mathbf y_{3-i}|^3$ by \eqref{eq:monomials}.
+
+We recall the input from \cite[\S2]{B}. Put $g=(v,w)$, $q=v/g$,
+$t=w/g$. There is $e\mid g,a,b$ with $(e,qtg/e)=1$ and $eg\mid s,r$.
+One has $aq^2\equiv(s/g)^2\bmod t$, $bt^2\equiv(r/g)^2\bmod q$.
+Modulo $((g/e)/(2,g/e))^2$ one has for some units $l,\xi$
+\[
+ (a,b,s/g,r/g)\equiv(l^2,l^2\xi^2,l(q+t/\xi),l\xi(q\xi-t)).
+\]
+These conditions are local consequences of primitivity and the two
+ideal relations. Together with \eqref{eq:traces}, $D\le2X$ and the box
+bounds they give, by \cite[Proposition 2.1]{B}, for $\sigma=1/10000$,
+\begin{equation}\label{eq:tail}
+ \sum_{\text{data in the bounded box},\ vw\ne0}
+ \left(\frac{gQ}{\min(v,w)}\right)^\sigma\ll X .
+\end{equation}
+Constants may depend on the fixed box. This estimate counts all data
+in the box. No preferred choice of vectors is required.
+
+For $vw=0$ with exactly one generator rational, the argument in
+\cite[\S2.3]{B} bounds the number of bounded data by
+$O_{\eps}(X^{3/4+2\eps})$. To clarify multiplicity, if $\alpha$ is
+rational then $J=I_s^2$ and $(\beta)=I_s^5 I_r$, with subscripts
+denoting split and ramified parts. Thus $\beta$ determines $I,J$
+and fixes $\alpha$ up to sign. The other case gives
+$I=\bar J_s^2$ and $(\alpha)=\bar J_s^5\bar J_r$.
+The remaining generator has norm in absolute value $M^5R$ with
+$M\ll Q$, $MR\ll Q^2$, $R\mid D$ squarefree, and its nonzero second
+coordinate is $O(Q)$. These are exactly the bounds used in that count.
+If both are rational, the two fifth powers of the primitive ideals
+are generated by rational numbers. Hence $I=J=\OO_D$ and
+$\alpha,\beta=\pm1$. This is the distinguished principal marking.
+
+\begin{proposition}\label{prop:cusp}
+One has
+\[
+ \lim_{T\to\infty}\limsup_{X\to\infty}\frac1X
+ \left|\mathcal S_T(X)-\sum_D^{\calA}(5t_D-1)\right|=0 .
+\]
+\end{proposition}
+\begin{proof}
+For each marking other than the distinguished one take a shortest
+vector in each lattice. Both are bounded. If either length is below
+$\epsilon\le1$, \eqref{eq:monomials} gives $\min(v,w)\ll\epsilon Q$
+in the irrational case. By \eqref{eq:tail} and the rational estimate,
+at most $O(\epsilon^\sigma X+X^{9/10})$ such markings occur.
+For the distinguished marking take $I_0=J_0=\OO_D$ and
+$\alpha_0=\beta_0=1$. The two lattices are $D^{-1/4}\OO_D$ under
+the real embeddings. Irrational vectors have coordinate difference
+at least $D^{1/4}$ and the only primitive rational vectors are
+$\pm D^{-1/4}(1,1)$. Thus for fixed $T$ its weight vanishes for
+large $D$. For the remaining markings use \eqref{eq:primitive},
+the exceptional estimate just proved and $\sum_D^{\calA}t_D\ll X$
+from \cite{B}. Take limits in $X$, then $T$, then $\epsilon\downarrow0$.
+\end{proof}
+
+\section{The integral model and the local measure}\label{sec:model}
+We give details of the signed version of the integral model in
+\cite[\S3]{P}. For a cube $F=(v,k,m,l,n,p_*)$ write
+\begin{align*}
+ q_1(F)&=(vn+kl,lm-vp_*,kp_*+mn),\\
+ q_2(F)&=(vm+k^2,lm+vp_*-2kn,lp_*+n^2).
+\end{align*}
+Use a second cube $F'=(w,k',m',l',n',p_*')$. On the variety of pairs
+with $q_2(F)=q_1(F')$ and $q_2(F')=\overline{q_1(F)}$, where a bar
+negates the middle coefficient, write
+\[
+ q_1(F)=(a,b_1,c_1),\qquad q_1(F')=(b,b_2,c_2),\qquad
+ D=b_1^2-4ac_1=b_2^2-4bc_2 .
+\]
+Thus our $D$ is the negative of $D(P)$ in \cite{P}. We always take
+$a,b\ne0$. The strip condition will mean
+$-|a|<b_1\le|a|$ and $-|b|<b_2\le|b|$.
+Set $u=b_1v+2ak$, $u'=b_2w+2bk'$ and
+\[
+ \alpha=(u+v\sqrt D)/2,\quad \beta=(u'+w\sqrt D)/2,\qquad
+ s=k'v+lw,\quad r=l'v-kw .
+\]
+These give $\N\alpha=a^2 b$, $\N\beta=ab^2$ and all identities
+in \eqref{eq:traces} for $vw\ne0$ by direct multiplication.
+
+\subsection{The generator dictionary}
+For a nonsquare discriminant $D$ let $\OO_D$ be the order of discriminant
+$D$. Put
+\begin{align*}
+ I&=(a,(b_1+\sqrt D)/2),& J&=(b,(b_2+\sqrt D)/2),\\
+ \theta&=(b_1-\sqrt D)/(2a),&\psi&=(b_2+\sqrt D)/(2b).
+\end{align*}
+For a primitive form the indicated ideal is invertible, with
+$I\bar I=|a|\OO_D$ or $J\bar J=|b|\OO_D$, by multiplying the two
+generators and using primitivity. Conversely a primitive integral ideal
+of the maximal order is of the displayed shape with its middle
+coefficient unique modulo twice its norm. This follows from Hermite
+normal form. The projection to the second basis coordinate must be
+surjective, since the ideal property would otherwise force both
+coordinates to share a common divisor.
+
+The six values of $c_D$ at $\alpha\theta^i\psi^j$
+($0\le i\le2,0\le j\le1$, first varying $i$) are
+$(v,-k,-m,l,n,-p_*)$. For the second cube replace
+$(\alpha,\theta,\psi)$ by $(\beta,\bar\psi,-\theta)$.
+These are the identities \cite[(3.12)--(3.15)]{P}; for clarity the
+inverse formulas for the first cube are
+\begin{equation}\label{eq:inverse}
+ \begin{aligned}
+ k&=\frac{u-b_1 v}{2a},& l&=\frac{u+b_2 v}{2b},& m&=\frac{b_1k+c_1v}{a},\\
+ n&=\frac{(b_1-b_2)k+2c_1 v}{2b},&
+ p_*&=\frac{2c_1 k-(b_1-b_2)m}{2b}.
+ \end{aligned}
+\end{equation}
+Use $(a,b,b_1,b_2,c_1,c_2,u,v)\mapsto
+(b,a,b_2,-b_1,c_2,c_1,u',w)$ for the second.
+Given the forms and the two norm equations the formulas return a pair
+of cubes with those forms, as follows either by substitution or from
+\cite[Lemma B.2]{P}. Everything is rational in the indicated coordinates,
+so the identities apply with either sign for each leading coefficient.
+
+If the six coordinates of the first cube are integral, all six
+corresponding elements are integral. Indeed for consecutive
+$z,z\theta$ the traces satisfy
+\[
+ \Tr z=b_1c_D(z)-2a c_D(z\theta),\qquad
+ \Tr(z\theta)=2c_1 c_D(z)-b_1c_D(z\theta).
+\]
+Both give the required parity. This also works over $\Z_p$.
+When both forms are primitive, the six elements generate
+$\alpha I^{-2}\bar J^{-1}$ as a fractional ideal, and similarly for
+$\beta$. Integrality and comparison of absolute norms give exactly
+$(\alpha)=I^2\bar J$ and $(\beta)=IJ^2$. Conversely these relations
+give the integral boxes and the signed norm equations upon setting
+$a=\sgn(\N\beta)\N I$, $b=\sgn(\N\alpha)\N J$. Thus for fundamental
+$D$ the integral pairs in the strip with $v,w>0$ correspond bijectively
+to the data in Lemma~\ref{lem:orbit} with irrational generators.
+The values of $s,r$ agree with those used in Section~\ref{sec:cusp}
+by the trace formulas.
+
+\subsection{Five coordinates and their lifts}
+For $vw\ne0$ use the coordinates $(v,w,a,s,r)$ and define
+\begin{equation}\label{eq:chart}
+ b=\frac{aw^2+sr}{v^2},\qquad
+ u=\frac{bs-ar}{w},\qquad u'=\frac{bs+ar}{v},\qquad
+ D=\frac{u^2-4a^2 b}{v^2}.
+\end{equation}
+We use this chart only where $ab\ne0$. For later use the rational
+expressions for a lift simplify to
+\[
+ k=\frac{u-b_1v}{2a},\quad l=\frac{u+b_2v}{2b},\quad
+ m=\frac{b-k^2}{v},\quad n=\frac{a-kl}{v},\quad
+ p_*=\frac{lm-b_1}{v},
+\]
+with the same substitutions as before for the second cube.
+Changing $b_1,b_2$ by multiples of $2a,2b$ preserves integrality of
+the lift. In fact it shifts $\theta,\psi$ by integers, giving invertible
+integral triangular changes in each of the two boxes. This statement
+also follows by rational identities when $D$ is a square.
+
+\begin{lemma}\label{lem:local}
+At a prime $p$ where $\min(\ord_p v,\ord_p w)=0$, integral
+$v,w,a,s,r$ lift to an integral pair of cubes over $\Z_p$ exactly when
+\begin{equation}\label{eq:plucker}
+ a\equiv s^2/v^2\pmod{w\Z_p},\qquad
+ a\equiv v^2r^2/w^4-sr/w^2\pmod{v^3\Z_p},
+\end{equation}
+with the vacuous congruence omitted whenever the indicated modulus is
+the unit ideal. The strip classes $b_1\bmod 2a\Z_p,b_2\bmod 2b\Z_p$
+are then unique.
+
+At other primes impose $D\in\calF_p$. If there is a lift, either $a,b$
+are both units, or they both have valuation one, $p$ ramifies, and
+$v,w$ both have valuation one. The two strip classes are again unique.
+For any fixed valuations of $v,w$ the existence of a lift with
+$D\in\calA_p$ is decided by a fixed finite congruence on the five
+coordinates.
+\end{lemma}
+\begin{proof}
+The first assertion is the local coprime lift
+\cite[Proposition 3.16 and Theorem 3.17]{P}. We include a verification
+that the argument applies to signed coordinates. Necessity follows
+from $b=vm+k^2$, $a=wm'+k'^2$, $r=l'v-kw$ and $s=k'v+lw$.
+For sufficiency suppose $v$ is a unit. Then $b$ in \eqref{eq:chart}
+is integral, and
+\[
+ bs-ar=\big(a w^2s+(s^2-av^2)r\big)/v^2
+\]
+is divisible by $w$. Take $b_1=u/v,b_2=-u/v$ in $\Z_p$. We have
+$c_1=ab/v^2$, $c_2=a^2/v^2$, and the first cube has
+$k=l=0$, $m=b/v$, $n=a/v$, $p_*=-u/v^2$.
+In the second cube
+\[
+ k'=s/v,\qquad l'=r/v,\qquad
+ m'=(a-s^2/v^2)/w,\qquad n'=aw/v^2.
+\]
+Finally $(l'm'-b_2)/w$ is integral since
+$r(a-s^2/v^2)/w+u=aws/v^2$. These choices are forced modulo
+$2a\Z_p,2b\Z_p$ by $k,l$. The other case follows by the symmetry
+$(a,b,v,w,s,r)\mapsto(b,a,w,v,r,-s)$, replacing the two generators
+by $\beta,-\bar\alpha$ and the two forms by the second and the
+conjugate of the first.
+
+If $p\mid v,w$, local fundamentality implies primitive forms.
+The ideal argument of \cite[\S2.2]{B}, valid also in the split
+quadratic algebra, gives the dichotomy. In the unit case only the
+parity at $2$ is needed to fix the strip classes. In the ramified
+case $b_i$ is zero modulo odd $p$ by the discriminant identity.
+For $p=2$ the middle coefficients are even and
+$b_i^2\equiv D\bmod8$ fixes them modulo $4$. In either case the
+denominators in \eqref{eq:chart} and \eqref{eq:inverse} have bounded
+valuations. Testing integrality and the specified local conditions
+therefore takes only a fixed amount of precision. When $v$ or $w$ is
+a unit the first part already gives this assertion via
+\eqref{eq:plucker} and \eqref{eq:chart}.
+\end{proof}
+
+\subsection{Measures}
+Define on the real chart $v,w>0$ and the finite charts respectively
+\begin{align}
+ \ddd\nu_\infty&=2\frac{\ddd v\,\ddd w\,\ddd a\,\ddd s\,\ddd r}{v^3w},
+ &
+ \ddd\nu_p&=|2|_p |v^3 w|_p^{-1}\ddd v\,\ddd w\,\ddd a\,\ddd s\,\ddd r .
+ \label{eq:meas}
+\end{align}
+For $\nu_p$ we restrict to tuples in $\Z_p^5$ admitting an integral
+lift with $D\in\calA_p$. Then
+\begin{equation}\label{eq:localdensity}
+ \nu_p(\text{such tuples})=(1-p^{-2})^2\vol(\calA_p).
+\end{equation}
+Indeed this is the fibre calculation of \cite[Theorem B.5 and
+Proposition B.7(iii)]{P} with $D(P)=-D$. The local fundamental sets
+in \cite{P} are exactly the negatives of ours. The fibre measure there
+is $(1-p^{-2})^2$ for each locally fundamental value, including $9/16$
+at $2$. Thus one can restrict to any of our open sets before integrating
+in $D$. For the passage to five coordinates, the lift at fixed
+$v,w,a,s,r$ is one coset of $2a\Z_p\times2b\Z_p$ by
+Lemma~\ref{lem:local}. Its volume cancels the denominators in the two
+form measures. The Jacobian is
+\[
+ \left|\frac{\partial(b,D)}{\partial(s,r)}\right|
+       =\left|\frac{2uu'}{v^3w}\right|
+\]
+at every place. This gives \eqref{eq:meas} with the stated factor
+at $2$. Excluded coordinate hypersurfaces have measure zero.
+
+In real signature, integrating out the two strip coordinates leaves
+\[
+ \frac{|\ddd v\,\ddd w\,\ddd a\,\ddd b\,\ddd D|}{|uu'|}
+\]
+on each branch. For fixed $D>0$ and $a,b$ the signed norm
+equations and $v,w>0$ give one choice of each generator for each
+value of its logarithmic ratio up to null sets. In fact for positive
+norm, the sign is fixed by the ordering of the two absolute embeddings,
+and for negative norm the first embedding must be positive. We have
+\[
+ \left|\frac{\ddd v}{u}\right|=\frac{|\ddd\lambda(\alpha)|}{\sqrt D},
+ \qquad
+ \left|\frac{\ddd w}{u'}\right|=\frac{|\ddd\lambda(\beta)|}{\sqrt D}.
+\]
+The formulas extend by continuity in the logarithmic parameters at
+a zero of a trace. Given the two ratios, take the inverse of $L$ as in
+\eqref{eq:monomials} and use $|a|/\sqrt D,|b|/\sqrt D$ for the
+products of the two pairs of absolute coordinates. On the positive
+quadrant the change from $(x_1,x_2)$ to
+$(x_1x_2,\frac12\log(x_1/x_2))$ has absolute determinant one.
+The four choices of signs of $a,b$ have identical real integrals.
+It follows that, at each fixed $D>0$,
+\begin{equation}\label{eq:realmass}
+ \int W_T(\mathbf x)W_T(\mathbf y)\,\frac{\ddd\nu_\infty}{\ddd D}
+ =4|\det L|\left(\int_{\R_{>0}^2} W_T\right)^2
+ =5\zeta(2)^2 .
+\end{equation}
+The even weight is evaluated on the reconstructed absolute coordinates.
+Signs of generators have already been removed by $v,w>0$.
+
+\section{Discarding nonmaximal orders}\label{sec:sieve}
+Fix $T$ and $P\ge5$. For now take nonsquare $D\in(X,2X]$ fundamental
+at every prime $\le P$. Allow imprimitive forms in the strip and count
+all integral pairs of cubes with $v,w>0$ and the same weight
+$W_T(\mathbf x)W_T(\mathbf y)$, reconstructed by \eqref{eq:monomials}
+and the two logarithmic ratios. We bound the part with $D$ not
+fundamental by $O_W(X/P)$. This is the real analogue of the
+squarefactor estimate of \cite[\S6.3]{P}. Its unit multiplicities
+require a different count.
+
+Write $D=f^2 D_0$ with $D_0$ fundamental, $f>1$ and every prime
+of $f$ larger than $P$. Put
+\[
+ \delta=(a,b_1,c_1),\qquad \delta'=(b,b_2,c_2),\qquad
+ D_1=D/\delta^2,\quad D_2=D/(\delta')^2 .
+\]
+Both contents divide $f$ by the fundamental condition at $2$ and
+the odd prime valuations. Divide the forms by their contents and let
+$I_*,J_*$ be their primitive invertible ideals in the orders of
+discriminants $D_1,D_2$, respectively. Their norms are
+$|a|/\delta,|b|/\delta'$. Denote the maximal order by $\OO$.
+
+\begin{lemma}\label{lem:defect}
+Put
+\[
+ \gamma_1=\frac{\alpha^2\beta}{b^2\delta},\qquad
+ \gamma_2=\frac{\beta^2\bar\alpha}{a^2\delta'}.
+\]
+Then $E_1=(\gamma_1)I_*^{-5}$ and $E_2=(\gamma_2)J_*^{-5}$ are
+integral invertible ideals of norms $\delta^3,(\delta')^3$ in their
+respective orders. Also
+\[
+ G=(\alpha)\OO\,(I_*\OO)^{-2}(\bar J_*\OO)^{-1}
+\]
+is an integral ideal of norm $\delta^2\delta'$ in $\OO$.
+\end{lemma}
+\begin{proof}
+These are the algebraic assertions of \cite[Proposition 3.24]{P}.
+Here is a short verification for the present family, using $2,5\nmid f$.
+As in Section~\ref{sec:model}, the six products for each cube are
+in $\OO_D$. This proves the integrality of $G$ since
+$1,\theta$ span $I_*^{-1}$ and $1,\psi$ span $\bar J_*^{-1}$.
+For the norm after extension use $I_*\bar I_*=(|a|/\delta)$ and
+the corresponding formula for $J_*$.
+
+Put $\gamma=\alpha^2\beta/b^2$ and use an indeterminate $z$.
+With $\alpha_z=\alpha(1+z\theta)^2$, $\beta_z=\beta(1+z\theta)$,
+define $V=c_D(\alpha_z)$, $L_1=c_D(\alpha_z\psi)$,
+$V'=c_D(\beta_z)$, $K'=-c_D(\beta_z\bar\psi)$ and
+$M'=-c_D(\beta_z\bar\psi^2)$. All five are integral polynomials.
+We have the identity
+\begin{equation}\label{eq:quintic}
+ c_D\big(\gamma(1+z\theta)^5\big)
+       = L_1^2 V'+2L_1 K'V-M'V^2 .
+\end{equation}
+Indeed $\alpha_z=bL_1-b\bar\psi V$ by the definitions, so expansion
+of $\alpha_z^2\beta_z/b^2$ proves the formula. It follows that
+$c_D(\gamma\theta^i)$ is integral away from $2,5$ for $0\le i\le5$
+by the binomial coefficients. These coordinates equal
+$c_{D_1}(\gamma_1\theta^i)$. The two trace identities in
+Section~\ref{sec:model} for the primitive first form make all six
+elements integral locally in $\OO_{D_1}$ away from $2,5$. At $2,5$
+both forms are locally primitive in the maximal order, so that the two
+ideal relations hold there and imply the conclusion directly.
+Since these six elements span $\gamma_1 I_*^{-5}$, this proves
+integrality. Absolute norms give
+$|\N\gamma_1|/(|a|/\delta)^5=\delta^3$. Interchanging the two forms
+as in Lemma~\ref{lem:local} gives the assertion for $E_2$ as well.
+\end{proof}
+
+\begin{lemma}\label{lem:orderweight}
+For fixed $D,\delta,\delta',E_1,E_2$ and fixed ideal classes of $I_*,J_*$
+in their orders, the total weight of the cube pairs is $O_W(1)$,
+uniformly in the unit indices and $T\ge1$.
+\end{lemma}
+\begin{proof}
+For the first ideal fix a representative $I_c$ and, if possible, a
+generator $\gamma_c$ of $I_c^5 E_1$. For each pair $(I_*,\gamma_1)$
+write $I_*=x I_c$. Then $\gamma_1=x^5\gamma_c$ after replacing
+$\gamma_c$ by one of at most five unit multiples modulo fifth powers
+and adjusting $x$ by an order unit. The sign is included since $-1$
+is a fifth power. The vector
+\[
+ D_1^{-1/4}\sqrt{\N I_c}
+ \big(e^{\lambda(\gamma_c)/5}x_1,e^{-\lambda(\gamma_c)/5}x_2\big)
+\]
+is primitive in a unimodular lattice from $I_c^{-1}$. Its absolute
+coordinate product equals $|a|/\sqrt D$. Its half logarithmic ratio
+equals $\lambda(\gamma_1)/5=(2\lambda(\alpha)+\lambda(\beta))/5$.
+These are exactly the absolute coordinates tested by $W_T(\mathbf x)$.
+Apply \eqref{eq:primitive} in each of the five lattices. The same
+argument in the other order applies because
+$\lambda(\gamma_2)/5=(-\lambda(\alpha)+2\lambda(\beta))/5$.
+
+For given ideals and generators produced this way the signs of $a,b$
+give at most four choices and the strip coefficients are fixed for each.
+The two logarithmic ratios determine those of $\alpha,\beta$ by
+inverting the displayed relations. The absolute norms are fixed, so
+there are boundedly many possibilities for both generators. The
+inverse formulas then recover the cubes. Thus the product of the two
+independent vector bounds suffices.
+\end{proof}
+
+\begin{proposition}\label{prop:sieve}
+For $D$ as in this section the total weight of the nonfundamental
+nonsquare discriminants is $O_W(X/P)$.
+\end{proposition}
+\begin{proof}
+Fix $f,D_0,\delta,\delta'$. For $p^r\Vert f$ write $i=\ord_p\delta$,
+$j=\ord_p\delta'$. There are at most $\prod_{p\mid f}(2i+j+1)$
+choices of $G$ by unique factorization in $\OO$.
+The number of choices for $E_1$ is at most
+\begin{equation}\label{eq:def}
+ \prod_{p\mid f}2(\lfloor 3i/2\rfloor+1)p^{\min(r-i,\lfloor3i/2\rfloor)} .
+\end{equation}
+Indeed remove the integer content of $E_1$. Locally its valuation is
+between $0$ and $\lfloor3i/2\rfloor$, and the remaining primitive ideal
+has norm with exponent $k\le3i$. Its middle coefficient modulo $p^k$
+satisfies the square-root congruence for $D_1$. For odd $p$ the number
+of such roots is at most $2p^{\min(r-i,\lfloor k/2\rfloor)}$.
+If $k\le\ord_p D_1$ the count is $p^{\lfloor k/2\rfloor}$. Otherwise
+a root requires $\ord_p D_1=2(r-i)$ and division by that square
+reduces to simple lifting with $p^{r-i}$ choices of the remaining
+digits. This proves \eqref{eq:def}. The same bound applies with $j$
+to $E_2$.
+
+The kernel of the extension map from the Picard group of an order
+of conductor $f_1\mid f$ to $\Cl(\OO)$ has $5$-torsion of size
+at most $5^{\omega(f_1)}$. In the standard order exact sequence it
+is a quotient of
+$(\OO/f_1\OO)^\times/(\Z/f_1)^\times$. At $p\mid f_1$ its reduction
+to the residue algebra has $p$-primary kernel and the reduced quotient
+is cyclic (split, inert or ramified). Since $p>5$, this gives the
+bound, also for a quotient by comparing indices of fifth powers.
+
+The condition $[I_*]^5=[E_1]^{-1}$ therefore leaves at most
+$t_{D_0}5^{\omega(f)}$ classes. Once the class of $I_*$ and $G$
+are given, the class of $J_*\OO$ is determined by the relation for
+$G$. The other fifth-power equation now leaves at most $5^{\omega(f)}$
+classes for $J_*$. This is where a second factor of $t_{D_0}$ is
+avoided. Use Lemma~\ref{lem:orderweight} for each such choice.
+
+Summing $t_{D_0}$ up to $2X/f^2$ costs $O(X/f^2)$ by \cite{B}.
+Since $\min(r-i,\lfloor3i/2\rfloor)\le\lfloor3r/5\rfloor$,
+each prime power of $f$ contributes after summing $i,j$
+\[
+ \ll (r+1)^5 p^{-2\lceil2r/5\rceil}.
+\]
+The sum over $r\ge1$ is $O(p^{-2})$, uniformly for $p>5$. Summing
+over $f>1$ with a prime factor $>P$ in this convergent Euler product
+gives the assertion.
+\end{proof}
+
+\section{Uniform control of rare pairs and frequencies}\label{sec:rare}
+We isolate the analytic estimates for fixed real scales. Here and below
+$\ev(z)=\exp(2\pi\ii z)$ and $\ev_m(z)=\ev(z/m)$. In a modular
+exponential a fraction with invertible denominator is interpreted
+in the residue ring. For $h$ prime to $5$ and
+$\lambda\in(\Z/h)^\times$, write $\mu(h,\lambda)$ as in \cite[\S1]{B}.
+It is the first Euclidean minimum of $h^{-1/2}$ times the lattice of
+$(G_1,G_2,H_3,H_4)\in\Z^4$ satisfying
+\[
+ H_3\lambda^3-2H_4\lambda^2-5G_1\equiv
+ -5G_2\lambda^3+2H_3\lambda+H_4\equiv0\pmod h.
+\]
+
+\begin{lemma}\label{lem:moment}
+For $1\le p_0<2$ and $H\ge1$ one has
+\[
+ \sum_{\substack{H/2<h\le H\\5\nmid h}}
+ \sum_{\lambda\in(\Z/h)^\times}(1+\mu(h,\lambda)^{-p_0})
+ \ll_{p_0} H^2 .
+\]
+\end{lemma}
+\begin{proof}
+For $0<\epsilon\le1/10$, a pair with $\mu\le\epsilon$ has a nonzero
+witness in $[-\epsilon\sqrt H,\epsilon\sqrt H]^4$. The estimates
+\cite[Lemma C.16(i), Theorem C.18(ii)]{P} bound the counts according
+as the paired resultant is zero or nonzero by
+\[
+ \ll H(\epsilon\sqrt H)^{6/5}+\epsilon^3 H^2 .
+\]
+If $\epsilon\sqrt H<1$ there is no witness. Otherwise
+$H(\epsilon\sqrt H)^{6/5}\le\epsilon^2 H^2$.
+Sum over dyadic $\epsilon$ and count the remaining pairs trivially.
+\end{proof}
+
+Fix positive integers $A,B,M$ with all primes of $AB$ dividing $M$.
+Use positive integers $q,t\asymp Q$, $(q,t)=(qt,M)=1$, and set
+\[
+ q_*=Aq,\quad t_*=Bt,\quad N=q^3t,\qquad
+ R(x,y)\equiv
+ \begin{cases}
+ x^2/q_*^2 &\pmod t,\\
+ q_*^2 y^2/t_*^4-xy/t_*^2 &\pmod {q^3}.
+ \end{cases}
+\]
+The lift is a homogeneous integral quadratic form. All constants in
+this section may depend on the fixed integers, the two comparison
+intervals and a bounded set of smooth cutoffs. For $n\ne0$ let
+$D_n(q,t)$ count the integer vectors
+\begin{equation}\label{eq:dn}
+ |m_i|,|Y_i|\le C Q^2,\quad i=1,2,\qquad
+ (Y_1,Y_2)\equiv n\bar M\nabla R(m_1,m_2)\pmod N ,
+\end{equation}
+where $\bar M$ denotes an inverse modulo $N$ and $C$ is sufficiently
+large and fixed.
+
+\begin{lemma}\label{lem:rare}
+For $H\ge1$, $Z=H/Q^2$, and $1\le p_0<2$,
+\begin{equation}\label{eq:moment}
+ \sum_{\substack{q,t\\H/2<|n|\le H}}D_n(q,t)^{p_0/2}
+ \ll_{p_0} Q^2 H (1+Z)
+       \left(1+(1+Z)^{p_0} Z^{-p_0/2}\right).
+\end{equation}
+For $H\asymp Q^2$, the part with
+$\ell=(|n|,(5Mqt)^\infty)>L_0$ is $o_{L_0\to\infty}(Q^4)$,
+uniformly in $Q$. Here $(b,c^\infty)$ is the largest divisor of $b$
+supported on the primes of $c$.
+\end{lemma}
+\begin{proof}
+Use the symplectic packing argument from \cite[\S6]{B} for the lattice
+\eqref{eq:dn} scaled by $N^{-1/2}$. The box has bounded scaled sides.
+For a shortest vector of length $\nu$ multiply $Y_1,Y_2$ by $M$,
+then perform the cubic map as in \cite[\S6]{B}, with
+\[
+ (m_1',m_2',Y_1',Y_2')
+   =(B^2 m_1,A^2m_2,(AB)^2 M Y_1,B^4 M Y_2).
+\]
+Explicitly use $G_1=Y_2'/t$, $G_2=(t^2Y_1'+n m_2')/q^3$,
+$H_3=(t^2Y_2'+n m_1'+2q^2Y_1')/q^3$ and
+$H_4=(5Y_1'-2qH_3)/t$. These are integral by the gradient congruences,
+and the two homogeneous cubics at $(q,t)$ have values
+$5nm_1',-5nm_2'$. This is a nonzero vector of norm
+$\ll (1+Z)Q\nu$. Put $h=|n|/\ell$ and $\lambda=q/t\bmod h$.
+We obtain
+\[
+ \sqrt{D_n(q,t)}\ll 1+\nu^{-1}
+ \ll 1+\frac{(1+Z)Q}{\sqrt h\,\mu(h,\lambda)} .
+\]
+For fixed $\ell,h,\lambda$, let
+$r_\ell=\prod_{p\mid\ell,\ p\nmid 5M}p$. We have
+$r_\ell\mid qt$ and $(h,r_\ell)=1$. Assigning each prime of
+$r_\ell$ to $q$ or $t$, the determinant of two distinct pairs with
+the same assignment is a nonzero multiple of $h r_\ell$.
+The angular separation argument thus gives multiplicity
+\[
+ \ll 2^{\omega(r_\ell)}(1+Q^2/(h r_\ell))
+ \ll 2^{\omega(r_\ell)}(1+Z)Q^2/(h r_\ell)
+\]
+because $h r_\ell\le H$. Lemma~\ref{lem:moment} at scale $H/\ell$
+bounds the sum for fixed $\ell$ by
+\[
+ \ll Q^2 H(1+Z)\frac{2^{\omega(r_\ell)}}{r_\ell\ell}
+ \left(1+(1+Z)^{p_0} Z^{-p_0/2}\ell^{p_0/2}\right).
+\]
+The series $\sum_\ell 2^{\omega(r_\ell)}/(r_\ell\ell^{1-p_0/2})$
+converges. Outside the fixed primes of $5M$, its Euler factors are
+$1+O_{p_0}(p^{-2+p_0/2})$. This proves both claims.
+\end{proof}
+
+Here are two applications. If $W_{q,t,n}$ is a smooth function of two
+variables of bounded support with all derivatives through order four
+$O_J((1+|n|/Q^2)^{-J})$, then
+\begin{equation}\label{eq:Wbound}
+ \left|\sum_{x,y\in\Z}W_{q,t,n}(x/Q^2,y/Q^2)
+ \ev\left(\frac{n\bar M R(x,y)}{N}+\alpha x+\beta y\right)\right|
+ \ll_J Q^2(1+|n|/Q^2)^{-J}\sqrt{D_n(q,t)} .
+\end{equation}
+This follows by squaring and differencing as in \cite[Lemma 6.1]{B}.
+For a nonseparated weight sum twice by parts in each variable of the
+correlation, using mixed derivatives. The decay is the product of
+the two inverse-square factors, at lengths $Q^2,Q^2$.
+Subtracting a representative in each frequency cell of side $Q^{-2}$
+gives \eqref{eq:dn} since $N\asymp Q^4$.
+
+After multiplying \eqref{eq:Wbound} by $O(Q^{-2})$, the total over
+$q,t$ and $0<|n|\le Q^2/L_1$ is $O(Q^4/\sqrt{L_1})$ by
+\eqref{eq:moment} with $p_0=1$ and dyadic summation. The part with
+$|n|\ge L_1 Q^2$ is $O(Q^4/L_1)$ for $J\ge6$. In the central range
+one can discard $\ell>L_0$ with arbitrarily small normalized error
+for fixed $L_1$, by Lemma~\ref{lem:rare}. Also any set of pairs of
+cardinality at most $\epsilon Q^2$ contributes
+$O_{L_1}(\epsilon^{1/3}Q^4)$ there by H\"older with $p_0=3/2$.
+These latter conclusions require only an upper bound for the absolute
+values of the individual frequency terms.
+
+\begin{corollary}\label{cor:rare}
+For fixed $g$ and $c>0$ consider fundamental data of
+Section~\ref{sec:cusp} in a fixed box with $v,w\ge cQ$, $(v,w)=g$.
+Any $o(Q^2)$ set of pairs $(v,w)$ contributes $o(Q^4)$ tuples,
+uniformly as the proportion tends to zero. For any fixed $P$ this
+applies, in the iterated limit, to pairs for which the part of
+$(v/g)(w/g)$ supported on primes at most $P$ exceeds $R_0$,
+as $R_0\to\infty$.
+\end{corollary}
+\begin{proof}
+Use $q=v/g,t=w/g,x=s/g,y=r/g$ and $A=B=M=1$. The congruences in
+Section~\ref{sec:cusp} and $bq^2-at^2=xy$ give
+$a\equiv R(x,y)\bmod N$. Majorize $a,x,y$ by smooth cutoffs of length
+$O(Q^2)$. Poisson summation in $a$ yields a zero term $O(Q^2)$ per
+pair and nonzero terms of the form \eqref{eq:Wbound} with the prefactor
+$O(Q^{-2})$. Use the preceding bounds by first fixing $L_1$ large.
+For the last statement, the proportion in question is bounded by a
+constant times
+$\sum_{d>\sqrt{R_0},\,p\mid d\Rightarrow p\le P} d^{-1}$,
+which tends to zero by a finite Euler product.
+\end{proof}
+
+\section{A signed smooth counting lemma}\label{sec:analytic}
+Here $20\mid M$ and $q,t,A,B,N,R$ are as in Section~\ref{sec:rare}.
+Fix one residue class of $(q,t,a,x,y)$ modulo $M$, with $qt$ a unit.
+Let $F\in C_c^\infty(\R_{>0}^2\times\R^3)$ be fixed. Write
+$F_Q(q,t,a,x,y)=F(q/Q,t/Q,a/Q^2,x/Q^2,y/Q^2)$.
+
+\begin{proposition}\label{prop:analytic}
+Sum $F_Q$ over $(q,t,a,x,y)$ in the specified class with
+$(q,t)=1$ and $a\equiv R(x,y)\bmod N$. The result is
+\begin{equation}\label{eq:expected}
+ \frac{Q^4}{M^5}\prod_{p\nmid M}(1-p^{-2})
+ \int_{\R_{>0}^2\times\R^3}F(\xi,\tau,U,V,W)
+ \frac{\ddd\xi\,\ddd\tau\,\ddd U\,\ddd V\,\ddd W}{\xi^3\tau}
+ +o(Q^4).
+\end{equation}
+There is no sign restriction on the last three variables.
+\end{proposition}
+
+\subsection{The theta inputs}
+We state the two analytic results used below in the notation of
+\cite[Theorems 5.7 and C.31]{P}. For $k$ prime to $10$ and a unit $u$
+modulo $k$ put
+\[
+ \mathcal Q_u(h,\lambda)=u^5 h^2-\tfrac12 u^3 h\lambda
+                  +\tfrac1{20}u\lambda^2\quad\bmod k .
+\]
+Fix a modulus $M_0$ and nonzero rationals $c_x,c_h,c_\lambda$ whose
+numerators in absolute value and denominators divide $M_0$.
+Fix residue classes of $(q,t,k,h,\lambda)$ modulo $M_0$ with
+$(k,10M_0)=1$ in the sense of \cite[Theorem 5.7]{P}; we take
+$20\mid M_0$. For $\Psi\in C_c^\infty(\R^5)$ supported where the
+first, second and fifth coordinates are positive, the input is
+\begin{equation}\label{eq:theta}
+ \sum_{H\le k<2H}\sum_{\substack{q,t>0\\(q,t)=(qt,k)=1}}
+ \sum_{h,\lambda\in\Z}\frac{1}{\sqrt H}
+ \Psi\left(\frac q{\sqrt k},\frac t{\sqrt k},
+           \frac h{\sqrt k},\frac\lambda{\sqrt k},\frac kH\right)
+ \ev_k\big(-\mathcal Q_{c_x t/q}(c_hh,c_\lambda\lambda)\big)
+ =o(H^2)
+\end{equation}
+with all the stated residue conditions. Also the function
+\[
+ \Theta_f(k,u)=\frac1{\sqrt k}\sum_{h,\lambda\in\Z}
+ f(h/\sqrt k,\lambda/\sqrt k)
+ \ev_k(-\mathcal Q_u(c_h h,c_\lambda\lambda)),
+\]
+with the same conditions on $h,\lambda$, satisfies
+\begin{equation}\label{eq:ms}
+ \sum_{\substack{H\le k<2H\\(k,10M_0)=1}}
+ \sum_{u\in(\Z/k)^\times}|\Theta_f(k,u)|^2
+ \ll_{M_0} H^2 L_0^6\|f\|_{C^6}^2
+\end{equation}
+for $f$ smooth supported on $[-L_0,L_0]^2$, $L_0\ge1$.
+In \eqref{eq:theta} one may therefore take $\Psi$ compactly supported
+in the first, second and fifth variables and uniformly Schwartz in the
+other two, with this decay for every derivative. To see this, use
+smooth dyadic annuli of radius $L_0$ in the two Schwartz variables.
+Separate the other three variables by Fourier inversion on a fixed
+box, with a smooth cutoff equal to one on their supports. The resulting
+$C^6$ norms in the two variables are $O_J(L_0^{-J}(1+|\xi|)^{-5})$
+at Fourier variable $\xi\in\R^3$, by integrations by parts. For fixed
+$k,u$ there are $O(1)$ primitive pairs with the prescribed ratio in
+the bounded scaled box by determinant separation. Thus Cauchy--Schwarz
+and \eqref{eq:ms} give $O_J(H^2 L_0^{3-J})$ on each annulus after
+integration. This proves the extension by truncation.
+
+\subsection{Removing atypical frequencies}
+We give the proof of Proposition~\ref{prop:analytic}. Write
+$L=MN$, let $a_0,x_0,y_0$ be the specified residues and use a Fourier
+transform with negative sign in the exponential. Poisson summation in
+$a$ contributes a factor $Q^2/L$ and for frequency $n\in\Z$ the
+character
+\[
+ \ev_M(n\overline N a_0)\,\ev_N(n\overline M R(x,y))
+\]
+times the Fourier transform of $F$ in its third variable evaluated
+at $n Q^2/L$. For $n=0$ the sums over $x,y$ may be replaced by
+their integrals with factor $1/M^2$ by smooth Riemann summation.
+For $q,t$ the density of coprime pairs in their class is
+$M^{-2}\prod_{p\nmid M}(1-p^{-2})$ by M\"obius inversion.
+Indeed, for each fixed divisor prime to $M$ this is an ordinary
+Riemann sum on the corresponding subgrid and the tail is bounded
+using $O(Q^2/d^2)$ pairs of positive multiples of $d$.
+This gives exactly the main term of \eqref{eq:expected}.
+
+For $n\ne0$ expand the $x,y$ residue conditions by additive characters
+modulo $M$. The estimates in Section~\ref{sec:rare} apply to the
+resulting weight because $N\asymp Q^4$ and the partial Fourier transform
+has rapid decay with all derivatives. With arbitrarily small error
+after division by $Q^4$ we can thus insert a smooth cutoff restricting
+$|n|/Q^2$ to a fixed compact subinterval of $(0,\infty)$, and then
+restrict $\ell=(|n|,(5Mqt)^\infty)$ to a fixed bounded range. For
+fixed $\ell$, discard pairs with the part of $qt$ supported on
+$\ell$ larger than a fixed sufficiently large constant. This is justified
+by the rare-pair bound of Section~\ref{sec:rare}, since the proportion
+is bounded by the tail of a finite Euler product.
+
+Now fix both of these bounded parts of $q,t$. Absorb them into $A,B$,
+respectively, and their cube and first power into $M$, so that
+$L=M q^3t$ stays unchanged after renaming $q,t$. More explicitly if
+the old variables are $a' q,b't$, the new constants are
+$Aa',Bb',M(a')^3 b'$. Split the original residues into classes
+modulo the enlarged $M$. At factors of $a',b'$ impose the original
+congruences on $a$ by these fixed classes. The remaining $q,t$ are
+coprime to the enlarged $M$ and $\ell$. The equality of the Poisson
+frequency terms before and after this step follows because the
+progression for $a$ has the same modulus and the same residue for
+each $x,y$. One may recombine the finite Fourier expansions before
+this split. Thus in the surviving sums
+\begin{equation}\label{eq:generic}
+ n=\sigma d k,\quad \sigma=\pm1,\quad d=\ell\text{ fixed},\quad
+ C=4Md,\quad C,k,q,t\text{ pairwise coprime},\quad k\asymp Q^2.
+\end{equation}
+The support primes of $d$ are now all in $M$, and $q,t$ are units
+at the support primes of $AB$. The restrictions on the fixed parts are
+finite congruences. The new smooth weight incorporates the constant
+rescalings of $q,t$.
+
+\subsection{Exact transformation of the remaining sum}
+For specificity we detail the calculation of \cite[\S6.5, Step 3]{P}
+with the coefficient of the quadratic form equal to one. This version
+allows the full signed weight in the proposition. Fix the additive
+characters $\ev_M(a_1x+a_2y)$ of the two residue conditions.
+Throughout, bounded factors depending only on residue classes of the
+displayed variables modulo a fixed integer are retained as periodic
+coefficients. Before summation in $x$ the moving phase is
+\[
+ \ev_t\left(\frac{n x^2}{M q^3 q_*^2}\right)
+ \ev_{q^3}\left(\frac n{Mt}
+       \left(\frac{q_*^2 y^2}{t_*^4}-\frac{xy}{t_*^2}\right)\right)
+ \ev_M(a_1x+a_2y).
+\]
+
+\paragraph{First transform.}
+Apply Poisson summation in $x$ modulo $L$, taking the dual index
+to be $-b'$. Modulo $M$ and $q^3$ the complete sums give the factors
+$M,q^3$ and the conditions
+\begin{equation}\label{eq:coset}
+ b'\equiv a_1 q^3 t\pmod M,\qquad
+ t_*^2 b'+ny\equiv0\pmod {q^3}.
+\end{equation}
+The odd quadratic Gauss sum modulo $t$ gives, apart from a fixed
+periodic factor,
+\[
+ \sqrt t\left(\frac{kq}{t}\right)
+ \ev_t\left(\frac{-\sigma A^2(b')^2}{Ckq}\right).
+\]
+Indeed its quadratic and linear coefficients are $n/(MA^2 q^5)$
+and $-b'/(Mq^3)$, respectively. The remaining $y^2$ term at $q^3$
+reduces by \eqref{eq:coset} to
+$\ev_q(4\sigma A^2(b')^2/(Ckt))$. The initial two Poisson factors
+and these complete sums give the prefactor
+$Q^4/(M q^3 t^{3/2})$, apart from fixed factors.
+
+For pairwise coprime moduli the sum of the reciprocals in the Chinese
+remainder decomposition of $1/\prod m_i$ is
+$\sum_i \overline{\prod_{j\ne i}m_j}/m_i\bmod1$.
+Apply this identity to $C,k,q,t$ to exchange the denominator $t$.
+With $J=\sigma A^2(b')^2$, the phase becomes
+\begin{equation}\label{eq:three}
+ \ev_q(5J/(Ckt))\,\ev_k(J/(Ctq))\,\ev_C(J/(tqk))\,
+ \ev_M(a_2 y)\,\ev(-J/(Ctqk)).
+\end{equation}
+The last, real, factor is included in the smooth weight.
+In terms of $b'Q^2/L$ and $y/Q^2$ this weight is Schwartz in the first
+variable, compactly supported in the second, with uniform seminorms
+on compact ranges of $q/Q,t/Q,k/Q^2$. Indeed the first two transforms
+evaluate the partial Fourier transform of $F$ at
+$(nQ^2/L,-b'Q^2/L)$ and the new real phase is a quadratic with bounded
+rescaled coefficients.
+
+\paragraph{Second transform.}
+A period sublattice preserving \eqref{eq:coset} and the finite
+characters in \eqref{eq:three} is generated in the $(b',y)$ plane by
+\[
+ (Ckq,-4\sigma M t_*^2 q),\qquad (0,Mq^3).
+\]
+It has determinant $CMkq^4$. The elements of its dual are
+\begin{equation}\label{eq:dual}
+ \xi_1=\frac{4t_*^2 h+q^2\lambda}{Ckq^3},\qquad
+ \xi_2=\frac{\sigma h}{Mq^3},\qquad h,\lambda\in\Z .
+\end{equation}
+Use Poisson summation on its cosets. Choose $c\equiv t_*^2/n\bmod q^3$
+with $4M\mid c$. The finite sum runs over $b'\bmod Ckq$ with the
+first condition of \eqref{eq:coset}, and $y=-cb'+q^3j$ for $j\bmod M$.
+Summing $j$ gives $M\one_{h\equiv-\sigma a_2q^3\bmod M}$.
+The remaining linear coefficient of $b'$ from the dual is
+\[
+ \xi_1-c\xi_2=\frac{N_1}{Ck}+\frac{\lambda}{Ckq},\qquad
+ N_1=\frac{4h(t_*^2-nc)}{q^3}\in\Z,\quad
+ N_1\equiv 4h t_*^2/q^3\pmod {Ck}.
+\]
+The sum at $C$ is a bounded periodic factor. At $q$ and $k$ the
+quadratic and linear coefficients are respectively
+\[
+ \left(\frac{5\sigma A^2}{Ckt},\frac\lambda{Ck}\right),\qquad
+ \left(\frac{\sigma A^2}{Ctq},\frac1C
+       \left(\frac{4t_*^2 h}{q^3}+\frac\lambda q\right)\right).
+\]
+The two Gauss sums give $\sqrt{qk}$, moving Jacobi symbols
+$\big(\frac{kt}{q}\big)\big(\frac{tq}{k}\big)$, fixed periodic
+coefficients and the phase
+\begin{equation}\label{eq:twophase}
+ \ev_q\left(\frac{-\sigma t\lambda^2}{20A^2 Ck}\right)
+ \ev_k\left(-\frac{\sigma tq}{4A^2 C}
+ \left(\frac{4t_*^2 h}{q^3}+\frac\lambda q\right)^2\right).
+\end{equation}
+All uses of the quadratic Gauss formula here have unit quadratic
+coefficient at an odd modulus. By quadratic reciprocity the three
+moving Jacobi symbols have product depending only on $q,t,k\bmod4$.
+
+\paragraph{The quintic phase.}
+Set $C_1=20A^2 C$. Exchange $q$ in the first character of
+\eqref{eq:twophase} by reciprocity on $C_1,k,q$. This introduces a
+periodic factor at $C_1$, the real factor
+$\ev(-\sigma t\lambda^2/(C_1 kq))$ and
+$\ev_k(\sigma t\lambda^2/(C_1q))$. Combining the two $k$-phases,
+writing $z=t/q\bmod k$, gives
+\[
+ \ev_k\left(-\frac{\sigma}{A^2 C}
+ \left(4B^4z^5 h^2+2B^2z^3h\lambda+\tfrac15 z\lambda^2\right)\right)
+ =\ev_k(-\mathcal Q_{c_x z}(c_h h,c_\lambda\lambda)),
+\]
+with $c_x=\sigma/C$, $c_h=2B^2 C^2/A$, $c_\lambda=-2/A$.
+All other finite factors are periodic modulo, for example,
+$M_0=80 A^2 B^2 C^2$, whose prime factors divide $C$. This includes
+the fixed-numerator Jacobi symbols by quadratic reciprocity.
+Thus $k$ is a unit at $10M_0$.
+
+Rescaling the Fourier integral in $(b',y)$ by $b'Q^2/L,y/Q^2$
+gives Jacobian $L$. The combined prefactor, apart from the periodic
+coefficients, is
+\[
+ \frac{Q^4}{M q^3 t^{3/2}}\,
+ \frac{M\sqrt{qk}}{CMkq^4}\,L
+ =\frac{Q^4}{Cq^{7/2}t^{1/2}\sqrt k}.
+\]
+On each interval $H\le k<2H$ with $H=2^jQ^2$ only finitely many
+fixed $j$ occur. This factor is $H^{-1/2}$ times a fixed smooth
+function of $q/\sqrt k,t/\sqrt k,k/H$. The rescaled dual frequencies
+$\xi_1 L/Q^2,\xi_2Q^2$ in \eqref{eq:dual} are an invertible linear
+function of $h/\sqrt k,\lambda/\sqrt k$ with coefficients and inverse
+uniformly bounded and smooth on the support. Fourier transformation
+therefore gives uniform Schwartz decay in those two variables, also
+after multiplication by the final real factor. Use a smooth extension
+in $k/H$ equal to the original expression on $[1,2]$. Splitting into
+residue classes modulo $M_0$ gives precisely the sums in
+\eqref{eq:theta}, with the Schwartz extension proved above.
+Each is $o(H^2)=o(Q^4)$. For the fixed truncations their number is
+bounded. Letting the discarded proportions tend to zero in reverse
+order proves Proposition~\ref{prop:analytic}.\hfill$\square$
+
+\section{Combining real and finite conditions}\label{sec:finish}
+Fix $T\ge1$ and $\epsilon>0$. Let $\chi_\epsilon$ be a smooth function
+on the positive real axis with values in $[0,1]$, zero below
+$\epsilon$ and one above $2\epsilon$. Let $\phi\ge0$ be smooth of
+compact support in $(1/2,3)$. In the coordinates of \eqref{eq:chart}
+use the weight
+\begin{equation}\label{eq:bulkW}
+ \mathcal W_Q=
+ \phi(D/Q^4)\chi_\epsilon(v/Q)\chi_\epsilon(w/Q)
+ W_T(\mathbf x)W_T(\mathbf y),
+\end{equation}
+extended by zero off $v,w>0$, $D>0$, $ab\ne0$. Reconstruct the positive
+absolute coordinates by the inverse logarithmic map following
+\eqref{eq:monomials}. This is a fixed smooth compactly supported
+function of $v/Q,w/Q,a/Q^2,s/Q^2,r/Q^2$. Indeed the test is supported
+away from the axes, so $|a|,|b|\asymp_T Q^2$ and all four absolute
+embedding values for $\alpha,\beta$ are $\asymp_T Q^3$. The real
+identities for $s,r$ then bound them by $O_T(Q^2)$. No division by a
+vanishing trace is needed. Write $\mathcal W_1$ for the normalized
+function with $Q=1$.
+
+Choose $G\ge1$ and $P>\max(5,G)$, with $P$ containing all exceptional
+primes of $\calA$. For the moment impose the conditions
+\begin{itemize}
+\item there is an integral pair of cubes in the strip giving the tuple,
+and $D\in\calA_p$ for $p\le P$,
+\item $g=(v,w)\le G$, and the parts of $v/g,w/g$ supported on primes
+$\le P$ are each at most $R_0$.
+\end{itemize}
+Call the weighted count $S(Q;G,P,R_0)$. The local conditions may
+also include a further compact open restriction across primes $\le P$.
+The count includes square and nonfundamental discriminants unless
+ruled out by these conditions. Multiplicity is one by the local lift
+lemma and the Chinese remainder theorem for $b_1,b_2$.
+
+For $p\le P$ use the measures \eqref{eq:meas} with $D\in\calA_p$.
+On their product let
+\[
+ g_P=\prod_{p\le P}p^{\min(\ord_p v,\ord_p w)},\qquad
+ A_P=\prod_{p\le P}p^{\ord_p v}/g_P,\qquad
+ B_P=\prod_{p\le P}p^{\ord_p w}/g_P ,
+\]
+with the division by $g_P$ outside each product. Let
+$\mu_P(G,R_0)$ denote the product measure with
+$g_P\le G$, $A_P,B_P\le R_0$ and any further finite restriction.
+
+\begin{proposition}\label{prop:bulk}
+For the fixed parameters one has
+\begin{equation}\label{eq:bulk}
+ \lim_{Q\to\infty}\frac{S(Q;G,P,R_0)}{Q^4}
+ =
+ \left(\int \mathcal W_1\,\ddd\nu_\infty\right)
+ \mu_P(G,R_0)\prod_{p>P}(1-p^{-2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+There are only finitely many triples $g,A,B$ of prescribed small-prime
+parts. Write
+\[
+ v=gAq,\quad w=gBt,\qquad s=gx,\quad r=gy .
+\]
+The divisibilities by $g$ follow directly from $s=k'v+lw,r=l'v-kw$.
+Here $(q,t)=1$ and $qt$ has no prime factor $\le P$.
+At the small primes the locally permitted values of $(q,t,a,x,y)$
+are a finite union of classes modulo some $M$ supported on primes
+$\le P$, divisible by $20$ and every prime $\le P$, by
+Lemma~\ref{lem:local}. At primes $>P$ one of $v,w$ is a unit. The
+two congruences \eqref{eq:plucker} give exactly $a\equiv R(x,y)\bmod q^3t$
+with $R$ as in Section~\ref{sec:rare}. Conversely if all these
+conditions hold, $b,u,u',D$ from \eqref{eq:chart} are integral locally
+everywhere. The two strip classes have simultaneous integral
+representatives by the Chinese remainder theorem. The formulas for
+the cubes then give rational coordinates integral at every prime and
+hence integral globally.
+
+For one class modulo $M$ use Proposition~\ref{prop:analytic} with
+the fixed rescaling in $\mathcal W_Q$. The Jacobian in
+$(v,w,a,s,r)$ of this substitution is $g^4 AB$ while
+$v^3w=g^4 A^3 B q^3t$. Consequently the integral in
+\eqref{eq:expected} is $(A^2/2)\int \mathcal W_1\,\ddd\nu_\infty$.
+At primes $\le P$ the measure of this class is
+\[
+ \prod_{p\le P}|2|_p\,|A^{-2}|_p\, |M|_p^5
+ =\frac{A^2}{2M^5} ,
+\]
+since $q,t$ are local units. The two factors agree. Sum over the
+classes and the triples to get \eqref{eq:bulk}.
+\end{proof}
+
+\subsection{Removing the cutoffs}
+For the finite restrictions in \eqref{eq:bulk}, first let
+$R_0\to\infty$ with $G,P$ fixed. This removes the two bounds on
+$A_P,B_P$ by monotone convergence. We explain the uniformity in $P$
+for the next step. Normalize each $\nu_p$ on its allowed set to a
+probability measure using \eqref{eq:localdensity}. For all sufficiently
+large $p$ the probability that $p\mid v,w$ is $O(p^{-2})$.
+Indeed this is the local estimate of \cite[Lemma B.8]{P}; it also
+follows by first fixing $D$ and using the two independent generator
+fibres conditional on the forms. When $a,b$ are units, the condition
+$p\mid v$ fixes the trace modulo $p$ to at most two possibilities on
+a smooth norm conic with $\gg p$ points. The same holds for $w$.
+In the remaining case $p\mid D$ and $p\mid a,b$. At a ramified odd
+prime the proportion of primitive forms with leading coefficient
+zero modulo $p$ is $1/(p+1)$, by counting the nonzero triples
+$4ac_1-b_1^2=0$ over $\mathbb F_p$. Restricting to the norm orbit
+loses at most a factor two on each form by \cite[Theorem B.5]{P}.
+This gives the estimate. For any fixed finite set of primes the
+valuations are finite almost everywhere. Hence
+\begin{equation}\label{eq:prob}
+ \sup_{P>G}\Pr(g_P>G)\ \longrightarrow\ 0\qquad (G\to\infty).
+\end{equation}
+For example, first discard the union of the events $p\mid v,w$ for
+$p>P_1$ using the convergent prime sum, and then use the finite set
+$p\le P_1$. The same error bound holds for the mass lost inside any
+additional finite restriction. The unrestricted product on the right
+of \eqref{eq:bulk}, after removing the small-prime cutoffs, tends to
+$\delta_\calA/\zeta(2)^2$ by \eqref{eq:localdensity}.
+
+For the upper estimate use \eqref{eq:bulk} without any additional
+restriction. For the lower estimate choose a fixed finite set $S$ of
+odd primes at which $\calA_p=\calF_p$, and take $P>\max S$. Impose
+the additional condition that $D$ is a quadratic nonresidue at
+least one prime of $S$. This excludes every square discriminant.
+Under the local product law the proportion lost is
+\begin{equation}\label{eq:nonsquare}
+ \prod_{p\in S}\left(1-\frac{p}{2(p+1)}\right).
+\end{equation}
+Indeed the unnormalized volume of nonsquare units is $(p-1)/(2p)$
+and the density per locally fundamental $D$ is constant. The loss
+tends to zero as the size of $S$ grows. For this lower estimate,
+subtract all nonfundamental discriminants by Proposition~\ref{prop:sieve}
+with cost $O_{W,\phi}(X/P)$. Its proof works on the fixed enlarged
+interval $X/2<D<3X$.
+
+On the fundamental side, for fixed $T$ the omitted points with
+$(v,w)>G$ or $\min(v,w)<2\epsilon Q$ have total weight
+$O_T((G^{-\sigma}+\epsilon^\sigma)X)$ by \eqref{eq:tail}.
+This notation uses $(v,w)$ for the gcd. The discarded rational
+generators have weight $o_T(X)$ by Section~\ref{sec:cusp}.
+For each fixed $G,P,\epsilon$, Corollary~\ref{cor:rare} controls the
+discarded large smooth parts with normalized error tending to zero
+as $R_0\to\infty$ after taking $X\to\infty$.
+Take smooth upper and lower approximations $\phi$ to $\one_{(1,2]}$,
+of integrals arbitrarily close to one. For fixed $T,\phi,\epsilon,G,S$
+apply the two bounds, taking limits in $X$, then $R_0$, then $P$.
+Let $G$ and $|S|$ tend to infinity using \eqref{eq:prob} and
+\eqref{eq:nonsquare}. Finally take $\epsilon\downarrow0$ in the real
+integral by dominated convergence and \eqref{eq:realmass}.
+Squeezing the integral of $\phi$ gives, for every fixed $T\ge1$,
+\[
+ \lim_{X\to\infty}\frac{\mathcal S_T(X)}X
+ =5\zeta(2)^2\frac{\delta_\calA}{\zeta(2)^2}=5\delta_\calA .
+\]
+Proposition~\ref{prop:cusp} now gives
+$\sum_D^\calA(5t_D-1)=5\delta_\calA X+o(X)$.
+Since $\sum_D^\calA 1=\delta_\calA X+o(X)$, we have
+$\sum_D^\calA t_D=(6/5)\delta_\calA X+o(X)$.
+Dyadic summation, with the small initial interval controlled by
+\cite{B}, proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Consequences and limitations}
+The marked count separates a real quadratic effect from the local
+distribution of the discriminant. Fixed splitting, inertia and
+ramification conditions are permitted. The proof supplies no uniform
+error as the modulus grows. In particular one cannot take the small
+prime cutoff to grow with $X$ in order to isolate prime discriminants
+or the family of odd class numbers.
+
+For comparison, the Davenport--Heilbronn theorem \cite{DH} gives an
+unrestricted mean of $4/3$ for real quadratic $3$-torsion. Thus the
+upper density of $3\mid h_D$ is at most $1/6$. Together with
+Corollary~\ref{cor:density}, at least $47/60$ in lower density of all
+positive fundamental discriminants have $\gcd(h_D,15)=1$.
+This is a statement about the odd part of a class number. It gives
+no infinitude of class number one.
+
+\paragraph{Provenance.}
+This working paper was developed with AI assistance in the real
+quadratic class number project. Its external analytic inputs are used
+as stated in the cited manuscript. Finite arithmetic checks are
+separate from the proof and do not verify those inputs.
+
+\begin{thebibliography}{9}
+\bibitem{B} Real quadratic class number project, \emph{Bounded average
+$5$-torsion for real quadratic fields}, working paper, 16 December
+2026, \texttt{bounded-average-five-torsion.tex}.
+\bibitem{DH} H. Davenport and H. Heilbronn, \emph{On the density of
+discriminants of cubic fields. II}, Proc. Roy. Soc. London Ser. A
+\textbf{322} (1971), 405--420.
+\bibitem{F} Q. Feng, \emph{A logarithmic bound for average 5-torsion in
+real quadratic class groups}, project manuscript, 12 December 2026.
+\bibitem{P} C. Pagano, \emph{The average 5-torsion in class groups of
+imaginary quadratic fields}, manuscript dated 3 December 2026,
+\href{https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/average_5_torsion.pdf}{Google DeepMind, \texttt{superhuman}}.
+The version we use has Git blob
+\texttt{73189298f79dad2de9e5}\allowbreak\texttt{47704e85373dba83b281}.
+\end{thebibliography}
+\end{document}

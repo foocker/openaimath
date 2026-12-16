@@ -110,10 +110,10 @@ const roles = { main: '主 Agent', workers: 'Worker', verifier: 'Verifier', suba
           </>}
           <p class="source-line">{usage.source} · 采集于 {usage.captured_at}</p>
           <div id="cost-records">
-            {usage.cost_records?.map((record: {label:string;amount:number;currency:string;scope:string;note:string;source:string}) => (
+            {usage.cost_records?.map((record: {label:string;amount:number;currency:string;scope:string;note:string;source:string;model?:string}) => (
               <details>
                 <summary>{record.label} · {record.currency === 'CNY' ? '¥' : record.currency + ' '}{number(record.amount)}</summary>
-                <p>{record.scope} {record.note} {record.source}</p>
+                <p>{record.scope} {record.note} {record.source}{record.model && ` 模型 ${record.model}。`}</p>
               </details>
             ))}
             {!usage.cost_records?.length && <p>{usage.cost_note}</p>}

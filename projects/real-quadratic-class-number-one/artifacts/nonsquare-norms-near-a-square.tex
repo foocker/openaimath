@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,mathtools,booktabs}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{194C58}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Small nonsquare norms and regulators near a square}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
+\fancyhead[R]{\small\color{ink}Small nonsquare norms and regulators}
+\fancyfoot[L]{\footnotesize Working paper \(\cdot\) December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\one}{\mathbf1}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\title{Small nonsquare norms and regulators\\ near a square}
+\author{Real quadratic class number project}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix an integer $g\ge2$. For $T<t\le2T$ coprime to $g$ put
+$D=t^2-4g^2$ and $\gamma=(t+\sqrt D)/2$.
+We bound the number of parameters for which the order $\Z[\gamma]$
+has a solution of small nonsquare norm at small logarithmic height.
+For any $A>0$, the exceptional count is $O_{A,g}(T/(\log T)^A)$
+at logarithmic height $c_{A,g}(\log T)^{5/2}/\sqrt{\log\log T}$
+for any fixed finite set of such norms. For a fixed nonsquare $g$
+this gives the same lower bound on the regulator when $D$ is
+fundamental and the class number is odd.
+The argument combines a determinant over the primes dividing $g$,
+a specialization at the degenerate quadratic form at $t=2g$, and a
+square sieve in one variable. Applied to bounded clusters of primes,
+it gives many odd class numbers
+$\ll_\eps\sqrt D\,\sqrt{\log_2 D}/
+((\log D)^{5/2}(\log_3 D)^{1-\eps})$.
+This is an intermediate result toward the class number one problem.
+\end{abstract}
+
+\section{Statements}
+
+Write $\log_j x$ for the $j$-fold iterated natural logarithm.
+Fix an integer $g\ge2$. For an integer $t>2g+1$ define
+\[
+ D_t=t^2-4g^2,\qquad
+ \gamma_t=(t+\sqrt{D_t})/2,\qquad \OO_t=\Z[\gamma_t].
+\]
+We use these definitions for sufficiently large $t$ in terms of $g$,
+so $D_t$ lies strictly between $(t-1)^2$ and $t^2$.
+The discriminant of the order is $D_t$. Use the embedding with
+$\sqrt{D_t}>0$, write a bar for conjugation, and put
+\[
+ u(\alpha)=\tfrac12\log|\alpha/\bar\alpha|,\qquad
+ L=\log T.
+\]
+A nonsquare integer here means a nonzero integer outside $\Q^{\times2}$.
+This includes negative integers.
+
+\begin{theorem}\label{thm:norm}
+There are positive constants $c_0,c_1$ depending at most on $g$.
+For $T$ sufficiently large and
+\[
+ 1\le K\le c_0\sqrt{L/\log L},\qquad
+ 1\le Y\le \exp(c_1 L/K^2),
+\]
+the number of integers $T<t\le2T$ with $(t,g)=1$ for which
+there is an $\alpha\in\OO_t$ satisfying
+\begin{equation}\label{eq:norm}
+ 0<|\N\alpha|\le Y,\qquad \N\alpha\notin\Q^{\times2},
+ \qquad |u(\alpha)|\le K L^2
+\end{equation}
+is at most
+\begin{equation}\label{eq:count}
+ \ll_g T\exp(-c_1 L/K^2).
+\end{equation}
+The norm is the signed field norm. All orders are allowed, including
+nonmaximal orders.
+\end{theorem}
+
+\begin{corollary}\label{cor:polylog}
+For any $A,B>0$, except for $O_{g,A,B}(T/L^A)$ of these parameters,
+all $\alpha\in\OO_t$ of nonsquare norm of absolute value at most
+$L^B$ satisfy
+\[
+ |u(\alpha)|> c_{g,A,B}\frac{L^{5/2}}{\sqrt{\log L}}.
+\]
+In particular if at least one such norm is represented, the
+regulator of the order is greater than
+$2c_{g,A,B} L^{5/2}/\sqrt{\log L}$.
+\end{corollary}
+\begin{proof}
+Take $K=\delta\sqrt{L/\log L}$ with $\delta>0$ sufficiently small.
+To prove the regulator assertion choose a generator $\epsilon>1$ of
+the unit group modulo signs. If its norm is $+1$, multiply the
+given element by a power of $\epsilon$ so that $|u|\le
+(\log\epsilon)/2$. If its norm is $-1$, the unit itself has
+nonsquare norm. In this case use the theorem with $A,B$ unchanged
+and halve the constant $c_{g,A,B}$ in both assertions.
+\end{proof}
+
+\begin{theorem}\label{thm:reg}
+Suppose $g\ge2$ is fixed and nonsquare. For each $A>0$,
+apart from $O_{g,A}(T/(\log T)^A)$ integers $T<t\le2T$ with
+$(t,g)=1$, the following implication holds. If $D=D_t$ is a
+fundamental discriminant with odd ordinary class number $h_D$, then
+\begin{equation}\label{eq:reg}
+ R_D=\log\epsilon_D\gg_{g,A}
+           \frac{(\log D)^{5/2}}{\sqrt{\log_2 D}}.
+\end{equation}
+Here $\epsilon_D>1$ is a fundamental unit of either norm.
+More generally, oddness may be replaced by principality of the
+ideal $(g,\gamma_t)$ in the maximal order.
+\end{theorem}
+
+\begin{corollary}\label{cor:cluster}
+Let $s\ge1$ be a fixed integer and $0<\eps<1$. There are constants
+$C,H>0$ depending only on $s,\eps$. For every sufficiently large $X$,
+there are at least $\sqrt X/(\log X)^C$ disjoint intervals of length
+$H$ containing two disjoint sets $\calP,\calQ$ of $s$ primes
+congruent to $3\bmod4$. For \emph{every} $p\in\calP$, $q\in\calQ$
+in one interval, $D=pq\in(X,2X]$ is fundamental, $h_D$ is odd,
+\eqref{eq:reg} holds with an implied constant depending only on
+$s,\eps$, and
+\begin{equation}\label{eq:h}
+ h_D\ll_{s,\eps}
+ \frac{\sqrt D\,\sqrt{\log_2 D}}
+ {(\log D)^{5/2}(\log_3 D)^{1-\eps}}.
+\end{equation}
+All these $D$ are different.
+\end{corollary}
+
+The last corollary uses the prime cluster lemma and the Euler
+product construction of the accompanying note \cite{Clusters}.
+Theorems~\ref{thm:norm} and \ref{thm:reg} are independent of that
+note. The parameter $t$ occupies a family of size $\asymp\sqrt X$
+when $D_t\asymp X$. An exceptional set smaller than the total
+number of discriminants by a small power need not be useful here.
+
+For context, Yamamoto \cite{Yam} used principal splitting to
+construct fields with regulators $\gg(\log D)^3$ in a different
+family. Bernardini \cite{Ber} obtained infinitely many class
+numbers $\ll\sqrt D/((\log D)^2\log_2 D)$.
+Diao \cite[Theorem 1.3]{Diao} proved an exceptional-set estimate for
+the classical Pell equation leading to a bound of order
+$(\log D)^{3/2}/\sqrt{\log_2 D}$ for almost all radicands.
+His method of combining a determinant with two rows of weights
+and a square sieve motivates this work. Here the approximation is
+at the finite primes dividing $g$. We give all the needed
+determinant and counting arguments. We have not established
+literature priority.
+
+\section{Reducing the real height}
+
+Fix $T<t\le2T$ with $(t,g)=1$. Abbreviate $\gamma_t$ to $\gamma$.
+The two identities we use are
+\[
+ \gamma^2=t\gamma-g^2,\qquad
+ \N(a+b\gamma)=a^2+tab+g^2b^2.
+\]
+The first one supplies a large modulus. The second degenerates to a
+square at $t=2g$. This last feature will exclude a square polynomial
+on an auxiliary curve.
+
+\begin{lemma}\label{lem:reduce}
+If \eqref{eq:norm} holds, write $m=\N\alpha$. There are integers
+$j,c,a,b$ with
+\[
+ 0\le j\le 3KL,\qquad 1\le c\mid |m|,\qquad
+ \gcd(a,b)=1,\quad ab\ne0,
+\]
+such that, with $H=g^{2j}$ and $C=mH/c^2$,
+\begin{align}
+ a^2+tab+g^2 b^2&=C\in\Z\setminus\Q^{\times2},
+       \label{eq:quad}\\
+ |ab|&\ll_g |C|/T,\qquad |a|,|b|\ll_g\sqrt{|C|}.
+       \label{eq:small}
+\end{align}
+\end{lemma}
+\begin{proof}
+Replace $\alpha$ by its conjugate if necessary so that $u(\alpha)\le0$.
+Since $\lambda=u(\gamma)=\log(\gamma/g)=L+O_g(1)>0$, the integer
+$j=\lceil-u(\alpha)/\lambda\rceil$ is in the indicated range.
+For $\beta=\alpha\gamma^j$, put $\rho=\exp(u(\beta))$.
+We have $1\le\rho<\gamma/g\ll_g T$ and
+\[
+ |\beta|=\sqrt{|m|H}\,\rho,\qquad
+ |\bar\beta|=\sqrt{|m|H}/\rho.
+\]
+Write $\beta=A+B\gamma$ with integers $A,B$. Since
+$\gamma-\bar\gamma=\sqrt{D_t}\asymp T$ and $\bar\gamma=g^2/\gamma$,
+\begin{align*}
+ |B|&=\frac{|\beta-\bar\beta|}{\sqrt{D_t}}
+             \ll_g\sqrt{|m|H}\,\rho/T,\\
+ |A|&=\frac{|\gamma\bar\beta-\bar\gamma\beta|}{\sqrt{D_t}}
+             \ll_g\sqrt{|m|H}\,(\rho^{-1}+\rho/T^2)
+             \ll_g\sqrt{|m|H}/\rho .
+\end{align*}
+The content $c=\gcd(A,B)$ divides both coefficients of
+$\bar\alpha\beta=m\gamma^j$. The element $\gamma^j$ has content one.
+Indeed any prime in its content divides $g$ by taking norms,
+whereas for $j\ge1$ we have
+$\gamma^j\equiv t^{j-1}\gamma\bmod\ell\OO_t$ at every $\ell\mid g$.
+This is nonzero since $(t,g)=1$ and $(1,\gamma)$ is an integral
+basis of the order. The assertion for $j=0$ is immediate.
+It follows that $c\mid |m|$. Divide $A,B$ by $c$ to obtain $a,b$.
+Taking norms gives \eqref{eq:quad}, and the bounds above give
+\eqref{eq:small}. If either coefficient vanished the norm would be
+a rational square.
+\end{proof}
+
+The product bound in \eqref{eq:small} gains a full factor $T$
+over $|C|$. It is essential to retain this factor in the
+determinant even when the two coefficients have very different sizes.
+
+\section{A determinant over the primes dividing the gap}
+
+For a prime $\ell$ write $v_\ell$ for the normalized valuation.
+Fix $m,j,c,H,C$ in Lemma~\ref{lem:reduce}. Take an integer $d\ge1$,
+put $n=2(d+1)$, and let $M=g^r$ with $r\ge1$.
+We use rows
+\begin{equation}\label{eq:row}
+ (a,at,\ldots,at^d,\ b,bt,\ldots,bt^d)
+\end{equation}
+from primitive solutions of \eqref{eq:quad} in one residue class
+$t\equiv t_0\bmod M$. Define
+\[
+ q_\ell=\max(0,v_\ell(H)-v_\ell(|m|))\qquad(\ell\mid g).
+\]
+We have $q_\ell\le v_\ell(C)$ by $c\mid |m|$.
+
+\begin{lemma}\label{lem:det}
+For each residue class the rows can be divided into at most
+$2^{\omega(g)}$ sets, where $\omega$ counts distinct prime factors.
+For any determinant $\Delta$ of $n$ rows in one such set,
+if $\Delta\ne0$, then
+\begin{equation}\label{eq:lower}
+ \log|\Delta|\ge d(d+1)\log M+
+     (d+1)(\log H-\log|m|)-\frac{(\log H)^2}{4\log M}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First fix $\ell\mid g$ and put $p_\ell=v_\ell(M)>0$.
+When $q_\ell>0$, reduction of \eqref{eq:quad} modulo $\ell$
+shows that $b$ is a unit, since otherwise $\ell\mid a,b$.
+Put $z=a/b$. The roots of
+\[
+ z^2+t z+g^2=0\bmod\ell
+\]
+are $0,-t_0$, distinct and simple even at $\ell=2$ when it occurs.
+Partition the rows according to this root. For either choice there is
+a power series $f(U)\in\Z_\ell[[U]]$ with
+\[
+ f(U)^2+(t_0+U)f(U)+g^2=0
+\]
+having the prescribed reduction at $U=0$. Indeed first lift the
+constant term by Hensel's lemma and then solve recursively for
+the coefficients, dividing by the unit $2f(0)+t_0$.
+The series converges at $U=t-t_0\in\ell\Z_\ell$.
+As $z$ and $f(t-t_0)$ reduce to the same simple root, their
+difference is divisible by $\ell^{q_\ell}$. Explicitly, the other
+factor $z+f(t-t_0)+t$ is a unit. We may write
+\begin{equation}\label{eq:papprox}
+ z=f(t-t_0)+\ell^{q_\ell}e,\qquad e\in\Z_\ell.
+\end{equation}
+
+If $q_\ell=0$, separate rows with $b$ a unit from the rest.
+In the first part use $z=a/b$, and in the second use $z=b/a$
+with $a$ a unit. Equation \eqref{eq:papprox} holds with $f=0$.
+Refine the partitions over the primes of $g$, using at most the
+claimed number of sets.
+
+In one set divide each row by the corresponding unit and interchange
+the blocks if needed. The determinant has unchanged valuation. Its
+columns are evaluations of $t^i$ and $z t^i$ for $0\le i\le d$.
+Write $t=t_0+Mv$. By \eqref{eq:papprox} every column is an
+$\ell$-adically convergent linear combination over $\Z_\ell$ of
+the columns obtained by evaluating
+\[
+ M^i v^i,\qquad \ell^{q_\ell} M^i e v^i\qquad(i\ge0).
+\]
+In a nonzero term of the multilinear expansion the $n$ chosen
+columns must be distinct. This reasoning is valid first for finite
+truncations and then by continuity. If $s$ columns are from the
+second row of weights, their combined valuation with the others
+is at least
+\begin{align*}
+ &\frac{p_\ell}{2}
+     \big((n-s)(n-s-1)+s(s-1)\big)+s q_\ell\\
+ &\hspace{8mm}=d(d+1)p_\ell+(d+1)q_\ell
+   -\frac{q_\ell^2}{4p_\ell}
+   +p_\ell\left(d+1-s-\frac{q_\ell}{2p_\ell}\right)^2 .
+\end{align*}
+Drop the square. Summing these valuation bounds against $\log\ell$
+gives \eqref{eq:lower}, since
+\[
+ \sum_{\ell\mid g}q_\ell\log\ell\ge\log H-\log|m|,\qquad
+ \sum_{\ell\mid g}\frac{q_\ell^2\log\ell}{p_\ell}
+ \le\frac{(\log H)^2}{\log M}.
+\]
+The last inequality uses the common base $g$ of $H$ and $M$.
+The form of the two-row minimization is the one in
+\cite[Section 4.3]{Diao}. Here linearity in $z$ gives the two
+rows directly.
+\end{proof}
+
+\begin{lemma}\label{lem:aux}
+Let $C_*=6\log g+1$ and
+\begin{equation}\label{eq:choices}
+ d=\lceil 8 C_*^2 K^2\rceil,\qquad
+ r=\left\lfloor(1-1/(4d))L/\log g\right\rfloor,\qquad
+ M=g^r,\qquad U=T/M.
+\end{equation}
+Suppose $K\le\sqrt{L/\log L}$ and $\log Y\le L/16$.
+For each fixed $m,j,c$ and residue class as above, the solutions
+of \eqref{eq:quad}--\eqref{eq:small} arising in Lemma~\ref{lem:reduce}
+are contained in a union of $O_g((KL)^2)$ equations
+\begin{equation}\label{eq:curve}
+ a F(t)+b G(t)=0.
+\end{equation}
+In each equation $F,G\in\Z[t]$ are not both zero, of degrees at
+most $d$ and with logarithmic coefficient heights $O_g(L^3)$.
+\end{lemma}
+\begin{proof}
+In addition to the partition in Lemma~\ref{lem:det}, divide
+$|a|$ and $|b|$ into dyadic intervals $[A,2A)$ and $[B,2B)$.
+By \eqref{eq:small} and $\log H\le C_* K L$ this needs at most
+$O_g((KL)^2)$ pairs. For a nonempty part,
+$AB\ll_g HY/T$. By expansion of the determinant of \eqref{eq:row},
+a nonzero determinant from this part satisfies
+\[
+ \log|\Delta|\le d(d+1)L+
+ (d+1)(\log H+\log Y-L)+O_g(d^2+d\log(2d)).
+\]
+In fact the product of the column bounds is at most
+$(4AB)^{d+1}(2T)^{d(d+1)}$ and there are $n!$ terms.
+Subtract this upper bound from the lower bound \eqref{eq:lower}.
+As $\log M\ge L/2$ and $\log U\le L/(4d)+\log g$,
+the difference is at least
+\begin{align*}
+ &(d+1)(L-2\log Y-d\log U)-\frac{(\log H)^2}{4\log M}-O_g(d^2)\\
+ &\qquad\ge (d+1)\frac{5L}{8}
+       -\frac{C_*^2 K^2L}{2}-O_g(d^2)>0
+\end{align*}
+for large $T$, uniformly since $d=o_g(L)$. Hence the rows in
+each part have rank less than $n$. The same holds if there are
+fewer than $n$ rows. Take a maximal independent set and a nonzero
+kernel vector formed by minors on a maximal nonsingular submatrix
+and one extra column. This gives \eqref{eq:curve}. The logs of the
+absolute nonzero entries are $O_g((d+K)L)$, so the logarithmic
+height of the minors is $O_g(d(d+K)L)=O_g(L^3)$.
+\end{proof}
+
+\section{Eliminating square polynomials and counting parameters}
+
+\begin{lemma}\label{lem:specialize}
+In \eqref{eq:curve} put
+\[
+ P(t)=G(t)^2-t F(t)G(t)+g^2 F(t)^2,\qquad W(t)=C P(t).
+\]
+Then $W$ is nonzero and is not a square in $\Q[t]$.
+For primitive solutions of \eqref{eq:quad} on this curve,
+$W(t)$ is an integer square. At most $d$ values of $t$ give zero
+at such solutions.
+\end{lemma}
+\begin{proof}
+First cancel any common polynomial factor of $F,G$ over $\Q$.
+This removes a square factor from $W$ and can be done for the
+nonsquareness argument alone. For the resulting coprime pair,
+at $2g$ we have
+\[
+ P(2g)=(G(2g)-gF(2g))^2 .
+\]
+If this is nonzero, $W(2g)$ is nonsquare since $C$ is nonsquare.
+Otherwise $G(2g)=g F(2g)\ne0$ and
+\[
+ P(t)=(G(t)-g F(t))^2-(t-2g)F(t)G(t)
+\]
+has a simple zero at $2g$. This also proves nonvanishing and
+nonsquareness. Put back the canceled factor.
+
+For a solution, $\gcd(a,b)=1$ and \eqref{eq:curve} imply
+$(F(t),G(t))=w(b,-a)$ for some integer $w$.
+Consequently $P(t)=Cw^2$ and $W(t)=(Cw)^2$. With $C\ne0$ this
+is zero only at a common zero of $F,G$, of which there are at most
+$d$.
+\end{proof}
+
+Here is a version of the square sieve with enough uniformity for
+growing degrees. Heights in this lemma are logarithmic. We write
+$\htp(V)=\log\max(2,\max_i |v_i|)$ for $V(x)=\sum_i v_i x^i$.
+
+\begin{lemma}\label{lem:squaresieve}
+Suppose $U\ge L^{60}$, $U\le T$, and $V\in\Z[x]$ is a nonzero
+polynomial of degree $O_g(L)$ and height $O_g(L^4)$. If $V$ is
+not a square in $\Q[x]$, the number of integers $u$ in an interval
+of length at most $U$, with $|u|\le3U$, for which $V(u)$ is a
+nonzero integer square is
+\[
+ \ll_g L^3 U^{2/3}.
+\]
+The constants can depend on the constants in the degree and
+height bounds.
+\end{lemma}
+\begin{proof}
+If every irreducible factor over $\Q$ has even multiplicity, $V$
+is a rational nonsquare constant times a square in $\Q[x]$ and
+there are no such values. Otherwise write
+$V=b V_0 V_1^2$, with $b$ a nonzero integer, $V_0,V_1$ primitive
+integral polynomials and $V_0$ nonconstant and squarefree over $\Q$.
+The content can absorb a sign. Write $D_0=\deg V=O_g(L)$.
+The height bounds imply
+\[
+ \log\bigl(2|b\,\operatorname{lc}(V_0)\disc(V_0)|\bigr)
+ \ll_g L^7.
+\]
+Indeed the leading coefficients of the factors divide that of $V$,
+and the absolute values of all roots are at most $1+\exp(\htp(V))$.
+The product formula for the discriminant gives the displayed
+bound. We use discriminant one in degree one.
+
+Let $P=U^{1/3}$. In $(P,2P]$ discard $2$ and the primes dividing
+$b\,\operatorname{lc}(V_0)\disc(V_0)$. By the prime number theorem
+the remaining set $\mathcal S$ has size $J\gg P/\log P$.
+For $\ell\in\mathcal S$, the Weil estimate for the quadratic
+character sum of $V_0$ and omission of the zeros of $V_1$ give
+\[
+ \left|\sum_{u\bmod\ell}\leg{V(u)}{\ell}\right|
+ \ll D_0\sqrt\ell .
+\]
+For any $u$ in the interval with $V(u)\ne0$,
+$\log|V(u)|\ll_g L^4$. Thus for a nonzero square value,
+at least $J/2$ of these primes do not divide it, and every such
+prime contributes one to its character sum. For large $L$ this
+follows from $P\ge L^{20}$. The count of square values is bounded by
+\[
+ \frac{4}{J^2}\sum_u
+   \left(\sum_{\ell\in\mathcal S}\leg{V(u)}{\ell}\right)^2 .
+\]
+The diagonal contributes $O(U/J)$. For two distinct primes $\ell,r$
+the complete sum modulo $\ell r$ is $O(D_0^2 P)$ by the Chinese
+remainder theorem. Splitting into complete periods and a remainder,
+the sum on the interval is $O(D_0^2 U/P+P^2)$ in absolute value.
+The asserted estimate follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:norm}]
+Put $D_*=8C_*^2+1$, so $d\le D_* K^2$ in \eqref{eq:choices}.
+Choose $c_0>0$ sufficiently small that $c_0\le1$ and
+$1/(4D_*c_0^2)\ge 1000$. Then
+\begin{equation}\label{eq:U}
+ \log U\ge L/(4d)\ge L/(4D_*K^2)\ge1000\log L .
+\end{equation}
+We may take $c_1=1/(100D_*)$. In particular $\log Y\le L/16$
+and $Y\le U^{1/25}$.
+
+For each nonempty choice of $m,j,c$, residue class and dyadic part
+in Lemma~\ref{lem:aux}, apply Lemma~\ref{lem:specialize} to its
+equation. Choose $0\le t_0<M$ for the residue class and put
+$V(u)=W(t_0+Mu)$. The substitution is invertible over $\Q$ and
+preserves nonsquareness. Its degree is at most $2d+1$, and
+$\htp(V)\ll_g L^4$ by the height in Lemma~\ref{lem:aux},
+$|C|\le YH$ and $M\le T$. Our $u$ lie in an interval of length
+$U$ with $|u|\le3U$. By Lemma~\ref{lem:squaresieve}, adding back
+the common zeros, we obtain $O_g(L^3 U^{2/3})$ parameters in
+this part.
+
+There are at most $2Y$ choices for $m$, at most $Y$ for $c$,
+$O(KL)$ choices for $j$, at most $M$ residue classes and at
+most $O_g((KL)^2)$ curves for each of them. Consequently the count
+is
+\[
+ \ll_g Y^2 L^9 M U^{2/3}
+   =Y^2 L^9 T U^{-1/3}
+   \ll_g T U^{-1/5}\ll_g T\exp(-c_1 L/K^2),
+\]
+using \eqref{eq:U}. This proves \eqref{eq:count}.
+\end{proof}
+
+\section{Odd class numbers and bounded gaps}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reg}]
+In the maximal order $\OO_t$ the ideal $J=(g,\gamma_t)$
+has norm $g$, as is seen by reducing the coefficient of $1$
+modulo $g$. Moreover
+\[
+ J^2=(g^2,g\gamma_t,t\gamma_t-g^2)=(\gamma_t)
+\]
+by $(t,g)=1$ and $g^2=\gamma_t\bar\gamma_t$.
+Consequently $J$ is principal if $h_D$ is odd. A generator
+has norm $\pm g$, nonsquare by the hypothesis on $g$.
+Use Corollary~\ref{cor:polylog} with $B=1$, observing that
+$\log D=2L+O(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cluster}]
+Apply \cite[Theorem 1.1 and the proof of Corollary 6.1]{Clusters}
+with $N=\sqrt X$, the sampling interval $(N,5N/4]$, and
+$y=(\log_2 N)\log_3 N$. Since $\pi(y)\ll\log_2 N$, we obtain
+at least $N/(\log N)^{C'}$ disjoint clusters, for some fixed
+$C'=C'(s,\eps)$, with all cross pairs satisfying
+\begin{equation}\label{eq:Eprod}
+ D=pq\in(X,2X],\qquad h_D\text{ odd},\qquad
+ L(1,\chi_D)\ll_{s,\eps}(\log_3 D)^{-1+\eps}.
+\end{equation}
+In the construction the shifts are $iH_0$ with $1\le i\le k$ and
+$H_0=8\prod_{3\le\ell\le k,\ \ell\ {\rm prime}}\ell$.
+Multiply $H_0$ by one more fixed odd prime $r>k$ as permitted
+there. Every possible $g=|p-q|/4$ then has $v_r(g)=1$,
+so is nonsquare. The set of possible $g$ is finite. For
+$t=(p+q)/2$ we have $D=t^2-4g^2$, $N<t\le2N$ and $(t,g)=1$,
+since $p,q$ are distinct odd primes and $t$ is odd.
+
+Use Theorem~\ref{thm:reg} with $A>C'+2$, separately for each gap.
+Each exceptional $(g,t)$ determines its unordered pair of primes,
+hence costs at most one cluster by disjointness. This leaves at least
+half the clusters for all large $N$, with \eqref{eq:reg} holding
+for every cross pair. The identity $2h_D R_D=\sqrt D\,L(1,\chi_D)$
+and \eqref{eq:Eprod} give \eqref{eq:h}. Unique factorization gives
+the claimed distinctness. Enlarge $C$ to absorb fixed factors.
+\end{proof}
+
+\begin{remark}
+By using an unbounded sequence of disjoint sampling ranges and
+pigeonholing the finitely many shift patterns, one obtains infinitely
+many translates of one fixed pattern with all these properties.
+The bound in \eqref{eq:h} also gives, for every fixed $\delta>0$,
+$h_D\ll_{\delta} \sqrt D/(\log D)^{5/2-\delta}$ on an infinite
+odd-class-number family.
+\end{remark}
+
+\section{What the argument does not count}
+
+For odd $h_D$, the inequality $R_D>\sqrt D\,L(1,\chi_D)/6$ would
+give $h_D=1$. The logarithmic height in Theorem~\ref{thm:norm} is
+far below this threshold on the family \eqref{eq:Eprod}.
+The specialization in Lemma~\ref{lem:specialize} relies on the
+nonsquare norm. In particular it cannot be applied directly to the
+norm-one equation. The passage through the ideal $J$ is what makes
+it possible to draw a conclusion for units in Theorem~\ref{thm:reg}.
+The determinant estimate also has an explicit limitation.
+With $d$ of order $K^2$, the progression in the final square sieve
+has length about $\exp(L/(4d))$. The saving disappears when this
+length becomes bounded. No infinitude of class number one is
+deduced.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Diao}
+Y. Diao, \emph{On the average of class numbers of indefinite
+binary quadratic forms},
+\href{https://arxiv.org/abs/2610.28001v1}{arXiv:2610.28001v1}.
+\bibitem{Yam}
+Y. Yamamoto, \emph{Real quadratic number fields with large
+fundamental units}, Osaka J. Math. \textbf{8} (1971), 261--270.
+\href{https://doi.org/10.18910/5199}{DOI 10.18910/5199}.
+\bibitem{Ber}
+R. Bernardini, \emph{Upper bounds on class numbers of real
+quadratic fields},
+\href{https://arxiv.org/abs/2506.21301v2}{arXiv:2506.21301v2}.
+\bibitem{Clusters}
+\emph{Small odd class numbers from bounded prime clusters},
+companion working paper, December 2026,
+\texttt{artifacts/odd-class-numbers-from-prime-clusters.tex}.
+\end{thebibliography}
+\end{document}

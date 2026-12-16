@@ -1,0 +1,928 @@
+{
+  "definition": "q in (X^(7/8),2X^(7/8)], 0<z<=X^(1/9). Mean of per-field ratios with exact split denominators. Normalized by sqrt(X)/log(X).",
+  "theoretical_limit_E_normalized": 0.29455186657642324,
+  "total": {
+    "E": {
+      "fields": 1857957,
+      "positive": 115599722,
+      "negative": 146267352,
+      "total_split": 275283048925,
+      "no_witness": 66
+    },
+    "F": {
+      "fields": 1581840,
+      "positive": 98327563,
+      "negative": 124429409,
+      "total_split": 234049777133,
+      "no_witness": 58
+    }
+  },
+  "checks": {
+    "fields": 3677,
+    "witnesses": 149863,
+    "split_fields": 395,
+    "modular_exponentiations": 1097283
+  },
+  "blocks": [
+    {
+      "j": 9,
+      "X": 512,
+      "lower": 234,
+      "upper": 469,
+      "zmax": 2,
+      "primes": 40,
+      "groups": {
+        "E": {
+          "fields": 14,
+          "positive": 16,
+          "negative": 12,
+          "total_split": 262,
+          "no_witness": 0,
+          "range": [
+            1,
+            3
+          ],
+          "mean_fraction": 0.10968690506505632,
+          "mean_fraction_floor_1e12": 109686905065,
+          "ratio_of_totals": 0.10687022900763359,
+          "normalized_approx": 0.3978522262470441,
+          "used_half_of_all_primes": 0.1,
+          "rigorous_lower_using_all_primes": 0.05
+        },
+        "F": {
+          "fields": 13,
+          "positive": 15,
+          "negative": 11,
+          "total_split": 242,
+          "no_witness": 0,
+          "range": [
+            1,
+            3
+          ],
+          "mean_fraction": 0.1104320516085222,
+          "mean_fraction_floor_1e12": 110432051608,
+          "ratio_of_totals": 0.10743801652892562,
+          "normalized_approx": 0.4005549938292122,
+          "used_half_of_all_primes": 0.1,
+          "rigorous_lower_using_all_primes": 0.05
+        }
+      },
+      "checks": {
+        "fields": 14,
+        "witnesses": 28,
+        "split_fields": 14,
+        "modular_exponentiations": 560
+      }
+    },
+    {
+      "j": 10,
+      "X": 1024,
+      "lower": 430,
+      "upper": 861,
+      "zmax": 2,
+      "primes": 67,
+      "groups": {
+        "E": {
+          "fields": 28,
+          "positive": 26,
+          "negative": 27,
+          "total_split": 901,
+          "no_witness": 4,
+          "range": [
+            0,
+            6
+          ],
+          "mean_fraction": 0.05916772550298935,
+          "mean_fraction_floor_1e12": 59167725502,
+          "ratio_of_totals": 0.058823529411764705,
+          "normalized_approx": 0.27315514932429497,
+          "used_half_of_all_primes": 0.05650319829424307,
+          "rigorous_lower_using_all_primes": 0.028251599147121536
+        },
+        "F": {
+          "fields": 27,
+          "positive": 24,
+          "negative": 24,
+          "total_split": 868,
+          "no_witness": 4,
+          "range": [
+            0,
+            6
+          ],
+          "mean_fraction": 0.05574745046550186,
+          "mean_fraction_floor_1e12": 55747450465,
+          "ratio_of_totals": 0.055299539170506916,
+          "normalized_approx": 0.25736502505210457,
+          "used_half_of_all_primes": 0.05306799336650083,
+          "rigorous_lower_using_all_primes": 0.026533996683250415
+        }
+      },
+      "checks": {
+        "fields": 28,
+        "witnesses": 53,
+        "split_fields": 28,
+        "modular_exponentiations": 1876
+      }
+    },
+    {
+      "j": 11,
+      "X": 2048,
+      "lower": 789,
+      "upper": 1579,
+      "zmax": 2,
+      "primes": 111,
+      "groups": {
+        "E": {
+          "fields": 52,
+          "positive": 82,
+          "negative": 55,
+          "total_split": 2751,
+          "no_witness": 3,
+          "range": [
+            0,
+            8
+          ],
+          "mean_fraction": 0.04999953678169538,
+          "mean_fraction_floor_1e12": 49999536781,
+          "ratio_of_totals": 0.04980007270083606,
+          "normalized_approx": 0.2967650896440701,
+          "used_half_of_all_primes": 0.04747054747054747,
+          "rigorous_lower_using_all_primes": 0.023735273735273735
+        },
+        "F": {
+          "fields": 46,
+          "positive": 69,
+          "negative": 50,
+          "total_split": 2428,
+          "no_witness": 3,
+          "range": [
+            0,
+            8
+          ],
+          "mean_fraction": 0.049299878340889926,
+          "mean_fraction_floor_1e12": 49299878340,
+          "ratio_of_totals": 0.04901153212520593,
+          "normalized_approx": 0.29261236717361166,
+          "used_half_of_all_primes": 0.04661182922052487,
+          "rigorous_lower_using_all_primes": 0.023305914610262435
+        }
+      },
+      "checks": {
+        "fields": 52,
+        "witnesses": 137,
+        "split_fields": 52,
+        "modular_exponentiations": 5772
+      }
+    },
+    {
+      "j": 12,
+      "X": 4096,
+      "lower": 1448,
+      "upper": 2896,
+      "zmax": 2,
+      "primes": 189,
+      "groups": {
+        "E": {
+          "fields": 96,
+          "positive": 160,
+          "negative": 165,
+          "total_split": 8773,
+          "no_witness": 4,
+          "range": [
+            0,
+            13
+          ],
+          "mean_fraction": 0.03695482856817724,
+          "mean_fraction_floor_1e12": 36954828568,
+          "ratio_of_totals": 0.03704548045138493,
+          "normalized_approx": 0.28434425553179254,
+          "used_half_of_all_primes": 0.03582451499118166,
+          "rigorous_lower_using_all_primes": 0.01791225749559083
+        },
+        "F": {
+          "fields": 81,
+          "positive": 139,
+          "negative": 129,
+          "total_split": 7408,
+          "no_witness": 4,
+          "range": [
+            0,
+            13
+          ],
+          "mean_fraction": 0.03620790955880727,
+          "mean_fraction_floor_1e12": 36207909558,
+          "ratio_of_totals": 0.036177105831533475,
+          "normalized_approx": 0.2785971816610525,
+          "used_half_of_all_primes": 0.03501208439480044,
+          "rigorous_lower_using_all_primes": 0.01750604219740022
+        }
+      },
+      "checks": {
+        "fields": 96,
+        "witnesses": 325,
+        "split_fields": 96,
+        "modular_exponentiations": 18144
+      }
+    },
+    {
+      "j": 13,
+      "X": 8192,
+      "lower": 2655,
+      "upper": 5311,
+      "zmax": 2,
+      "primes": 321,
+      "groups": {
+        "E": {
+          "fields": 192,
+          "positive": 379,
+          "negative": 469,
+          "total_split": 30305,
+          "no_witness": 6,
+          "range": [
+            0,
+            17
+          ],
+          "mean_fraction": 0.027859320239798844,
+          "mean_fraction_floor_1e12": 27859320239,
+          "ratio_of_totals": 0.027982181158224716,
+          "normalized_approx": 0.2798315473919127,
+          "used_half_of_all_primes": 0.027518172377985463,
+          "rigorous_lower_using_all_primes": 0.013759086188992731
+        },
+        "F": {
+          "fields": 171,
+          "positive": 341,
+          "negative": 406,
+          "total_split": 26984,
+          "no_witness": 5,
+          "range": [
+            0,
+            16
+          ],
+          "mean_fraction": 0.027549296829530705,
+          "mean_fraction_floor_1e12": 27549296829,
+          "ratio_of_totals": 0.027683071449748,
+          "normalized_approx": 0.27671753276857247,
+          "used_half_of_all_primes": 0.027217576651910148,
+          "rigorous_lower_using_all_primes": 0.013608788325955074
+        }
+      },
+      "checks": {
+        "fields": 192,
+        "witnesses": 848,
+        "split_fields": 192,
+        "modular_exponentiations": 61632
+      }
+    },
+    {
+      "j": 14,
+      "X": 16384,
+      "lower": 4870,
+      "upper": 9741,
+      "zmax": 2,
+      "primes": 550,
+      "groups": {
+        "E": {
+          "fields": 355,
+          "positive": 875,
+          "negative": 1303,
+          "total_split": 96588,
+          "no_witness": 15,
+          "range": [
+            0,
+            20
+          ],
+          "mean_fraction": 0.022341549929334913,
+          "mean_fraction_floor_1e12": 22341549929,
+          "ratio_of_totals": 0.02254938501677227,
+          "normalized_approx": 0.2946929672121111,
+          "used_half_of_all_primes": 0.022309859154929577,
+          "rigorous_lower_using_all_primes": 0.011154929577464789
+        },
+        "F": {
+          "fields": 320,
+          "positive": 802,
+          "negative": 1183,
+          "total_split": 87089,
+          "no_witness": 12,
+          "range": [
+            0,
+            19
+          ],
+          "mean_fraction": 0.022577922091848765,
+          "mean_fraction_floor_1e12": 22577922091,
+          "ratio_of_totals": 0.022792775206972177,
+          "normalized_approx": 0.29781079986731507,
+          "used_half_of_all_primes": 0.02255681818181818,
+          "rigorous_lower_using_all_primes": 0.01127840909090909
+        }
+      },
+      "checks": {
+        "fields": 355,
+        "witnesses": 2178,
+        "split_fields": 1,
+        "modular_exponentiations": 550
+      }
+    },
+    {
+      "j": 15,
+      "X": 32768,
+      "lower": 8933,
+      "upper": 17866,
+      "zmax": 3,
+      "primes": 937,
+      "groups": {
+        "E": {
+          "fields": 683,
+          "positive": 3177,
+          "negative": 4687,
+          "total_split": 317263,
+          "no_witness": 15,
+          "range": [
+            0,
+            39
+          ],
+          "mean_fraction": 0.024609674869203974,
+          "mean_fraction_floor_1e12": 24609674869,
+          "ratio_of_totals": 0.024787006363805424,
+          "normalized_approx": 0.42846378840740973,
+          "used_half_of_all_primes": 0.024576113605147734,
+          "rigorous_lower_using_all_primes": 0.012288056802573867
+        },
+        "F": {
+          "fields": 595,
+          "positive": 2810,
+          "negative": 4227,
+          "total_split": 276443,
+          "no_witness": 14,
+          "range": [
+            0,
+            39
+          ],
+          "mean_fraction": 0.025275781331027463,
+          "mean_fraction_floor_1e12": 25275781331,
+          "ratio_of_totals": 0.025455518859222336,
+          "normalized_approx": 0.44006095495399805,
+          "used_half_of_all_primes": 0.025244163834156928,
+          "rigorous_lower_using_all_primes": 0.012622081917078464
+        }
+      },
+      "checks": {
+        "fields": 683,
+        "witnesses": 7864,
+        "split_fields": 1,
+        "modular_exponentiations": 937
+      }
+    },
+    {
+      "j": 16,
+      "X": 65536,
+      "lower": 16384,
+      "upper": 32768,
+      "zmax": 3,
+      "primes": 1612,
+      "groups": {
+        "E": {
+          "fields": 1319,
+          "positive": 7769,
+          "negative": 12513,
+          "total_split": 1055284,
+          "no_witness": 9,
+          "range": [
+            0,
+            53
+          ],
+          "mean_fraction": 0.01907620828150399,
+          "mean_fraction_floor_1e12": 19076208281,
+          "ratio_of_totals": 0.019219470777534768,
+          "normalized_approx": 0.44033841738705254,
+          "used_half_of_all_primes": 0.01907791638526066,
+          "rigorous_lower_using_all_primes": 0.00953895819263033
+        },
+        "F": {
+          "fields": 1176,
+          "positive": 6903,
+          "negative": 11213,
+          "total_split": 940846,
+          "no_witness": 7,
+          "range": [
+            0,
+            53
+          ],
+          "mean_fraction": 0.019116303290464376,
+          "mean_fraction_floor_1e12": 19116303290,
+          "ratio_of_totals": 0.019255010915707776,
+          "normalized_approx": 0.44126393531651725,
+          "used_half_of_all_primes": 0.01911260782228524,
+          "rigorous_lower_using_all_primes": 0.00955630391114262
+        }
+      },
+      "checks": {
+        "fields": 264,
+        "witnesses": 3880,
+        "split_fields": 1,
+        "modular_exponentiations": 1612
+      }
+    },
+    {
+      "j": 17,
+      "X": 131072,
+      "lower": 30048,
+      "upper": 60096,
+      "zmax": 3,
+      "primes": 2817,
+      "groups": {
+        "E": {
+          "fields": 2522,
+          "positive": 18289,
+          "negative": 31732,
+          "total_split": 3530950,
+          "no_witness": 7,
+          "range": [
+            0,
+            66
+          ],
+          "mean_fraction": 0.014076041701227986,
+          "mean_fraction_floor_1e12": 14076041701,
+          "ratio_of_totals": 0.01416644245882836,
+          "normalized_approx": 0.43247511766931734,
+          "used_half_of_all_primes": 0.014081549175913657,
+          "rigorous_lower_using_all_primes": 0.007040774587956829
+        },
+        "F": {
+          "fields": 2173,
+          "positive": 15714,
+          "negative": 27099,
+          "total_split": 3042232,
+          "no_witness": 6,
+          "range": [
+            0,
+            66
+          ],
+          "mean_fraction": 0.013981641186602946,
+          "mean_fraction_floor_1e12": 13981641186,
+          "ratio_of_totals": 0.014072891219341589,
+          "normalized_approx": 0.42957473739643515,
+          "used_half_of_all_primes": 0.01398811142852522,
+          "rigorous_lower_using_all_primes": 0.00699405571426261
+        }
+      },
+      "checks": {
+        "fields": 253,
+        "witnesses": 4629,
+        "split_fields": 1,
+        "modular_exponentiations": 2817
+      }
+    },
+    {
+      "j": 18,
+      "X": 262144,
+      "lower": 55108,
+      "upper": 110217,
+      "zmax": 4,
+      "primes": 4865,
+      "groups": {
+        "E": {
+          "fields": 4879,
+          "positive": 49662,
+          "negative": 83072,
+          "total_split": 11807883,
+          "no_witness": 3,
+          "range": [
+            0,
+            91
+          ],
+          "mean_fraction": 0.01118608651219645,
+          "mean_fraction_floor_1e12": 11186086512,
+          "ratio_of_totals": 0.011241134418421998,
+          "normalized_approx": 0.45903961708375435,
+          "used_half_of_all_primes": 0.011184034940524726,
+          "rigorous_lower_using_all_primes": 0.005592017470262363
+        },
+        "F": {
+          "fields": 4239,
+          "positive": 43386,
+          "negative": 72624,
+          "total_split": 10260066,
+          "no_witness": 3,
+          "range": [
+            0,
+            91
+          ],
+          "mean_fraction": 0.011251448143863545,
+          "mean_fraction_floor_1e12": 11251448143,
+          "ratio_of_totals": 0.01130694480912696,
+          "normalized_approx": 0.4617218400702939,
+          "used_half_of_all_primes": 0.011250690075782869,
+          "rigorous_lower_using_all_primes": 0.005625345037891434
+        }
+      },
+      "checks": {
+        "fields": 233,
+        "witnesses": 7069,
+        "split_fields": 1,
+        "modular_exponentiations": 4865
+      }
+    },
+    {
+      "j": 19,
+      "X": 524288,
+      "lower": 101070,
+      "upper": 202140,
+      "zmax": 4,
+      "primes": 8483,
+      "groups": {
+        "E": {
+          "fields": 9383,
+          "positive": 118731,
+          "negative": 198790,
+          "total_split": 39644238,
+          "no_witness": 0,
+          "range": [
+            1,
+            118
+          ],
+          "mean_fraction": 0.007979570920919311,
+          "mean_fraction_floor_1e12": 7979570920,
+          "ratio_of_totals": 0.008009259756739428,
+          "normalized_approx": 0.43871798236140924,
+          "used_half_of_all_primes": 0.007978316595827461,
+          "rigorous_lower_using_all_primes": 0.003989158297913731
+        },
+        "F": {
+          "fields": 8064,
+          "positive": 102246,
+          "negative": 171505,
+          "total_split": 34071882,
+          "no_witness": 0,
+          "range": [
+            1,
+            118
+          ],
+          "mean_fraction": 0.008004712876451317,
+          "mean_fraction_floor_1e12": 8004712876,
+          "ratio_of_totals": 0.008034513620351232,
+          "normalized_approx": 0.44010029077284335,
+          "used_half_of_all_primes": 0.008003606419187582,
+          "rigorous_lower_using_all_primes": 0.004001803209593791
+        }
+      },
+      "checks": {
+        "fields": 219,
+        "witnesses": 8305,
+        "split_fields": 1,
+        "modular_exponentiations": 8483
+      }
+    },
+    {
+      "j": 20,
+      "X": 1048576,
+      "lower": 185363,
+      "upper": 370727,
+      "zmax": 4,
+      "primes": 14802,
+      "groups": {
+        "E": {
+          "fields": 18110,
+          "positive": 285992,
+          "negative": 472089,
+          "total_split": 133645293,
+          "no_witness": 0,
+          "range": [
+            1,
+            161
+          ],
+          "mean_fraction": 0.005657140520025532,
+          "mean_fraction_floor_1e12": 5657140520,
+          "ratio_of_totals": 0.0056723359497591885,
+          "normalized_approx": 0.4178702629812657,
+          "used_half_of_all_primes": 0.005655965574219491,
+          "rigorous_lower_using_all_primes": 0.0028279827871097456
+        },
+        "F": {
+          "fields": 15584,
+          "positive": 246011,
+          "negative": 406025,
+          "total_split": 115005411,
+          "no_witness": 0,
+          "range": [
+            1,
+            161
+          ],
+          "mean_fraction": 0.0056544819963600945,
+          "mean_fraction_floor_1e12": 5654481996,
+          "ratio_of_totals": 0.005669611493323562,
+          "normalized_approx": 0.41767388850916526,
+          "used_half_of_all_primes": 0.00565330258106527,
+          "rigorous_lower_using_all_primes": 0.002826651290532635
+        }
+      },
+      "checks": {
+        "fields": 209,
+        "witnesses": 8095,
+        "split_fields": 1,
+        "modular_exponentiations": 14802
+      }
+    },
+    {
+      "j": 21,
+      "X": 2097152,
+      "lower": 339958,
+      "upper": 679917,
+      "zmax": 5,
+      "primes": 25874,
+      "groups": {
+        "E": {
+          "fields": 35123,
+          "positive": 743260,
+          "negative": 1164740,
+          "total_split": 453443191,
+          "no_witness": 0,
+          "range": [
+            2,
+            216
+          ],
+          "mean_fraction": 0.004200357802231238,
+          "mean_fraction_floor_1e12": 4200357802,
+          "ratio_of_totals": 0.004207803839312696,
+          "normalized_approx": 0.4178847143133069,
+          "used_half_of_all_primes": 0.004199070715280071,
+          "rigorous_lower_using_all_primes": 0.0020995353576400357
+        },
+        "F": {
+          "fields": 30161,
+          "positive": 638161,
+          "negative": 1000109,
+          "total_split": 389390581,
+          "no_witness": 0,
+          "range": [
+            2,
+            215
+          ],
+          "mean_fraction": 0.004199841145892076,
+          "mean_fraction_floor_1e12": 4199841145,
+          "ratio_of_totals": 0.004207266636477784,
+          "normalized_approx": 0.4178333132668118,
+          "used_half_of_all_primes": 0.004198616070514074,
+          "rigorous_lower_using_all_primes": 0.002099308035257037
+        }
+      },
+      "checks": {
+        "fields": 202,
+        "witnesses": 11581,
+        "split_fields": 1,
+        "modular_exponentiations": 25874
+      }
+    },
+    {
+      "j": 22,
+      "X": 4194304,
+      "lower": 623487,
+      "upper": 1246974,
+      "zmax": 5,
+      "primes": 45376,
+      "groups": {
+        "E": {
+          "fields": 67894,
+          "positive": 1794020,
+          "negative": 2717307,
+          "total_split": 1538251383,
+          "no_witness": 0,
+          "range": [
+            3,
+            297
+          ],
+          "mean_fraction": 0.002929216632624079,
+          "mean_fraction_floor_1e12": 2929216632,
+          "ratio_of_totals": 0.0029327631685282223,
+          "normalized_approx": 0.3933990455460052,
+          "used_half_of_all_primes": 0.002928712212470256,
+          "rigorous_lower_using_all_primes": 0.001464356106235128
+        },
+        "F": {
+          "fields": 58061,
+          "positive": 1535353,
+          "negative": 2325750,
+          "total_split": 1315461400,
+          "no_witness": 0,
+          "range": [
+            3,
+            297
+          ],
+          "mean_fraction": 0.0029316157630525233,
+          "mean_fraction_floor_1e12": 2931615763,
+          "ratio_of_totals": 0.0029351701235779326,
+          "normalized_approx": 0.3937212530639397,
+          "used_half_of_all_primes": 0.002931100179911459,
+          "rigorous_lower_using_all_primes": 0.0014655500899557294
+        }
+      },
+      "checks": {
+        "fields": 195,
+        "witnesses": 12110,
+        "split_fields": 1,
+        "modular_exponentiations": 45376
+      }
+    },
+    {
+      "j": 23,
+      "X": 8388608,
+      "lower": 1143480,
+      "upper": 2286960,
+      "zmax": 5,
+      "primes": 79768,
+      "groups": {
+        "E": {
+          "fields": 131659,
+          "positive": 4350532,
+          "negative": 6306076,
+          "total_split": 5246894139,
+          "no_witness": 0,
+          "range": [
+            3,
+            410
+          ],
+          "mean_fraction": 0.0020292734504577044,
+          "mean_fraction_floor_1e12": 2029273450,
+          "ratio_of_totals": 0.002031031638467749,
+          "normalized_approx": 0.3686652696030128,
+          "used_half_of_all_primes": 0.002029409695868343,
+          "rigorous_lower_using_all_primes": 0.0010147048479341714
+        },
+        "F": {
+          "fields": 112420,
+          "positive": 3716781,
+          "negative": 5390185,
+          "total_split": 4480186441,
+          "no_witness": 0,
+          "range": [
+            3,
+            410
+          ],
+          "mean_fraction": 0.0020309642383947125,
+          "mean_fraction_floor_1e12": 2030964238,
+          "ratio_of_totals": 0.002032720316426671,
+          "normalized_approx": 0.36897244101477994,
+          "used_half_of_all_primes": 0.0020311005634539776,
+          "rigorous_lower_using_all_primes": 0.0010155502817269888
+        }
+      },
+      "checks": {
+        "fields": 189,
+        "witnesses": 15741,
+        "split_fields": 1,
+        "modular_exponentiations": 79768
+      }
+    },
+    {
+      "j": 24,
+      "X": 16777216,
+      "lower": 2097152,
+      "upper": 4194304,
+      "zmax": 6,
+      "primes": 140336,
+      "groups": {
+        "E": {
+          "fields": 235451,
+          "positive": 11142449,
+          "negative": 14762909,
+          "total_split": 16514352989,
+          "no_witness": 0,
+          "range": [
+            9,
+            509
+          ],
+          "mean_fraction": 0.001567755440203802,
+          "mean_fraction_floor_1e12": 1567755440,
+          "ratio_of_totals": 0.001568657156429636,
+          "normalized_approx": 0.3860126718137547,
+          "used_half_of_all_primes": 0.0015680140907937672,
+          "rigorous_lower_using_all_primes": 0.0007840070453968836
+        },
+        "F": {
+          "fields": 200950,
+          "positive": 9509207,
+          "negative": 12601007,
+          "total_split": 14094498668,
+          "no_witness": 0,
+          "range": [
+            9,
+            509
+          ],
+          "mean_fraction": 0.0015678103706838037,
+          "mean_fraction_floor_1e12": 1567810370,
+          "ratio_of_totals": 0.0015687123409503592,
+          "normalized_approx": 0.38602619679399447,
+          "used_half_of_all_primes": 0.0015680714133802188,
+          "rigorous_lower_using_all_primes": 0.0007840357066901094
+        }
+      },
+      "checks": {
+        "fields": 169,
+        "witnesses": 17305,
+        "split_fields": 1,
+        "modular_exponentiations": 140336
+      }
+    },
+    {
+      "j": 25,
+      "X": 33554432,
+      "lower": 3846193,
+      "upper": 7692387,
+      "zmax": 6,
+      "primes": 247358,
+      "groups": {
+        "E": {
+          "fields": 458187,
+          "positive": 27192615,
+          "negative": 34653800,
+          "total_split": 56658522401,
+          "no_witness": 0,
+          "range": [
+            13,
+            678
+          ],
+          "mean_fraction": 0.0010910912176980685,
+          "mean_fraction_floor_1e12": 1091091217,
+          "ratio_of_totals": 0.0010915642056861764,
+          "normalized_approx": 0.36472920178987,
+          "used_half_of_all_primes": 0.0010913795259709076,
+          "rigorous_lower_using_all_primes": 0.0005456897629854538
+        },
+        "F": {
+          "fields": 390013,
+          "positive": 23135835,
+          "negative": 29482436,
+          "total_split": 48228284884,
+          "no_witness": 0,
+          "range": [
+            13,
+            678
+          ],
+          "mean_fraction": 0.0010905533222478488,
+          "mean_fraction_floor_1e12": 1090553322,
+          "ratio_of_totals": 0.0010910251344529236,
+          "normalized_approx": 0.36454939447859963,
+          "used_half_of_all_primes": 0.0010908411812153118,
+          "rigorous_lower_using_all_primes": 0.0005454205906076559
+        }
+      },
+      "checks": {
+        "fields": 164,
+        "witnesses": 20987,
+        "split_fields": 1,
+        "modular_exponentiations": 247358
+      }
+    },
+    {
+      "j": 26,
+      "X": 67108864,
+      "lower": 7053950,
+      "upper": 14107900,
+      "zmax": 7,
+      "primes": 436521,
+      "groups": {
+        "E": {
+          "fields": 892010,
+          "positive": 69891688,
+          "negative": 85857606,
+          "total_split": 194681444331,
+          "no_witness": 0,
+          "range": [
+            14,
+            794
+          ],
+          "mean_fraction": 0.0007997343805317287,
+          "mean_fraction_floor_1e12": 799734380,
+          "ratio_of_totals": 0.0008000212579848799,
+          "normalized_approx": 0.36352719157453817,
+          "used_half_of_all_primes": 0.0007999838467556719,
+          "rigorous_lower_using_all_primes": 0.00039999192337783593
+        },
+        "F": {
+          "fields": 757746,
+          "positive": 59373766,
+          "negative": 72935426,
+          "total_split": 165378233260,
+          "no_witness": 0,
+          "range": [
+            14,
+            794
+          ],
+          "mean_fraction": 0.0007997528610995677,
+          "mean_fraction_floor_1e12": 799752861,
+          "ratio_of_totals": 0.0008000399411208464,
+          "normalized_approx": 0.3635355920998735,
+          "used_half_of_all_primes": 0.0008000022694396909,
+          "rigorous_lower_using_all_primes": 0.00040000113471984545
+        }
+      },
+      "checks": {
+        "fields": 160,
+        "witnesses": 28728,
+        "split_fields": 1,
+        "modular_exponentiations": 436521
+      }
+    }
+  ]
+}

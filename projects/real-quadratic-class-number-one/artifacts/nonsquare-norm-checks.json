@@ -1,0 +1,42 @@
+{
+  "orders": {
+    "orders": 7000,
+    "orders_nonmaximal_by_odd_square": 1510,
+    "reductions": 34887,
+    "negative_norms": 18640,
+    "nontrivial_content": 27968,
+    "max_j": 16
+  },
+  "clusters": {
+    "prime_bound": 4200,
+    "g_bound": 32,
+    "reductions": 579,
+    "negative_norms": 298,
+    "nontrivial_content": 579,
+    "max_j": 947,
+    "fields": 579,
+    "largest_j_example": {
+      "p": 3823,
+      "q": 3943,
+      "D": 15074089,
+      "g": 30,
+      "t": 3883,
+      "j": 947,
+      "h": 1,
+      "trace_bits": 13272,
+      "norm": 30
+    }
+  },
+  "determinants": {
+    "matrices": 1296,
+    "nonzero_determinants": 1296,
+    "local_valuations": 1944,
+    "sharp_integral_weight": 152
+  },
+  "polynomials": {
+    "specializations": 312480,
+    "odd_multiplicity": 6510,
+    "common_zero_at_degenerate_point": 12480
+  },
+  "limitation": "All tests use integers. Congruence matrices are synthetic. No asymptotic claim is inferred from these data."
+}

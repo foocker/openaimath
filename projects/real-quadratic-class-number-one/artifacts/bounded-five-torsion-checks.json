@@ -1,0 +1,66 @@
+{
+  "seed": 161226,
+  "trials": 30000,
+  "digit": {
+    "q_branch": 42900,
+    "correction_lists": 468,
+    "two_choices": 468,
+    "t_branch": 42900
+  },
+  "lifting": {
+    "lifts": 216708,
+    "kernels": 642,
+    "nontrivial_kernels": 242
+  },
+  "lattice": {
+    "vectors": 30000,
+    "nontrivial_z": 20477,
+    "signed_frequency_negative": 14953,
+    "removed_frequency_factor": 15122,
+    "nontrivial_reduced_frequency": 22633
+  },
+  "trace": {
+    "irrational_pairs": 30000,
+    "ramified_overlap": 2124,
+    "negative_a": 23474,
+    "negative_b": 23584,
+    "unit_congruences": 5800,
+    "even_modulus": 768,
+    "five_in_modulus": 1625
+  },
+  "classes": {
+    "bound": 100000,
+    "families": {
+      "all": {
+        "fields": 30394,
+        "sum_five_torsion": 34690,
+        "five_divides_h": 1074,
+        "rank_at_least_two": 0
+      },
+      "even_D": {
+        "fields": 10135,
+        "sum_five_torsion": 11431,
+        "five_divides_h": 324,
+        "rank_at_least_two": 0
+      },
+      "odd_h": {
+        "fields": 12434,
+        "sum_five_torsion": 14498,
+        "five_divides_h": 516,
+        "rank_at_least_two": 0
+      },
+      "odd_D": {
+        "fields": 20259,
+        "sum_five_torsion": 23259,
+        "five_divides_h": 750,
+        "rank_at_least_two": 0
+      },
+      "even_h": {
+        "fields": 17960,
+        "sum_five_torsion": 20192,
+        "five_divides_h": 558,
+        "rank_at_least_two": 0
+      }
+    }
+  }
+}

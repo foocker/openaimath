@@ -27,3 +27,16 @@ videos/bsd-low-corank/.media/audio/
 .astro/
 public/files/projects/
 public/files/papers/
+
+/projects/real-quadratic-class-number-one/artifacts/.work/
+/projects/real-quadratic-class-number-one/artifacts/*.aux
+/projects/real-quadratic-class-number-one/artifacts/*.out
+/projects/real-quadratic-class-number-one/artifacts/*.log
+/projects/real-quadratic-class-number-one/artifacts/*.synctex.gz
+/projects/real-quadratic-class-number-one/artifacts/*.fls
+/projects/real-quadratic-class-number-one/artifacts/*.fdb_latexmk
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk

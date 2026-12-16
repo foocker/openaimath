@@ -1,0 +1,684 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[hidelinks,pdftitle={Unweighted small ideals in real quadratic class groups}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Sobo}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Unweighted small ideals in real quadratic class groups}
+\author{Working note for the real quadratic class number project}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the effective Duke estimate and ordinary ideal-class
+dictionary used in the project, we prove an unweighted second-moment
+bound for small primitive ideals. If $N_{D,g}(y)$ counts such ideals
+of norm at most $y$ in the class $g$, then for absolute
+$\theta,c_0>0$ and $D^{1/2-\theta}\le y\le c_0\sqrt D$,
+\[
+ \frac1{h_D}\sum_g\left(\frac{N_{D,g}(y)}{R_D}
+             -\frac{2y}{\zeta(2)\sqrt D}\right)^2
+                   \ll\frac{y}{\sqrt D\log D}.
+\]
+The key additional argument is a uniform integrable covariance bound
+for a primitive lattice transform, proved by unfolding pairs of
+primitive vectors and averaging Euler's totient function. A spacing
+lemma controls the ideals removed in smoothing. Every ideal receives
+equal weight in the resulting class distribution. We derive bounds
+for its support, residual class-group quotients, and principal pair
+relations. No priority claim or proof of class-number-one infinitude
+is made.
+\end{abstract}
+
+\section{The unweighted theorem}
+
+For a positive nonsquare fundamental discriminant $D$, let
+$K_D=\Q(\sqrt D)$, $G_D=\Cl(K_D)$, $h_D=|G_D|$, and
+$R_D=\log\epsilon_D$, where $\epsilon_D>1$ generates the units
+modulo signs. The class group is ordinary. An integral ideal is
+primitive if it is not divisible by $(n)$ for any integer $n>1$.
+Write
+\[
+ N_{D,g}(y)=\#\{\mathfrak a\text{ primitive integral}:
+                    [\mathfrak a]=g,\ \N\mathfrak a\le y\},
+ \qquad P_D(y)=\sum_gN_{D,g}(y).
+\]
+
+\begin{theorem}\label{thm:main}
+Under the project inputs stated in Section~\ref{sec:inputs}, there
+are absolute $\theta,c_0,C>0$ such that, for every sufficiently
+large fundamental $D$ and every
+\begin{equation}\label{eq:range}
+                D^{1/2-\theta}\le y\le c_0\sqrt D,
+\end{equation}
+one has
+\begin{equation}\label{eq:variance}
+ \frac1{h_D}\sum_g\left|\frac{N_{D,g}(y)}{R_D}
+                  -\frac{2y}{\zeta(2)\sqrt D}\right|^2
+                         \le C\frac{y}{\sqrt D\log D}.
+\end{equation}
+One also has, uniformly in this range,
+\begin{equation}\label{eq:count}
+       P_D(y)=\frac{yL(1,\chi_D)}{\zeta(2)}
+                                    \left(1+O(D^{-\theta/2})\right).
+\end{equation}
+Consequently the uniform distribution on the primitive ideals in
+this norm range induces the probability
+\[
+                   p_{D,y}(g)=\frac{N_{D,g}(y)}{P_D(y)}
+\]
+on $G_D$, with
+\begin{equation}\label{eq:relative}
+        h_D\sum_gp_{D,y}(g)^2-1
+                         \le\frac{A\sqrt D}{y\log D}
+\end{equation}
+for an absolute $A$. Thresholds and implied constants can be
+ineffective. No numerical exponent $\theta$ is claimed.
+\end{theorem}
+
+The count \eqref{eq:count} is also available in a larger range
+from an accepted earlier project estimate. We include a derivation
+here because it makes the dependence of the second-moment proof
+explicit. The new step in this note is the removal of the
+norm-dependent weights from the variance theorem.
+
+\section{Inputs and a spacing lemma}\label{sec:inputs}
+
+Let $X=\mathrm{SL}_2(\R)/\mathrm{SL}_2(\Z)$ be the space of
+unimodular lattices, with Haar probability $\mu$, and let
+$a_t=\operatorname{diag}(e^t,e^{-t})$. We take the following
+effective Duke statement and dictionary from the project note
+\cite{Coverage} as accepted inputs.
+
+\begin{enumerate}
+\item There are $\delta>0$ and a weighted Sobolev norm $\Sobo$
+of fixed finite order such that the full discriminant-$D$ packet
+probability satisfies
+\begin{equation}\label{eq:duke}
+      |\nu_D(F)-\mu(F)|\ll D^{-\delta}\Sobo(F)
+                     \qquad(F\in C_c^\infty(X)).
+\end{equation}
+The norm controls fixed powers of cusp height and finitely many
+derivatives. Under $a_t$, these quantities grow at most exponentially
+in $|t|$.
+\item There are invariant probabilities $\sigma_g$, one per ordinary
+class, with $\nu_D=h_D^{-1}\sum_g\sigma_g$. For a smooth compactly
+supported function $\Phi$ on $\R^2\setminus\{0\}$, even in each
+coordinate, let
+\[
+ f_\Phi(\Lambda)=\frac12\sum_{v\in\Lambda_{\rm prim}}\Phi(v),
+ \quad
+ \omega_\Phi(q)=\int_\R
+          \Phi(\sqrt q e^t,\sqrt q e^{-t})\,dt.
+\]
+Then
+\begin{equation}\label{eq:dictionary}
+       \sigma_g(f_\Phi)=\frac1{R_D}
+          \sum_{\substack{[\mathfrak a]=g\\\mathfrak a\ {\rm primitive}}}
+                           \omega_\Phi(\N\mathfrak a/\sqrt D).
+\end{equation}
+For norm $+1$ fundamental units, $\sigma_g$ averages the two
+reflected orbits. For norm $-1$ units, it uses the period $2R_D$.
+This is the ordinary-class convention of \cite{Coverage}.
+\end{enumerate}
+
+We also use the primitive Siegel mean formula
+\begin{equation}\label{eq:siegel}
+                  \mu(f_\Phi)=\frac1{2\zeta(2)}\int_{\R^2}\Phi,
+\end{equation}
+the analytic class number formula
+\begin{equation}\label{eq:classnumber}
+                  2h_DR_D=\sqrt D L(1,\chi_D),
+\end{equation}
+and Siegel's bound $L(1,\chi_D)\gg_\alpha D^{-\alpha}$ for
+every fixed $\alpha>0$. The proof below does not require an
+exponential mixing estimate.
+
+\begin{lemma}[Spacing in one ordinary class]\label{lem:spacing}
+For $1\le x<\sqrt D/2$ put $s_x=\log(\sqrt D/(2x))$.
+Then
+\begin{equation}\label{eq:spacing}
+                         N_{D,g}(x)\le\frac{R_D}{s_x}
+\end{equation}
+for every $g$.
+\end{lemma}
+
+\begin{proof}
+Choose an integral ideal $J$ in class $-g$. For each ideal
+$\mathfrak a$ counted by $N_{D,g}(x)$, choose a generator
+$(\gamma_{\mathfrak a})=\mathfrak aJ$ and mark
+\[
+        t(\mathfrak a)=\tfrac12
+          \log|\gamma_{\mathfrak a}/\bar\gamma_{\mathfrak a}|
+                                        \pmod{R_D}
+\]
+on the circle of circumference $R_D$. If $\mathfrak a\ne\mathfrak b$,
+the integral ideal $\mathfrak a\bar{\mathfrak b}$ is principal and
+has a nonrational generator $\beta$. Indeed, a rational generator
+would make $\mathfrak a$ and $\mathfrak b$ rationally homothetic.
+Two primitive integral ideals with that property are equal, by
+clearing a rational denominator and comparing their integer contents.
+
+Multiplying $\beta$ by a unit makes
+$|\tfrac12\log|\beta/\bar\beta||$ the circular distance $d$
+between the marked points. Since $\beta$ is a nonrational
+algebraic integer and $|N\beta|=\N\mathfrak a\N\mathfrak b\le x^2$,
+\[
+             \sqrt D\le|\beta-\bar\beta|
+                  \le2x e^d.
+\]
+Thus distinct points are separated by at least $s_x$. Circular
+packing gives \eqref{eq:spacing} if there are at least two points.
+For a single point the same bound holds because
+$\sqrt D\le\epsilon_D+\epsilon_D^{-1}$ implies
+$R_D\ge\log(\sqrt D-1)>\log(\sqrt D/2)\ge s_x$.
+\end{proof}
+
+\section{Unfolding two primitive vectors}
+
+The next calculation supplies a covariance estimate uniform under
+sharpening a cutoff in the ideal norm. Let $\varphi(n)$ denote
+Euler's totient function.
+
+\begin{lemma}\label{lem:unfold}
+Let $\Phi,\Psi\in C_c^\infty(\R^2\setminus\{0\})$ have
+supports away from the line $v_1=0$. Set
+$S_\Phi(\Lambda)=\sum_{v\in\Lambda_{\rm prim}}\Phi(v)$ and
+choose $w_0(v)=(0,1/v_1)$, so $\det(v,w_0(v))=1$. Then
+\begin{align}
+ \mu(S_\Phi S_\Psi)
+ &=\frac1{\zeta(2)}\int_{\R^2}
+             \Phi(v)(\Psi(v)+\Psi(-v))\,dv\notag\\
+ &\quad+\frac1{\zeta(2)}\int_{\R^2}\Phi(v)
+       \sum_{n\ne0}\frac{\varphi(|n|)}{|n|}
+          \int_\R\Psi(nw_0(v)+uv)\,du\,dv.
+                                                    \label{eq:unfold}
+\end{align}
+The identity also holds by approximation for bounded compactly
+supported functions with the indicated integrals finite.
+\end{lemma}
+
+\begin{proof}
+Unfold a marked primitive vector $v$. The primitive Siegel
+normalization gives $\zeta(2)^{-1}dv$ for this vector, and the
+remaining lattice fiber is
+$\Lambda=\Z v+\Z(w_0(v)+s v)$ with $s\in\R/\Z$ uniformly
+distributed. A primitive second vector is
+$a v+n(w_0+s v)$, with $\gcd(a,n)=1$. If $n=0$, only $a=\pm1$
+occur. If $n\ne0$, the substitution $u=a+ns$ gives
+\[
+ \int_0^1\sum_{\gcd(a,n)=1}
+        \Psi(nw_0+(a+ns)v)\,ds
+      =\frac{\varphi(|n|)}{|n|}
+                 \int_\R\Psi(nw_0+uv)\,du.
+\]
+An interval of $|n|$ consecutive integers contains
+$\varphi(|n|)$ integers coprime to $n$, which proves the factor.
+This gives \eqref{eq:unfold}.
+\end{proof}
+
+\begin{lemma}\label{lem:totient}
+If $F$ is a compactly supported function of bounded variation on
+$\R$, with support in $[-N,N]$, then
+\begin{equation}\label{eq:totient}
+ \left|\sum_{n\ne0}\frac{\varphi(|n|)}{|n|}F(n)
+                    -\frac1{\zeta(2)}\int_\R F(t)\,dt\right|
+           \ll \log(2+N)\operatorname{TV}(F).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+M\"obius inversion gives
+\[
+ \sum_{1\le n\le v}\frac{\varphi(n)}n
+      =\sum_{d\le v}\frac{\mu(d)}d\left\lfloor\frac vd\right\rfloor
+      =\frac v{\zeta(2)}+O(\log(2+v)).
+\]
+Apply summation by parts on the positive and negative half-lines.
+The bound also covers $N<1$.
+\end{proof}
+
+Fix a smooth nonnegative $\rho$ on $\R$ with
+$\int\rho=1$, $\rho\le1$, and support in $[-B,B]$, where $B$ is
+fixed. For $q=|xy|$ and $r=\tfrac12\log|x/y|$, consider
+\begin{equation}\label{eq:profile}
+                    \Phi(x,y)=W(q)\rho(r),
+\end{equation}
+extended by zero to the coordinate axes. Assume $W$ is smooth,
+$0\le W\le1$, supported in a compact subinterval of $(0,c]$,
+and $\operatorname{TV}(W)\le2$. Constants below depend on $\rho$.
+The number $c_0$ is chosen small enough that every vector in the
+support has length less than $1/2$ when $c\le c_0$.
+
+\begin{lemma}[Uniform covariance bound]\label{lem:covariance}
+Let $f=f_\Phi$ for \eqref{eq:profile}, $0<c\le c_0$, and let
+$m=\mu(f)$. For $t\ge0$,
+\begin{equation}\label{eq:covpoint}
+ |\mu(f(f\circ a_t))-m^2|
+     \ll c\one_{[0,2B]}(t)
+               +ce^{-t}\log(2+ce^t).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:covintegral}
+             \int_0^\infty|\mu(f(f\circ a_t))-m^2|\,dt
+                                                       \ll c.
+\end{equation}
+The constants are independent of the distance of the support of
+$W$ from zero and independent of the sharpness of its transitions.
+\end{lemma}
+
+\begin{proof}
+The support is contained in the fixed wedge
+$e^{-2B}\le|x/y|\le e^{2B}$, with $|xy|\le c$.
+The change of variables $(x,y)=(\sqrt q e^r,\sqrt q e^{-r})$
+has Jacobian one in each quadrant. It follows that
+\begin{equation}\label{eq:BVbounds}
+ \int\Phi\ll c,\qquad
+ \int\frac{\Phi(v)}{|v_1|}\,dv\ll\sqrt c,\qquad
+ \int|\partial_2\Phi|\ll\sqrt c.
+\end{equation}
+For the last estimate, differentiating the norm factor contributes
+$O(\int_0^c\sqrt q\,|W'(q)|\,dq)$, and differentiating $\rho$
+contributes $O(\int_0^c q^{-1/2}W(q)\,dq)$. Both are $O(\sqrt c)$.
+
+Apply Lemma~\ref{lem:unfold} with $\Psi=\Phi\circ a_t$.
+For fixed $v$ in the support of $\Phi$, write
+\[
+            F_v(n)=\int_\R\Phi(a_t(nw_0(v)+uv))\,du.
+\]
+The determinant of two vectors with these supports is at most
+$Cce^t$, so $F_v$ is supported in $[-Cce^t,Cce^t]$. Also
+\begin{equation}\label{eq:radonvariation}
+ \operatorname{TV}(F_v)
+   \le\frac{e^{-t}}{|v_1|}\int_{\R^2}|\partial_2\Phi(w)|\,dw.
+\end{equation}
+Indeed, differentiate with respect to $n$ and integrate in $n,u$.
+The map $(n,u)\mapsto nw_0(v)+uv$ has determinant of absolute
+value one, and $a_t$ preserves area.
+
+Lemma~\ref{lem:totient} replaces the sum over nonzero $n$ in
+\eqref{eq:unfold} by $\zeta(2)^{-1}\int_\R F_v(n)\,dn$.
+By \eqref{eq:BVbounds} and \eqref{eq:radonvariation}, the total
+error after integration against $\Phi(v)$ is
+\[
+                       O(ce^{-t}\log(2+ce^t)).
+\]
+The integral main term in \eqref{eq:unfold} is
+$(\int\Phi)^2/\zeta(2)^2$. Dividing by four for the definition
+of $f$ turns this into $m^2$, by \eqref{eq:siegel}.
+
+The collinear term is $O(c)$. It vanishes for $t>2B$ because
+the flow changes $r$ to $r+t$. This proves
+\eqref{eq:covpoint}. Finally
+\[
+ \int_0^\infty e^{-t}\log(2+ce^t)\,dt\ll1
+                         \qquad(0<c\le c_0),
+\]
+which proves \eqref{eq:covintegral}.
+\end{proof}
+
+
+\section{An unconditional occupation-time theorem}
+
+The unfolding calculation gives a more precise result on the space of
+lattices. This result uses neither the arithmetic dictionary nor the
+Duke estimate. Write $\zeta=\zeta(2)$ and
+\[
+ J_1=\int_0^cW(q)\,dq,\qquad J_2=\int_0^cW(q)^2\,dq,
+ \qquad m=2J_1/\zeta,\qquad \tau=\log(1/c).
+\]
+
+\begin{theorem}[Mean and refined variance of occupation time]
+\label{thm:occupation}
+Let $\Lambda$ have Haar probability distribution on $X$ and put
+\[
+                 Z_T(\Lambda)=\int_0^T f_\Phi(a_t\Lambda)\,dt.
+\]
+Uniformly for $T\ge1$ and $0<c\le c_0$, one has
+\begin{align}
+ \mathbb E_\mu Z_T&=\frac{2TJ_1}{\zeta},\label{eq:occupationmean}\\
+ \Var_\mu Z_T
+ &=\frac{2TJ_2}{\zeta}
+       -\frac{8TJ_1^2}{\zeta^2}\log(1/c)
+       +O_\rho(Tc^2+c).\label{eq:occupationvar}
+\end{align}
+The implied constant is uniform over the profiles $W$ specified in
+Section 3. Consequently, if $c\to0$, $T\to\infty$, and
+$J_1=c(1+o(1))$, $J_2=c(1+o(1))$, then
+\[
+                   \frac{\Var_\mu Z_T}{\mathbb E_\mu Z_T}\longrightarrow1.
+\]
+The last assertion is a two-moment statement and makes no claim of
+convergence to a Poisson distribution.
+\end{theorem}
+
+\begin{proof}
+The expectation follows from invariance and the primitive Siegel
+formula. Put $C(t)=\mu(f_\Phi(f_\Phi\circ a_t))-m^2$ and
+\[
+ k_\rho(t)=\int_\R\rho(r)\rho(r+t)\,dr.
+\]
+The collinear contribution in Lemma~\ref{lem:unfold} is exactly
+\[
+               C_{\rm col}(t)=\frac{2J_2}{\zeta}k_\rho(t).
+\]
+Since $k_\rho$ is even, supported on $[-2B,2B]$, and has integral
+one, its contribution to $\int_0^\infty C(t)\,dt$ is $J_2/\zeta$.
+
+There is a constant $K\ge1$, depending only on $\rho$, such that
+$|\det(v,w)|\le Kce^t$ for $v\in\operatorname{supp}\Phi$ and
+$a_tw\in\operatorname{supp}\Phi$. Choose a fixed $L>\log K$ and
+decrease $c_0$ so that $\tau>L$. For $0\le t\le\tau-L$,
+no linearly independent pair of lattice vectors has these supports.
+The independent contribution to $C(t)$ is therefore exactly $-m^2$.
+For $t\ge\tau-L$, the totient estimate in the proof of
+Lemma~\ref{lem:covariance} gives
+\[
+ |C(t)-C_{\rm col}(t)|
+              \ll ce^{-t}\log(2+ce^t).
+\]
+Its integral on this range is $O(c^2)$, by the substitution
+$t=\tau+s$. As $m^2\ll c^2$, this proves the sharper identity
+\begin{equation}\label{eq:integratedcovariance}
+ \int_0^\infty C(t)\,dt
+             =\frac{J_2}{\zeta}-m^2\log(1/c)+O_\rho(c^2).
+\end{equation}
+
+The pointwise covariance bound also gives
+$\int_0^\infty t|C(t)|\,dt\ll_\rho c$. Stationarity yields
+\[
+ \Var_\mu Z_T=2\int_0^T(T-t)C(t)\,dt
+            =2T\int_0^\infty C(t)\,dt+O_\rho(c).
+\]
+The error estimate follows by bounding both the omitted tail
+$T\int_T^\infty|C(t)|\,dt$ and the integral
+$\int_0^Tt|C(t)|\,dt$ by the first absolute moment of $C$.
+Inserting \eqref{eq:integratedcovariance} proves
+\eqref{eq:occupationvar}. Dividing by the expectation proves the
+last assertion, since $c\log(1/c)\to0$ and $T^{-1}\to0$.
+\end{proof}
+
+\begin{remark}
+The negative logarithmic term comes from the interval of length
+$\log(1/c)+O_\rho(1)$ on which two independent short primitive
+vectors cannot occur. Both the leading term and this logarithmic
+coefficient are independent of the shape of $\rho$ when
+$\int\rho=1$. The result extends to sharp bounded-variation profiles
+by approximation, with the same uniform errors.
+\end{remark}
+
+\section{A truncated count and packet variance}\label{sec:truncated}
+
+Fix a smooth decreasing cutoff $\chi$ on $[0,\infty)$, equal
+to one on $[0,1/2]$ and zero on $[1,\infty)$. For
+$0<\varepsilon<1/2$, choose a smooth decreasing
+$\chi_\varepsilon$ equal to one on $[0,1-\varepsilon]$ and
+zero on $[1,\infty)$, with its $k$th derivative
+$O_k(\varepsilon^{-k})$. For $0<u<c/4$ put
+\begin{equation}\label{eq:W}
+ W(q)=\chi_\varepsilon(q/c)(1-\chi(q/u)),\qquad
+ \Phi(x,y)=W(|xy|)\rho(\tfrac12\log|x/y|).
+\end{equation}
+One has $\operatorname{TV}(W)\le2$ and
+\begin{equation}\label{eq:meanprofile}
+ m:=\mu(f_\Phi)=\frac2{\zeta(2)}\int_0^cW(q)\,dq
+             =\frac{2c}{\zeta(2)}+O(\varepsilon c+u).
+\end{equation}
+The transform satisfies $0\le f_\Phi\le1$. All contributing
+primitive vectors of length less than $1/2$ form at most one pair,
+because two independent such vectors would have a nonzero integer
+determinant of absolute value less than one.
+
+The lower cutoff gives the support a systole at least a fixed
+constant times $\sqrt u$. Thus $f_\Phi$ is smooth and compactly
+supported on $X$. The derivatives of \eqref{eq:W}, the weighted
+cusp bounds in \eqref{eq:duke}, and the action of $a_t$ give
+fixed $M,B_1>0$ such that
+\begin{equation}\label{eq:sobolev}
+ \Sobo(f_\Phi)\ll u^{-M}\varepsilon^{-M},\qquad
+ \Sobo((f_T-m)^2-m^2)
+        \ll u^{-M}\varepsilon^{-M}e^{B_1T},
+ \quad f_T=\frac1T\int_0^Tf_\Phi\circ a_t\,dt.
+\end{equation}
+Enlarge $M,B_1$ if necessary. Only fixed finite-order derivatives
+are involved, so these bounds are uniform in $c\ge4u$.
+
+\begin{lemma}\label{lem:packetvariance}
+With the preceding notation,
+\begin{equation}\label{eq:packetvariance}
+ \frac1{h_D}\sum_g|\sigma_g(f_\Phi)-m|^2
+       \ll\frac c{\log D}
+                  +D^{-3\delta/4}u^{-M}\varepsilon^{-M}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Invariance of each $\sigma_g$ and Jensen's inequality give
+\[
+ \frac1{h_D}\sum_g|\sigma_g(f_\Phi)-m|^2
+                          \le\nu_D((f_T-m)^2).
+\]
+The function $(f_T-m)^2-m^2$ is compactly supported, so
+\eqref{eq:duke} applies. Stationarity and
+Lemma~\ref{lem:covariance} give
+\[
+ \mu((f_T-m)^2)
+  =\frac2{T^2}\int_0^T(T-t)
+             (\mu(f_\Phi(f_\Phi\circ a_t))-m^2)\,dt
+                                              \ll\frac cT.
+\]
+Choose $T=\delta\log D/(4B_1)$ and use
+\eqref{eq:sobolev}. This proves \eqref{eq:packetvariance}.
+\end{proof}
+
+\section{Removing the cutoffs}
+
+Choose once and for all
+\begin{equation}\label{eq:theta}
+        0<\theta<\min\left\{\frac1{64},
+                              \frac{\delta}{24(M+1)}\right\}.
+\end{equation}
+For $D^{-\theta}\le c\le c_0$ set
+\begin{equation}\label{eq:choices}
+        y=c\sqrt D,\qquad
+        \varepsilon=D^{-\theta},\qquad u=cD^{-\theta},
+        \qquad z=u\sqrt D.
+\end{equation}
+For sufficiently large $D$, these parameters satisfy the
+conditions in Section~\ref{sec:truncated}. Equation~\eqref{eq:dictionary} gives
+\[
+     \sigma_g(f_\Phi)=\frac{W_g}{R_D},\qquad
+     W_g=\sum_{\substack{[\mathfrak a]=g\\\mathfrak a\ {\rm primitive}}}
+                               W(\N\mathfrak a/\sqrt D).
+\]
+The factor $\int\rho=1$ is exactly what makes the weight $W$.
+Let $E_g=N_{D,g}(y)-W_g\ge0$. Only ideals of norm at most $z$
+or in $((1-\varepsilon)y,y]$ contribute to $E_g$.
+
+\begin{lemma}\label{lem:removed}
+Uniformly for the choices \eqref{eq:choices},
+\begin{equation}\label{eq:removedmean}
+          \frac1{h_DR_D}\sum_gE_g\ll cD^{-\theta/2},
+\end{equation}
+and
+\begin{equation}\label{eq:removedsecond}
+          \frac1{h_DR_D^2}\sum_gE_g^2\ll cD^{-\theta/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The number of integral ideals of norm $n$ in a quadratic field
+is at most $\tau(n)$, so the same bound holds for primitive ideals.
+The elementary divisor bounds give
+\begin{align*}
+ P_D(z)&\ll z\log(2z),\\
+ P_D(y)-P_D((1-\varepsilon)y)
+                &\ll\varepsilon y\log(2y)+\sqrt y.
+\end{align*}
+For the short-interval bound, count divisor pairs using a divisor
+at most $\sqrt y$ and sum
+$\varepsilon y/d+1$ over those divisors.
+Since $z=\varepsilon y$ and
+$h_DR_D=\sqrt D L(1,\chi_D)/2$, Siegel's lower bound with
+exponent $\theta/4$ yields
+\begin{align*}
+ \frac1{h_DR_D}\sum_gE_g
+ &\ll\left(cD^{-\theta}\log D
+                     +D^{-1/4}\sqrt c\right)D^{\theta/4}\\
+ &\ll cD^{-3\theta/4}\log D
+                       +cD^{-1/4+3\theta/4}
+ \ll cD^{-\theta/2}.
+\end{align*}
+Here $c\ge D^{-\theta}$ and $\theta<1/64$ were used.
+
+By Lemma~\ref{lem:spacing},
+$E_g\le N_{D,g}(y)\le R_D/\log(1/(2c))$. Consequently
+\[
+ \frac1{h_DR_D^2}\sum_gE_g^2
+ \le\frac1{\log(1/(2c))}
+                  \frac1{h_DR_D}\sum_gE_g.
+\]
+The logarithm is bounded below by a positive constant because
+$c_0<1/2$. This proves \eqref{eq:removedsecond}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The choices above have $u\ge D^{-2\theta}$, hence
+\[
+       D^{-3\delta/4}u^{-M}\varepsilon^{-M}
+               \le D^{-3\delta/4+3M\theta}\le D^{-\delta/2}.
+\]
+Equations \eqref{eq:meanprofile} and
+\eqref{eq:packetvariance} imply
+\[
+ \frac1{h_D}\sum_g
+         \left|\frac{W_g}{R_D}-\frac{2c}{\zeta(2)}\right|^2
+          \ll\frac c{\log D}+D^{-\delta/2}+c^2D^{-2\theta}
+          \ll\frac c{\log D}.
+\]
+Adding the error in \eqref{eq:removedsecond}, using the squared
+triangle inequality, proves \eqref{eq:variance}.
+
+For the first moment, apply effective Duke directly to $f_\Phi$.
+By \eqref{eq:sobolev},
+\[
+ \frac1{h_DR_D}\sum_gW_g
+       =\frac{2c}{\zeta(2)}+O(cD^{-\theta})
+                      +O(D^{-\delta+3M\theta}).
+\]
+The last error is $O(cD^{-\theta/2})$ under
+\eqref{eq:theta}. Add \eqref{eq:removedmean} and multiply by
+$h_DR_D=\sqrt D L(1,\chi_D)/2$. This gives \eqref{eq:count}.
+
+Finally variance around the actual mean $P_D(y)/(h_DR_D)$
+is no larger than variance around $2c/\zeta(2)$. Equation
+\eqref{eq:count} makes that actual mean comparable to $c$.
+Dividing \eqref{eq:variance} by its square gives
+\eqref{eq:relative}.
+\end{proof}
+
+\section{Consequences for class groups and principal relations}
+
+Put $S_D(y)=\{g:N_{D,g}(y)>0\}$ and let $H_D(y)$ be the
+subgroup generated by prime ideals of norm at most $y$.
+For $y\ge1$, it is also generated by $S_D(y)$.
+
+\begin{corollary}\label{cor:coverage}
+For $y$ in \eqref{eq:range},
+\[
+ \frac{|S_D(y)|}{h_D}\ge
+       \frac1{1+A\sqrt D/(y\log D)},\qquad
+ [G_D:H_D(y)]\le1+\frac{A\sqrt D}{y\log D}.
+\]
+For each fixed $a>1$, along a sequence with
+$R_D=\tfrac12\log D+O(1)$,
+\[
+             \frac{|S_D(\sqrt D/(\log D)^a)|}{h_D}
+                                  \asymp(\log D)^{1-a}.
+\]
+\end{corollary}
+
+\begin{proof}
+Cauchy--Schwarz gives $|S_D(y)|\ge h_D/(1+V)$ with
+$V=h_D\sum_gp_{D,y}(g)^2-1$. If $p$ is supported on a subgroup
+of index $q$, the same inequality on that subgroup gives
+$V\ge q-1$. These prove the first two assertions.
+
+The lower bound in the final assertion follows immediately.
+For the upper bound use $|S_D(y)|\le P_D(y)$ and
+\eqref{eq:count} with \eqref{eq:classnumber}. Infinitely many
+such low-regulator discriminants are supplied by the square-free
+values $D=4n^2+1$, as recorded in \cite{Coverage}.
+\end{proof}
+
+Let $B_D(y)$ be the number of ordered pairs of primitive integral
+ideals of norm at most $y$ whose product is principal.
+
+\begin{corollary}\label{cor:pairs}
+In the range \eqref{eq:range},
+\begin{equation}\label{eq:pairs}
+       \frac1{h_D}\le\frac{B_D(y)}{P_D(y)^2}
+                   \le\frac1{h_D}
+                          \left(1+\frac{A\sqrt D}{y\log D}\right).
+\end{equation}
+If $D$ is a prime discriminant and
+$y=C\sqrt D/\log D$ with fixed $C>2A$, then for sufficiently
+large $D$,
+\begin{equation}\label{eq:paircertificate}
+                h_D=1\quad\Longleftrightarrow\quad
+                         2B_D(y)>P_D(y)^2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Conjugation preserves norms and primitivity and inverts classes.
+Thus $N_{D,g}(y)=N_{D,-g}(y)$ and
+\[
+       \frac{B_D(y)}{P_D(y)^2}
+                    =\sum_gp_{D,y}(g)^2=\frac{1+V}{h_D}.
+\]
+This proves \eqref{eq:pairs}. For prime discriminants $h_D$ is
+odd. If $h_D>1$ it is at least three, so the right side is at
+most $(1+A/C)/3<1/2$. If $h_D=1$, every ordered pair is
+principal, proving \eqref{eq:paircertificate}.
+\end{proof}
+
+Further consequences for additional generators and everywhere
+unramified abelian extensions follow exactly as in the project note
+\cite{Subgroups}, now with equal ideal weights.
+
+\paragraph{What remains for the original infinitude question.}
+The pair criterion is a finite arithmetic test. Its right side
+requires a count of principal products, which this note does not
+bound from below for infinitely many discriminants. Establishing
+such a lower bound above the stated threshold would complete the
+original problem in the prime-discriminant family. None of the
+variance estimates alone supplies that lower bound.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Coverage}
+\emph{Logarithmically shrinking ideals in real quadratic class groups},
+project working note, 16 December 2026,
+\texttt{artifacts/logarithmic-class-coverage.tex}.
+\bibitem{Subgroups}
+\emph{Small prime ideals and residual class-group quotients},
+project working note, 16 December 2026,
+\texttt{artifacts/small-prime-subgroup-index.tex}.
+\end{thebibliography}
+\end{document}

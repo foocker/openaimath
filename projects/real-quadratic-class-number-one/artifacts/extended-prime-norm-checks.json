@@ -1,0 +1,1776 @@
+{
+  "definition": "All E fields for X=2^j. q in (X^(7/8),2X^(7/8)], x,z>0 and z<=X^(1/3). Distinct means count each unramified q only once per field over both signs.",
+  "verification": "Every field with any repeated prime and a deterministic further subset recounted in Python. Unit products from both witnesses agree for every repeated prime. Unit [u,v] denotes (u+v*sqrt(D))/2.",
+  "theoretical_limit_E_normalized": 0.8836555997292697,
+  "totals": {
+    "recount_fields": 4790,
+    "recount_solutions": 865575,
+    "recount_unit_products": 103467,
+    "fields": 1857957,
+    "positive_distinct": 325563315,
+    "negative_distinct": 356471943,
+    "opposite_sign_overlap": 89366,
+    "raw_solutions": 682049359,
+    "distinct": 681945892,
+    "repeated_primes": 103467,
+    "fields_with_repetition": 1142,
+    "ramified_solutions": 0,
+    "no_witness": 0
+  },
+  "blocks": [
+    {
+      "j": 9,
+      "zmax": 8,
+      "lower": 234,
+      "upper": 469,
+      "primes": 40,
+      "counts": {
+        "recount_fields": 14,
+        "recount_solutions": 76,
+        "recount_unit_products": 6,
+        "fields": 14,
+        "positive_distinct": 40,
+        "negative_distinct": 36,
+        "opposite_sign_overlap": 6,
+        "raw_solutions": 76,
+        "distinct": 70,
+        "repeated_primes": 6,
+        "fields_with_repetition": 2,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 14,
+          "total_split": 262,
+          "no_witness": 0,
+          "range": [
+            1,
+            9
+          ],
+          "mean_fraction": 0.2758094146749609,
+          "mean_fraction_floor_1e12": 275809414674,
+          "normalized_approx": 1.000405559654041
+        },
+        "F": {
+          "fields": 13,
+          "total_split": 242,
+          "no_witness": 0,
+          "range": [
+            1,
+            9
+          ],
+          "mean_fraction": 0.27394860041918867,
+          "mean_fraction_floor_1e12": 273948600419,
+          "normalized_approx": 0.9936560840092308
+        }
+      },
+      "raw_E": {
+        "fields": 14,
+        "total_split": 262,
+        "no_witness": 0,
+        "range": [
+          1,
+          10
+        ],
+        "mean_fraction": 0.2980316368971831,
+        "mean_fraction_floor_1e12": 298031636897,
+        "normalized_approx": 1.0810091702493427
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 577,
+          "q": 283,
+          "solutions": [
+            [
+              90,
+              4,
+              -1
+            ],
+            [
+              148,
+              6,
+              1
+            ]
+          ],
+          "unit": [
+            48,
+            2
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "ea76cc01bd495d1c38adbaea2bdfb5cb921b48d948f886f147fd6ccda8eeb175"
+    },
+    {
+      "j": 10,
+      "zmax": 10,
+      "lower": 430,
+      "upper": 861,
+      "primes": 67,
+      "counts": {
+        "recount_fields": 28,
+        "recount_solutions": 171,
+        "recount_unit_products": 4,
+        "fields": 28,
+        "positive_distinct": 80,
+        "negative_distinct": 91,
+        "opposite_sign_overlap": 4,
+        "raw_solutions": 171,
+        "distinct": 167,
+        "repeated_primes": 4,
+        "fields_with_repetition": 2,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 28,
+          "total_split": 901,
+          "no_witness": 0,
+          "range": [
+            1,
+            19
+          ],
+          "mean_fraction": 0.18856033086367935,
+          "mean_fraction_floor_1e12": 188560330863,
+          "normalized_approx": 0.8705121735853195
+        },
+        "F": {
+          "fields": 27,
+          "total_split": 868,
+          "no_witness": 0,
+          "range": [
+            1,
+            19
+          ],
+          "mean_fraction": 0.1843207022649155,
+          "mean_fraction_floor_1e12": 184320702264,
+          "normalized_approx": 0.8509394018904471
+        }
+      },
+      "raw_E": {
+        "fields": 28,
+        "total_split": 901,
+        "no_witness": 0,
+        "range": [
+          1,
+          19
+        ],
+        "mean_fraction": 0.19386645331265892,
+        "mean_fraction_floor_1e12": 193866453312,
+        "normalized_approx": 0.8950085465244952
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 1093,
+          "q": 653,
+          "solutions": [
+            [
+              85,
+              3,
+              -1
+            ],
+            [
+              237,
+              7,
+              1
+            ]
+          ],
+          "unit": [
+            33,
+            1
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "3993358c61b1368e50096815ea5654bd64389a91fdc3c55dc6b530133c109b6a"
+    },
+    {
+      "j": 11,
+      "zmax": 12,
+      "lower": 789,
+      "upper": 1579,
+      "primes": 111,
+      "counts": {
+        "recount_fields": 52,
+        "recount_solutions": 421,
+        "recount_unit_products": 11,
+        "fields": 52,
+        "positive_distinct": 212,
+        "negative_distinct": 209,
+        "opposite_sign_overlap": 11,
+        "raw_solutions": 421,
+        "distinct": 410,
+        "repeated_primes": 11,
+        "fields_with_repetition": 2,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 52,
+          "total_split": 2751,
+          "no_witness": 0,
+          "range": [
+            1,
+            20
+          ],
+          "mean_fraction": 0.15064650155155357,
+          "mean_fraction_floor_1e12": 150646501551,
+          "normalized_approx": 0.8941407343973484
+        },
+        "F": {
+          "fields": 46,
+          "total_split": 2428,
+          "no_witness": 0,
+          "range": [
+            1,
+            20
+          ],
+          "mean_fraction": 0.1489563729996616,
+          "mean_fraction_floor_1e12": 148956372999,
+          "normalized_approx": 0.8841092184374676
+        }
+      },
+      "raw_E": {
+        "fields": 52,
+        "total_split": 2751,
+        "no_witness": 0,
+        "range": [
+          1,
+          22
+        ],
+        "mean_fraction": 0.15438380198696722,
+        "mean_fraction_floor_1e12": 154383801986,
+        "normalized_approx": 0.9163229458763233
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 2917,
+          "q": 863,
+          "solutions": [
+            [
+              151,
+              3,
+              -1
+            ],
+            [
+              597,
+              11,
+              1
+            ]
+          ],
+          "unit": [
+            108,
+            2
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "6692345640ad384d512439bf9b4b5ffca684bb2bb2f3e518a615febe246d57c9"
+    },
+    {
+      "j": 12,
+      "zmax": 16,
+      "lower": 1448,
+      "upper": 2896,
+      "primes": 189,
+      "counts": {
+        "recount_fields": 96,
+        "recount_solutions": 1096,
+        "recount_unit_products": 13,
+        "fields": 96,
+        "positive_distinct": 534,
+        "negative_distinct": 562,
+        "opposite_sign_overlap": 13,
+        "raw_solutions": 1096,
+        "distinct": 1083,
+        "repeated_primes": 13,
+        "fields_with_repetition": 3,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 96,
+          "total_split": 8773,
+          "no_witness": 0,
+          "range": [
+            1,
+            37
+          ],
+          "mean_fraction": 0.12360497622396596,
+          "mean_fraction_floor_1e12": 123604976223,
+          "normalized_approx": 0.9510628598800743
+        },
+        "F": {
+          "fields": 81,
+          "total_split": 7408,
+          "no_witness": 0,
+          "range": [
+            1,
+            37
+          ],
+          "mean_fraction": 0.12344185644958033,
+          "mean_fraction_floor_1e12": 123441856449,
+          "normalized_approx": 0.94980775540233
+        }
+      },
+      "raw_E": {
+        "fields": 96,
+        "total_split": 8773,
+        "no_witness": 0,
+        "range": [
+          1,
+          37
+        ],
+        "mean_fraction": 0.12506532877445442,
+        "mean_fraction_floor_1e12": 125065328774,
+        "normalized_approx": 0.9622993579202836
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 4357,
+          "q": 1471,
+          "solutions": [
+            [
+              321,
+              5,
+              -1
+            ],
+            [
+              599,
+              9,
+              1
+            ]
+          ],
+          "unit": [
+            132,
+            2
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "95a63b20f4c6dc83d12077c5e75950f656e18e410a2c37468b76c11732680f3c"
+    },
+    {
+      "j": 13,
+      "zmax": 20,
+      "lower": 2655,
+      "upper": 5311,
+      "primes": 321,
+      "counts": {
+        "recount_fields": 192,
+        "recount_solutions": 2875,
+        "recount_unit_products": 12,
+        "fields": 192,
+        "positive_distinct": 1355,
+        "negative_distinct": 1516,
+        "opposite_sign_overlap": 8,
+        "raw_solutions": 2875,
+        "distinct": 2863,
+        "repeated_primes": 12,
+        "fields_with_repetition": 4,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 192,
+          "total_split": 30305,
+          "no_witness": 0,
+          "range": [
+            1,
+            43
+          ],
+          "mean_fraction": 0.09433161874598851,
+          "mean_fraction_floor_1e12": 94331618745,
+          "normalized_approx": 0.9475092218497189
+        },
+        "F": {
+          "fields": 171,
+          "total_split": 26984,
+          "no_witness": 0,
+          "range": [
+            3,
+            43
+          ],
+          "mean_fraction": 0.09370499531983516,
+          "mean_fraction_floor_1e12": 93704995319,
+          "normalized_approx": 0.9412151342171707
+        }
+      },
+      "raw_E": {
+        "fields": 192,
+        "total_split": 30305,
+        "no_witness": 0,
+        "range": [
+          1,
+          43
+        ],
+        "mean_fraction": 0.09472286962855,
+        "mean_fraction_floor_1e12": 94722869628,
+        "normalized_approx": 0.9514391217519148
+      },
+      "examples": {
+        "same_sign": {
+          "D": 8773,
+          "q": 3463,
+          "solutions": [
+            [
+              645,
+              7,
+              -1
+            ],
+            [
+              1494,
+              16,
+              -1
+            ]
+          ],
+          "unit": [
+            281,
+            3
+          ]
+        },
+        "opposite_sign": {
+          "D": 13693,
+          "q": 2753,
+          "solutions": [
+            [
+              335,
+              3,
+              -1
+            ],
+            [
+              942,
+              8,
+              1
+            ]
+          ],
+          "unit": [
+            117,
+            1
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "25a3a3048bf5f84f1fbd68fc8b232f0cf312145c0aa09811908c31f81c31a0b4"
+    },
+    {
+      "j": 14,
+      "zmax": 25,
+      "lower": 4870,
+      "upper": 9741,
+      "primes": 550,
+      "counts": {
+        "recount_fields": 355,
+        "recount_solutions": 7126,
+        "recount_unit_products": 29,
+        "fields": 355,
+        "positive_distinct": 3272,
+        "negative_distinct": 3847,
+        "opposite_sign_overlap": 22,
+        "raw_solutions": 7126,
+        "distinct": 7097,
+        "repeated_primes": 29,
+        "fields_with_repetition": 6,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 355,
+          "total_split": 96588,
+          "no_witness": 0,
+          "range": [
+            1,
+            61
+          ],
+          "mean_fraction": 0.07314486259958583,
+          "mean_fraction_floor_1e12": 73144862599,
+          "normalized_approx": 0.9648066792130477
+        },
+        "F": {
+          "fields": 320,
+          "total_split": 87089,
+          "no_witness": 0,
+          "range": [
+            1,
+            61
+          ],
+          "mean_fraction": 0.07409172405284356,
+          "mean_fraction_floor_1e12": 74091724052,
+          "normalized_approx": 0.97729611759498
+        }
+      },
+      "raw_E": {
+        "fields": 355,
+        "total_split": 96588,
+        "no_witness": 0,
+        "range": [
+          1,
+          61
+        ],
+        "mean_fraction": 0.07344075796675478,
+        "mean_fraction_floor_1e12": 73440757966,
+        "normalized_approx": 0.9687096440481259
+      },
+      "examples": {
+        "same_sign": {
+          "D": 19693,
+          "q": 5441,
+          "solutions": [
+            [
+              717,
+              5,
+              1
+            ],
+            [
+              3231,
+              23,
+              1
+            ]
+          ],
+          "unit": [
+            421,
+            3
+          ]
+        },
+        "opposite_sign": {
+          "D": 21613,
+          "q": 5737,
+          "solutions": [
+            [
+              252,
+              2,
+              -1
+            ],
+            [
+              3091,
+              21,
+              1
+            ]
+          ],
+          "unit": [
+            147,
+            1
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "c810aaae0985cc218c91baef9bdc87fba2efaa34c5087292a04bf0a6b7778592"
+    },
+    {
+      "j": 15,
+      "zmax": 32,
+      "lower": 8933,
+      "upper": 17866,
+      "primes": 937,
+      "counts": {
+        "recount_fields": 683,
+        "recount_solutions": 17832,
+        "recount_unit_products": 63,
+        "fields": 683,
+        "positive_distinct": 8135,
+        "negative_distinct": 9697,
+        "opposite_sign_overlap": 63,
+        "raw_solutions": 17832,
+        "distinct": 17769,
+        "repeated_primes": 63,
+        "fields_with_repetition": 5,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 683,
+          "total_split": 317263,
+          "no_witness": 0,
+          "range": [
+            3,
+            77
+          ],
+          "mean_fraction": 0.05570484011023222,
+          "mean_fraction_floor_1e12": 55704840110,
+          "normalized_approx": 0.9698424279520417
+        },
+        "F": {
+          "fields": 595,
+          "total_split": 276443,
+          "no_witness": 0,
+          "range": [
+            3,
+            75
+          ],
+          "mean_fraction": 0.056941801903834716,
+          "mean_fraction_floor_1e12": 56941801903,
+          "normalized_approx": 0.9913784026863269
+        }
+      },
+      "raw_E": {
+        "fields": 683,
+        "total_split": 317263,
+        "no_witness": 0,
+        "range": [
+          3,
+          77
+        ],
+        "mean_fraction": 0.05590364671339202,
+        "mean_fraction_floor_1e12": 55903646713,
+        "normalized_approx": 0.973303726437413
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 33493,
+          "q": 9157,
+          "solutions": [
+            [
+              312,
+              2,
+              -1
+            ],
+            [
+              4945,
+              27,
+              1
+            ]
+          ],
+          "unit": [
+            183,
+            1
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "da3c4c36ddeca510dfa307be7e474916b3e157869d5c93240016bed5edd28fae"
+    },
+    {
+      "j": 16,
+      "zmax": 40,
+      "lower": 16384,
+      "upper": 32768,
+      "primes": 1612,
+      "counts": {
+        "recount_fields": 275,
+        "recount_solutions": 9564,
+        "recount_unit_products": 109,
+        "fields": 1319,
+        "positive_distinct": 20908,
+        "negative_distinct": 25730,
+        "opposite_sign_overlap": 106,
+        "raw_solutions": 46641,
+        "distinct": 46532,
+        "repeated_primes": 109,
+        "fields_with_repetition": 12,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 1319,
+          "total_split": 1055284,
+          "no_witness": 0,
+          "range": [
+            4,
+            99
+          ],
+          "mean_fraction": 0.04383268739010719,
+          "mean_fraction_floor_1e12": 43832687390,
+          "normalized_approx": 1.0117952116247015
+        },
+        "F": {
+          "fields": 1176,
+          "total_split": 940846,
+          "no_witness": 0,
+          "range": [
+            4,
+            99
+          ],
+          "mean_fraction": 0.043902406032048015,
+          "mean_fraction_floor_1e12": 43902406032,
+          "normalized_approx": 1.0134045354484702
+        }
+      },
+      "raw_E": {
+        "fields": 1319,
+        "total_split": 1055284,
+        "no_witness": 0,
+        "range": [
+          4,
+          99
+        ],
+        "mean_fraction": 0.04393585454102645,
+        "mean_fraction_floor_1e12": 43935854541,
+        "normalized_approx": 1.0141766314169232
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 69697,
+          "q": 25097,
+          "solutions": [
+            [
+              1552,
+              6,
+              -1
+            ],
+            [
+              8454,
+              32,
+              1
+            ]
+          ],
+          "unit": [
+            528,
+            2
+          ]
+        },
+        "same_sign": {
+          "D": 118933,
+          "q": 17389,
+          "solutions": [
+            [
+              7247,
+              21,
+              1
+            ],
+            [
+              12418,
+              36,
+              1
+            ]
+          ],
+          "unit": [
+            5173,
+            15
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "313e107ce9fbda34b903c75a60f67292bc6a9f2bb40000a9b17f876bb001c99d"
+    },
+    {
+      "j": 17,
+      "zmax": 50,
+      "lower": 30048,
+      "upper": 60096,
+      "primes": 2817,
+      "counts": {
+        "recount_fields": 269,
+        "recount_solutions": 12108,
+        "recount_unit_products": 264,
+        "fields": 2522,
+        "positive_distinct": 51927,
+        "negative_distinct": 65460,
+        "opposite_sign_overlap": 229,
+        "raw_solutions": 117422,
+        "distinct": 117158,
+        "repeated_primes": 264,
+        "fields_with_repetition": 16,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 2522,
+          "total_split": 3530950,
+          "no_witness": 0,
+          "range": [
+            5,
+            143
+          ],
+          "mean_fraction": 0.033014134556997095,
+          "mean_fraction_floor_1e12": 33014134556,
+          "normalized_approx": 1.014332866465038
+        },
+        "F": {
+          "fields": 2173,
+          "total_split": 3042232,
+          "no_witness": 0,
+          "range": [
+            5,
+            143
+          ],
+          "mean_fraction": 0.03288188724770805,
+          "mean_fraction_floor_1e12": 32881887247,
+          "normalized_approx": 1.010269673710981
+        }
+      },
+      "raw_E": {
+        "fields": 2522,
+        "total_split": 3530950,
+        "no_witness": 0,
+        "range": [
+          5,
+          143
+        ],
+        "mean_fraction": 0.033088492034187754,
+        "mean_fraction_floor_1e12": 33088492034,
+        "normalized_approx": 1.0166174404511195
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 135277,
+          "q": 33179,
+          "solutions": [
+            [
+              3696,
+              10,
+              1
+            ],
+            [
+              16547,
+              45,
+              -1
+            ]
+          ],
+          "unit": [
+            1839,
+            5
+          ]
+        },
+        "same_sign": {
+          "D": 138037,
+          "q": 34763,
+          "solutions": [
+            [
+              13370,
+              36,
+              -1
+            ],
+            [
+              14485,
+              39,
+              -1
+            ]
+          ],
+          "unit": [
+            5573,
+            15
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "b87318fd41137880b26f5fcae0abc82d7f5235e5a5ddd23dc80a2cadfac24cac"
+    },
+    {
+      "j": 18,
+      "zmax": 64,
+      "lower": 55108,
+      "upper": 110217,
+      "primes": 4865,
+      "counts": {
+        "recount_fields": 252,
+        "recount_solutions": 17088,
+        "recount_unit_products": 347,
+        "fields": 4879,
+        "positive_distinct": 130779,
+        "negative_distinct": 164601,
+        "opposite_sign_overlap": 247,
+        "raw_solutions": 295480,
+        "distinct": 295133,
+        "repeated_primes": 347,
+        "fields_with_repetition": 22,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 4879,
+          "total_split": 11807883,
+          "no_witness": 0,
+          "range": [
+            6,
+            184
+          ],
+          "mean_fraction": 0.02489070272816394,
+          "mean_fraction_floor_1e12": 24890702728,
+          "normalized_approx": 1.0214312786535398
+        },
+        "F": {
+          "fields": 4239,
+          "total_split": 10260066,
+          "no_witness": 0,
+          "range": [
+            6,
+            184
+          ],
+          "mean_fraction": 0.025021764967291027,
+          "mean_fraction_floor_1e12": 25021764967,
+          "normalized_approx": 1.026809635060621
+        }
+      },
+      "raw_E": {
+        "fields": 4879,
+        "total_split": 11807883,
+        "no_witness": 0,
+        "range": [
+          6,
+          184
+        ],
+        "mean_fraction": 0.024919916473111887,
+        "mean_fraction_floor_1e12": 24919916473,
+        "normalized_approx": 1.0226301131413535
+      },
+      "examples": {
+        "same_sign": {
+          "D": 287653,
+          "q": 61507,
+          "solutions": [
+            [
+              3256,
+              6,
+              1
+            ],
+            [
+              30575,
+              57,
+              1
+            ]
+          ],
+          "unit": [
+            1609,
+            3
+          ]
+        },
+        "opposite_sign": {
+          "D": 324637,
+          "q": 63487,
+          "solutions": [
+            [
+              13095,
+              23,
+              -1
+            ],
+            [
+              35899,
+              63,
+              1
+            ]
+          ],
+          "unit": [
+            7407,
+            13
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "93ceb4e2e620f0042a1ddd0a0d4210eb8e0b8bcac651059e9008c2b7bc022c76"
+    },
+    {
+      "j": 19,
+      "zmax": 80,
+      "lower": 101070,
+      "upper": 202140,
+      "primes": 8483,
+      "counts": {
+        "recount_fields": 250,
+        "recount_solutions": 22041,
+        "recount_unit_products": 602,
+        "fields": 9383,
+        "positive_distinct": 327186,
+        "negative_distinct": 408427,
+        "opposite_sign_overlap": 564,
+        "raw_solutions": 735651,
+        "distinct": 735049,
+        "repeated_primes": 602,
+        "fields_with_repetition": 32,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 9383,
+          "total_split": 39644238,
+          "no_witness": 0,
+          "range": [
+            8,
+            246
+          ],
+          "mean_fraction": 0.018483648367920606,
+          "mean_fraction_floor_1e12": 18483648367,
+          "normalized_approx": 1.0162337046711338
+        },
+        "F": {
+          "fields": 8064,
+          "total_split": 34071882,
+          "no_witness": 0,
+          "range": [
+            8,
+            246
+          ],
+          "mean_fraction": 0.01853340323450372,
+          "mean_fraction_floor_1e12": 18533403234,
+          "normalized_approx": 1.018969234550664
+        }
+      },
+      "raw_E": {
+        "fields": 9383,
+        "total_split": 39644238,
+        "no_witness": 0,
+        "range": [
+          8,
+          249
+        ],
+        "mean_fraction": 0.018498774304480013,
+        "mean_fraction_floor_1e12": 18498774304,
+        "normalized_approx": 1.0170653308869335
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 529693,
+          "q": 101107,
+          "solutions": [
+            [
+              6581,
+              9,
+              1
+            ],
+            [
+              56037,
+              77,
+              -1
+            ]
+          ],
+          "unit": [
+            3639,
+            5
+          ]
+        },
+        "same_sign": {
+          "D": 557677,
+          "q": 120167,
+          "solutions": [
+            [
+              15667,
+              21,
+              -1
+            ],
+            [
+              51523,
+              69,
+              -1
+            ]
+          ],
+          "unit": [
+            6721,
+            9
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "3e5772230121208f4fa5acf27ab022cb3cd45ea94121a89974f445e5e39b04bd"
+    },
+    {
+      "j": 20,
+      "zmax": 101,
+      "lower": 185363,
+      "upper": 370727,
+      "primes": 14802,
+      "counts": {
+        "recount_fields": 248,
+        "recount_solutions": 25742,
+        "recount_unit_products": 1319,
+        "fields": 18110,
+        "positive_distinct": 822901,
+        "negative_distinct": 1011785,
+        "opposite_sign_overlap": 1175,
+        "raw_solutions": 1834830,
+        "distinct": 1833511,
+        "repeated_primes": 1319,
+        "fields_with_repetition": 39,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 18110,
+          "total_split": 133645293,
+          "no_witness": 0,
+          "range": [
+            13,
+            339
+          ],
+          "mean_fraction": 0.013688696575836507,
+          "mean_fraction_floor_1e12": 13688696575,
+          "normalized_approx": 1.0111290709090848
+        },
+        "F": {
+          "fields": 15584,
+          "total_split": 115005411,
+          "no_witness": 0,
+          "range": [
+            13,
+            339
+          ],
+          "mean_fraction": 0.013686850390584395,
+          "mean_fraction_floor_1e12": 13686850390,
+          "normalized_approx": 1.0109927006149262
+        }
+      },
+      "raw_E": {
+        "fields": 18110,
+        "total_split": 133645293,
+        "no_witness": 0,
+        "range": [
+          13,
+          339
+        ],
+        "mean_fraction": 0.013698531816387883,
+        "mean_fraction_floor_1e12": 13698531816,
+        "normalized_approx": 1.011855560650879
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 1056373,
+          "q": 224797,
+          "solutions": [
+            [
+              12370,
+              12,
+              1
+            ],
+            [
+              93525,
+              91,
+              -1
+            ]
+          ],
+          "unit": [
+            5139,
+            5
+          ]
+        },
+        "same_sign": {
+          "D": 1082293,
+          "q": 207079,
+          "solutions": [
+            [
+              6308,
+              6,
+              1
+            ],
+            [
+              102997,
+              99,
+              1
+            ]
+          ],
+          "unit": [
+            3121,
+            3
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "f86f74ce0613c099d5a975d444fd3de806abe1595392991329af73339e8904fe"
+    },
+    {
+      "j": 21,
+      "zmax": 128,
+      "lower": 339958,
+      "upper": 679917,
+      "primes": 25874,
+      "counts": {
+        "recount_fields": 265,
+        "recount_solutions": 39569,
+        "recount_unit_products": 2566,
+        "fields": 35123,
+        "positive_distinct": 2079861,
+        "negative_distinct": 2505796,
+        "opposite_sign_overlap": 2111,
+        "raw_solutions": 4586112,
+        "distinct": 4583546,
+        "repeated_primes": 2566,
+        "fields_with_repetition": 63,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 35123,
+          "total_split": 453443191,
+          "no_witness": 0,
+          "range": [
+            12,
+            472
+          ],
+          "mean_fraction": 0.010093982120007793,
+          "mean_fraction_floor_1e12": 10093982120,
+          "normalized_approx": 1.004228933130985
+        },
+        "F": {
+          "fields": 30161,
+          "total_split": 389390581,
+          "no_witness": 0,
+          "range": [
+            12,
+            472
+          ],
+          "mean_fraction": 0.010096197618147479,
+          "mean_fraction_floor_1e12": 10096197618,
+          "normalized_approx": 1.0044493483552959
+        }
+      },
+      "raw_E": {
+        "fields": 35123,
+        "total_split": 453443191,
+        "no_witness": 0,
+        "range": [
+          12,
+          472
+        ],
+        "mean_fraction": 0.010099633709704238,
+        "mean_fraction_floor_1e12": 10099633709,
+        "normalized_approx": 1.0047911978372108
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 2152093,
+          "q": 345757,
+          "solutions": [
+            [
+              2688,
+              2,
+              -1
+            ],
+            [
+              180445,
+              123,
+              1
+            ]
+          ],
+          "unit": [
+            1467,
+            1
+          ]
+        },
+        "same_sign": {
+          "D": 2222797,
+          "q": 449153,
+          "solutions": [
+            [
+              84971,
+              57,
+              -1
+            ],
+            [
+              165485,
+              111,
+              -1
+            ]
+          ],
+          "unit": [
+            31309,
+            21
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "89a1644cd33906edb22abbdf81c6541b30562764b7799c8ba12b563c9b1b0c12"
+    },
+    {
+      "j": 22,
+      "zmax": 161,
+      "lower": 623487,
+      "upper": 1246974,
+      "primes": 45376,
+      "counts": {
+        "recount_fields": 277,
+        "recount_solutions": 50206,
+        "recount_unit_products": 3948,
+        "fields": 67894,
+        "positive_distinct": 5223934,
+        "negative_distinct": 6155319,
+        "opposite_sign_overlap": 3395,
+        "raw_solutions": 11379806,
+        "distinct": 11375858,
+        "repeated_primes": 3948,
+        "fields_with_repetition": 82,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 67894,
+          "total_split": 1538251383,
+          "no_witness": 0,
+          "range": [
+            23,
+            651
+          ],
+          "mean_fraction": 0.007388205655300502,
+          "mean_fraction_floor_1e12": 7388205655,
+          "normalized_approx": 0.9922492658008277
+        },
+        "F": {
+          "fields": 58061,
+          "total_split": 1315461400,
+          "no_witness": 0,
+          "range": [
+            23,
+            651
+          ],
+          "mean_fraction": 0.007391875427455495,
+          "mean_fraction_floor_1e12": 7391875427,
+          "normalized_approx": 0.9927421227807678
+        }
+      },
+      "raw_E": {
+        "fields": 67894,
+        "total_split": 1538251383,
+        "no_witness": 0,
+        "range": [
+          23,
+          651
+        ],
+        "mean_fraction": 0.007390768491830347,
+        "mean_fraction_floor_1e12": 7390768491,
+        "normalized_approx": 0.9925934593416885
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 4260097,
+          "q": 984329,
+          "solutions": [
+            [
+              12224,
+              6,
+              -1
+            ],
+            [
+              330246,
+              160,
+              1
+            ]
+          ],
+          "unit": [
+            4128,
+            2
+          ]
+        },
+        "same_sign": {
+          "D": 4334377,
+          "q": 646397,
+          "solutions": [
+            [
+              112412,
+              54,
+              -1
+            ],
+            [
+              287300,
+              138,
+              -1
+            ]
+          ],
+          "unit": [
+            49966,
+            24
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "e66b3e2891e630cbec0671576cd1a6ca9db3a6e4e61da56e55f1fb1fae77bc83"
+    },
+    {
+      "j": 23,
+      "zmax": 203,
+      "lower": 1143480,
+      "upper": 2286960,
+      "primes": 79768,
+      "counts": {
+        "recount_fields": 302,
+        "recount_solutions": 77622,
+        "recount_unit_products": 8205,
+        "fields": 131659,
+        "positive_distinct": 13162472,
+        "negative_distinct": 15145581,
+        "opposite_sign_overlap": 6914,
+        "raw_solutions": 28309344,
+        "distinct": 28301139,
+        "repeated_primes": 8205,
+        "fields_with_repetition": 113,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 131659,
+          "total_split": 5246894139,
+          "no_witness": 0,
+          "range": [
+            29,
+            866
+          ],
+          "mean_fraction": 0.005390188512598219,
+          "mean_fraction_floor_1e12": 5390188512,
+          "normalized_approx": 0.9792545705261535
+        },
+        "F": {
+          "fields": 112420,
+          "total_split": 4480186441,
+          "no_witness": 0,
+          "range": [
+            29,
+            866
+          ],
+          "mean_fraction": 0.005394188823028893,
+          "mean_fraction_floor_1e12": 5394188823,
+          "normalized_approx": 0.9799813210402785
+        }
+      },
+      "raw_E": {
+        "fields": 131659,
+        "total_split": 5246894139,
+        "no_witness": 0,
+        "range": [
+          32,
+          866
+        ],
+        "mean_fraction": 0.005391751036573245,
+        "mean_fraction_floor_1e12": 5391751036,
+        "normalized_approx": 0.9795384397712689
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 8450653,
+          "q": 1720847,
+          "solutions": [
+            [
+              8317,
+              3,
+              -1
+            ],
+            [
+              587220,
+              202,
+              1
+            ]
+          ],
+          "unit": [
+            2907,
+            1
+          ]
+        },
+        "same_sign": {
+          "D": 8842333,
+          "q": 1175959,
+          "solutions": [
+            [
+              223031,
+              75,
+              1
+            ],
+            [
+              517412,
+              174,
+              1
+            ]
+          ],
+          "unit": [
+            98129,
+            33
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "00671b3999ec1435725d1f6c8b1b4e026b76f56c5fecc887bcc19f4f93c1d97d"
+    },
+    {
+      "j": 24,
+      "zmax": 256,
+      "lower": 2097152,
+      "upper": 4194304,
+      "primes": 140336,
+      "counts": {
+        "recount_fields": 336,
+        "recount_solutions": 111801,
+        "recount_unit_products": 14276,
+        "fields": 235451,
+        "positive_distinct": 30612608,
+        "negative_distinct": 34266009,
+        "opposite_sign_overlap": 12375,
+        "raw_solutions": 64880518,
+        "distinct": 64866242,
+        "repeated_primes": 14276,
+        "fields_with_repetition": 167,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 235451,
+          "total_split": 16514352989,
+          "no_witness": 0,
+          "range": [
+            42,
+            1060
+          ],
+          "mean_fraction": 0.003925876887528272,
+          "mean_fraction_floor_1e12": 3925876887,
+          "normalized_approx": 0.9666292252633835
+        },
+        "F": {
+          "fields": 200950,
+          "total_split": 14094498668,
+          "no_witness": 0,
+          "range": [
+            42,
+            1060
+          ],
+          "mean_fraction": 0.0039260970684640495,
+          "mean_fraction_floor_1e12": 3926097068,
+          "normalized_approx": 0.966683438203184
+        }
+      },
+      "raw_E": {
+        "fields": 235451,
+        "total_split": 16514352989,
+        "no_witness": 0,
+        "range": [
+          42,
+          1060
+        ],
+        "mean_fraction": 0.003926740890998539,
+        "mean_fraction_floor_1e12": 3926740890,
+        "normalized_approx": 0.9668419601577817
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 17075077,
+          "q": 2110019,
+          "solutions": [
+            [
+              41424,
+              10,
+              1
+            ],
+            [
+              1053707,
+              255,
+              -1
+            ]
+          ],
+          "unit": [
+            20661,
+            5
+          ]
+        },
+        "same_sign": {
+          "D": 18943333,
+          "q": 2177579,
+          "solutions": [
+            [
+              282921,
+              65,
+              1
+            ],
+            [
+              1105512,
+              254,
+              1
+            ]
+          ],
+          "unit": [
+            143629,
+            33
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "c88beeab834e1f6c41156cb7d9f5d425d34049700a9532d371960c8ab39805e3"
+    },
+    {
+      "j": 25,
+      "zmax": 322,
+      "lower": 3846193,
+      "upper": 7692387,
+      "primes": 247358,
+      "counts": {
+        "recount_fields": 416,
+        "recount_solutions": 180161,
+        "recount_unit_products": 26825,
+        "fields": 458187,
+        "positive_distinct": 77413904,
+        "negative_distinct": 84944319,
+        "opposite_sign_overlap": 23358,
+        "raw_solutions": 162361690,
+        "distinct": 162334865,
+        "repeated_primes": 26825,
+        "fields_with_repetition": 252,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 458187,
+          "total_split": 56658522401,
+          "no_witness": 0,
+          "range": [
+            51,
+            1556
+          ],
+          "mean_fraction": 0.0028640489495108897,
+          "mean_fraction_floor_1e12": 2864048949,
+          "normalized_approx": 0.9573922604253693
+        },
+        "F": {
+          "fields": 390013,
+          "total_split": 48228284884,
+          "no_witness": 0,
+          "range": [
+            51,
+            1556
+          ],
+          "mean_fraction": 0.0028627780581845156,
+          "mean_fraction_floor_1e12": 2862778058,
+          "normalized_approx": 0.9569674277702153
+        }
+      },
+      "raw_E": {
+        "fields": 458187,
+        "total_split": 56658522401,
+        "no_witness": 0,
+        "range": [
+          51,
+          1556
+        ],
+        "mean_fraction": 0.0028645220572744126,
+        "mean_fraction_floor_1e12": 2864522057,
+        "normalized_approx": 0.9575504105544799
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 33633493,
+          "q": 4439063,
+          "solutions": [
+            [
+              574129,
+              99,
+              -1
+            ],
+            [
+              1838427,
+              317,
+              1
+            ]
+          ],
+          "unit": [
+            237777,
+            41
+          ]
+        },
+        "same_sign": {
+          "D": 34133317,
+          "q": 3888923,
+          "solutions": [
+            [
+              718601,
+              123,
+              -1
+            ],
+            [
+              1612490,
+              276,
+              -1
+            ]
+          ],
+          "unit": [
+            297961,
+            51
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "f7723fb19898f457acd992921cfe7d57072bda2a609bb7d87088f81e5674762a"
+    },
+    {
+      "j": 26,
+      "zmax": 406,
+      "lower": 7053950,
+      "upper": 14107900,
+      "primes": 436521,
+      "counts": {
+        "recount_fields": 480,
+        "recount_solutions": 290076,
+        "recount_unit_products": 44868,
+        "fields": 892010,
+        "positive_distinct": 195703207,
+        "negative_distinct": 211762958,
+        "opposite_sign_overlap": 38765,
+        "raw_solutions": 407472268,
+        "distinct": 407427400,
+        "repeated_primes": 44868,
+        "fields_with_repetition": 320,
+        "ramified_solutions": 0,
+        "no_witness": 0
+      },
+      "distinct_means": {
+        "E": {
+          "fields": 892010,
+          "total_split": 194681444331,
+          "no_witness": 0,
+          "range": [
+            69,
+            1877
+          ],
+          "mean_fraction": 0.0020921421623501884,
+          "mean_fraction_floor_1e12": 2092142162,
+          "normalized_approx": 0.9510039622757863
+        },
+        "F": {
+          "fields": 757746,
+          "total_split": 165378233260,
+          "no_witness": 0,
+          "range": [
+            69,
+            1877
+          ],
+          "mean_fraction": 0.0020921977655985395,
+          "mean_fraction_floor_1e12": 2092197765,
+          "normalized_approx": 0.9510292372835983
+        }
+      },
+      "raw_E": {
+        "fields": 892010,
+        "total_split": 194681444331,
+        "no_witness": 0,
+        "range": [
+          69,
+          1877
+        ],
+        "mean_fraction": 0.0020923725182077973,
+        "mean_fraction_floor_1e12": 2092372518,
+        "normalized_approx": 0.9511086728147076
+      },
+      "examples": {
+        "opposite_sign": {
+          "D": 67174417,
+          "q": 9795209,
+          "solutions": [
+            [
+              48776,
+              6,
+              -1
+            ],
+            [
+              3278406,
+              400,
+              1
+            ]
+          ],
+          "unit": [
+            16392,
+            2
+          ]
+        },
+        "same_sign": {
+          "D": 67271437,
+          "q": 7412917,
+          "solutions": [
+            [
+              475680,
+              58,
+              -1
+            ],
+            [
+              3067512,
+              374,
+              -1
+            ]
+          ],
+          "unit": [
+            196846,
+            24
+          ]
+        }
+      },
+      "rows_sha256_lf_without_header": "d8d655048cb86fab3a44e2660420c58c18a082a3d14bfec89369e81902461856"
+    }
+  ]
+}

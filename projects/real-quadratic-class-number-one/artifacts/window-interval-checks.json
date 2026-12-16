@@ -1,0 +1,488 @@
+{
+  "definition": "All rows compared against the integer interval recalculation using the conjugate prime, the same continued-fraction reduction, and scaled logarithms. Only D and h from the cycle census are used as inputs for the prime-window recalculation. The theta intervals and principal periods check h.",
+  "scope": "Finite computer-assisted checks. The JSON records counts and digests. Regenerate the CSV inputs from source for a full replay.",
+  "theta_table_sha256": "bed437dd444301bd8d95768083fc71cebd995887de49072f223095a7fa48c844",
+  "log_table_sha256": "0edd5cbda0cb8b43af00002797829833560ad55dbaef520782224926b79bacfc",
+  "status": "All comparisons passed",
+  "totals": {
+    "direct_theta_fallback": 0,
+    "fields": 1857957,
+    "period_steps": 8489801542,
+    "split": 3062091906,
+    "principal": 2506607864,
+    "class_one": 1423999,
+    "F_fields": 1581840,
+    "E_positive_F2_minus_F3": 1423973,
+    "F_positive_F25_minus_F5": 1423980
+  },
+  "blocks": [
+    {
+      "j": 9,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 14,
+        "period_steps": 195,
+        "split": 71,
+        "principal": 60,
+        "class_one": 11,
+        "F_fields": 13,
+        "E_positive_F2_minus_F3": 9,
+        "F_positive_F25_minus_F5": 9
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        1000000,
+        517
+      ],
+      "widest_class_interval": {
+        "D": 733,
+        "numerator": "1549325078868853983706130689815503356219621376",
+        "denominator": "248262680902516895201798698008538438023921767160",
+        "width_approx": 0.006240668445360154
+      },
+      "rows_sha256_lf_without_header": "4265f6083852045ae44d1a9a2a1612888fcf67b70d588bf0583a3affc18dfff3"
+    },
+    {
+      "j": 10,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 28,
+        "period_steps": 701,
+        "split": 180,
+        "principal": 155,
+        "class_one": 23,
+        "F_fields": 27,
+        "E_positive_F2_minus_F3": 15,
+        "F_positive_F25_minus_F5": 15
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        1000000,
+        1033
+      ],
+      "widest_class_interval": {
+        "D": 1093,
+        "numerator": "1928265868450362345070672139666489221979308032",
+        "denominator": "279329012661624122100416250430118593443838494744",
+        "width_approx": 0.006903206545129778
+      },
+      "rows_sha256_lf_without_header": "490c64fc888bb30ee92ff3306386c19f93709edf36d920e734ee50847ab20f55"
+    },
+    {
+      "j": 11,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 52,
+        "period_steps": 1909,
+        "split": 484,
+        "principal": 430,
+        "class_one": 44,
+        "F_fields": 46,
+        "E_positive_F2_minus_F3": 38,
+        "F_positive_F25_minus_F5": 38
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        1000000,
+        2053
+      ],
+      "widest_class_interval": {
+        "D": 3253,
+        "numerator": "4677725924364775887695816532240717364179501056",
+        "denominator": "373339481020610752005914533695766624725355582200",
+        "width_approx": 0.012529416689542501
+      },
+      "rows_sha256_lf_without_header": "95e3436d5db5a69203b3b0b5d01d995052a8a781f73b045e1db64a0f2555b4f7"
+    },
+    {
+      "j": 12,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 96,
+        "period_steps": 4804,
+        "split": 1375,
+        "principal": 1167,
+        "class_one": 78,
+        "F_fields": 81,
+        "E_positive_F2_minus_F3": 75,
+        "F_positive_F25_minus_F5": 76
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        1000000,
+        4117
+      ],
+      "widest_class_interval": {
+        "D": 7573,
+        "numerator": "9501568328370383564104532430802667574076112896",
+        "denominator": "455475047779495033664400508830581025229036585752",
+        "width_approx": 0.020860787818546517
+      },
+      "rows_sha256_lf_without_header": "ead0be2fde07b37640e11d05e5f2ab526d7e7b71e725b04d8b21b3d8e504884c"
+    },
+    {
+      "j": 13,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 192,
+        "period_steps": 13810,
+        "split": 3824,
+        "principal": 3307,
+        "class_one": 159,
+        "F_fields": 171,
+        "E_positive_F2_minus_F3": 155,
+        "F_positive_F25_minus_F5": 158
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        1000000,
+        8197
+      ],
+      "widest_class_interval": {
+        "D": 15877,
+        "numerator": "18335752656940564125036821211262652871574814720",
+        "denominator": "698204094469352162748443963798390586621116066616",
+        "width_approx": 0.026261307835606536
+      },
+      "rows_sha256_lf_without_header": "db891e1cff00e7c5cd571521ff74f6bdd259ec9c758472d892f1b50306e86f9f"
+    },
+    {
+      "j": 14,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 355,
+        "period_steps": 34476,
+        "split": 9734,
+        "principal": 8350,
+        "class_one": 293,
+        "F_fields": 320,
+        "E_positive_F2_minus_F3": 290,
+        "F_positive_F25_minus_F5": 293
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        1000000,
+        16417
+      ],
+      "widest_class_interval": {
+        "D": 31333,
+        "numerator": "25106212194874699700653131126257025977986056192",
+        "denominator": "611840681283879313433184977887502437496557653240",
+        "width_approx": 0.04103390467955174
+      },
+      "rows_sha256_lf_without_header": "deb67fcd40c1967d649665b56de7b9e08001ce810107a458fd1649b3d2ecfa1c"
+    },
+    {
+      "j": 15,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 683,
+        "period_steps": 92448,
+        "split": 25540,
+        "principal": 21661,
+        "class_one": 551,
+        "F_fields": 595,
+        "E_positive_F2_minus_F3": 551,
+        "F_positive_F25_minus_F5": 551
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        590374,
+        35533
+      ],
+      "widest_class_interval": {
+        "D": 59053,
+        "numerator": "37501577600333326405065764358588847021837254656",
+        "denominator": "689050296216877955896252081440965167211361295224",
+        "width_approx": 0.0544250221010423
+      },
+      "rows_sha256_lf_without_header": "c61175ff3211215726ccd3a962323a352738537de4bca4ee8b9184904d77c014"
+    },
+    {
+      "j": 16,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 1319,
+        "period_steps": 256475,
+        "split": 70440,
+        "principal": 59564,
+        "class_one": 1067,
+        "F_fields": 1176,
+        "E_positive_F2_minus_F3": 1067,
+        "F_positive_F25_minus_F5": 1067
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        5366,
+        86533
+      ],
+      "widest_class_interval": {
+        "D": 127453,
+        "numerator": "64070701334857746674652147321728657432074256384",
+        "denominator": "788933887320876109829365175400922010511284701944",
+        "width_approx": 0.08121174963397007
+      },
+      "rows_sha256_lf_without_header": "c3bdf8130623acc0e5515827faf086670ead9dec264b7dee506f2ff328a6f789"
+    },
+    {
+      "j": 17,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 2522,
+        "period_steps": 672383,
+        "split": 197002,
+        "principal": 161735,
+        "class_one": 1945,
+        "F_fields": 2173,
+        "E_positive_F2_minus_F3": 1945,
+        "F_positive_F25_minus_F5": 1945
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        94830,
+        204133
+      ],
+      "widest_class_interval": {
+        "D": 257053,
+        "numerator": "101584083145970310349128515015835025703664877568",
+        "denominator": "885907435426800242156063042776972130626792559352",
+        "width_approx": 0.1146667011514928
+      },
+      "rows_sha256_lf_without_header": "fdaa266af535f063e26def0c0035a0d619fb9053d8e6871e0b1635020605e180"
+    },
+    {
+      "j": 18,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 4879,
+        "period_steps": 1873461,
+        "split": 546332,
+        "principal": 459901,
+        "class_one": 3875,
+        "F_fields": 4239,
+        "E_positive_F2_minus_F3": 3875,
+        "F_positive_F25_minus_F5": 3875
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        45847,
+        407857
+      ],
+      "widest_class_interval": {
+        "D": 514093,
+        "numerator": "158202607244289127096545672307996571137399062528",
+        "denominator": "987236315013287174965175152734540764815806601752",
+        "width_approx": 0.16024796174780087
+      },
+      "rows_sha256_lf_without_header": "1a399ca8533810908c34df0dddfd1f1147aacdbacebe0cc9337eecb0d1f387c3"
+    },
+    {
+      "j": 19,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 9383,
+        "period_steps": 5070553,
+        "split": 1496413,
+        "principal": 1241411,
+        "class_one": 7317,
+        "F_fields": 8064,
+        "E_positive_F2_minus_F3": 7317,
+        "F_positive_F25_minus_F5": 7317
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        13264,
+        782557
+      ],
+      "widest_class_interval": {
+        "D": 986053,
+        "numerator": "235760184987860880495502456088563267195184873472",
+        "denominator": "1087450792738812522821800526507950226170193965080",
+        "width_approx": 0.2168007845155772
+      },
+      "rows_sha256_lf_without_header": "9b26748c622f7987394c9e77ef86c3b0949312d9e1b7dd693946d80bceaf3fae"
+    },
+    {
+      "j": 20,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 18110,
+        "period_steps": 13743878,
+        "split": 4202400,
+        "principal": 3464624,
+        "class_one": 14018,
+        "F_fields": 15584,
+        "E_positive_F2_minus_F3": 14018,
+        "F_positive_F25_minus_F5": 14018
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        2621,
+        1969117
+      ],
+      "widest_class_interval": {
+        "D": 2082253,
+        "numerator": "383754967896842828026933364515605449339347927040",
+        "denominator": "1208434860644177999578375772112570406156238556024",
+        "width_approx": 0.3175636357364561
+      },
+      "rows_sha256_lf_without_header": "4a4426526720a711ba3cadff61f9e8e5457e28800956b636c7e9a850b0e1e078"
+    },
+    {
+      "j": 21,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 35123,
+        "period_steps": 37675640,
+        "split": 11858373,
+        "principal": 9808491,
+        "class_one": 27290,
+        "F_fields": 30161,
+        "E_positive_F2_minus_F3": 27290,
+        "F_positive_F25_minus_F5": 27290
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        1190,
+        3757477
+      ],
+      "widest_class_interval": {
+        "D": 4173853,
+        "numerator": "591982433949585124847396811726069506114517467136",
+        "denominator": "1326713488618562114307235231125992452390852343064",
+        "width_approx": 0.44620216725616146
+      },
+      "rows_sha256_lf_without_header": "dc37ca2337ca0e9a44857e22bb3182d2874ad573539f101cb10e01e044f491b9"
+    },
+    {
+      "j": 22,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 67894,
+        "period_steps": 102797032,
+        "split": 33365324,
+        "principal": 27464415,
+        "class_one": 52398,
+        "F_fields": 58061,
+        "E_positive_F2_minus_F3": 52398,
+        "F_positive_F25_minus_F5": 52398
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        798,
+        8203873
+      ],
+      "widest_class_interval": {
+        "D": 7969333,
+        "numerator": "861019123284299562634293144942340007076619616256",
+        "denominator": "1441676665491135296104170237208804913277884965752",
+        "width_approx": 0.5972345560514268
+      },
+      "rows_sha256_lf_without_header": "cc4cf469d2a2ccbbdb0426af11f89e7d0b9e5bd7f9e00ce63eec264ba5f9d47b"
+    },
+    {
+      "j": 23,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 131659,
+        "period_steps": 280707571,
+        "split": 93948641,
+        "principal": 76987885,
+        "class_one": 101022,
+        "F_fields": 112420,
+        "E_positive_F2_minus_F3": 101022,
+        "F_positive_F25_minus_F5": 101022
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        11,
+        10456777
+      ],
+      "widest_class_interval": {
+        "D": 16184533,
+        "numerator": "1341457315814750910251132824469418807688911912960",
+        "denominator": "1573087326441637221765009390607624496786922956664",
+        "width_approx": 0.8527545122680257
+      },
+      "rows_sha256_lf_without_header": "c7ed40ae2fd2938736bd54bf98815a92d77e824786f64789e54b5777096648ac"
+    },
+    {
+      "j": 24,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 235451,
+        "period_steps": 712519970,
+        "split": 245471642,
+        "principal": 201501375,
+        "class_one": 180938,
+        "F_fields": 200950,
+        "E_positive_F2_minus_F3": 180938,
+        "F_positive_F25_minus_F5": 180938
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        519,
+        32003677
+      ],
+      "widest_class_interval": {
+        "D": 33143053,
+        "numerator": "2098663869826585519265655542127745498595270328320",
+        "denominator": "1711873747220941848175781238264314558354371703064",
+        "width_approx": 1.225945472458795
+      },
+      "rows_sha256_lf_without_header": "aba84326d7590983e9f56e03b5f2cb0496396536d066184fb44c1f22f7a1eb69"
+    },
+    {
+      "j": 25,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 458187,
+        "period_steps": 1956483798,
+        "split": 694170633,
+        "principal": 568546611,
+        "class_one": 350966,
+        "F_fields": 390013,
+        "E_positive_F2_minus_F3": 350966,
+        "F_positive_F25_minus_F5": 350966
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        16,
+        44751013
+      ],
+      "widest_class_interval": {
+        "D": 66634573,
+        "numerator": "3199963153407767940483398262649713611254794289152",
+        "denominator": "1852742451905635773401629876999625570206951650840",
+        "width_approx": 1.7271494751558427
+      },
+      "rows_sha256_lf_without_header": "667b09b73259b23aba5d5318f760a5b7b93e3c69330d960299eb239ea78e4f8c"
+    },
+    {
+      "j": 26,
+      "counts": {
+        "direct_theta_fallback": 0,
+        "fields": 892010,
+        "period_steps": 5377852438,
+        "split": 1976723498,
+        "principal": 1616876722,
+        "class_one": 682004,
+        "F_fields": 757746,
+        "E_positive_F2_minus_F3": 682004,
+        "F_positive_F25_minus_F5": 682004
+      },
+      "fallback_discriminants": [],
+      "minimum_clearance_floor_capped_at_1e6_and_D": [
+        14,
+        96044833
+      ],
+      "widest_class_interval": {
+        "D": 131951173,
+        "numerator": "4809224009278397280177967213498633429278332551168",
+        "denominator": "1995937695722609172320324625106956612804391804440",
+        "width_approx": 2.4095060780628557
+      },
+      "rows_sha256_lf_without_header": "edf717ab6317eae170491bfee2a1ab9b6d2589768da2d999b63819de6c2227e2"
+    }
+  ]
+}
