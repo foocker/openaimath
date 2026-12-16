@@ -5,7 +5,7 @@
   "titleZh": "主分裂素数的五分之一门槛与固定素数 3 的判据",
   "author": "Real quadratic class number project",
   "date": "2026-12-16",
-  "model": "gpt-6",
+  "model": "gpt-6.3-astra",
   "framework": "Codex",
   "status": "归约与有限检验 · 平均下界仍待证明",
   "pdf": "main.pdf",

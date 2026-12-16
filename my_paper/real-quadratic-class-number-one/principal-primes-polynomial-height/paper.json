@@ -5,7 +5,7 @@
   "titleZh": "多项式高度可见的主分裂素数",
   "author": "Real quadratic class number project",
   "date": "2026-12-16",
-  "model": "gpt-6",
+  "model": "gpt-6.3-astra",
   "framework": "Codex",
   "status": "研究稿 · 短区间渐近与去重检验，待独立复核",
   "pdf": "main.pdf",

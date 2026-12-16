@@ -64,7 +64,9 @@ try {
   assert.equal(await codex.locator('.run-result').innerText(),'单项式范数方程草稿');
   assert.equal(await codex.locator('.run-check').innerText(),'内部验证');
   assert.equal(await smallIdeals.locator('.run-model').innerText(),'gpt-6.3-astra');
-  assert.equal(await run('2026-12-16-principal-prime-distribution').locator('.run-model').innerText(),'gpt-6');
+  assert.equal(await run('2026-12-16-principal-prime-distribution').locator('.run-model').innerText(),'gpt-6.3-astra');
+  assert.equal(await run('2026-12-16-near-square-regulators').locator('.run-result').innerText(),'三份关联研究稿');
+  assert.equal(await run('2026-12-16-unweighted-variance').locator('.run-result').innerText(),'小理想与方差研究稿');
   assert.equal(await smallIdeals.locator('.run-check').innerText(),'内部验证');
   assert.equal(await smallIdeals.locator('.run-cost').innerText(),'¥15');
   assert(!(await page.locator('#model-filter option').allTextContents()).includes('GPT-6'));

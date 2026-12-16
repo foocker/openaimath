@@ -5,7 +5,7 @@
   "titleZh": "实二次域短对数区间中的素理想分布",
   "author": "Real quadratic class number project",
   "date": "2026-12-16",
-  "model": "gpt-6",
+  "model": "gpt-6.3-astra",
   "framework": "Codex",
   "status": "研究稿 · 跨域大筛和零密度论证待独立复核",
   "pdf": "main.pdf",

@@ -21,7 +21,7 @@
       "id": "2026-12-16-principal-prime-distribution",
       "label": "主分裂素数的短区间分布、高度计数与固定素数判据",
       "framework": "Codex",
-      "model": "gpt-6",
+      "model": "gpt-6.3-astra",
       "progress": [
         "2026-12-16-principal-prime-distribution"
       ],
@@ -87,7 +87,7 @@
         "odd-prime-clusters",
         "split-prime-diameter"
       ],
-      "resultLabel": "???????",
+      "resultLabel": "三份关联研究稿",
       "verification": "内部推导及有限整数检验，文献优先权待核定",
       "model": "gpt-6.3-astra"
     },
@@ -109,7 +109,7 @@
         "small-unit-ideal-collisions",
         "small-ideal-products"
       ],
-      "resultLabel": "小理想二阶矩与精确方差研究稿",
+      "resultLabel": "小理想与方差研究稿",
       "verification": "内部证明与精确整数检验；类群输入按用户指示接受",
       "model": "gpt-6.3-astra"
     },
