@@ -1,16 +1,39 @@
 {
   "id": "weight-one-hecke",
   "project": "real-quadratic-class-number-one",
-  "title": "Real quadratic class groups in weight-one Hecke algebras",
-  "titleZh": "权一 Hecke 代数中的实二次域类群",
-  "date": "2026-12-04",
+  "title": "Real quadratic class groups and class numbers from two Hecke actions",
+  "titleZh": "两种 Hecke 作用下的实二次域类群与类数恢复",
+  "author": "Qian Feng",
+  "date": "2026-12-17",
   "model": "gpt-6.2-astra",
-  "status": "论文草稿 · 内部验证",
+  "framework": "Pharos",
+  "status": "论文草稿 · 两种 Hecke 作用的适用判别式分别列出",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
-  "statusFile": null,
-  "source": "manuscripts/weight-one/paper/src",
-  "sourcePdfMatch": false,
-  "costGroup": "2026-12-04-five-papers"
+  "statusFile": "STATUS.md",
+  "source": "main.tex",
+  "sourcePdfMatch": true,
+  "pages": 22,
+  "texSha256": "efeacdc978d8fe7d86ccbfb16c12b10c1b05326f7925514d828d6fbdd691427b",
+  "pdfSha256": "fa3fc9d173bf3c186d90854eec2a3cf10098d0b375fde88c0eb20af825b1566c",
+  "costGroup": "2026-12-04-five-papers",
+  "researchSources": [
+    {
+      "date": "2026-12-04",
+      "author": "Qian Feng",
+      "model": "gpt-6.2-astra",
+      "framework": "Pharos",
+      "costGroup": "2026-12-04-five-papers",
+      "texSha256": "7cb6fcca629c8eaefacc0fa47bfa8a786c1891b4df59dda59d79853d136ec990"
+    },
+    {
+      "date": "2026-12-04",
+      "author": "Qian Feng",
+      "model": "gpt-6.2-astra",
+      "framework": "Pharos",
+      "costGroup": "2026-12-04-five-papers",
+      "texSha256": "0819e8c0d27dc5942ee081156c08911032d31b8f8da744913cfe2653f9ff5388"
+    }
+  ]
 }

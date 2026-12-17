@@ -1,17 +1,63 @@
 {
   "id": "one-fifth-threshold",
   "project": "real-quadratic-class-number-one",
-  "title": "The one-fifth threshold for principal split primes",
-  "titleZh": "主分裂素数的五分之一门槛与固定素数 3 的判据",
-  "author": "Real quadratic class number project",
-  "date": "2026-12-16",
-  "model": "gpt-6.3-astra",
-  "framework": "Codex",
-  "status": "归约与有限检验 · 平均下界仍待证明",
+  "title": "Split primes in real quadratic fields Generation, principal ideals and class number one",
+  "titleZh": "实二次域的分裂素数、类群生成与类数一判据",
+  "author": "Qian Feng and the Real quadratic class number project",
+  "date": "2026-12-17",
+  "model": "gpt-6.2-astra / gpt-6.3-astra",
+  "framework": "Pharos / Codex",
+  "status": "研究稿 · 类数一判据已列出，主分裂比例的平均下界仍待证明",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
   "statusFile": "STATUS.md",
-  "source": "my_paper/real-quadratic-class-number-one/one-fifth-threshold/main.tex",
-  "sourcePdfMatch": true
+  "source": "main.tex",
+  "sourcePdfMatch": true,
+  "pages": 62,
+  "texSha256": "a435f7affc743e242b553c44eaeb7c54007edb05ca08877f7a7aef001a4ec4c3",
+  "pdfSha256": "09d27c1afbbdde35842c0890f47ad4703d5526911945832af509076fcfc4addc",
+  "costGroup": null,
+  "researchSources": [
+    {
+      "date": "2026-12-04",
+      "author": "Qian Feng",
+      "model": "gpt-6.2-astra",
+      "framework": "Pharos",
+      "costGroup": "2026-12-04-five-papers",
+      "texSha256": "c39c2aeef27ee959d1a905ad369142faa60c12307167100cb6b053f2d194daf3"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "06d6cfa2fcac65bfd332cc67d1c47f62e5aa1a66a0a73f6e7328d8281176d43f"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "d4b8249586089b4c7eb67ab43a3b474ed6cd45a593ac17422b3f6b97d9daa79c"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "1558b533fca77aa5800b94e0ac2b4b9430c340d1c89f528720c3f03c98e3180a"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "2b398966761bfd6b51869f09ff5b3d54c5d2e4cc16d0cd239bfafdf3424dee07"
+    }
+  ]
 }

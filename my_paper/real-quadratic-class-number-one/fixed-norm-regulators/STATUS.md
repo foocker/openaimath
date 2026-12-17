@@ -1,19 +1,16 @@
-# 近平方判别式的调节子与小范数
+# 近平方调节子与有界素数簇中的小奇类数的证明状态
 
-合并研究稿 · 两种计数方法，待独立复核。原题仍未解决。文献优先权尚未核定。
+研究稿 · 分列调节子估计、素数簇构造和主分裂推论。署名为 Real quadratic class number project。
 
-## 来源与版本
+## 证明范围
 
-本次归档采用 `units-in-quadratic-orders-of-fixed-norm.tex`、`nonsquare-norms-near-a-square.tex`。文件名用于追溯工作稿，当前版本以同目录 main.tex 为准。 2026 年 12 月 16 日用 pdfLaTeX 编译为 11 页，核对了标题、作者、交叉引用和版面。模型字段记录可核实的原研究会话信息。本次整理使用 GPT-6。
+- 第 2 至 9 节分别处理一般固定范数和非平方范数的改进估计。传到数域时须处理导子和例外参数。对 $\nu^2$ 使用改进界时保留奇类数假设。
+- 第 10 至 15 节给出分组素数簇的构造、局部符号选择与欧拉积估计。素数簇中所有跨组乘积同时满足结论。
+- 推论 16.1 明列解析估计并限于 $\lambda>8/5$。附录 A 至 C 在普通类特征的情形下推导所需估计。命题 17.1 的有限判据允许例外集。
+- 这里的类数上界仍随判别式增长。判据成立的频率没有得到所需下界。
 
-## 有限检查及适用范围
+## 版本与核查
 
-一般分支检查了 6,038 个带重数参数，其中 1,381 个给出非极大整环。平方筛分支另检查 7,000 个整环与 579 个素数对实例。
+原始研究使用 Codex，研究模型为 gpt-6.3-astra。整理日期为本版生成日期。费用按原研究批次登记，未按本版篇数重新分摊。
 
-[一般固定范数](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/fixed-norm-order-checks.json) · [非平方范数](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/nonsquare-norm-checks.json) · [一般分支代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_fixed_norm_orders.py) · [平方筛分支代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_nonsquare_norms.py)
-
-例外集按参数 t 计数。非平方范数分支要推出更强调节子界，须另核对奇类数及参数条件。
-
-## 待独立审查
-
-先查原始整环与极大整环之间的导子损失，再查辅助多项式在固定素数上的赋值、零结式分支和平方筛的例外量。
+本版按原稿的数学论证成立这一前提整理。核查包括单文件编译、交叉引用、文献编号、版面和 PDF 链接。尚未独立审定全部数学论证及所引文献的适用性，也未重做原稿全部数值实验或核定优先权。实二次域类数一的无穷性仍未解决。

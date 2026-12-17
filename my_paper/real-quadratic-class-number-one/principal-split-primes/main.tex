@@ -1,51 +1,36 @@
-\documentclass[11pt]{article}
-
+% Compile with pdfLaTeX. All definitions, proofs and references are in this file.
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{xcolor}
-\definecolor{linkblue}{RGB}{32,58,94}
-\usepackage[margin=1.08in]{geometry}
-\usepackage{enumitem}
-\usepackage[
-  colorlinks=true,
-  linkcolor=linkblue,
-  citecolor=linkblue,
-  urlcolor=linkblue,
-  pdftitle={Two principal split primes and the least other noninert prime in real quadratic fields},
-  pdfauthor={Qian Feng}
-]{hyperref}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{enumitem,needspace,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1D4655}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=all,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
 \urlstyle{same}
-
+\hypersetup{pdftitle={Two principal split primes and the least other noninert prime in real quadratic fields},
+  pdfauthor={Qian Feng},pdflang={en}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
+\fancyhead[R]{\small\color{ink}Two principal split primes}
+\fancyfoot[C]{\small\thepage}
 \setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
 \setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
-\allowdisplaybreaks
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[3]
 \raggedbottom
-\emergencystretch=2em
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=3000
 \numberwithin{equation}{section}
-\setcounter{tocdepth}{1}
-
-\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
 
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\newtheorem{notation}[theorem]{Notation}
-\newtheorem{construction}[theorem]{Construction}
-\newtheorem{setup}[theorem]{Set-up}
-
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\title{Two principal split primes and the least other noninert prime in real quadratic fields}
+\title{Two principal split primes and the least other\\noninert prime in real quadratic fields}
 \author{Qian Feng}
-\date{December 4, 2026}
+\date{\normalsize 17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -61,9 +46,7 @@ and a sieve argument with two compatible norm identities.
 A comparison of conjugates distinguishes the fields after square
 factors are removed from the constructed discriminants.
 \end{abstract}
-\tableofcontents
 
-% Included from sections/01-introduction/section.tex
 \section{Introduction}\label{sec:01-introduction}
 Yamamoto proved that for any two prescribed rational primes there are
 infinitely many real quadratic fields in which both split into principal
@@ -72,7 +55,7 @@ near-square discriminants attached to a list of primes \cite[Theorem 2]{ber}.
 We study the additional requirement that every other small prime
 be inert. More precisely, we ask whether the least noninert prime
 other than two fixed principal split primes can become arbitrarily
-large. We take one of the two primes to be \(5\); for each exponent
+large. We fix the first prime at \(5\). For each exponent
 \(\alpha\) in the counting bound below, the second prime \(p\) is
 chosen once and then held fixed.
 
@@ -80,7 +63,7 @@ A positive fundamental discriminant \(D>1\) is the discriminant of the
 maximal order in a real quadratic field \(K=\mathbb Q(\sqrt D)\).
 If a rational prime splits and one of the two primes above it is principal,
 its conjugate is principal as well. All logarithms are natural.
-\begin{theorem}\label{thm:introduction-main}
+\begin{theorem}\label{thm:main}
 For every \(0<\alpha<1\) there exist a constant \(c_\alpha>0\), a prime
 \(p\ne5\), and arbitrarily large real numbers \(Z\) for which at least
 \((\log Z)^\alpha\) distinct positive fundamental discriminants \(D\le Z\)
@@ -88,8 +71,7 @@ satisfy the following two conditions. In \(\mathbb Q(\sqrt D)\), the primes
 \(5\) and \(p\) split into principal prime ideals. Every other rational
 prime \(\ell\le c_\alpha\log\log Z\) is inert.
 \end{theorem}
-Theorem~\ref{thm:introduction-main} is restated and proved as
-Theorem~\ref{thm:main} in Section~\ref{sec:02-construction}.
+The proof of Theorem~\ref{thm:main} is completed in Section~\ref{sec:02-construction}.
 The prime \(p\) is independent of \(Z\), while the assertion holds
 along an unbounded sequence of \(Z\). In particular, the least
 noninert prime outside \(\{5,p\}\) tends to infinity along the
@@ -109,13 +91,10 @@ arbitrarily large scales.
 Section~\ref{sec:02-construction} establishes the local conditions,
 constructs the required primes, and proves the norm identities in
 the maximal orders. Its final step distinguishes the fields after
-square factors are removed from the discriminants: two exponents
+square factors are removed from the discriminants. Two exponents
 giving the same field would produce a nonzero algebraic integer
 of absolute norm less than one.
 
-
-
-% Included from sections/02-construction/section.tex
 \section{Construction of the fields}\label{sec:02-construction}
 
 For any prescribed primes \(p_1<p_2\), Yamamoto's radicands
@@ -510,15 +489,6 @@ primitive root \(p\in\mathcal P\), as required.
 
 \subsection*{Principal ideals and distinct fields}
 
-\begin{theorem}\label{thm:main}
-For every \(0<\alpha<1\) there exist a constant \(c_\alpha>0\), a prime
-\(p\ne5\), and arbitrarily large real numbers \(Z\) for which at least
-\((\log Z)^\alpha\) distinct positive fundamental discriminants \(D\le Z\)
-satisfy the following two conditions. In \(\mathbb Q(\sqrt D)\), the primes
-\(5\) and \(p\) split into principal prime ideals. Every other rational
-prime \(\ell\le c_\alpha\log\log Z\) is inert.
-\end{theorem}
-
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 We choose an exponent progression to impose both norm and inertia
 conditions. We then prove principality above both marked primes in the
@@ -634,6 +604,14 @@ Their principal splittings and inertia through \(B\) hold for the same
 \(p\) on the chosen unbounded sequence of \(Z\).
 \end{proof}
 
+\paragraph{Scope of the construction.}
+If \(q\) is the least noninert prime outside \(\{5,p\}\), all
+integral ideals of norm less than \(q\) are principal. Indeed each
+prime ideal in their factorizations lies over \(5\), \(p\), or an
+inert prime, and each of these prime ideals is principal.
+The lower bound for \(q\) here grows only on a double logarithmic
+scale in \(Z\). It gives no comparison with the Minkowski bound
+\(\sqrt D/2\) needed to infer that every class is principal.
 
 \section*{Acknowledgements}
 This work was developed with assistance from Pharos, an AI agent system
@@ -642,14 +620,22 @@ The system contributed to the mathematical arguments and the
 preparation of the manuscript.
 
 \begin{thebibliography}{99}
-\bibitem[BFM]{bfm} W. D. Banks, T. Freiberg and J. Maynard,
-\emph{On limit points of the sequence of normalized prime gaps}, arXiv:1404.5094.
-\bibitem[Ber]{ber} R. Bernardini, \emph{Upper bounds on class numbers of real quadratic fields}, Monatsh. Math. 210 (2026), 371--392,
+\addcontentsline{toc}{section}{References}
+\raggedright
+\small
+\bibitem{yam} Y. Yamamoto, \emph{Real quadratic number fields with large fundamental units}, Osaka J. Math. 8 (1971), 261--270.
+
+\bibitem{ber} R. Bernardini, \emph{Upper bounds on class numbers of real quadratic fields}, Monatsh. Math. 210 (2026), 371--392,
 \url{https://doi.org/10.1007/s00605-026-02202-5}.
-\bibitem[GOS]{gos} D. G\'omez-P\'erez, A. Ostafe and M. Sha,
+
+\bibitem{gos} D. G\'omez-P\'erez, A. Ostafe and M. Sha,
 \emph{The arithmetic of consecutive polynomial sequences over finite fields}, arXiv:1509.01936.
-\bibitem[Mer]{mer} J. Merikoski, \emph{Limit points of normalized prime gaps}, arXiv:1811.03008.
-\bibitem[Yam]{yam} Y. Yamamoto, \emph{Real quadratic number fields with large fundamental units}, Osaka J. Math. 8 (1971), 261--270.
-\bibitem[Ju$^+$26]{Ju+26} H. Ju et al., \emph{Automated Conjecture Resolution with Formal Verification}, arXiv:2604.03789.
+
+\bibitem{bfm} W. D. Banks, T. Freiberg and J. Maynard,
+\emph{On limit points of the sequence of normalized prime gaps}, arXiv:1404.5094.
+
+\bibitem{mer} J. Merikoski, \emph{Limit points of normalized prime gaps}, arXiv:1811.03008.
+
+\bibitem{Ju+26} H. Ju et al., \emph{Automated Conjecture Resolution with Formal Verification}, arXiv:2604.03789.
 \end{thebibliography}
 \end{document}

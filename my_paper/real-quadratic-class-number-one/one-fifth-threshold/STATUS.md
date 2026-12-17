@@ -1,19 +1,16 @@
-# 主分裂素数的五分之一门槛与固定素数 3 的判据
+# 实二次域的分裂素数、类群生成与类数一判据的证明状态
 
-归约与有限检验 · 平均下界仍待证明。原题仍未解决。文献优先权尚未核定。
+研究稿 · 类数一判据已列出，主分裂比例的平均下界仍待证明。署名为 Qian Feng and the Real quadratic class number project。
 
-## 来源与版本
+## 证明范围
 
-本次归档采用 `one-fifth-threshold.tex`。文件名用于追溯工作稿，当前版本以同目录 main.tex 为准。 2026 年 12 月 16 日用 pdfLaTeX 编译为 19 页，核对了标题、作者、交叉引用和版面。模型字段记录可核实的原研究会话信息。本次整理使用 GPT-6。
+- 三次域筛使用特定的素数与半素数组合。65.01% 的分母是所给族，不能直接用于所有基本判别式。
+- 有向直径部分采用式 (5.1) 的大筛估计，素数尺度为 $X^\alpha$ 且 $0<\alpha<1$。多项式高度部分取 $1/2<\alpha<1$。短对数区间的相对误差定理要求 $\alpha>10/7$。
+- 第 25 至 26 节的加性估计适用于文中指定的两种尺度。指数五子群的进一步筛法单列两项额外假设。第 27 节区分精确恒等式和截短欧拉积带来的例外集。
+- 第 31 节给出有限样本的检验方法和数值。第 32 节写明仍待证明的平均不等式。
 
-## 有限检查及适用范围
+## 版本与核查
 
-取 $A=3$，对 1,857,957 个域比较普通类数枚举，1,423,999 个命中。另对 304 个固定间隔 120 的域独立测试，241 个命中。两组均无误判。截断值和解数的计算不读取类数。 原始混合族中有 1,505,240 个域的类数与 30 互素。
+原始研究使用 Pharos / Codex，研究模型为 gpt-6.2-astra / gpt-6.3-astra。早期归档的部分 PDF 与其 TeX 版本未能逐页对应。本版以留存的 TeX 为底本，重新生成了 PDF。费用按原研究批次登记，未按本版篇数重新分摊。
 
-[短欧拉积核验](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/euler-three-checks.json) · [精确区间核验](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/three-window-census.json) · [去重窗口](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/one-fifth-checks-large.json) · [独立复算代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_euler_three.py) · [五阶扭结筛](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/screened-five-checks.json)
-
-取 $A=3$，若能在无界多个尺度上使至少一次命中的域数减去至少三次命中的域数达到 $\gg X^{1/3+\delta}$，其中 $\delta>0$ 固定，就可推出无穷性。这个下界尚未得到。有限样本中没有误判，也不能保证任一新判别式都判对。
-
-## 待独立审查
-
-分开复核精确窗口、欧拉积近似的例外集，以及依赖角度分布和三阶扭结筛选的平均恒等式。对去重窗口需在同一域中按有理素数去重。
+本版按原稿的数学论证成立这一前提整理。核查包括单文件编译、交叉引用、文献编号、版面和 PDF 链接。尚未独立审定全部数学论证及所引文献的适用性，也未重做原稿全部数值实验或核定优先权。实二次域类数一的无穷性仍未解决。

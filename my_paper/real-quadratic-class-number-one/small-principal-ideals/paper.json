@@ -4,15 +4,28 @@
   "title": "Small principal ideals in real quadratic fields of prime discriminant",
   "titleZh": "素数判别式实二次域中的小主理想",
   "author": "Qian Feng",
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "model": "gpt-6.3-astra",
   "framework": "Codex",
-  "status": "论文草稿 · 内部验证",
+  "status": "论文草稿 · 内部验证，待独立复核",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
   "statusFile": "STATUS.md",
-  "source": "my_paper/real-quadratic-class-number-one/small-principal-ideals/main.tex",
+  "source": "main.tex",
   "sourcePdfMatch": true,
-  "costGroup": "2026-12-15-two-prime"
+  "pages": 6,
+  "texSha256": "ee2d3316a2064bee35639b1ffdfb472d7071138ec7b216551faa9596a887f501",
+  "pdfSha256": "7693c4491387ea6ee9bbac01036630034caacaea1cb866170bf16330a9708b22",
+  "costGroup": "2026-12-15-two-prime",
+  "researchSources": [
+    {
+      "date": "2026-12-15",
+      "author": "Qian Feng",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": "2026-12-15-two-prime",
+      "texSha256": "1f1e3f4a8a71bc1bb1709938332bfba996a3923f2d670599ba4b76a78f5c1699"
+    }
+  ]
 }

@@ -1,28 +1,31 @@
-**Real quadratic class number project · 2026 年 12 月 16 日 · 英文稿 17 页**
+# 实二次域五阶扭结的平均上界与条件均值
 
-## 主要结果
+*Bounds and a conditional mean for 5-torsion in real quadratic class groups*
 
-令 $t_D$ 为普通类群中被 5 消去的元素数。对正基本判别式允许指定有限多个固定的局部条件。记满足这些条件且 $1<D\le X$ 的集合为 $\mathcal A(X)$。在所列格点和指数和估计下，稿件得到
+Qian Feng and the Real quadratic class number project · 33 页 · 2026 年 12 月 17 日整理
 
-$$
-\lim_{X\to\infty}\frac{1}{|\mathcal A(X)|}
-\sum_{D\in\mathcal A(X)}t_D=\frac65.
-$$
+对正基本判别式 $D>1$，记 $t_D=|\mathrm{Cl}(\mathbb Q(\sqrt D))[5]|$。这里计入单位元。本文把总量上界和极限常数分成三个问题，统一使用带符号的整数关系处理实嵌入。
 
-实二次域的单位指数变换行列式为 5。每个五阶扭结元素给出五种标记，主类的一种标记在计数中消失，因而实际计数对象为 $5t_D-1$。把实测度与局部密度相乘，预测其平均值是 5。
+## 从上界到极限
 
-若证明成立，每个上述局部族中 $5\nmid h_D$ 的相对下密度至少为 $19/20$。在全体正基本判别式中，结合 Davenport–Heilbronn 的三阶扭结均值，$(h_D,15)=1$ 的下密度至少为 $47/60$。
+1. **定理 1.1** 给出 $\sum_{D\le X}^{*} t_D\ll X(\log X)^C$。第 2 节把理想类送入有界区域，第 3 至 7 节在放宽的区域内直接估计格点数。
+2. **定理 1.2** 在式 (8.2) 的格点估计下把上界降至 $O(X)$。第 8 至 14 节保留判别式约束，并控制表示参数较大的部分。
+3. **定理 1.3** 在第 1.2 节列出的附加输入下，对满足固定有限组局部条件的正密度族得到均值 $6/5$。第 15 至 21 节计算单位标记、尖点贡献和局部体积。每个类有五个标记，主类有一个标记离开有界计数区域。
 
-## 适用范围与缺口
+推论 1.4 给出了一个直接后果。若 $5\mid h_D$，则 $t_D-1\ge4$。因此在上述均值结论成立的族中，$5\nmid h_D$ 的相对下密度至少为 $19/20$。
 
-本稿使用[有界平均稿](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/bounded-average-five-torsion/)的加权尾界，另需 Pagano 稿件的五次相位抵消、均方和局部测度估计。它没有随模数增长的一致误差，无法据此断言在素数判别式或奇类数族也有相同比例。把这一步变成可检验假设的筛法见[五分之一门槛稿第 1.1 节](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/one-fifth-threshold/)。
+## 假设与结论范围
 
-## 核查记录
+- 对数上界的计数论证写在正文中。配对三次式与同余关系的来源在第 1.2 节注明。
+- 有界平均使用 Pagano 的定理 C.18(i)。极限常数还用到格点矩、五次相位消去、代数恒等式与局部测度计算。正文注明所用版本和具体位置。
+- 不能从有界平均直接推出 $6/5$。固定局部条件下的极限也不给出对随 $X$ 增长的模数的一致估计。排除类数的素因子 5 后，仍可能有其他素因子。
 
-复算了 20,000 组生成元、20,000 组相位和 99 个局部基本值的检查。另对 $1<D\le10^6$ 的 303,957 个域逐一统计，五阶扭结总量为 354,245，五秩至少为 2 的有 3 个。有限均值约 1.1654，不能代替极限证明。
+## 单独编译
 
-[代数与相位核验](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/mean-five-torsion-checks.json) · [局部检查代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_mean_five_torsion.py) · [分族统计](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/coprime-fifteen-checks.json) · [类群计数代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_coprime_fifteen.py)
+本目录的 `main.pdf` 由 `main.tex` 生成。复制这一个源文件即可编译。使用完整的 TeX Live 或具备相同宏包的 TeX 发行版，在文件所在目录运行以下命令。
 
-**优先复核**　逐项核对实嵌入标记、消失的主类标记、非极大整环筛、两次 Poisson 变换和 Pagano 定理 5.7 与 C.31 的适用范围。对外部文献的核查止于所引用的命题和归一化。
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
 
-研究稿尚未经独立审查，实二次域类数一的无穷性仍未解决。
+也可直接运行 `pdflatex -no-shell-escape -halt-on-error main.tex` 三次，使编号和目录稳定。参考文献已写入正文源文件，无需 BibTeX、联网或其他研究稿。

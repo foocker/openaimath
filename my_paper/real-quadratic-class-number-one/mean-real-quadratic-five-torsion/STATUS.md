@@ -1,19 +1,15 @@
-# 实二次域五阶扭结的候选均值 6/5
+# 实二次域五阶扭结的平均上界与条件均值的证明状态
 
-加强稿 · 含外部计数输入，待独立审查。原题仍未解决。文献优先权尚未核定。
+条件均值研究稿 · 三组估计的输入分列。署名为 Qian Feng and the Real quadratic class number project。
 
-## 来源与版本
+## 证明范围
 
-本次归档采用 `mean-real-quadratic-five-torsion.tex`。文件名用于追溯工作稿，当前版本以同目录 main.tex 为准。 2026 年 12 月 16 日用 pdfLaTeX 编译为 17 页，核对了标题、作者、交叉引用和版面。模型字段记录可核实的原研究会话信息。本次整理使用 GPT-6。
+- 对数上界的计数论证写在正文中。配对三次式与同余关系的来源在第 1.2 节注明。
+- 有界平均使用 Pagano 的定理 C.18(i)。极限常数还用到格点矩、五次相位消去、代数恒等式与局部测度计算。正文注明所用版本和具体位置。
+- 不能从有界平均直接推出 $6/5$。固定局部条件下的极限也不给出对随 $X$ 增长的模数的一致估计。排除类数的素因子 5 后，仍可能有其他素因子。
 
-## 有限检查及适用范围
+## 版本与核查
 
-复算了 20,000 组生成元、20,000 组相位和 99 个局部基本值的检查。另对 $1<D\le10^6$ 的 303,957 个域逐一统计，五阶扭结总量为 354,245，五秩至少为 2 的有 3 个。有限均值约 1.1654，不能代替极限证明。
+原始研究使用 Pharos / Codex，研究模型为 gpt-6.3-astra。整理日期为本版生成日期。费用按原研究批次登记，未按本版篇数重新分摊。
 
-[代数与相位核验](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/mean-five-torsion-checks.json) · [局部检查代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_mean_five_torsion.py) · [分族统计](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/coprime-fifteen-checks.json) · [类群计数代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_coprime_fifteen.py)
-
-本稿使用[有界平均稿](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/bounded-average-five-torsion/)的加权尾界，另需 Pagano 稿件的五次相位抵消、均方和局部测度估计。它没有随模数增长的一致误差，无法据此断言在素数判别式或奇类数族也有相同比例。把这一步变成可检验假设的筛法见[五分之一门槛稿第 1.1 节](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/one-fifth-threshold/)。
-
-## 待独立审查
-
-逐项核对实嵌入标记、消失的主类标记、非极大整环筛、两次 Poisson 变换和 Pagano 定理 5.7 与 C.31 的适用范围。对外部文献的核查止于所引用的命题和归一化。
+本版按原稿的数学论证成立这一前提整理。核查包括单文件编译、交叉引用、文献编号、版面和 PDF 链接。尚未独立审定全部数学论证及所引文献的适用性，也未重做原稿全部数值实验或核定优先权。实二次域类数一的无穷性仍未解决。

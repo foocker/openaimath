@@ -1,26 +1,37 @@
-**Real quadratic class number project · 2026 年 12 月 16 日 · 英文稿 16 页**
+# 实二次域的小理想、方差、乘积覆盖与类群结构
 
-## 主要结果
+*Small ideals in real quadratic fields Variance, products and the class group*
 
-令 $p(g)$ 为范数不超过 $y$ 的本原整理想在普通理想类 $g$ 上的无权比例，$H$ 为范数不超过 $y$ 的素理想类生成的子群。给定文中形式的有效 Duke 等分布估计，在 $D^{1/2-\theta}\le y\le c_0\sqrt D$ 内有
+Qian Feng and the Real quadratic class number project · 33 页 · 2026 年 12 月 17 日整理
+
+在实二次域中等概率选取范数不超过 $y$ 的本原整理想。记它落入普通理想类 $g$ 的概率为 $p_{D,y}(g)$，类数为 $h_D$。定理 1.1 在式 (2.1) 所述的有效等分布估计下给出
 
 $$
-[G_D:H]-1\le h_D\sum_g p(g)^2-1
-\le\frac{A\sqrt D}{y\log D}.
+h_D\sum_g p_{D,y}(g)^2-1
+\le \frac{A\sqrt D}{y\log D},
+\qquad D^{1/2-\theta}\le y\le c_0\sqrt D.
 $$
 
-于是对充分大的判别式，每个类可写成两个小理想类的乘积，每个因子的范数至多为 $C\sqrt D/\log D$。原来的覆盖、无权二阶矩和子群指数三稿共用同一普通类群对应。加权论证保留在附录。进一步的有限乘积结果见[锐阈值与混合](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/small-ideal-products/)。
+在 $y=C\sqrt D/\log D$ 处取充分大的常数 $C$，推论 1.3 说明每个类都可写成两个小理想类的乘积。
 
-## 适用范围与缺口
+## 三种不同的覆盖问题
 
-类群能由小理想生成或覆盖时，仍可能有许多非平凡理想类。未给出普遍可用的数值常数 C。
+- 第 2 至 4 节计算 Haar 概率下本原格点占用时间的方差核。第 5 至 10 节处理从格点到理想类的转移、小基本单位族上的稀疏碰撞，以及固定截断下的加权覆盖。
+- 第 11 至 16 节区分单个理想代表、乘积覆盖和子群生成。定理 13.2 与 14.3 给出有限阿贝尔群的阈值，推论 16.2 用主理想乘积对给出类数一检验。
+- 第 17 至 20 节用张量秩读取类群商，再用连分数周期描述主性。判别式 229 的例子解释了逐处局部可解与全局主性之间的差距。
 
-## 核查记录
+## 假设与结论范围
 
-无权方差和子群扫描各覆盖至 $D\le10^6$ 的 303,957 个域。另对 $D\le4096$ 的 1,247 个域做群律和有序对检查。
+- 算术方差界及其推论使用第 2 节给定的有效 Duke 估计和普通类群对应关系。常数可能无效，正文没有声称给出可计算的统一起点。
+- Haar 方差核、直接碰撞计数及抽象有限群中的覆盖阈值各有证明。将抽象群阈值用于理想类时需要另行核对分布及类数的素因子条件。
+- 覆盖整个类群允许类群非平凡。低秩检验也没有提供在无穷多个判别式上构造所需整数修正的方法。有限算例只说明指定判别式的行为。
 
-[二阶矩检查](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/unweighted-ideal-variance-checks.json) · [子群扫描](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/small-prime-subgroup-scan-1000000.json) · [覆盖样例](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/logarithmic-coverage-checks.json) · [无权统计代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_unweighted_ideal_variance.py)
+## 单独编译
 
-**优先复核**　核查有效 Duke 估计的 Sobolev 范数、完整测地线族与普通类的重数、去掉双截断的误差、指标比较及张量展平的秩。
+本目录的 `main.pdf` 由 `main.tex` 生成。复制这一个源文件即可编译。使用完整的 TeX Live 或具备相同宏包的 TeX 发行版，在文件所在目录运行以下命令。
 
-研究稿尚未经独立审查，实二次域类数一的无穷性仍未解决。
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+也可直接运行 `pdflatex -no-shell-escape -halt-on-error main.tex` 三次，使编号和目录稳定。参考文献已写入正文源文件，无需 BibTeX、联网或其他研究稿。

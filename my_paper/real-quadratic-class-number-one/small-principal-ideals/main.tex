@@ -1,8 +1,28 @@
-\documentclass[11pt]{article}
+% Compile with pdfLaTeX. All definitions, proofs and references are in this file.
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
-\usepackage[a4paper,hmargin=0.95in,vmargin=1in]{geometry}
-\usepackage[hidelinks,pdftitle={Small principal ideals in real quadratic fields of prime discriminant},pdfauthor={Qian Feng},pdfsubject={Local Poisson statistics and the transition to rare events}]{hyperref}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{enumitem,needspace,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1D4655}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=all,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\hypersetup{pdftitle={Small principal ideals in real quadratic fields of prime discriminant},
+  pdfauthor={Qian Feng},pdflang={en}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
+\fancyhead[R]{\small\color{ink}Small principal ideals}
+\fancyfoot[C]{\small\thepage}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[3]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=3000
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\N}{\operatorname{N}}
@@ -13,10 +33,9 @@
 \newcommand{\dd}{\,d}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\ind}{\mathbf 1}
-\setlength{\emergencystretch}{1.5em}
 \title{Small principal ideals in real quadratic fields\\of prime discriminant}
 \author{Qian Feng}
-\date{Research draft, 15 December 2026}
+\date{\normalsize 17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -440,19 +459,36 @@ The prime number theorem gives the asserted count. Let $\alpha$
 increase to $b$ and apply the determinant bound for the maximum.
 \end{proof}
 
-\begin{thebibliography}{9}
+\paragraph{Scope of the limit law.}
+The estimates concern a segment of logarithmic length \(b\log p\).
+For a prime discriminant, genus theory gives odd ordinary class number
+\(h_p\), so the class number formula yields
+\[
+ h_p=1 \quad\Longleftrightarrow\quad R_p>\sqrt p\,L(1,\chi_p)/6,
+ \qquad \chi_p(n)=(p/n).
+\]
+Here the symbol is Kronecker's. A count inside the specified segment
+does not determine the full period \(R_p\).
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
 \raggedright
-\bibitem{GKR} A. Ghosh, M. S. Kirsebom and P. Roy,
-\emph{Continued fractions, the Chen--Stein method and extreme value theory},
-\href{https://arxiv.org/abs/1904.07582}{arXiv:1904.07582}.
-\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
-Amer. Math. Soc., 2004.
-\bibitem{KM} V. Kala and P. Miska, \emph{On continued fraction partial
-quotients of square roots of primes},
-\href{https://arxiv.org/abs/2212.07198}{arXiv:2212.07198}.
+\small
 \bibitem{KT} V. Kala and M. Tinkov\'a, \emph{Universal quadratic forms,
 small norms and traces in families of number fields},
 \href{https://arxiv.org/abs/2005.12312}{arXiv:2005.12312}.
+
+\bibitem{KM} V. Kala and P. Miska, \emph{On continued fraction partial
+quotients of square roots of primes},
+\href{https://arxiv.org/abs/2212.07198}{arXiv:2212.07198}.
+
+\bibitem{GKR} A. Ghosh, M. S. Kirsebom and P. Roy,
+\emph{Continued fractions, the Chen--Stein method and extreme value theory},
+\href{https://arxiv.org/abs/1904.07582}{arXiv:1904.07582}.
+
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc., 2004.
+
 \bibitem{KN} L. Kuipers and H. Niederreiter,
 \emph{Uniform Distribution of Sequences}, Wiley, 1974.
 \end{thebibliography}

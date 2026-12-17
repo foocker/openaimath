@@ -1,31 +1,39 @@
-**Real quadratic class number project · 2026 年 12 月 16 日 · 英文稿 19 页**
+# 实二次域的分裂素数、类群生成与类数一判据
 
-## 主要结果
+*Split primes in real quadratic fields Generation, principal ideals and class number one*
 
-在普通类数与 6 互素的族上，非平凡类数至少为 5。稿件将类数一的比例写成两个去重窗口的归一化平均增量，并构造支撑半径逼近 $h_DR_D/5$ 的带符号单位和。这里的最优性限于文中的线性恒等式。
+Qian Feng and the Real quadratic class number project · 62 页 · 2026 年 12 月 17 日整理
 
-另有一条适用于奇类数且 3 分裂的路径。取 $X<D\le2X$、固定 $A>1$，计算
+对每个判别式 $D$，在给定区间内用 $S_D$ 计分裂的有理素数，用 $P_D$ 计分裂为主素理想的有理素数。先在每个域内取 $p_D=P_D/S_D$，再对域取平均。空分母的比率按零计。
+
+第 1 节规定由素数和两个素数的乘积构成的族 $\mathcal E$。其成员满足 $D\equiv13,37\pmod{60}$，且普通类数为奇数。令 $\mathcal F$ 为其中 $3\nmid h_D$ 的子族，记 $\theta_{\mathcal F}$ 为类数一的比例。命题 25.1 给出
 
 $$
-b_D=\left\lfloor\frac{\sqrt D}{2}
-\prod_{p\le(\log(2X))^A}
-(1-\chi_D(p)/p)^{-1}\right\rfloor .
+\theta_{\mathcal F}\ge
+\frac54\left(\frac1{|\mathcal F|}\sum_{D\in\mathcal F}p_D-\frac15\right)-o(1).
 $$
 
-令 $M_D$ 计数 $x,z>0$、$|x^2-Dz^2|=12$、$x<2^{b_D}$ 的整数解。由 Lamzouri 命题 3.2 和文中的整数判据，在至多 $X^{1/A+o(1)}$ 个例外之外，$h_D=1$ 当且仅当 $M_D$ 等于 1 或 2。此归约不需预先筛去三阶扭结，适用于[有界素数簇](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/odd-prime-clusters/)中 3 分裂的情形。
+若括号内的差具有严格正的上极限，就能推出无穷多个类数一的域。**本文没有证明这个平均下界。**
 
-**降低门槛还需要的输入**　若[五阶扭结均值稿](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/mean-real-quadratic-five-torsion/)给出的总量上界成立，并能证明第 1.1 节对指数 5 子群的平均余项条件到 $X^{1/12}$，结合项目已有的三阶筛，原始混合族中至少约 5.04% 的类数可与 30 互素。在这一子族，主分裂比例的充分门槛可从 $1/5$ 降为 $1/7$。这两项平均估计均尚待证明。
+## 两个五分之一
 
-## 适用范围与缺口
+- 第 2 至 4 节的三次域筛说明，所给混合族中至少 65.01% 的判别式对应与 6 互素的类数。第 5 至 12 节研究删去一部分生成元后的有向直径。在相应大筛估计下，保留超过 $1/5$ 的固定比例即可在典型的筛后域中生成整个类群。
+- 主分裂比例要求素数本身落入主类。即使生成元很少落入主类，它们的乘积也可能覆盖整个群。第 13 至 18 节考察多项式高度能找到多少这样的素数。第 19 至 24 节区分重复计算单位倍数和只计算不同的素数。
+- 第 25 至 32 节把比例问题转化为窗口增量、单位方程统计和素数 3 的有限检验，并列出有限计算及其局限。
 
-取 $A=3$，若能在无界多个尺度上使至少一次命中的域数减去至少三次命中的域数达到 $\gg X^{1/3+\delta}$，其中 $\delta>0$ 固定，就可推出无穷性。这个下界尚未得到。有限样本中没有误判，也不能保证任一新判别式都判对。
+## 假设与结论范围
 
-## 核查记录
+- 三次域筛使用特定的素数与半素数组合。65.01% 的分母是所给族，不能直接用于所有基本判别式。
+- 有向直径部分采用式 (5.1) 的大筛估计，素数尺度为 $X^\alpha$ 且 $0<\alpha<1$。多项式高度部分取 $1/2<\alpha<1$。短对数区间的相对误差定理要求 $\alpha>10/7$。
+- 第 25 至 26 节的加性估计适用于文中指定的两种尺度。指数五子群的进一步筛法单列两项额外假设。第 27 节区分精确恒等式和截短欧拉积带来的例外集。
+- 第 31 节给出有限样本的检验方法和数值。第 32 节写明仍待证明的平均不等式。
 
-取 $A=3$，对 1,857,957 个域比较普通类数枚举，1,423,999 个命中。另对 304 个固定间隔 120 的域独立测试，241 个命中。两组均无误判。截断值和解数的计算不读取类数。 原始混合族中有 1,505,240 个域的类数与 30 互素。
+## 单独编译
 
-[短欧拉积核验](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/euler-three-checks.json) · [精确区间核验](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/three-window-census.json) · [去重窗口](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/one-fifth-checks-large.json) · [独立复算代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_euler_three.py) · [五阶扭结筛](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/screened-five-checks.json)
+本目录的 `main.pdf` 由 `main.tex` 生成。复制这一个源文件即可编译。使用完整的 TeX Live 或具备相同宏包的 TeX 发行版，在文件所在目录运行以下命令。
 
-**优先复核**　分开复核精确窗口、欧拉积近似的例外集，以及依赖角度分布和三阶扭结筛选的平均恒等式。对去重窗口需在同一域中按有理素数去重。
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
 
-研究稿尚未经独立审查，实二次域类数一的无穷性仍未解决。
+也可直接运行 `pdflatex -no-shell-escape -halt-on-error main.tex` 三次，使编号和目录稳定。参考文献已写入正文源文件，无需 BibTeX、联网或其他研究稿。

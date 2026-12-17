@@ -1,8 +1,25 @@
 ---
 import ResearchLayout from '../../../../layouts/ResearchLayout.astro';
 import {getProjects,url,paperAsset}from '../../../../lib/projects';
-export async function getStaticPaths(){return(await getProjects()).flatMap(project=>project.papers.map(paper=>({params:{id:project.id,paper:paper.id},props:{project,paper}})));}
-const{project,paper}=Astro.props;
+export async function getStaticPaths() {
+  return (await getProjects()).flatMap(project => {
+    const paths = project.papers.map(paper => ({
+      params: { id: project.id, paper: paper.id }, props: { project, paper }
+    }));
+    for (const [previous, current] of Object.entries(project.paperAliases ?? {})) {
+      const paper = project.papers.find(item => item.id === current);
+      if (!paper || !/^[a-z0-9-]+$/.test(previous) || project.papers.some(item => item.id === previous)) {
+        throw new Error("Invalid paper alias for " + project.id + ": " + previous);
+      }
+      paths.push({ params: { id: project.id, paper: previous }, props: { project, paper } });
+    }
+    return paths;
+  });
+}
+const { project, paper } = Astro.props;
+if (Astro.params.paper !== paper.id) {
+  return Astro.redirect(url('projects/' + project.id + '/papers/' + paper.id + '/'));
+}
 const run = project.experiments.find(run => run.results?.includes(paper.id));
 ---
 <ResearchLayout title={`${paper.titleZh} · OpenAI Math`}>
@@ -15,7 +32,7 @@ const run = project.experiments.find(run => run.results?.includes(paper.id));
       <a class="text-link" href={paperAsset(paper,paper.markdown)} download>下载说明 MD ↓</a>
     </div>
     <article class="prose" set:html={paper.readmeHtml} />
-    {paper.statusFile && <div class="document-end"><a class="text-link" href={paperAsset(paper,paper.statusFile)}>原始证明状态说明 ↓</a></div>}
+    {paper.statusFile && <div class="document-end"><a class="text-link" href={paperAsset(paper,paper.statusFile)}>证明状态说明 ↓</a></div>}
     <section class="document-end"><h2>PDF 预览</h2><iframe class="paper-preview" title={paper.title} src={paperAsset(paper,paper.pdf)} loading="lazy" /></section>
   </main>
 </ResearchLayout>

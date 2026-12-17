@@ -1,19 +1,15 @@
-# 小理想的无权方差、类群覆盖与子群指数
+# 实二次域的小理想、方差、乘积覆盖与类群结构的证明状态
 
-合并研究稿 · 以文中所列的有效 Duke 估计为输入。原题仍未解决。文献优先权尚未核定。
+研究稿 · 无权方差的算术应用以有效 Duke 估计为前提。署名为 Qian Feng and the Real quadratic class number project。
 
-## 来源与版本
+## 证明范围
 
-本次归档采用 `logarithmic-class-coverage.tex`、`unweighted-small-ideal-variance.tex`、`small-prime-subgroup-index.tex`。文件名用于追溯工作稿，当前版本以同目录 main.tex 为准。 2026 年 12 月 16 日用 pdfLaTeX 编译为 16 页，核对了标题、作者、交叉引用和版面。模型字段记录可核实的原研究会话信息。本次整理使用 GPT-6。
+- 算术方差界及其推论使用第 2 节给定的有效 Duke 估计和普通类群对应关系。常数可能无效，正文没有声称给出可计算的统一起点。
+- Haar 方差核、直接碰撞计数及抽象有限群中的覆盖阈值各有证明。将抽象群阈值用于理想类时需要另行核对分布及类数的素因子条件。
+- 覆盖整个类群允许类群非平凡。低秩检验也没有提供在无穷多个判别式上构造所需整数修正的方法。有限算例只说明指定判别式的行为。
 
-## 有限检查及适用范围
+## 版本与核查
 
-无权方差和子群扫描各覆盖至 $D\le10^6$ 的 303,957 个域。另对 $D\le4096$ 的 1,247 个域做群律和有序对检查。
+原始研究使用 Codex，研究模型为 gpt-6.3-astra。整理日期为本版生成日期。费用按原研究批次登记，未按本版篇数重新分摊。
 
-[二阶矩检查](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/unweighted-ideal-variance-checks.json) · [子群扫描](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/small-prime-subgroup-scan-1000000.json) · [覆盖样例](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/logarithmic-coverage-checks.json) · [无权统计代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_unweighted_ideal_variance.py)
-
-类群能由小理想生成或覆盖时，仍可能有许多非平凡理想类。未给出普遍可用的数值常数 C。
-
-## 待独立审查
-
-核查有效 Duke 估计的 Sobolev 范数、完整测地线族与普通类的重数、去掉双截断的误差、指标比较及张量展平的秩。
+本版按原稿的数学论证成立这一前提整理。核查包括单文件编译、交叉引用、文献编号、版面和 PDF 链接。尚未独立审定全部数学论证及所引文献的适用性，也未重做原稿全部数值实验或核定优先权。实二次域类数一的无穷性仍未解决。

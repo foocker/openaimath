@@ -3,14 +3,29 @@
   "project": "real-quadratic-class-number-one",
   "title": "Two principal split primes and the least other noninert prime in real quadratic fields",
   "titleZh": "两个主分裂素数与最小其他非惰性素数",
-  "date": "2026-12-04",
+  "author": "Qian Feng",
+  "date": "2026-12-17",
   "model": "gpt-6.2-astra",
-  "status": "论文草稿 · 内部验证",
+  "framework": "Pharos",
+  "status": "论文草稿 · 内部验证，待独立复核",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
-  "statusFile": null,
-  "source": "manuscripts/principal-primes/paper/src",
-  "sourcePdfMatch": false,
-  "costGroup": "2026-12-04-five-papers"
+  "statusFile": "STATUS.md",
+  "source": "main.tex",
+  "sourcePdfMatch": true,
+  "pages": 8,
+  "texSha256": "bec9eced6529088d244fece8e0f917acde0ec642818e438b331229e463819738",
+  "pdfSha256": "1c533d422197b968a789330186d614dc4e9a689e4427680627aa336bf4306aee",
+  "costGroup": "2026-12-04-five-papers",
+  "researchSources": [
+    {
+      "date": "2026-12-04",
+      "author": "Qian Feng",
+      "model": "gpt-6.2-astra",
+      "framework": "Pharos",
+      "costGroup": "2026-12-04-five-papers",
+      "texSha256": "1f383f07b8c98e6d3ab9819ddebe9aa9f904bc16829eb57264853039a041883b"
+    }
+  ]
 }

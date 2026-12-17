@@ -1,17 +1,47 @@
 {
   "id": "mean-real-quadratic-five-torsion",
   "project": "real-quadratic-class-number-one",
-  "title": "The mean of 5-torsion in real quadratic class groups. Signed relations, units and an application of Pagano's theta estimate",
-  "titleZh": "实二次域五阶扭结的候选均值 6/5",
-  "author": "Real quadratic class number project",
-  "date": "2026-12-16",
+  "title": "Bounds and a conditional mean for 5-torsion in real quadratic class groups",
+  "titleZh": "实二次域五阶扭结的平均上界与条件均值",
+  "author": "Qian Feng and the Real quadratic class number project",
+  "date": "2026-12-17",
   "model": "gpt-6.3-astra",
-  "framework": "Codex",
-  "status": "加强稿 · 含外部计数输入，待独立审查",
+  "framework": "Pharos / Codex",
+  "status": "条件均值研究稿 · 三组估计的输入分列",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
   "statusFile": "STATUS.md",
-  "source": "my_paper/real-quadratic-class-number-one/mean-real-quadratic-five-torsion/main.tex",
-  "sourcePdfMatch": true
+  "source": "main.tex",
+  "sourcePdfMatch": true,
+  "pages": 33,
+  "texSha256": "9797fef7a0e9837ec7ff14dbf20cb5c26ff151a5c753bee0b33b0efec51569f8",
+  "pdfSha256": "3d9c187a5dc434d991fd9e932c3f486bfa4e9010da6ad4163a579c1a59e03889",
+  "costGroup": null,
+  "researchSources": [
+    {
+      "date": "2026-12-12",
+      "author": "Qian Feng",
+      "model": "gpt-6.3-astra",
+      "framework": "Pharos",
+      "costGroup": "2026-12-12-sixth-paper",
+      "texSha256": "26a99885398ddea28a8a8cb369813c0c117b2e050954e962b6c584a2ebfc725c"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "b3fff9f9e8912999acc1fdf2d2d17e4f5be92ebbbe5e053310932b56e2014039"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "288eabf80b9204e60716335e65d1cc702d3bd58cfae345a847f3904f8b1ab5f3"
+    }
+  ]
 }

@@ -1,26 +1,15 @@
 # 研究论文档案
 
-论文按原始研究项目归档，再按论文分目录。网站自动读取 `paper.json`；`_archive` 保留迁移前文件，不发布到网站。
+当前收录[实二次域类数一问题的 9 篇论文](real-quadratic-class-number-one/README.md)，共 208 页。项目目录的说明列出正文、下载入口和 21 份原稿的对应章节。
 
-```text
-my_paper/
-  real-quadratic-class-number-one/
-    average-five-torsion/
-      paper.json     标题、日期、模型、来源、状态
-      main.pdf       归档 PDF
-      main.tex       单文件完整 TeX
-      README.md      网页可阅读说明
-      STATUS.md      可选的证明状态原文
-    gaussian-fluctuations/
-    weight-one-hecke/
-    coprime-to-six/
-    mod-two-hecke/
-    principal-split-primes/
-  _archive/flat-2026-12-12/   原平铺文件
-```
+每个论文目录包含独立的 `main.tex`、由该源文件编译的 `main.pdf`、中文阅读说明 `README.md`、证明状态 `STATUS.md` 和网站登记文件 `paper.json`。网站只读取当前稿件，不发布 `_archive` 中的历史版本。
 
-前五篇由 gpt-6.2-astra 产出；操作者报告整批研究花费人民币 1200 元，未分摊到单篇，不含 6.3 续跑。最新五阶扭结短文由 gpt-6.3-astra 产出。
+## 研究记录
 
-旧论文 PDF 来自原 my_paper 归档，TeX 来自 Pharos 保存的当前主文件与章节；当前源目录 PDF 与旧归档 PDF 不同，版本对应关系尚待逐页确认。网页逐篇保留该说明。TeX 已展开章节引用，无需原 Pharos 工作目录。
+页面的日期指本版整理日期。作者、模型、框架和费用按原始研究批次追溯。早期五篇由 gpt-6.2-astra 产出，操作者记录的人民币 1200 元为整批费用。gpt-6.3-astra 的续跑和后续研究另计。合并不改变历史账目。
 
-新增论文在所属项目目录下新增论文目录，复制现有 `paper.json` 并修改 ID、标题、模型与状态。PDF/TeX/Markdown 为必填文件；不得以空文件代替缺失材料。
+历史文件保存在 `_archive`，其中 `real-quadratic-class-number-one-20261217.zip` 是 2026 年 12 月 17 日整理前的快照。
+
+## 维护
+
+新增论文时，在所属项目中建立独立子目录，确保 `paper.json` 的 ID 与目录一致，文件名与实际内容相符。同步登记研究项目的成果归属，并从本篇 TeX 重新编译 PDF。

@@ -1,14 +1,28 @@
-\documentclass[11pt]{article}
+% Compile with pdfLaTeX. All definitions, proofs and references are in this file.
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[letterpaper,margin=1.08in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
-\usepackage{microtype}
-\usepackage[hidelinks,
-  pdftitle={Independent constants in Reiter's monomial norm equation},
-  pdfauthor={Qian Feng}]{hyperref}
-
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{enumitem,needspace,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1D4655}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=all,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\hypersetup{pdftitle={Independent constants in Reiter's monomial norm equation},
+  pdfauthor={Qian Feng},pdflang={en}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
+\fancyhead[R]{\small\color{ink}Reiter's norm equation}
+\fancyfoot[C]{\small\thepage}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[3]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=3000
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -19,14 +33,11 @@
 \newcommand{\divisor}{\operatorname{div}}
 \newcommand{\Div}{\operatorname{Div}}
 \newcommand{\Pic}{\operatorname{Pic}}
-
-\title{Independent constants in Reiter's monomial norm equation}
+\title{Independent constants in Reiter's\\monomial norm equation}
 \author{Qian Feng}
-\date{12 December 2026}
-
+\date{\normalsize 17 December 2026}
 \begin{document}
 \maketitle
-
 \begin{abstract}
 Fix a nonzero \(D\in\Q[x]\) and consider identities
 \(A^2-DB^2=cx^e\) with \(A,B\in\Q[x]\), \(c\in\Q^\times\), and
@@ -535,26 +546,25 @@ fixed functions is essential when applying the obstruction to
 families where one chooses generators separately in each
 specialized field.
 
-\begin{thebibliography}{9}
-\bibitem{corvaja-zannier}
-P.~Corvaja and U.~Zannier, \emph{On integral points on surfaces},
-Ann. of Math. (2) \textbf{160} (2004), no.~2, 705--726.
-\href{https://doi.org/10.4007/annals.2004.160.705}
-{doi:10.4007/annals.2004.160.705}.
-
-\bibitem{reiter1985}
-C.~Reiter, \emph{Effective lower bounds on large fundamental units of
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\raggedright
+\small
+\bibitem{reiter1985} C.~Reiter, \emph{Effective lower bounds on large fundamental units of
 real quadratic fields}, Osaka J.~Math. \textbf{22} (1985), no.~4,
 755--765. \href{https://doi.org/10.18910/7183}{doi:10.18910/7183}.
 
-\bibitem{yamamoto}
-Y.~Yamamoto, \emph{Real quadratic number fields with large fundamental units},
+\bibitem{yamamoto} Y.~Yamamoto, \emph{Real quadratic number fields with large fundamental units},
 Osaka J.~Math. \textbf{8} (1971), no.~2, 261--270.
 \href{https://doi.org/10.18910/5199}{doi:10.18910/5199}.
 
-\bibitem{zannier}
-U.~Zannier, \emph{Hyperelliptic continued fractions and generalized
+\bibitem{zannier} U.~Zannier, \emph{Hyperelliptic continued fractions and generalized
 Jacobians}, Amer. J. Math. \textbf{141} (2019), no.~1, 1--40.
 \href{https://doi.org/10.1353/ajm.2019.0000}{doi:10.1353/ajm.2019.0000}.
+
+\bibitem{corvaja-zannier} P.~Corvaja and U.~Zannier, \emph{On integral points on surfaces},
+Ann. of Math. (2) \textbf{160} (2004), no.~2, 705--726.
+\href{https://doi.org/10.4007/annals.2004.160.705}
+{doi:10.4007/annals.2004.160.705}.
 \end{thebibliography}
 \end{document}

@@ -1,26 +1,37 @@
-**Real quadratic class number project · 2026 年 12 月 16 日 · 英文稿 11 页**
+# 近平方调节子与有界素数簇中的小奇类数
 
-## 主要结果
+*Regulators near a square and small odd class numbers from bounded prime clusters*
 
-固定 $|g|\ge2$，取 $T<t\le2T$、$(t,g)=1$。令 $\gamma_t=(t+\sqrt{t^2-4g})/2$，$K_t=\mathbb Q(\gamma_t)$。对每个固定 $A>0$，除去 $O_{g,A}(T/(\log T)^A)$ 个参数，稿件得到极大整环的调节子下界
+Real quadratic class number project · 27 页 · 2026 年 12 月 17 日整理
+
+固定整数 $|g|\ge2$，取 $T<t\le2T$ 且 $(t,g)=1$。多项式 $x^2-tx+g$ 的根给出范数为 $g$ 的元素。正文先区分二次序与极大序，再把实嵌入高度的限制转化为调节子的下界。
+
+## 固定范数如何用于素数簇
+
+对间距被 8 整除的奇素数 $p,q$，令 $t=(p+q)/2$、$\nu=|p-q|/4$，则 $pq=t^2-4\nu^2$。限制素数间距后，只需处理有限多个固定范数。让 $\nu$ 为非平方数，并利用普通类数为奇数的条件，就能应用推论 2.6。
+
+推论 10.3 给出更具体的结论。固定 $s\ge1$ 与 $0<\varepsilon<1$，充分大的 $X$ 对应至少 $\sqrt X/(\log X)^C$ 个互不相交的有界长度区间。每个区间内有两组各 $s$ 个素数，任取一对跨组素数，其乘积 $D=pq\in(X,2X]$ 都是基本判别式，普通类数为奇数，且
 
 $$
-R(K_t)\gg_{g,A}
- \frac{(\log T)^{5/2}\sqrt{\log_3 T}}{\log_2 T}.
+h_D\ll_{s,\varepsilon}\frac{\sqrt D\sqrt{\log_2 D}}
+ {(\log D)^{5/2}(\log_3 D)^{1-\varepsilon}}.
 $$
 
-这里 $\log_j$ 表示迭代 $j$ 次自然对数。同一论证刻画低高度、小范数的代数整数，并控制普通类数的固定正实数阶矩。两篇原稿共用降高和行列式，计数部分保留两种证明。一般固定范数用结式限制素因子，正平方参数下的小非平方范数用平方筛，得到更强的高度范围。应用见[有界素数簇](https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/odd-prime-clusters/)。
+这里 $\log_j$ 表示迭代 $j$ 次的自然对数。第 16 至 17 节进一步讨论同一族上的主分裂素数和固定范数 3 的有限检验。
 
-## 适用范围与缺口
+## 假设与结论范围
 
-例外集按参数 t 计数。非平方范数分支要推出更强调节子界，须另核对奇类数及参数条件。
+- 第 2 至 9 节分别处理一般固定范数和非平方范数的改进估计。传到数域时须处理导子和例外参数。对 $\nu^2$ 使用改进界时保留奇类数假设。
+- 第 10 至 15 节给出分组素数簇的构造、局部符号选择与欧拉积估计。素数簇中所有跨组乘积同时满足结论。
+- 推论 16.1 明列解析估计并限于 $\lambda>8/5$。附录 A 至 C 在普通类特征的情形下推导所需估计。命题 17.1 的有限判据允许例外集。
+- 这里的类数上界仍随判别式增长。判据成立的频率没有得到所需下界。
 
-## 核查记录
+## 单独编译
 
-一般分支检查了 6,038 个带重数参数，其中 1,381 个给出非极大整环。平方筛分支另检查 7,000 个整环与 579 个素数对实例。
+本目录的 `main.pdf` 由 `main.tex` 生成。复制这一个源文件即可编译。使用完整的 TeX Live 或具备相同宏包的 TeX 发行版，在文件所在目录运行以下命令。
 
-[一般固定范数](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/fixed-norm-order-checks.json) · [非平方范数](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/nonsquare-norm-checks.json) · [一般分支代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_fixed_norm_orders.py) · [平方筛分支代码](https://github.com/foocker/openaimath/blob/main/projects/real-quadratic-class-number-one/artifacts/check_nonsquare_norms.py)
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
 
-**优先复核**　先查原始整环与极大整环之间的导子损失，再查辅助多项式在固定素数上的赋值、零结式分支和平方筛的例外量。
-
-研究稿尚未经独立审查，实二次域类数一的无穷性仍未解决。
+也可直接运行 `pdflatex -no-shell-escape -halt-on-error main.tex` 三次，使编号和目录稳定。参考文献已写入正文源文件，无需 BibTeX、联网或其他研究稿。

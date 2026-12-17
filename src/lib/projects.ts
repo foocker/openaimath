@@ -32,7 +32,7 @@ export interface Experiment {
 }
 export interface Artifact { file: string; title: string; kind: string; status: string }
 export interface Paper { id:string; project:string; title:string; titleZh:string; date:string; model:string; status:string; pdf:string; tex:string; markdown:string; statusFile:string|null; sourcePdfMatch:boolean; costGroup:string|null; cost?:{amount:number;currency:string}; directory:string; readmeHtml:string; }
-export interface Project { id: string; title: string; englishTitle: string; subject: string; status: string; goalStatus: string; summary: string; updated: string; source: string; tags: string[]; experiments: Experiment[]; artifacts: Artifact[]; directory: string; documents: Document[]; usage: any; papers:Paper[] }
+export interface Project { id: string; title: string; englishTitle: string; subject: string; status: string; goalStatus: string; summary: string; updated: string; source: string; tags: string[]; experiments: Experiment[]; artifacts: Artifact[]; directory: string; documents: Document[]; usage: any; papers:Paper[]; paperAliases?: Record<string,string> }
 export interface Document { id: string; title: string; file: string; html: string; date?: string }
 const root = path.resolve('projects');
 export const url = (value = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${value.replace(/^\//, '')}`;
@@ -124,8 +124,9 @@ export function runsFor(project: Project) {
     const cost = run.cost ?? (run.costGroup && project.usage?.cost_records?.find((c: {id: string}) => c.id === run.costGroup));
     const agents = run.mainAgents != null && run.workers != null ? `${run.mainAgents}＋${run.workers}` : '—';
     const framework = run.continuation ? `${run.framework} 续跑` : run.framework;
-    const result = !papers.length ? '—' : run.resultLabel || (papers.length === 1 ? papers[0].titleZh : `${papers.length} 篇草稿`);
-    const verification = papers.length ? run.verification || '—' : '—';
+    // Historical results remain visible when their manuscript is merged into a later paper.
+    const result = run.resultLabel || (!papers.length ? '—' : papers.length === 1 ? papers[0].titleZh : `${papers.length} 篇草稿`);
+    const verification = papers.length || run.resultLabel ? run.verification || '—' : '—';
     const search = [project.title, project.englishTitle, project.subject, framework, run.environment, run.model,
       run.label, run.note, result, verification, date, ...papers.flatMap(p => [p.title, p.titleZh]), ...notes.map(n => n.title),
     ].join(' ').toLowerCase();

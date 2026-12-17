@@ -54,7 +54,7 @@ try {
   assert.equal(await topic.count(),1);
   assert.equal(await topic.getAttribute('rowspan'),String(project.experiments.length));
   assert.equal(await visibleRows.count(),project.experiments.length);
-  assert.equal(await firstPharos.locator('.run-result').innerText(),'5 篇草稿');
+  assert.equal(await firstPharos.locator('.run-result').innerText(),'5 份原稿并入 3 篇独立论文');
   assert.equal(await firstPharos.locator('.run-cost').innerText(),'¥1,200');
   assert.equal(await resume.locator('.run-check').innerText(),'内部验证');
   assert.equal(await resume.locator('.run-cost').innerText(),'¥30');
@@ -123,8 +123,8 @@ try {
     if(link.endsWith('.pdf'))assert.equal(body.subarray(0,5).toString(),'%PDF-');
   }
   await page.screenshot({path:'artifacts/research-project-desktop.png',fullPage:true});
-  assert.equal(await page.locator('#run-2026-12-04-initial .result-list li').count(),5);
-  assert.equal(await page.locator('#run-2026-12-12-resume .result-list li').count(),1);
+  assert.equal(await page.locator('#run-2026-12-04-initial .result-list li').count(),3);
+  assert.equal(await page.locator('#run-2026-12-12-resume .result-list li').count(),0);
   assert.match(await page.locator('#cost-records').innerText(),/1,200/);
   assert.match(await page.locator('#cost-records').innerText(),/280/);
   assert.equal(await page.locator('#cost-records summary').filter({hasText:/¥15$/}).count(),1);
@@ -141,7 +141,13 @@ try {
   await go('projects/real-quadratic-class-number-one/');
   const paperLinks=await page.locator('.result-list a').evaluateAll(els=>els.map(a=>a.href));
   for(const link of paperLinks){const response=await page.request.get(link);assert.equal(response.status(),200);}
-  await go('papers/');assert.equal(await page.locator('.paper-card').count(),paperCount);
+  for(const [oldId,newId] of Object.entries(project.paperAliases)) {
+    const response=await page.request.get(new URL(projectPath+'papers/'+oldId+'/',base).href);
+    assert.equal(response.status(),200);
+    assert((await response.text()).includes('/papers/'+newId+'/'),`Broken legacy paper route ${oldId}`);
+  }
+  await go('papers/');assert.equal(await page.locator('.paper-card').count(),9);
+  assert.equal(paperCount,9);
   const latestCard = page.locator('.paper-card').filter({has:page.locator('a[href="'+projectPath+'papers/small-principal-ideals/"]')});
   assert.match(await latestCard.innerText(),/gpt-6\.3-astra/);
   assert.match(await latestCard.innerText(),/论文草稿 · 内部验证/);

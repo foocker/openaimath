@@ -1,79 +1,118 @@
+% Compile with pdfLaTeX. All definitions, proofs and references are in this file.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,mathtools,booktabs}
-\usepackage[margin=26mm,headheight=14pt]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{194C58}
-\usepackage[colorlinks=true,allcolors=ink]{hyperref}
-\usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{enumitem,needspace,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1D4655}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=all,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\hypersetup{pdftitle={Bounds and a conditional mean for 5-torsion in real quadratic class groups},
+  pdfauthor={Qian Feng and the Real quadratic class number project},pdflang={en}}
+\pagestyle{fancy}
+\fancyhf{}
 \fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
-\fancyhead[R]{\small\color{ink}The mean of 5-torsion}
-\fancyfoot[L]{\footnotesize Working paper \(\cdot\) December 2026}
-\fancyfoot[R]{\footnotesize\thepage}
+\fancyhead[R]{\small\color{ink}Average 5-torsion}
+\fancyfoot[C]{\small\thepage}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[3]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=3000
+\numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
-\newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\LL}{\mathrel{\ll_{\!*}}}
+\newcommand{\cont}{\operatorname{cont}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\OO}{\mathcal O}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\N}{\operatorname{N}}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\Cl}{\operatorname{Cl}}
-\newcommand{\calP}{\mathcal P}
-\newcommand{\calQ}{\mathcal Q}
 \newcommand{\one}{\mathbf1}
-\newcommand{\disc}{\operatorname{disc}}
 \newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\htp}{\operatorname{ht}}
-\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
-\setlength{\emergencystretch}{2em}
-\raggedbottom
-\allowdisplaybreaks
-\numberwithin{equation}{section}
+\newcommand{\eph}{\mathrm{e}}
+\newcommand{\ord}{\operatorname{ord}}
 \newcommand{\ddd}{\mathrm d}
 \newcommand{\ev}{\mathrm e}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\rad}{\operatorname{rad}}
-\newcommand{\ord}{\operatorname{ord}}
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\U}{\mathcal U}
 \newcommand{\calF}{\mathcal F}
-\newcommand{\calX}{\mathcal X}
-\newcommand{\calS}{\mathcal S}
 \newcommand{\calA}{\mathcal A}
-\newcommand{\calL}{\mathcal L}
-\newcommand{\discset}{\mathcal D}
 \newcommand{\prim}{\mathrm{prim}}
-\newcommand{\epsi}{\varepsilon}
 \newcommand{\ii}{\mathrm i}
-\title{The mean of \(5\)-torsion in real quadratic class groups\\
-\large Signed relations, units and an application of Pagano's theta estimate}
-\author{Real quadratic class number project}
-\date{16 December 2026}
-\hypersetup{pdftitle={The mean of 5-torsion in real quadratic class groups. Signed relations, units and an application of Pagano's theta estimate},
-  pdfauthor={Real quadratic class number project}}
+\title{Bounds and a conditional mean for \(5\)-torsion\\in real quadratic class groups}
+\author{Qian Feng \quad\textperiodcentered\quad Real quadratic class number project}
+\date{\normalsize 17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We deduce the real quadratic mean $6/5$ from the paired-cubic and
-quintic theta estimates in the December 2026 manuscript of Pagano.
-The result permits finitely many local conditions on the fundamental
-discriminant. In real signature, the two relations on generators have
-index five on the unit exponents. We count all five markings on each
-ordinary class killed by five using pairs of primitive vectors in real
-lattices. One marking of the principal class disappears from the count.
-We control escape to the cusp by a weighted signed-relation estimate.
-For the squarefactor sieve we pass to two quintic generators in possibly
-different orders, avoiding any loss from their unit indices.
-This working argument awaits independent review.
+For the ordinary class groups of real quadratic fields of
+fundamental discriminant at most $X$, we bound the sum of the sizes
+of the subgroups killed by five by $O(X(\log X)^C)$. With Pagano's
+paired-cubic lattice estimate this improves to $O(X)$, with a power
+tail for the parameters of a signed integral representation.
+Assuming in addition the specified lattice, local and quintic
+theta estimates, we obtain the limiting mean $6/5$ subject to any
+fixed finite set of local conditions. The real unit group gives
+five markings per class. One marking of the identity class escapes
+the bounded count. The contribution of the remaining markings,
+together with a sieve for nonmaximal orders, determines the constant.
 \end{abstract}
 
-\section{Result and dependencies}
+\begingroup
+\makeatletter
+\small
+\setcounter{tocdepth}{1}
+\renewcommand*\l@section{\@dottedtocline{1}{1em}{2em}}
+\renewcommand*\l@part[2]{%
+  \addvspace{5pt}\begingroup\bfseries\color{ink}%
+  \@dottedtocline{0}{0em}{1.6em}{#1}{#2}\endgroup\nopagebreak}
+\tableofcontents
+\makeatother
+\endgroup
+\clearpage
+
+\section{Three estimates for the same first moment}\label{sec:results}
+For each positive fundamental discriminant $D>1$, let $\Cl_D$ be the
+ordinary class group of the maximal order of $\Q(\sqrt D)$. Put
+\[
+ h_D=|\Cl_D|,\qquad t_D=|\Cl_D[5]|=5^{r_5(D)},\qquad
+ r_5(D)=\dim_{\mathbb F_5}\Cl_D[5].
+\]
+Here $\Cl_D[5]$ is the kernel of multiplication by five. A star on
+a sum over $D$ imposes these discriminant conditions. Both even and
+odd fundamental discriminants are included.
+
+\begin{theorem}[Logarithmic bound]\label{log-main}
+For some absolute $C$ and all $X\ge3$,
+\[
+                       \sum_{D\le X}^{*}t_D\ll X(\log X)^C.
+\]
+\end{theorem}
+
+\begin{theorem}[Bounded mean]\label{tail-thm:main}
+Assume the lattice estimate \eqref{tail-eq:input}. For $X\ge2$ one has
+\[
+  \sum_{D\le X}^{*}t_D\ll X,\qquad
+  \#\{1<D\le X:D\text{ fundamental},\ r_5(D)\ge m\}\ll 5^{-m}X
+\]
+uniformly for integers $m\ge1$.
+\end{theorem}
+The second assertion follows immediately from the first by positivity.
+We prove the stronger weighted estimate of
+Proposition~\ref{tail-prop:count}, used also in the limiting argument.
+
+\subsection{Local conditions and the limiting constant}
 For each prime $p$ let $\calF_p\subset\Z_p$ consist of the locally
 fundamental discriminants. For odd $p$ the condition is $p^2\nmid D$.
 At $2$ it is $D\equiv1\bmod 4$ or $D\equiv8,12\bmod 16$.
@@ -86,11 +125,11 @@ equal to $\calF_p$ away from a fixed finite set. Write
 with $\vol(\Z_p)=1$. Then $\#\calF_\calA(X)\sim\delta_\calA X$ by
 the Chinese remainder theorem and the estimate
 $\sum_{p>P}\lfloor X/p^2\rfloor\ll X/P$. In the unrestricted case
-$\delta_\calA=3/\pi^2$. Let $t_D=\#\Cl(\Q(\sqrt D))[5]$, using the
-ordinary class group.
+$\delta_\calA=3/\pi^2$.
 
-\begin{theorem}\label{thm:main}
-With the counting inputs specified below one has
+\begin{theorem}[Conditional mean]\label{thm:main}
+Assume the analytic and local inputs specified in
+Section~\ref{sec:inputs}. For the fixed local conditions above,
 \[
  \lim_{X\to\infty}\frac{\sum_{D\in\calF_\calA(X)}t_D}
                          {\#\calF_\calA(X)}=\frac65 .
@@ -98,7 +137,8 @@ With the counting inputs specified below one has
 \end{theorem}
 
 \begin{corollary}\label{cor:density}
-In every such family the lower relative density of $D$ for which
+Under the hypotheses of Theorem~\ref{thm:main}, in each such family
+the lower relative density of $D$ for which
 $5\nmid h_D$ is at least $19/20$. For each $m\ge1$ the upper relative
 density of $D$ with $5$-rank at least $m$ is at most $1/(5(5^m-1))$.
 \end{corollary}
@@ -106,15 +146,21 @@ density of $D$ with $5$-rank at least $m$ is at most $1/(5(5^m-1))$.
 On the latter set $t_D-1\ge5^m-1$. Use $m=1$ for the first assertion.
 \end{proof}
 
-We use the following inputs with their given statements. The results
-of \cite{P} are those of the manuscript identified by its Git blob in
-the bibliography. The passage to real quadratic fields below makes no
-use of a limiting mean in imaginary signature.
+\subsection{Inputs and the distinction between the bounds}\label{sec:inputs}
+For this signature Chan and Koymans \cite[Theorem 1.2]{CK} give the exponent
+$3/2-3/(2\ell+2)+\varepsilon$, hence $5/4+\varepsilon$ for $\ell=5$.
+Their squarefree radicand is $D$ or $D/4$, so the bound applies here.
+See also \cite[\S1.2]{D}. Pagano's imaginary quadratic result
+\cite[Theorem 1.1]{P} concerns a different signature. All references
+to \cite{P} use the version identified in the bibliography.
+
+The proof of Theorem~\ref{log-main} uses the paired cubics and unit
+congruences of \cite[Appendix C, (C.9), (C.19), Propositions C.25 and C.28]{P}
+with the auxiliary primes set to one. We prove the bounds in this
+argument directly. Theorem~\ref{tail-thm:main} uses only the additional
+estimate \eqref{tail-eq:input} from \cite[Theorem C.18(i)]{P}.
+For Theorem~\ref{thm:main} we also use the following results.
 \begin{itemize}
-\item The weighted count of signed integral tuples in
-\cite[Proposition 2.1]{B}, which uses \cite[Theorem C.18(i)]{P}.
-We recall the conditions below. The class-to-tuple construction
-originates in \cite{F}.
 \item The lattice and exponential-sum bounds
 \cite[Lemma C.16(i), Theorems C.18, C.31 and 5.7]{P}. Section~\ref{sec:analytic}
 states the precise application to a smooth weight on signed coordinates.
@@ -127,9 +173,19 @@ polynomial identities and $p$-adic conditions. We spell out the
 changes for signed leading coefficients and the real discriminant.
 \end{itemize}
 The analytic cancellation in Theorem 5.7 of \cite{P} is essential to this
-proof of the mean. The boundedness result in \cite{B} does not require it.
+proof of the mean. A bounded first moment alone supplies neither the
+constant nor a positive lower density of trivial $5$-parts.
 
-\subsection{Outline}
+\subsection{How the three proofs fit together}
+In real signature a norm alone does not bound either embedding.
+Section~\ref{tail-sec:presentation} uses two rectangles to obtain
+signed relations with controlled coordinates. The first count drops
+the discriminant inequality and bounds divisor losses by logarithmic
+powers. The second retains that inequality and gains one further
+digit of precision at certain overlap primes. These savings make
+the weighted sum converge. Finally we count generators with their unit
+markings instead of choosing a single pair of representatives.
+
 For each $D$, an ordinary class killed by five carries five markings.
 The resulting $5t_D$ objects have pairs of unimodular lattices attached
 to them. A primitive-vector test on both lattices counts
@@ -139,7 +195,1078 @@ generators $1,1$ on the identity ideals. The real integral of the test
 is $5\zeta(2)^2$. The product of the finite densities is
 $\delta_\calA/\zeta(2)^2$. Thus the mean of $5t_D-1$ is five.
 
+\section{Signed relations and two counting problems}\label{tail-sec:presentation}
+For $Q\ge2$ consider integral tuples $(a,b,v,w,s,r,e)$ in the ranges
+\[
+ 0<|a|,|b|\le Q^2,\qquad 1\le v,w\le Q,\qquad |s|,|r|\le Q^2.
+\]
+Put $g=(v,w)$, $q=v/g$, $t=w/g$. Require $e>0$, $e\mid g,a,b$,
+$(e,qtg/e)=1$ and $eg\mid s,r$. Impose the conditions
+\begin{align}
+ bv^2-aw^2&=sr,\qquad
+ aq^2\equiv (s/g)^2\pmod t,\quad
+ bt^2\equiv (r/g)^2\pmod q,\label{tail-eq:rel}\\
+ |(bs-ar)^2-4a^2bw^2|&\le Q^4 v^2w^2 .\label{tail-eq:real}
+\end{align}
+Finally put $L_*= (g/e)/(2,g/e)$, and require units $l,\xi$ modulo $L_*^2$
+such that
+\begin{equation}\label{tail-eq:units}
+ (a,b,s/g,r/g)\equiv
+ \big(l^2,l^2\xi^2,l(q+t/\xi),l\xi(q\xi-t)\big)\pmod {L_*^2}.
+\end{equation}
+We count the tuples once, independently of the number of witnesses
+$l,\xi$. Write $\mathcal T(Q)$ for this set.
+
+Define $\mathcal T_0(Q)$ by omitting \eqref{tail-eq:real} and requiring
+\eqref{tail-eq:units} only modulo the square of the largest divisor of $g/e$
+prime to $10$. Thus $\mathcal T(Q)\subseteq\mathcal T_0(Q)$.
+In the first count we write $z$ for the unit $\xi$. For $Y\ge3$ put
+$Q=Y^{1/4}$, and write $A\LL B$ if $A\ll B(\log(2Y))^{O(1)}$.
+All implicit powers are absolute unless fixed parameters are indicated.
+The notation $\LL$ is confined to the logarithmic estimate.
+
+\begin{proposition}[The enlarged box]\label{log-box}
+For $Q=Y^{1/4}$ with $Y\ge16$, $\#\mathcal T_0(Q)\LL Y$.
+\end{proposition}
+
+\begin{proposition}[The weighted box]\label{tail-prop:count}
+Assume \eqref{tail-eq:input}. For $\sigma=1/10000$ and $Q\ge2$ one has
+\[
+ \sum_{\mathcal T(Q)}\left(\frac{gQ}{\min(v,w)}\right)^\sigma
+ \ll Q^4 .
+\]
+\end{proposition}
+
+We show how the two estimates apply to ideal classes. Throughout,
+a norm on elements is signed and a norm on ideals is positive.
+If $A$ is a fractional ideal, its lattice under the two real embeddings
+has covolume $\sqrt D\,\N A$. For $L_1L_2>\sqrt D\,\N A$ it has a
+primitive nonzero vector with coordinates of absolute values at most
+$L_1,L_2$. Indeed a rectangle of those side lengths contains two points
+congruent modulo the lattice, by integration over a fundamental domain.
+Divide the difference by its content in the lattice.
+
+\subsection{Two rectangles}
+Fix $X<D\le 2X$ and a nonidentity class killed by five. Take a representative
+$B$ with $B^5=(\delta_0)$. Apply the rectangle argument to $B^{-1}$ with
+$L_i=3X^{1/4}|(\delta_0)_i|^{-1/5}$. For the resulting vector $u_0$ put
+$I=u_0 B$ and $\gamma=u_0^5\delta_0$. Then $I$ is primitive integral,
+$(\gamma)=I^5$, $|\gamma_i|\le 3^5X^{5/4}$ and $m=\N I\le9\sqrt X$.
+If $\gamma$ were rational then $I=\bar I$ by ideal factorization. Its
+class would be killed by both two and five.
+
+Apply the argument to $I^2$ with $L_i=3X^{1/4}|\gamma_i|^{2/5}$.
+We get $\alpha$ with $(\alpha)=I^2\bar J$ for a primitive integral
+ideal $J$ of norm $n\le9\sqrt X$. Put
+\[
+ \beta=\gamma\bar\alpha^2/m^4,\qquad
+ (\beta)=IJ^2,\qquad \alpha^2\beta=n^2\gamma.
+\]
+Set $a=\sgn(\N\beta)m$, $b=\sgn(\N\alpha)n$, so that
+$\N\alpha=a^2b$ and $\N\beta=ab^2$. The elements
+$\alpha\beta/b$ and $\alpha\bar\beta/a$ generate $I^3J$ and $I\bar J^3$.
+The two choices of side lengths and $|\gamma_1\gamma_2|=m^5$ give
+\begin{align*}
+ |\beta_i|&\le9X^{1/2}|\gamma_i|^{1/5},&
+ |(\alpha\beta/b)_i|&\le3X^{1/4}|\gamma_i|^{3/5},\\
+ |(\alpha\bar\beta/a)_i|&\le27X^{3/4}|\gamma_i|^{1/5}.&&
+\end{align*}
+Write $c(\theta)=(\theta-\bar\theta)/\sqrt D$ for the second integral
+coordinate in the basis $1,(D+\sqrt D)/2$, including for even $D$. If neither generator is rational, change their signs to
+ensure $v=c(\alpha)>0$ and $w=c(\beta)>0$. Put $s=c(\alpha\beta/b)$,
+$r=c(\alpha\bar\beta/a)$. The ranges hold for $Q=C X^{1/4}$ with an
+absolute $C$. Writing $A'=\Tr\alpha$ and $B'=\Tr\beta$ gives
+\begin{equation}\label{tail-eq:tr}
+ bs-ar=A'w,\quad bs+ar=B'v,\qquad
+ (A')^2=Dv^2+4a^2b,\quad (B')^2=Dw^2+4ab^2.
+\end{equation}
+These equations imply the identity of \eqref{tail-eq:rel} and
+\eqref{tail-eq:real}. Conversely the tuple recovers the traces, $D$, both
+elements and the principal ideal $(\alpha^2\beta/n^2)=I^5$, hence $I$.
+
+\subsection{Local conditions}\label{tail-sec:localideal}
+For $p\mid g$ both elements are scalars modulo $p$. If $p\mid mn$, both
+scalars vanish by the norm identities. A primitive ideal has no inert
+factor, uses at most one prime above a split prime, and has exponent at
+most one above a ramified prime. At a split prime, $I^2\bar J$ can
+contain both primes only if $I,J$ use the same prime. Then $IJ^2$ cannot
+contain both. Thus $p$ ramifies. The exponents $i,j\in\{0,1\}$ in $I,J$
+satisfy $2i+j,i+2j\ge2$, so $i=j=1$. The valuations of both elements
+are three. Each divided by $p$ has valuation one and cannot be a scalar
+modulo $p$. Consequently $p\Vert v,w$ and $p^2\mid s,r$ by their product
+ideals. This argument includes $p=2$. Take $e$ to be the product of these primes.
+
+At every remaining $p^\nu\Vert g$, $a,b$ are units and $\alpha,\beta$
+are scalars modulo $p^\nu$, giving $p^\nu\mid s,r$. Thus $eg\mid s,r$.
+The identities
+\[
+ s^2-av^2=w c(\alpha^2\beta/b^2),\qquad
+ r^2-bw^2=-v c(\bar\alpha\beta^2/a^2)
+\]
+give the two congruences of \eqref{tail-eq:rel} after division by $g^2$.
+Indeed the elements on the right generate $I^5,J^5$ and their second
+coordinates are divisible by $p^2$ at $p\mid e$ and by $p^\nu$ at each
+remaining prime power.
+
+Locally at the latter primes take $l=B'/(2b)$ and $\xi=A'/(2al)$.
+At odd $p$ the trace squares in \eqref{tail-eq:tr} imply $l^2\equiv a$ and
+$l^2\xi^2\equiv b$ modulo $p^{2\nu}$. This includes $p=5$.
+At $p=2$ the traces are even. When $\nu\ge2$ the half-traces are odd
+and the same congruences hold modulo $2^{2\nu-2}$. For $\nu=1$ there
+is no condition at two. Adding and subtracting the trace equations,
+then dividing by $g$ before reducing, gives
+\[
+ s/g=((A'/2)t+(B'/2)q)/b,\qquad r/g=((B'/2)q-(A'/2)t)/a .
+\]
+This proves \eqref{tail-eq:units} by the Chinese remainder theorem.
+
+\subsection{An exceptional rational generator}\label{tail-sec:rational}
+If $\alpha$ is rational then $J=I_s^2$ and $(\beta)=I_s^5 I_r$,
+where subscripts denote split and ramified parts. If $\beta$ is rational
+then $I=\bar J_s^2$ and $(\alpha)=\bar J_s^5\bar J_r$. Both assertions
+follow by matching split exponents and imposing even ramified valuation.
+The remaining element $\theta$ is primitive and irrational. Its ideal
+determines $I$ in each case. Its absolute norm is $M^5R$, with
+$M\ll X^{1/4}$, $MR\ll\sqrt X$ and $R\mid D$ squarefree. For
+$h=\Tr\theta$, $0<|c|=|c(\theta)|\ll X^{1/4}$ one has
+\[
+ h^2=Dc^2\pm4M^5R,\qquad R\mid h,\qquad(c,MR)=1.
+\]
+The last condition follows from primitivity by considering scalar
+residues. For fixed $c,M,R$ and sign the number of roots for $h$ modulo
+$c^2$ is $O_\eps(X^\eps)$ by simple lifting at odd primes. At two, writing
+$h=2h'$ removes a factor four and gives a bounded number of lifts since
+an odd number has at most four square roots modulo a power of two.
+The trace lies in at most two intervals of length $O(\sqrt X|c|)$.
+Combining with $R\mid h$ gives
+$O_\eps(X^\eps(1+\sqrt X/(R|c|)))$ choices. Their sum over $c,M,R$
+is $O_\eps(X^{3/4+2\eps})$ by harmonic summation.
+
+\subsection{From the boxes to the first moment}
+The bounds on the two generators show that every nonidentity class
+with irrational generators gives a tuple in $\mathcal T(CX^{1/4})$.
+Conversely the trace recovery in \eqref{tail-eq:tr} determines the ideal $I$,
+so fixing a rule for the two choices gives an injection on these classes.
+There is no multiplicity from multiplying by units.
+With $\eps<1/8$, the contribution from the rational case is $o(X)$.
+Bounding the larger set by Proposition~\ref{log-box} proves
+Theorem~\ref{log-main} on the dyadic interval after the $O(X)$
+identity classes are restored. Using Proposition~\ref{tail-prop:count}
+in its place gives Theorem~\ref{tail-thm:main}, since each weight is at least
+one. Summation over dyadic intervals gives the two assertions up to $X$.
+
+\part{The logarithmic bound}
+\section{Divisor averages}\label{log-sec:divisors}
+We now count $\mathcal T_0(Q)$ with $Y=Q^4$. The reduction to this
+box is complete, so all the variables below are integers subject to
+the conditions just stated. The main loss in the differencing
+argument comes from divisors of polynomial values.
+Write $\tau$ for the number of positive divisors, also on negative arguments by
+absolute value. For fixed positive integer $L$,
+$\sum_{n\le A}\tau(n)^L\ll_L A(\log(2A))^{2^L-1}$ for $A\ge1$.
+Indeed $\tau(n)^L\le\tau_{2^L}(n)$, the ordered factorization function:
+at $p^a$, encode exponents $e_1,\ldots,e_L$ by the multiplicities of the
+subsets $\{i:e_i\ge j\}$ for $1\le j\le a$. Sum over all but the last factor
+using the harmonic sum. Also $\tau(n)\ll_\eta |n|^\eta$ for $n\ne0$:
+$a+1\le p^{a\eta}$ for large $p$, with a bounded extra factor per small prime.
+
+\begin{lemma}\label{log-moment}
+Let $P$ be a nonzero integral polynomial of bounded degree in a fixed number
+of variables. Suppose its coefficients and the coordinates in an integer box
+$\mathcal B$ are bounded by fixed powers of $Y$, and every side has at least
+$Y^{1/10}$ integers. For fixed $L\ge1$ integral,
+\[\sum_{x\in\mathcal B,\ P(x)\ne0}\tau(P(x))^L
+ \LL \#\mathcal B\,\tau(\cont P)^L.\]
+Constants may depend on all the fixed bounds and $L$.
+\end{lemma}
+\begin{proof}
+Remove the coefficient gcd by submultiplicativity. Let $D_0\ge1$ bound the
+degree. Discard primes $p\le D_0$ from each nonzero absolute value at a cost
+of a power of $\log(2Y)$, since every exponent is $O(\log(2Y))$.
+The remaining number $n$ is at most $Z^J$ for $Z=Y^{1/20}$ and fixed integer
+$J\ge1$. At most $J$ prime factors exceed $Z$, counted with multiplicity.
+Group the others into as few products $\le Z$ as possible. Any two products
+have product $>Z$, so pairing shows there are at most $2J$ groups. Bounding
+by the largest divisor count of a group (or one for no groups) yields
+\[\tau(n)^L\le 2^{JL}\sum_{d\mid n,\ d\le Z}\tau(d)^{2JL}.\]
+For $p>D_0$ the proportion $\rho(p^a)$ of zeros of the primitive polynomial
+modulo $p^a$ is at most $D_0p^{-\lceil a/D_0\rceil}$. Indeed choose a nonzero
+direction where the highest surviving homogeneous part modulo $p$ is nonzero,
+possible by repeated univariate root counting since $D_0<p$. Extend to a basis
+modulo $p^a$ by a unit minor. On every parallel line the restriction is primitive
+at $p$ by its leading coefficient modulo $p$. If $D_0+1$ roots were distinct
+modulo $p^{\lceil a/D_0\rceil}$, interpolate on integer representatives.
+Each denominator has valuation at most $D_0(\lceil a/D_0\rceil-1)<a$, so
+every coefficient would be divisible by $p$ in $\Z_{(p)}$, a contradiction.
+For $d\le Z$ each residue class in the box has size at most a fixed multiple
+of the average. Thus CRT bounds the normalized sum, apart from logarithms, by
+\[\prod_{D_0<p\le Z}\left(1+\sum_{a\ge1}(a+1)^{2JL}\rho(p^a)\right)
+ \le\prod_{p\le Z}(1+O(1/p))\LL1.\]
+Here group $a$ by $\lceil a/D_0\rceil$; for $Z\ge2$ use
+$\sum_{p\le Z}1/p\le \exp(1)\log\zeta(1+1/\log Z)\ll\log\log(3Z)$
+by the integral test. Including zero values only in the residue counts is harmless.
+\end{proof}
+
+\section{The quadratic sum}
+Take dyadic intervals $[V,2V),[W,2W),[G,2G)$ for $v,w,g$. Assume $G\le W\le V$
+by swapping $(a,v),(b,w)$ and sending $(s,r;l,z)$ to $(r,-s;-lz,-1/z)$.
+Put
+\[j=Q/V,\quad k=Q/W,\quad U=V/G,\quad T=W/G.\]
+Since $|sr|\le8Q^2V^2$, use $O(\log(2Y))$ boxes
+$|s|\ll QVc$, $|r|\ll QV/c$ with $1/j\le c\le j$: round
+$\max(1/j,|s|/(QV))$ up on a geometric grid including the endpoints.
+Set $C_0=\max(c,1/c)$.
+
+Fix $M=1000$. Form $d$ from the full prime powers $p^a\Vert g/e$ with
+$p\nmid10$ and $a>M\operatorname{ord}_p(qt)$. Write $q=u q_0,t=v_1 t_0$,
+where $u,v_1$ are the parts supported on $d$. Then $\kappa=uv_1\le d^{1/M}$,
+$(dq_0t_0,e)=1$, $(d,q_0t_0)=1$. Fix $e,d,u,v_1$ and put $F=ed<2G$.
+For given $q,t$ there are $\LL\tau(\kappa)^M\tau(q_0t_0)^M$ choices for $g$:
+apart from powers of two and five the remaining factor divides $(qt)^M$,
+and $\tau(n^M)\le\tau(n)^M$. We retain throughout the reduction
+\begin{equation}\label{log-ranges}
+ U/(2u)\le q_0\le2U/u,\quad T/(2v_1)\le t_0\le2T/v_1,\quad(q_0,t_0)=1.
+\end{equation}
+Write $a_1=a/e,b_1=b/e,x=s/(eg),y=r/(eg)$. Then
+$b_1q^2-a_1t^2=exy$ determines $b_1$. Substituting $b_1t^2\equiv ey^2\pmod q$
+after multiplying the identity by $t^2$ gives, together with \eqref{tail-eq:rel},
+\[a_1\equiv eR(x,y)\pmod N,\quad N=q_0^3t_0,\qquad
+ R\equiv\begin{cases}x^2/q^2&\pmod {t_0},\\
+ q^2y^2/t^4-xy/t^2&\pmod {q_0^3}.\end{cases}\]
+Choose a homogeneous quadratic lift by CRT. Modulo $d^2$ impose
+\[a_1\equiv l^2/e,\qquad (x,y)\equiv\Phi(l,z)=e^{-1}(l(q+t/z),lz(qz-t)).\]
+Here $|x|\ll dS, |y|\ll dR_0$ with
+$S=QUc/F$, $R_0=QU/(Fc)$, both $\ge1/2$ since $c,1/c\ge V/Q$ and $F<2G$.
+
+\paragraph{Lifts and frequencies.}
+For modulus $L=Nd^2$ the count in $|a_1|\le A=Q^2/e$ in a given residue $b_*$
+is majorized by a trigonometric polynomial at $b_*/L$ with coefficients
+$O(A/L)$ and frequencies $|h|\ll L/A$. For $L\le8A$ use a constant $O(A/L)$;
+otherwise take a sufficiently large constant times
+$|J^{-1}\sum_{r=0}^{J-1}\exp(2\pi \mathrm{i} r b_*/L)|^2$ with $\mathrm{i}=\sqrt{-1}$,
+$J=\lfloor L/(4A)\rfloor$: on the relevant arc the geometric sum has modulus
+$\gg J$ before normalization. Majorize $x,y$ by fixed nonnegative compactly
+supported smooth cutoffs in $x/(dS),y/(dR_0)$ equal to one on the required ranges.
+
+For each unit pair $l,z$ modulo $d$ write $(x,y)=(x_0,y_0)+d(X,Z)$ using
+representatives of $\Phi$ modulo $d$. Lifts $(l,z)+d(i_1,i_2)$ prescribe
+$(X,Z)$ modulo $d$ by an affine map with linear part $D\Phi$, since
+$(z+di_2)^{-1}\equiv z^{-1}-di_2z^{-2}\pmod{d^2}$. Its kernel size is
+\[K_z=(d,t^2-tqz-q^2z^2):\]
+the determinant is $-2l(t^2-tqz-q^2z^2)/(e^2z)$ and at each $p\mid d$ the
+first row has a unit (use the $z$ derivative if $p\nmid t$). Eliminate that
+entry locally. At $p\mid qt$ the determinant is a unit. Otherwise the quadratic
+has at most two roots modulo each power by its discriminant $5q^2t^2$.
+Expanding the gcd by divisors gives
+$\sum_{l,z}K_z\le d^2\sum_{n\mid d}2^{\omega(n)}\le d^2\tau(d)^2$,
+where $\omega$ counts distinct primes.
+
+The CRT phase from $l^2/e$ is constant times a character on lift parameters,
+since the square is affine in them modulo $d^2$. Its sum on each fibre vanishes
+unless trivial on the kernel, in which case it gives $K_z$ times a character
+on the translated image, up to a constant of modulus one. Extended by zero,
+this last function has Fourier coefficients of absolute sum one: a subgroup
+character extends by adjoining a generator and taking a root at its first
+multiple in the subgroup, and the subgroup indicator has equal positive
+coefficients on its annihilator and zero elsewhere. Thus after extracting
+$d^2\tau(d)^2$ we need only bound a sum in $X,Z$ with separated smooth weights
+of lengths $S,R_0$, arbitrary linear twist and quadratic phase $heR(X,Z)/N$
+in cycles. Indeed the CRT inverse of $d^2$ modulo $N$ cancels the square from
+substitution. For $h=0$ count $O(SR_0)$ pairs per base class before the kernel
+factor. As $U^3T/\kappa^3\ll N\ll U^3T$, the zero contribution summed over
+\eqref{log-ranges} by ordinary divisor moments is
+\begin{equation}\label{log-zero}
+ \LL \tau(\kappa)^M\tau(d)^2\kappa^3 UT\frac{Q^2 SR_0}{eU^3T}
+ =\tau(\kappa)^M\tau(d)^2\kappa^3\frac{Y}{e^3d^2}.
+\end{equation}
+
+\paragraph{Differencing.}
+Put $K=ed^2U^3T/Q^2$, $K_0=eK$. Nonzero frequencies have $0<|h|\ll K$;
+assume $K\gg1$. Also $K\le4UT$ since $FU\le2V$. The twisted sum is
+$\ll(SR_0 D_h)^{1/2}$, where $D_h$ counts integers satisfying
+\begin{align*}
+ |m|&\ll S,\quad |n|\ll R_0,\quad |X_1|\ll N/S,\quad |X_2|\ll N/R_0,\\
+ (X_1,X_2)&\equiv eh\nabla R(m,n)\pmod N.
+\end{align*}
+Indeed square and group by differences $(m,n)$. The inner phase has linear
+frequencies $eh\nabla R(m,n)/N$. A correlation of length $B$ at frequency
+$\xi$ is $O(B(1+B\|\xi\|)^{-2})$ by the trivial bound and two summations by
+parts (the second differences have total size $O(1/B)$); $\|\cdot\|$ denotes
+distance to an integer. Partition the frequency torus into cells of widths
+at most $1/S,1/R_0$ using $\lceil S\rceil,\lceil R_0\rceil$ equal parts.
+Subtracting one difference in a cell injects its differences into the count
+$D_h$ with sufficiently large absolute constants. The suprema of the normalized
+decay factors sum to $O(1)$ by the convergent inverse-square series.
+
+\section{Passage to paired cubics}
+Replace $q,t$ by $q_0,t_0$ in $R$ to define $R_*$. The injection
+\[(m',n',X'_1,X'_2)=(v_1^2m,u^2n,\kappa^2X_1,v_1^4X_2)\]
+gives $(X'_1,X'_2)\equiv eh\nabla R_*(m',n')\pmod N$ by substitution on both
+components. Put
+\begin{align*}
+ G_1&=X'_2/t_0,& G_2&=(t_0^2X'_1+eh n')/q_0^3,\\
+ H_3&=(t_0^2X'_2+eh m'+2q_0^2X'_1)/q_0^3,& H_4&=(5X'_1-2q_0H_3)/t_0.
+\end{align*}
+The gradient modulo $t_0$ gives $t_0\mid X'_2$ and $q_0^2X'_1\equiv2ehm'$
+there. Modulo $q_0^3$ it gives the two middle divisibilities. Reducing the
+formula for $q_0^3H_3$ modulo $t_0$ then proves the last one. Define
+\begin{equation}\label{log-cubics}
+ P_1=H_3x^3-2H_4x^2y-5G_1y^3,\qquad
+ P_2=-5G_2x^3+2H_3xy^2+H_4y^3.
+\end{equation}
+Substitution at $(q_0,t_0)$ gives $5ehm',-5ehn'$, respectively. For fixed
+$q_0,t_0,h\ne0$ the vector recovers $m',n'$ and also $X'_2,X'_1$ by $G_1,H_4$.
+
+In the indicated order its coordinates have absolute values $\le C_1\kappa^8 B_i$
+for an absolute $C_1$, where
+\[(B_1,B_2,B_3,B_4)=\frac FQ(U^2c,UT/c,UTC_0,U^2C_0).\]
+Indeed $|X'_1|,|X'_2|\ll\kappa^4 FU^2T/Q$ times $1/c,c$ respectively.
+Use $|eh|\ll K_0=F^2U^3T/Q^2$ and $T\le U$: the numerators for $G_2,H_3$
+are $\ll\kappa^4 FU^4T/Q$ times $1/c,C_0$ respectively. By \eqref{log-ranges}
+division by $q_0^3$ costs $O(\kappa^3/U^3)$, then by $t_0$ at most $O(\kappa/T)$.
+Set $Z_0=j^2k$. We will use
+\begin{align}
+ \prod_i\max(1,B_i)&\ll K_0^2 Z_0,\label{log-volume}\\
+ 1+\sum_i B_i+B_1B_2+B_3B_4+B_1B_4+B_2B_3&\ll K_0 Z_0.\label{log-pairs}
+\end{align}
+Indeed $B_i/\sqrt{K_0}$ are $Lc,(Lc)^{-1},C_0/L,LC_0$ with
+$L=\sqrt{k/j}\ge1$. The first two truncated ratios have product at most $Lj$,
+the last two at most $Lj^2$, and $K_0\gg1$; the pair bounds follow directly.
+
+Let $N_h$ count \emph{all} vectors in this last box with $h$ dividing both
+values in \eqref{log-cubics} at $(q_0,t_0)$. Only now use $D_h\le N_h$ on
+\eqref{log-ranges} and extend the nonnegative majorant to all coprime positive
+$q_0\le2U,t_0\le2T$, $0<|h|\ll K$. No bound for $D_h$ outside the original
+ranges is needed. Over this extended set we claim
+\begin{equation}\label{log-average}
+ \sum\tau(q_0t_0)^M\sqrt{N_h}\LL E\kappa^{16}UT K_0\sqrt{Z_0},\qquad
+ E=\begin{cases}1&Gk\le Y^{1/100},\\Y^{1/2000}&Gk>Y^{1/100}.\end{cases}
+\end{equation}
+
+\section{Averaging the cubic count}
+The zero vector costs $\LL UTK$ by divisor moments. First suppose $Gk\le Y^{1/100}$.
+Then $U\ge T=Q/(Gk)$ and
+\[B_i\ge Q/(G^2k^3)\ge Y^{0.22},\qquad
+ \kappa^8B_i\ll (2Q)^{8/M}Qk\ll Y^{0.27}.\]
+All polynomial averages below therefore have long sides.
+
+\paragraph{Common roots over $\mathbb C$.}
+Call a nonzero vector degenerate if its forms share a projective root. We bound
+their number weighted by $\tau(\cont P)$ for one chosen nonzero form by
+$\LL\kappa^{16} K_0Z_0$. Write $A_i=C_1\kappa^8 B_i$. When $G_1=G_2=0$
+choose a form containing a nonzero $H$ coefficient. Its content divides twice
+that entry. The ordinary divisor estimate gives $\LL(1+A_3)(1+A_4)$.
+If $G_1=0,G_2\ne0$, choose $P_2$ with content dividing $5G_2$. There is no
+root at infinity. Factoring $P_1(x,1)=x^2(H_3x-2H_4)$ shows that either
+$H_4=0$ or $H_3^3=8G_2H_4^2\ne0$. The first costs $\LL A_2(1+A_3)$,
+the second $\LL A_3$ since $G_2,H_4$ divide $H_3^3$ and
+$\tau(H_3^3)\le\tau(H_3)^3$. For the reversed case interchange $x,y$ and send
+$(G_1,G_2,H_3,H_4)$ to $(G_2,-G_1,H_4,-H_3)$, which exchanges the forms up to sign.
+
+If $G_1G_2\ne0$, choose $P_1$. Any common root $(\lambda,1)$ has $\lambda\ne0$ and
+\[H_3=G_1/\lambda^3+2G_2\lambda^2,\qquad H_4=G_2\lambda^3-2G_1/\lambda^2.\]
+For rational $\lambda=a/b$ reduced, the original equations give $a^2\mid5G_1$,
+$b^2\mid5G_2$. Otherwise take a distinct conjugate $\mu$ and put $s'=\lambda+\mu$,
+$p'=\lambda\mu$. Subtracting the formulas gives
+\[G_1(s'^2-p')=2G_2s'p'^3,\qquad G_2(s'^2-p')=-2G_1s'/p'^2.\]
+Thus $(s'^2+p')^2=0$ and $G_1=-G_2s'^5$, giving boundedly many possibilities.
+The weighted count is $\LL A_1 A_2$ by ordinary moments since the content
+divides $5G_1$. These cases imply the claimed bound by \eqref{log-pairs}.
+
+For each such vector, nonzero values of the chosen cubic allow at most
+$2\tau(P(q_0,t_0))$ frequencies. Lemma~\ref{log-moment} sums this to
+$\LL UT\tau(\cont P)$. Zeros occur at at most three coprime pairs, each
+allowing $O(K)=O(UT)$ frequencies. Thus the sum of degenerate counts is
+$\LL\kappa^{16}UT K_0Z_0$. Cauchy--Schwarz against
+$\sum\tau(q_0t_0)^{2M}\LL UTK$ proves their part of \eqref{log-average}.
+
+\paragraph{An inverse weight for projective roots.}
+For nondegenerate vectors split $H\le|h|<2H$ dyadically. Write $n_{10}$ for
+the part supported on $2,5$, $n'=|n|/n_{10}$. Use
+\[W_h= h_{10}\gcd(|h|,((q_0t_0)')^{20}).\]
+For fixed $q_0,t_0$ sum first over $h_{10}$ ($O(\log^2(2Y))$ choices).
+Each divisor $d'$ of $((q_0t_0)')^{20}$ contributes at most
+$O(h_{10}d' H/(h_{10}d'))$ by counting multiples. Hence
+\begin{equation}\label{log-direct}
+ \sum_{q_0,t_0,h}\tau(q_0t_0)^{2M}W_h\LL UTH
+\end{equation}
+on this block, using $\tau(n^{20})\le\tau(n)^{20}$ and ordinary moments.
+
+Fix a nondegenerate vector of positive coordinate gcd $l_0$. Its resultant
+$\Delta$ is the determinant of the coefficient rows of $P_1,P_2$ multiplied
+by $x^2,xy,y^2$. It is nonzero since a relation with quadratic multipliers
+between coprime cubics is impossible by unique factorization. If both values
+vanish modulo $h$, the matrix annihilates the degree-five monomial column
+modulo $h$; multiplying by the adjugate gives $h\mid\Delta$ by coprimality.
+Divide the vector by $l_0$. The resulting forms vanish modulo
+$m_0=|h|/(h,l_0)$. For this vector and $h$ we claim
+\begin{equation}\label{log-inverse}
+ \sum_{q_0,t_0\ \mathrm{admissible}} W_h^{-1}
+ \ll \tau(h)^{O(1)}UT/m_0,
+\end{equation}
+where admissibility means the extended coprime ranges and both divisibilities.
+
+For each $p^b\Vert m_0$ use the chart $(\lambda,1)$ when $t_0$ is a unit,
+and the reversed chart otherwise, using the interchange above. Fixed ratios
+at all primes leave $O(1+UT/m_0)=O(UT/m_0)$ pairs: distinct primitive pairs
+have nonzero determinant divisible by $m_0$, so after scaling by $U,T$ their
+angles in a bounded quadrant are separated by $\gg m_0/(UT)$; $m_0\ll UT$.
+It remains to count ratios with the reciprocal local weights.
+
+At two and five the $\le2p^b$ chart choices are covered up to a factor two
+by $h_{10}$. Elsewhere use primitive entries in \eqref{log-cubics}. At unit roots
+one polynomial is nonzero modulo $p$ and there are at most three roots there.
+Both derivatives cannot vanish: $P_1'/\lambda$ and $\lambda P_2'-3P_2$
+(derivatives in $x$, at $(\lambda,1)$) give
+$3H_3\lambda-4H_4$ and $-4H_3\lambda-3H_4$, of determinant $-25$ in
+$(H_3\lambda,H_4)$. Vanishing forces both $G$ entries zero as well modulo $p$.
+Thus a simple equation lifts each common root at most once at every step.
+
+For nonunits put $f=\min(b,\operatorname{ord}_p\lambda)\ge1$. The local weight
+is at least $p^{\min(b,20f)}$ since the other coordinate is a unit. If $b\le20f$
+this covers all residues. Otherwise some derivative has valuation $\le4f$:
+if not, both displayed linear combinations vanish modulo $p^{3f+1}$, so
+$p^{2f+1}\mid H_3$, $p^{3f+1}\mid H_4$. The second equation modulo $p^{3f+1}$
+then forces $p\mid G_2$, the first $p\mid G_1$, a contradiction. Two roots
+agreeing modulo $p^{4f+1}$ agree modulo $p^{b-4f}$, since the divided difference
+for the lower-valuation derivative has that same valuation by expansion.
+There are at most $p^{4f+1}p^{4f}$ residues, covered by $p^{20f}$. Multiplication
+by CRT, allowing $O(b+1)$ choices of chart and stratum per prime, proves
+\eqref{log-inverse}; the weight lower bounds hold for every lift of a ratio.
+
+\paragraph{Summation over vectors.}
+Since $1/m_0\le l_0/H$, summing \eqref{log-inverse} over divisors $h$ of
+$\Delta$ in this block costs $\ll (UT/H)l_0\tau(\Delta)^{O(1)}$ per vector.
+Let $\mathcal V=\prod_i\max(1,A_i)$.
+The resultant is a fixed nonzero polynomial in four entries (set both $H$ entries
+to zero and both $G$ entries to one). Lemma~\ref{log-moment} bounds any fixed
+divisor moment on nonzero resultants by $\LL\mathcal V$. Also
+$\sum_{\Delta\ne0} l_0^2\LL\mathcal V$. Indeed on a support $I$ of size $r$
+the sum is at most
+\[2^r\prod_{i\in I}A_i\sum_{n\le\min_{i\in I} A_i} n^{2-r},\]
+by counting nonzero multiples. For $r\ge3$ this suffices. For $r=2$ the extra
+factor $\ll Y^{0.27}$ is covered by the two missing sides of product
+$\gg Y^{0.44}$; a single entry always gives a common root. Thus Cauchy--Schwarz
+over vectors bounds the sum of inverse weights with vector multiplicity by
+$\LL (UT/H)\mathcal V$. Applying Cauchy--Schwarz to the desired sum with
+\eqref{log-direct} gives $\LL UT\sqrt{\mathcal V}\ll \kappa^{16}UT K_0\sqrt{Z_0}$
+by \eqref{log-volume}. Summing the blocks costs only a logarithm.
+
+If $Gk>Y^{1/100}$, the sides may be short. In the degenerate count keep the
+same support bounds: a required nonzero coordinate costs $O(A_i)$ even for
+$A_i<1$, an unrestricted one $O(1+A_i)$. Replace divisor bounds on nonzero
+cubic values and entries by $O_\eta(Y^\eta)$, valid for any $\eta>0$ since
+all quantities are polynomially bounded. In the resultant sum bound the entire
+divisor power pointwise the same way and sum $l_0$ directly. On each support
+the preceding multiples estimate now has $n^{1-r}$, hence costs at most a
+logarithm for $r\ge2$. No long-side hypothesis remains. There are only a fixed
+number of pointwise losses, so choosing their exponents sufficiently small
+gives \eqref{log-average} with $E=Y^{1/2000}$.
+
+\section{Completion of the box estimate}
+Combining the Fourier coefficient bound, the lift factor, differencing and
+\eqref{log-average}, the nonzero contribution for fixed $e,d,u,v_1$ is
+\begin{align*}
+ &\LL \tau(\kappa)^M\tau(d)^2\kappa^3\frac{Q^2\sqrt{SR_0}}{eU^3T}
+ E\kappa^{16}UT K_0\sqrt{Z_0}\\
+ &=\tau(\kappa)^M\tau(d)^2\kappa^{19}E\,d Q U^2T\sqrt{Z_0},
+\end{align*}
+since $\sqrt{SR_0}=QU/F$. Now $ed<2G$ gives
+\[d Q U^2T\sqrt{Z_0}=\frac{dY}{G^3j\sqrt k}
+ \ll\frac{Y}{e^{11/4}d^{7/4}G^{1/4}\sqrt k}.\]
+When $E>1$, $G^{-1/4}k^{-1/2}\le Y^{-1/400}$ absorbs it. There are at most
+$d^{2/M}$ choices of $u,v_1$, $\kappa^{19}\le d^{19/M}$, and
+$\tau(\kappa)^M\tau(d)^2\ll d^{1/10}$ by the pointwise divisor bound.
+Since $7/4-21/M-1/10>1$, both this estimate and \eqref{log-zero} sum absolutely
+in $e,d$ after removing $Y$ and logarithms. The dyadic scales and the grid for
+$c$ cost only logarithmic powers. This proves Proposition~\ref{log-box} and hence
+Theorem~\ref{log-main}.\hfill$\square$
+
+\part{The bounded mean and a power tail}
+
+\section{Paired cubics and a Euclidean minimum}\label{tail-sec:latticeinput}
+
+We return to $\mathcal T(Q)$ with $Q\ge2$ and start a new dyadic
+decomposition. The symbols for scales, divisors and frequencies in the
+first count are local to that proof. The extra input for the weighted
+bound is an average over primitive residue ratios.
+We specify the one external counting theorem. With
+$\mathbf b=(G_1,G_2,H_3,H_4)\in\Z^4$ define
+\begin{align}
+ P_1(\mathbf b;x,y)&=H_3x^3-2H_4x^2y-5G_1y^3,\notag\\
+ P_2(\mathbf b;x,y)&=-5G_2x^3+2H_3xy^2+H_4y^3.\label{tail-eq:cubics}
+\end{align}
+For $5\nmid h$, $h\ge1$ and $\lambda\in(\Z/h)^\times$, let
+$\mu(h,\lambda)$ be the first Euclidean minimum of
+\[
+ h^{-1/2}\{\mathbf b\in\Z^4:
+    P_i(\mathbf b;\lambda,1)\equiv0\pmod h,\ i=1,2\}.
+\]
+Pagano's Definition C.15 and Theorem C.18(i) give, for $H\ge1$,
+\begin{equation}\label{tail-eq:input}
+ \sum_{\substack{H/2<h\le H\\5\nmid h}}
+ \ \sum_{\lambda\in(\Z/h)^\times}
+     (1+\mu(h,\lambda)^{-1})\ll H^2 .
+\end{equation}
+The term with $\mu>1$ is absorbed by the constant term. Modulo $1$ we
+use the one-element group. This estimate for integral lattices is
+independent of the sign of a quadratic discriminant.
+
+For clarity, the arguments for the weighted box from this point through
+Corollary~\ref{tail-cor:tail} assume \eqref{tail-eq:input}. The logarithmic
+bound above did not require this input.
+
+\section{Real boxes and the discriminant inequality}\label{tail-sec:real}
+Write $v\in[V,2V)$, $w\in[W,2W)$ for powers of two $V,W\ge1$.
+Interchanging $(a,v),(b,w)$ and replacing
+$(s,r,l,\xi)$ by $(r,-s,-l\xi,-1/\xi)$ preserves the conditions.
+For \eqref{tail-eq:real} the difference of the two discriminant expressions is
+zero by $bv^2-aw^2=sr$. Take $V\ge W$ and put
+\[
+ j=Q/V,\qquad k=Q/W,\qquad 1\le j\le k .
+\]
+The weight in Proposition~\ref{tail-prop:count} is at most $(gk)^\sigma$.
+Since $|sr|\le8Q^2V^2$, we can use $O(1+\log j)$ boxes
+\[
+ |s|\ll QVc,\quad |r|\ll QV/c,\quad 1/j\le c\le j
+\]
+by rounding $\max(1/j,|s|/(QV))$ upwards on a geometric grid including
+the endpoints. For fixed $v,w$ write
+\[
+ A=a/Q^2,\quad S_*=s/(QVc),\quad R_*=r/(QV/c),\quad
+ B=b/Q^2=(w/v)^2 A+(V/v)^2 S_*R_* .
+\]
+Condition \eqref{tail-eq:real} implies
+\begin{equation}\label{tail-eq:sub}
+ |\mathcal F|=\left|(c B S_*-A R_*/c)^2-4A^2B(w/V)^2\right|
+ \ll k^{-2}.
+\end{equation}
+
+\begin{lemma}\label{tail-lem:cells}
+Let $\rho=k^{-1/1000}$. The part of a fixed bounded cube in
+$(A,S_*,R_*)$ satisfying \eqref{tail-eq:sub} meets
+$O(\rho^{-3+1/6})$ cubes in a grid of side $\rho$, uniformly in $v,w,c$.
+\end{lemma}
+\begin{proof}
+Divide $\mathcal F$ by $\max(c,c^{-1})^2$. The resulting polynomial
+$P$ has degree at most six, with bounded coefficients and one coefficient
+bounded away from zero. Use $S_*^4 R_*^2$ when $c\ge1$ and $A^2R_*^2$
+otherwise. On a fixed larger cube its derivatives are bounded. The union
+of the indicated grid cubes is contained in $\{|P|\ll\rho\}$ there.
+
+On the larger cube $\max|P|\gg1$ by equivalence of norms on the
+finite-dimensional polynomial space. Take a point attaining this maximum.
+On any ray from it the subset where $|P|\le C\rho$ has length
+$O(\rho^{1/6})$ inside the cube. Indeed if its length is $m>0$, select
+seven points in it pairwise separated by at least $m/14$ by successive
+deletion. Lagrange interpolation at the origin of the ray gives
+$1\ll \rho m^{-6}$. Integration in polar coordinates proves the volume
+bound $O(\rho^{1/6})$ and hence the assertion.
+\end{proof}
+
+If $V<k^{1/100}$, the coefficient of $A^3$ in $\mathcal F$ is
+$-4(w/v)^2(w/V)^2$, of size $\asymp(j/k)^4$. For fixed $s,r,v,w$,
+factoring the cubic over $\mathbb C$ puts $A$ within
+$O((k^2/j^4)^{1/3})$ of at least one root. As $j\ge k^{99/100}$
+and $k\le Q$, the number of $a$ is $O(Q^2 k^{-1/3})$.
+There are $O(Q^2 V^2)$ choices of $s,r$ in the box, $O(V^2)$ of $v,w$
+and $O(V)$ of $e$. Once $a$ is given, $b$ is determined. The weighted
+cost per box is
+\[
+ \ll Q^4 V^5 k^{-1/3}(2Vk)^\sigma\ll Q^4 k^{-1/4}.
+\]
+This is summable, since for each $k$ there are $O((1+\log k)^2)$
+choices of $j,c$. Henceforth $V\ge k^{1/100}$.
+
+\section{Decomposing the common divisor}\label{tail-sec:local}
+Keep $g$ exact and put $U=V/g$, $T=W/g$, so $1/2\le T\le U$.
+Use $M=1000$. Let $D_0$ be the product of the full prime powers
+$p^n\Vert g/e$ for which $n>M\ord_p(qt)$. Write
+\[
+ \delta=(D_0,2),\quad d=D_0/\delta,\quad f=(g/e)/D_0,\quad
+ g=e d\delta f .
+\]
+In particular $(d,f)=1$ and $d\mid L_*$. Write
+$q=u q_0$, $t=v_1t_0$ where $u,v_1$ are the parts supported on $d$.
+Then
+\begin{gather}
+ \kappa=uv_1\le (2d)^{1/M},\quad
+ (q_0,t_0)=1,\qquad (q_0t_0,de)=1,\label{tail-eq:kappa}\\
+ U/u\le q_0<2U/u,\quad T/v_1\le t_0<2T/v_1,\quad
+ N=q_0^3t_0\asymp U^3T/(u^3v_1).\label{tail-eq:N}
+\end{gather}
+The remaining primes of $f$ divide $q_0t_0$. Let
+\[
+ z=\prod_{\substack{p\mid f,\ p\ne 2\\ \ord_p(qt)=1}}p,\qquad
+ B_f=\prod_{p^n\Vert f} p^{b_p},\qquad
+ b_p=\begin{cases}
+ 1 & p\mid z,\\
+ \max(1,\lceil n/M\rceil)&p=2,\\
+ \max(2,\lceil n/M\rceil)&\text{otherwise}.
+ \end{cases}
+\]
+We have $z\mid B_f\mid q_0t_0$ and $n\le M$ if $p\mid z$. For fixed
+$e,d,\delta,f,u,v_1,z$ the number of pairs $q_0,t_0$ is
+\begin{equation}\label{tail-eq:num}
+ \ll 2^{\omega(f)} UT/B_f,
+\end{equation}
+where $\omega$ counts distinct prime factors. Each prime power in $B_f$
+must be assigned entirely to one coordinate. Count positive multiples
+below $2U$ or $2T$ for each assignment. In particular, there is no
+additive error when a divisor exceeds the length.
+
+\subsection{One more digit at overlap primes}
+Put $a_1=a/e$, $b_1=b/e$, $x=s/(eg)$ and $y=r/(eg)$. Then
+\begin{equation}\label{tail-eq:linear}
+ b_1q^2-a_1t^2=exy,\qquad
+ a_1q^2\equiv e x^2\pmod t,\qquad b_1t^2\equiv e y^2\pmod q .
+\end{equation}
+Write $z_q=(z,q_0)$, $z_t=(z,t_0)$. Choose an integral homogeneous
+quadratic form $R^+$ by the congruences on coefficients
+\begin{equation}\label{tail-eq:form}
+ R^+(x,y)\equiv
+ \begin{cases}
+ x^2/q^2 &\pmod {t_0 z_t},\\
+ q^2 y^2/t^4-xy/t^2 &\pmod {q_0^3 z_q}.
+ \end{cases}
+\end{equation}
+The two moduli are coprime with product $Nz$. The displayed denominators
+are units at their respective moduli.
+
+\begin{lemma}\label{tail-lem:digit}
+For fixed outer parameters and $q_0,t_0$ there are sets
+$\mathcal L(\bar x,\bar y)\subseteq\Z/z$ of size at most
+$2^{\omega(z)}$, indexed by $(\bar x,\bar y)\in(\Z/z)^2$, such that
+every admissible tuple satisfies
+\begin{equation}\label{tail-eq:digit}
+ a_1\equiv eR^+(x,y)+N\lambda\pmod {Nz},\qquad
+ \lambda\in\mathcal L(x\bmod z,y\bmod z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equations \eqref{tail-eq:linear} give $a_1\equiv eR^+(x,y)\pmod N$
+by substituting $b_1$ in the first identity.
+For $p\mid z$ the unit relations \eqref{tail-eq:units} hold modulo $p^2$
+and $x,y$ are units. When $p\Vert t$, they give $\xi^2\equiv y/x\pmod p$
+and
+\[
+ a_1\equiv\frac{e x^2}{(q+t/\xi)^2}
+ \equiv \frac{e x^2}{q^2}-\frac{2e t x^2}{q^3\xi}\pmod {p^2}.
+\]
+Here $p\Vert N$. When $p\Vert q$, they give $\xi^2\equiv-y/x\pmod p$
+and
+\[
+ b_1\equiv \frac{e y^2}{(q\xi-t)^2}
+ \equiv\frac{e y^2}{t^2}+\frac{2e q\xi y^2}{t^3}\pmod {p^2}.
+\]
+In this case $p^3\Vert N$, and substitution gives
+\[
+ a_1\equiv e\left(\frac{q^2y^2}{t^4}-\frac{xy}{t^2}\right)
+           +\frac{2e q^3\xi y^2}{t^5}\pmod {p^4}.
+\]
+Thus $(a_1-eR^+(x,y))/N$ modulo $p$ is determined by $x,y\bmod p$
+and one of at most two choices of $\xi\bmod p$. Combine the resulting
+lists by the Chinese remainder theorem, using an empty list at invalid
+residues.
+\end{proof}
+
+\subsection{Lifts at the large prime powers}
+Modulo $d^2$ impose
+\begin{equation}\label{tail-eq:phi}
+ a_1\equiv l^2/e,\qquad
+ (x,y)\equiv\Phi(l,\xi)=e^{-1}\big(l(q+t/\xi),l\xi(q\xi-t)\big).
+\end{equation}
+For each unit pair $l,\xi$ modulo $d$, take representatives
+$(x_0,y_0)$ of $\Phi(l,\xi)$ modulo $d$, and write
+$(x,y)=(x_0,y_0)+d(X_1',X_2')$. In this section only, write
+$\mathbf X=(X_1',X_2')$. Lifts $(l,\xi)+d(i_1,i_2)$ prescribe
+$\mathbf X\bmod d$ by an affine map with linear part $D\Phi$.
+Its determinant is
+\[
+ \det D\Phi=-\frac{2l}{e^2\xi}(t^2-tq\xi-q^2\xi^2).
+\]
+The first row has a unit at each prime dividing $d$. Elimination gives
+kernel size $J_\xi=(d,2(t^2-tq\xi-q^2\xi^2))$. In particular
+\begin{equation}\label{tail-eq:ker}
+ \sum_{l,\xi\in(\Z/d)^\times}J_\xi\ll d^2\tau(d)^2 .
+\end{equation}
+Indeed the quadratic in parentheses is odd at two, and a unit whenever
+$p\mid qt$ and $\xi$ is a unit modulo $p$. For odd $p\nmid qt$ its
+discriminant $5q^2t^2$ gives at most two roots modulo each prime power.
+At $5$ there is at most one root modulo $5$ and none modulo $25$.
+Expand the gcd by divisors and use
+$\sum_{n\mid d}2^{\omega(n)}\le\tau(d)^2$.
+
+For each additive character modulo $d^2$ evaluated at $l^2/e$ the
+dependence on $i_1,i_2$ after lifting is a character times a constant
+of modulus one. Sum this expression over the fibre of the affine map
+at $\mathbf X\bmod d$. The resulting function of $\mathbf X$ has sum
+of absolute normalized Fourier coefficients at most $J_\xi$.
+Indeed the sum vanishes if the character is nontrivial on the kernel.
+Otherwise it is a constant of modulus $J_\xi$ times a character on a
+translated subgroup, extended by zero. A subgroup character extends
+to the full finite abelian group by adjoining one generator at a time
+and taking a root at its first multiple in the subgroup. The indicator
+of the subgroup has Fourier coefficients supported on the annihilator,
+of absolute sum one.
+
+\section{A progression majorant and its constant term}
+Fix $V,W,c$ and $e,d,\delta,f,u,v_1,z$ as above. The original lengths
+after substituting $(x,y)=(x_0,y_0)+d(X,Z)$ are
+\begin{equation}\label{tail-eq:length}
+ A_0=Q^2/e,\quad F=ed,\quad S=QUc/F,\quad R=QU/(Fc).
+\end{equation}
+Here $|a_1|\le A_0$, $|x|\ll dS$, $|y|\ll dR$. Moreover
+\[
+ \min(S,R)\ge V^2/(gF)\ge V/(2F),\qquad \min(S,R)\ge 1/4
+\]
+since $F\le g\le 2V$. If $S,R\ge\rho^{-1}$, use the grid of
+Lemma~\ref{tail-lem:cells} for each $q_0,t_0$ and put $\eta=\rho$. Otherwise
+use the whole box and set $\eta=1$. In both cases there are
+$O(\eta^{-3+1/6})$ boxes, and the three lengths for $a_1,X,Z$ are
+$O(\eta A_0),O(\eta S),O(\eta R)$. We have $\eta A_0\ge1$ since
+$e\le Q$, and $\eta S,\eta R\ge1/4$.
+
+Put $P=Nz$, $L=P d^2$. For fixed $x,y$ and witnesses for
+\eqref{tail-eq:digit} and \eqref{tail-eq:phi}, the residue $a_1\bmod L$ is
+determined. We discard further conditions on $b_1$, which is determined
+by \eqref{tail-eq:linear}. For an interval contained in
+$[a_*-A_*,a_*+A_*]$ with $A_*\asymp\eta A_0$, $A_*\ge1$, the
+number of integers in the interval congruent to $b_*\bmod L$ is
+majorized by a nonnegative trigonometric polynomial at
+$(b_*-a_*)/L$. Its frequencies and coefficient bounds are
+\begin{equation}\label{tail-eq:major}
+ |h|\ll L/(\eta A_0)\ll K/\rho,\qquad
+ |c_h|\ll \eta A_0/L,\qquad
+ K=\frac{e d^2 z U^3T}{Q^2}.
+\end{equation}
+Indeed for $L\le8A_*$ a constant suffices. Otherwise use a large
+absolute multiple of
+$\big|J^{-1}\sum_{i=0}^{J-1}\eph(i\theta)\big|^2$ with
+$J=\lfloor L/(4A_*)\rfloor$ and $\eph(t)=\exp(2\pi\mathrm{i}t)$.
+The geometric sum has modulus $\gg J$ on the required arc.
+Majorize the intervals in $x,y$ by translates and dilates of fixed
+smooth nonnegative compactly supported functions. After the substitution
+these have lengths $\eta S,\eta R$ in $X,Z$ respectively.
+
+\subsection{The constant term}
+For $h=0$ use the list size $2^{\omega(z)}$ pointwise and
+\eqref{tail-eq:ker}. Each base pair modulo $d$ allows $O(\eta^2 S R)$
+integer pairs $X,Z$ in the support. Including the grid count, this costs
+at most
+\[
+ \ll\eta^{-3+1/6}\frac{\eta A_0}{N z d^2}\,
+        2^{\omega(z)}d^2\tau(d)^2\eta^2 S R
+\]
+per $q_0,t_0$. Using $1/N\ll\kappa^3/(U^3T)$ and \eqref{tail-eq:num},
+the unweighted cost per fixed outer block is
+\begin{equation}\label{tail-eq:zero}
+ \ll Q^4\eta^{1/6}
+ \frac{\tau(d)^2\kappa^3\,2^{\omega(z)+\omega(f)}}{e^3d^2 z B_f}.
+\end{equation}
+Here and below the outer block fixes $V,W,c,e,d,\delta,f,u,v_1,z$.
+
+If $\eta=\rho$ we gain $k^{-1/6000}$. In the other case
+$F>V\rho/2\ge k^{9/1000}/2$. Thus in \emph{both} cases
+\[
+ \eta^{1/6}\ll F^{1/10} k^{-1/6000}.
+\]
+After multiplying by $(gk)^\sigma$ there is a factor $k^{-1/15000}$,
+enough for the dyadic sums in $k,j$ and the $O(1+\log j)$ choices of $c$.
+For the local sums, first note
+\begin{equation}\label{tail-eq:euler}
+ \sum_{f\ge1}\ \sum_z
+ \frac{2^{\omega(f)+\omega(z)} f^\sigma}{z B_f}<\infty ,
+\end{equation}
+where $z$ ranges over odd squarefree divisors of $f$ with
+$\ord_p f\le M$ for $p\mid z$. At odd $p$ the part with $p\mid z$
+costs $O_M(p^{-2+M\sigma})$. For $p\nmid z$, $p^n\Vert f$, group
+$n$ by $\max(2,\lceil n/M\rceil)$ to obtain
+$O_M(p^{-2+2M\sigma})$. The prime $2$ contributes a convergent series
+since $M\sigma<1$. This proves \eqref{tail-eq:euler} by an Euler product.
+Finally $\kappa^3\le(2d)^{3/M}$ and there are at most $(2d)^{2/M}$
+choices of $u,v_1$. The $e,d$ sums converge even with
+$F^{1/10+\sigma}$, using $\tau(d)^2\ll d^{1/10}$. This proves the
+desired weighted bound for the constant term.
+
+\subsection{The nonconstant terms}
+For $h\ne0$ the character of the Chinese remainder class of $a_1$ is
+a product of the character from \eqref{tail-eq:phi} and
+\[
+ \eph\left(\frac{h\,\overline{d^2}\,eR^+(x,y)}{P}\right)
+ \eph\left(\frac{h\,\overline{d^2}\lambda}{z}\right),
+\]
+where the inverse is taken modulo $P$. The second factor summed over
+$\mathcal L(x\bmod z,y\bmod z)$ is a function on $(\Z/z)^2$ of modulus
+at most $2^{\omega(z)}$. Its normalized Fourier coefficients have
+absolute sum at most $z\,2^{\omega(z)}$ by Parseval and Cauchy--Schwarz.
+The same bound holds after the affine substitution in $X,Z$ because
+$(d,z)=1$. In the first factor the inverse of $d^2$ cancels the
+quadratic scaling by $d^2$ from this substitution. Combining with
+\eqref{tail-eq:ker} and its character argument, the remaining sum is
+\begin{equation}\label{tail-eq:quad}
+ \sum_{X,Z\in\Z} W_1(X)W_2(Z)
+ \eph\left(\frac{ehR^+(X,Z)}{P}+\alpha_1X+\alpha_2 Z\right)
+\end{equation}
+for arbitrary real $\alpha_i$, with the indicated smooth cutoffs.
+The total coefficient cost per box, pair and frequency is bounded by
+\begin{equation}\label{tail-eq:cost}
+ \ll \frac{A_0}{N}\,\tau(d)^2\,2^{\omega(z)} .
+\end{equation}
+Here the Fourier expansion modulo $z$ has cancelled the saving $1/z$
+in \eqref{tail-eq:major}. We will recover a saving by counting primitive
+ratios with the divisibility $z\mid q_0t_0$.
+
+\section{Differencing and the shortest vector}\label{tail-sec:shortest}
+Let $D_h$ count the integral vectors with
+\begin{align}
+ |m|\ll S,\qquad |n|\ll R,\qquad
+ |Y_1|\ll P/S,\qquad |Y_2|\ll P/R,\notag\\
+ (Y_1,Y_2)\equiv eh\nabla R^+(m,n)\pmod P,\label{tail-eq:diff}
+\end{align}
+where the absolute constants in the box are sufficiently large.
+
+\begin{lemma}\label{tail-lem:diff}
+The sum in \eqref{tail-eq:quad} is
+$O(\rho^{-4}\sqrt{SR}\sqrt{D_h})$, uniformly in the linear twist
+and the translations of the weights.
+\end{lemma}
+\begin{proof}
+Square and group the terms by differences $(m,n)$. The linear
+frequencies of the two inner sums are the components of
+$eh\nabla R^+(m,n)/P$. A correlation of a cutoff of length $\eta B$,
+$B=S$ or $R$, at frequency $\theta$ is
+\[
+ \ll \rho^{-2} B(1+B\|\theta\|)^{-2},
+\]
+where $\|\theta\|$ is distance to the nearest integer. Indeed the
+trivial bound is $O(B)$ and two finite differences give
+$O((\eta B)^{-1}\|\theta\|^{-2})$ since $\eta B\ge1/4$.
+Divide the frequency torus into $\lceil S\rceil$ by $\lceil R\rceil$
+equal cells. In each cell subtract the first difference pair from all
+others. This injects the pairs in that cell into \eqref{tail-eq:diff} by
+linearity of the gradient and the cell widths. The suprema over cells
+of the product of the two inverse-square decay factors sum to $O(1)$.
+Taking square roots gives the assertion, with room in the power of
+$\rho^{-1}$.
+\end{proof}
+
+Define the lattice $\Lambda_h$ by applying the map
+\[
+ (m,n,Y_1,Y_2)\mapsto (m/S,n/R,SY_1/P,RY_2/P)
+\]
+to all integer solutions to the congruence in \eqref{tail-eq:diff}, without
+the box. This lattice has determinant one. For two of its vectors the
+standard symplectic pairing is
+\[
+ (mY_1'+nY_2'-m'Y_1-n'Y_2)/P\in\Z
+\]
+by symmetry of the gradient matrix. Write $\nu_h$ for its first
+Euclidean minimum. We have
+\begin{equation}\label{tail-eq:symp}
+ \sqrt{D_h}\ll 1+\nu_h^{-1}.
+\end{equation}
+Indeed partition a fixed box containing the scaled points into a bounded
+number of boxes of diameter less than one. In any such box, differences
+from a chosen point have pairwise symplectic products of absolute value
+less than one. They are therefore pairwise orthogonal for the alternating
+form and span an isotropic subspace of dimension at most two. Packing
+points separated by at least $\nu_h$ in the resulting affine plane gives
+$O((1+\nu_h^{-1})^2)$ points. This is also a special case of the lattice
+bound in \cite[Lemma C.6]{P}.
+
+\subsection{The cubic map}
+For the next step use the shortest nonzero lattice vector, so in the
+original coordinates
+\[
+ |m|\le\nu_h S,\quad |n|\le\nu_h R,\qquad
+ |Y_1|\le\nu_h P/S,\quad |Y_2|\le\nu_h P/R .
+\]
+Reduce the congruence modulo $N$ and put
+\[
+ (m',n',Y_1',Y_2')=(v_1^2m,u^2n,\kappa^2Y_1,v_1^4Y_2).
+\]
+By \eqref{tail-eq:form}, $(Y_1',Y_2')$ is $eh$ times the gradient at
+$(m',n')$ of the form with $q,t$ replaced by $q_0,t_0$ and moduli
+$t_0,q_0^3$. In detail,
+\begin{align*}
+ (Y_1',Y_2')&\equiv eh(2m'/q_0^2,0)\pmod {t_0},\\
+ (Y_1',Y_2')&\equiv eh(-n'/t_0^2,2q_0^2 n'/t_0^4-m'/t_0^2)
+ \pmod {q_0^3}.
+\end{align*}
+Using the paired cubics of \cite[Appendix C]{P} as in Part I, put
+\begin{align}
+ G_1&=Y_2'/t_0,&
+ G_2&=(t_0^2Y_1'+eh n')/q_0^3,\notag\\
+ H_3&=(t_0^2Y_2'+eh m'+2q_0^2Y_1')/q_0^3,&
+ H_4&=(5Y_1'-2q_0H_3)/t_0.\label{tail-eq:map}
+\end{align}
+The two gradient congruences give integrality of the first three
+entries. Reducing $2q_0^3H_3$ modulo $t_0$ gives $5q_0^2Y_1'$ there,
+so the fourth is also integral. Substitution in \eqref{tail-eq:cubics} gives
+\[
+ P_1(\mathbf b;q_0,t_0)=5ehm',\qquad
+ P_2(\mathbf b;q_0,t_0)=-5ehn'.
+\]
+Thus $\mathbf b$ determines $m',n'$ when $h\ne0$, and $G_1,H_4$ then
+recover $Y_2',Y_1'$. In particular $\mathbf b$ is nonzero.
+
+\begin{lemma}\label{tail-lem:transfer}
+Let $|h|=\ell h'$ where $\ell$ is the part supported on $5q_0t_0$,
+and write $\lambda=q_0/t_0\bmod h'$. Uniformly for
+$0<|h|\ll K/\rho$,
+\[
+ \sqrt{D_h}\ll 1+
+ \frac{\mathcal B}{\sqrt{h'}\,\mu(h',\lambda)},\qquad
+ \mathcal B=\kappa^8\rho^{-1}\sqrt{e z K j k}.
+\]
+\end{lemma}
+\begin{proof}
+Put $C_0=\max(c,c^{-1})\le j$. From \eqref{tail-eq:length},
+\eqref{tail-eq:major} and the bounds above,
+\[
+ |Y_1'|\ll \nu_h\kappa^4 z F U^2T/(Qc),\qquad
+ |Y_2'|\ll \nu_h\kappa^4 z F U^2T c/Q,\qquad
+ |eh|\ll \rho^{-1} F^2 z U^3T/Q^2 .
+\]
+Consequently the numerators for $G_2,H_3$ are
+$\ll \nu_h\kappa^4\rho^{-1}z F U^4T C_0/Q$, using $T\le U$.
+Division by $q_0^3$ costs at most $\kappa^3/U^3$ and division by $t_0$
+at most $\kappa/T$. Applying these estimates in \eqref{tail-eq:map} gives
+\[
+ \|\mathbf b\|_2
+ \ll \nu_h\kappa^8\rho^{-1} z F U^2 j/Q
+ =\nu_h\mathcal B,
+\]
+since $T/U=j/k$. The nonzero vector $\mathbf b$ belongs to the
+unscaled paired-cubic lattice modulo $h'$ associated with $\lambda$.
+Thus its length is at least $\sqrt{h'}\,\mu(h',\lambda)$. Apply
+\eqref{tail-eq:symp}.
+\end{proof}
+
+\section{Averaging over primitive ratios}
+We need the ratio estimate with all the factors of $z$ retained.
+For each $\ell\ge1$ set
+\[
+ R_\ell=\operatorname{lcm}\left(z,\prod_{\substack{p\mid\ell\\p\ne5}}p\right).
+\]
+For an admissible triple $(q_0,t_0,h)$ as in Lemma~\ref{tail-lem:transfer},
+$R_\ell\mid q_0t_0$ and $(h',R_\ell)=1$. The crucial length relation is
+\begin{equation}\label{tail-eq:scale}
+ \frac{K}{UT}=\frac{z}{e\delta^2 f^2 j^2}\le\frac1z .
+\end{equation}
+
+\begin{lemma}\label{tail-lem:ratio}
+For fixed $\ell$, $H/2<h'\le H$ with $H\ll K/(\rho\ell)$ and fixed
+$\lambda\in(\Z/h')^\times$, the number of admissible primitive pairs
+$q_0,t_0$ giving that ratio is
+\[
+ \ll \rho^{-1}2^{\omega(R_\ell)}\frac{UT}{R_\ell H}.
+\]
+Also, for any $\eps>0$ and squarefree $z$,
+\begin{equation}\label{tail-eq:ells}
+ \sum_{\ell\ge1}\frac{2^{\omega(R_\ell)}}{R_\ell\sqrt\ell}
+ \ll_\eps z^{-1+\eps}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assign each prime of $R_\ell$ to the coordinate it divides. In a fixed
+assignment two distinct primitive positive pairs have nonzero determinant
+divisible by $R_\ell$ and by $h'$, hence by their product. The scaled
+vectors $(q_0/U,t_0/T)$ have bounded lengths in the first quadrant.
+It follows that their angles differ by $\gg R_\ell H/(UT)$. Thus each
+assignment gives $O(1+UT/(R_\ell H))$ pairs.
+Since $R_\ell\le z\ell$, \eqref{tail-eq:scale} implies
+$R_\ell H\ll UT/\rho$, proving the first claim.
+
+For the second claim factor out $2^{\omega(z)}/z$. At $p\mid5z$ the
+remaining local series is $(1-p^{-1/2})^{-1}$. At $p\nmid5z$ it is
+$1+2/(p(\sqrt p-1))$. The latter product converges and
+$2^{\omega(z)}\prod_{p\mid z}(1-p^{-1/2})^{-1}\ll_\eps z^\eps$,
+by bounding each factor by $p^\eps$ for sufficiently large $p$.
+\end{proof}
+
+\begin{proposition}\label{tail-prop:avg}
+For fixed outer block, summing over the original pairs in
+\eqref{tail-eq:kappa}--\eqref{tail-eq:N} with the indicated divisibilities and
+$0<|h|\ll K/\rho$, one has
+\begin{equation}\label{tail-eq:avg}
+ \sum_{q_0,t_0,h}\sqrt{D_h}
+ \ll_\eps
+ \kappa^8\rho^{-3}\sqrt{e z j k}\,UT K z^{-1+\eps}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $\ell$ and take $H/2<h'\le H$ with $H$ dyadic,
+$1\le H\ll K/(\rho\ell)$. Use Lemma~\ref{tail-lem:transfer} on the original
+pairs. We now need only its right hand side. Apply Lemma~\ref{tail-lem:ratio}
+to the multiplicity of each ratio, allowing both signs for $h$.
+By \eqref{tail-eq:input} this block costs at most
+\[
+ \ll \rho^{-1}\frac{2^{\omega(R_\ell)}UT}{R_\ell H}
+ \left(H^2+\mathcal B H^{3/2}\right).
+\]
+The sum over $H$ is geometric and is bounded by
+\[
+ \ll \rho^{-1}\frac{2^{\omega(R_\ell)}UT}{R_\ell}
+ \left(\frac{K}{\rho\ell}
+ +\mathcal B\sqrt{\frac{K}{\rho\ell}}\right).
+\]
+Substituting the value of $\mathcal B$ and applying \eqref{tail-eq:ells}
+proves \eqref{tail-eq:avg}. In particular no divisor moment in the coordinates
+$q_0,t_0$ and no logarithm of the frequency range occurs.
+\end{proof}
+
+\section{Summing the nonconstant terms}
+Use at most $O(\rho^{-3})$ boxes, \eqref{tail-eq:cost},
+Lemma~\ref{tail-lem:diff} and Proposition~\ref{tail-prop:avg}. The unweighted
+nonconstant contribution of the fixed outer block is bounded by
+\begin{align*}
+ &\ll_\eps
+ \rho^{-7}\frac{Q^2\kappa^3\tau(d)^2 2^{\omega(z)}}{e U^3T}
+ \frac{QU}{ed}\cdot
+ \kappa^8\rho^{-3}\sqrt{e z j k}\,UT K z^{-1+\eps}\\
+ &\ll_\eps
+ Q^4\,\rho^{-10}\tau(d)^2\kappa^{11}2^{\omega(z)}
+ \frac{z^{1/2+\eps}}{e^{7/2}d^2 f^3 j^{3/2}k^{1/2}} .
+\end{align*}
+For the last step use $K=e d^2 z U^3T/Q^2$ and
+$U^2T=Q^3/(g^3j^2 k)$. On inserting the weight $(gk)^\sigma$,
+the dyadic sums converge because $\rho^{-10}=k^{1/100}$. There are
+$O(1+\log j)$ choices of $c$. With $\eps=1/10$ we have
+\[
+ \sum_{z\mid f}2^{\omega(z)}z^{1/2+\eps}
+ \le \tau(f)^2 f^{1/2+\eps},
+\]
+so the $f$ sum converges. The sums over $e,d$ converge as well, using
+$\tau(d)^2\ll d^{1/10}$, $\kappa^{11}\le(2d)^{11/M}$ and the
+$(2d)^{2/M}$ bound for the number of pairs $u,v_1$. Together with
+\eqref{tail-eq:zero} and the small-$V$ count this proves
+Proposition~\ref{tail-prop:count}, and completes the proof of
+Theorem~\ref{tail-thm:main}.\hfill$\square$
+
+\begin{corollary}\label{tail-cor:tail}
+Assume \eqref{tail-eq:input}.
+Choose the two primitive vectors as in Section~\ref{tail-sec:presentation}, with any fixed rule
+for the choices. For $1\le B\le X^{1/4}$ the number of nonidentity
+classes killed by five, over $X<D\le2X$, whose presentation has a
+rational generator or has $\min(v/g,w/g)\le X^{1/4}/B$, is
+$O(X B^{-1/10000})$.
+\end{corollary}
+\begin{proof}
+Take $Q=C X^{1/4}$. For the irrational presentations the weight in
+Proposition~\ref{tail-prop:count} is at least $(CB)^\sigma$. The exceptional
+rational-generator estimate in Section~\ref{tail-sec:rational} is smaller than the stated
+bound, for example by taking $\eps=1/20$ there.
+\end{proof}
+
+\part{The conditional mean with local conditions}
 \section{Markings and the two lattices}\label{sec:lattices}
+
+We now impose the full hypotheses of Theorem~\ref{thm:main}. For the
+upper bounds, it was enough to choose a representative once. The
+mean requires the multiplicity of every orbit. We begin by accounting
+for the units and later apply the weighted box bound to the cusp.
 For $\theta\ne0$ in a real quadratic field, put
 \[
  \lambda(\theta)=\tfrac12\log|\theta_1/\theta_2|,\qquad
@@ -277,7 +1404,7 @@ the normalized absolute embedding sizes, after division by $D$, are
 $|\mathbf x_i|^3|\mathbf y_i|$ and
 $|\mathbf x_i||\mathbf y_{3-i}|^3$ by \eqref{eq:monomials}.
 
-We recall the input from \cite[\S2]{B}. Put $g=(v,w)$, $q=v/g$,
+Apply Section~\ref{tail-sec:localideal} to these generators. Put $g=(v,w)$, $q=v/g$,
 $t=w/g$. There is $e\mid g,a,b$ with $(e,qtg/e)=1$ and $eg\mid s,r$.
 One has $aq^2\equiv(s/g)^2\bmod t$, $bt^2\equiv(r/g)^2\bmod q$.
 Modulo $((g/e)/(2,g/e))^2$ one has for some units $l,\xi$
@@ -286,7 +1413,7 @@ Modulo $((g/e)/(2,g/e))^2$ one has for some units $l,\xi$
 \]
 These conditions are local consequences of primitivity and the two
 ideal relations. Together with \eqref{eq:traces}, $D\le2X$ and the box
-bounds they give, by \cite[Proposition 2.1]{B}, for $\sigma=1/10000$,
+bounds they give, by Proposition~\ref{tail-prop:count}, for $\sigma=1/10000$,
 \begin{equation}\label{eq:tail}
  \sum_{\text{data in the bounded box},\ vw\ne0}
  \left(\frac{gQ}{\min(v,w)}\right)^\sigma\ll X .
@@ -295,7 +1422,7 @@ Constants may depend on the fixed box. This estimate counts all data
 in the box. No preferred choice of vectors is required.
 
 For $vw=0$ with exactly one generator rational, the argument in
-\cite[\S2.3]{B} bounds the number of bounded data by
+Section~\ref{tail-sec:rational} bounds the number of bounded data by
 $O_{\eps}(X^{3/4+2\eps})$. To clarify multiplicity, if $\alpha$ is
 rational then $J=I_s^2$ and $(\beta)=I_s^5 I_r$, with subscripts
 denoting split and ramified parts. Thus $\beta$ determines $I,J$
@@ -328,7 +1455,7 @@ at least $D^{1/4}$ and the only primitive rational vectors are
 $\pm D^{-1/4}(1,1)$. Thus for fixed $T$ its weight vanishes for
 large $D$. For the remaining markings use \eqref{eq:primitive},
 the exceptional estimate just proved and $\sum_D^{\calA}t_D\ll X$
-from \cite{B}. Take limits in $X$, then $T$, then $\epsilon\downarrow0$.
+from Theorem~\ref{tail-thm:main}. Take limits in $X$, then $T$, then $\epsilon\downarrow0$.
 \end{proof}
 
 \section{The integral model and the local measure}\label{sec:model}
@@ -475,7 +1602,7 @@ by $\beta,-\bar\alpha$ and the two forms by the second and the
 conjugate of the first.
 
 If $p\mid v,w$, local fundamentality implies primitive forms.
-The ideal argument of \cite[\S2.2]{B}, valid also in the split
+The ideal argument of Section~\ref{tail-sec:localideal}, valid also in the split
 quadratic algebra, gives the dichotomy. In the unit case only the
 parity at $2$ is needed to fix the strip classes. In the ramified
 case $b_i$ is zero modulo odd $p$ by the discriminant identity.
@@ -689,7 +1816,7 @@ $G$. The other fifth-power equation now leaves at most $5^{\omega(f)}$
 classes for $J_*$. This is where a second factor of $t_{D_0}$ is
 avoided. Use Lemma~\ref{lem:orderweight} for each such choice.
 
-Summing $t_{D_0}$ up to $2X/f^2$ costs $O(X/f^2)$ by \cite{B}.
+Summing $t_{D_0}$ up to $2X/f^2$ costs $O(X/f^2)$ by Theorem~\ref{tail-thm:main}.
 Since $\min(r-i,\lfloor3i/2\rfloor)\le\lfloor3r/5\rfloor$,
 each prime power of $f$ contributes after summing $i,j$
 \[
@@ -705,7 +1832,7 @@ We isolate the analytic estimates for fixed real scales. Here and below
 $\ev(z)=\exp(2\pi\ii z)$ and $\ev_m(z)=\ev(z/m)$. In a modular
 exponential a fraction with invertible denominator is interpreted
 in the residue ring. For $h$ prime to $5$ and
-$\lambda\in(\Z/h)^\times$, write $\mu(h,\lambda)$ as in \cite[\S1]{B}.
+$\lambda\in(\Z/h)^\times$, write $\mu(h,\lambda)$ as in Section~\ref{tail-sec:latticeinput}.
 It is the first Euclidean minimum of $h^{-1/2}$ times the lattice of
 $(G_1,G_2,H_3,H_4)\in\Z^4$ satisfying
 \[
@@ -768,10 +1895,10 @@ uniformly in $Q$. Here $(b,c^\infty)$ is the largest divisor of $b$
 supported on the primes of $c$.
 \end{lemma}
 \begin{proof}
-Use the symplectic packing argument from \cite[\S6]{B} for the lattice
+Use the symplectic packing argument of Section~\ref{tail-sec:shortest} for the lattice
 \eqref{eq:dn} scaled by $N^{-1/2}$. The box has bounded scaled sides.
 For a shortest vector of length $\nu$ multiply $Y_1,Y_2$ by $M$,
-then perform the cubic map as in \cite[\S6]{B}, with
+then perform the cubic map as in \eqref{tail-eq:map}, with
 \[
  (m_1',m_2',Y_1',Y_2')
    =(B^2 m_1,A^2m_2,(AB)^2 M Y_1,B^4 M Y_2).
@@ -816,7 +1943,7 @@ $O_J((1+|n|/Q^2)^{-J})$, then
  \ev\left(\frac{n\bar M R(x,y)}{N}+\alpha x+\beta y\right)\right|
  \ll_J Q^2(1+|n|/Q^2)^{-J}\sqrt{D_n(q,t)} .
 \end{equation}
-This follows by squaring and differencing as in \cite[Lemma 6.1]{B}.
+This follows by squaring and differencing as in Lemma~\ref{tail-lem:diff}.
 For a nonseparated weight sum twice by parts in each variable of the
 correlation, using mixed derivatives. The decay is the product of
 the two inverse-square factors, at lengths $Q^2,Q^2$.
@@ -1266,7 +2393,7 @@ $\sum_D^\calA(5t_D-1)=5\delta_\calA X+o(X)$.
 Since $\sum_D^\calA 1=\delta_\calA X+o(X)$, we have
 $\sum_D^\calA t_D=(6/5)\delta_\calA X+o(X)$.
 Dyadic summation, with the small initial interval controlled by
-\cite{B}, proves Theorem~\ref{thm:main}.\hfill$\square$
+Theorem~\ref{tail-thm:main}, proves Theorem~\ref{thm:main}.\hfill$\square$
 
 \section{Consequences and limitations}
 The marked count separates a real quadratic effect from the local
@@ -1279,29 +2406,37 @@ or the family of odd class numbers.
 For comparison, the Davenport--Heilbronn theorem \cite{DH} gives an
 unrestricted mean of $4/3$ for real quadratic $3$-torsion. Thus the
 upper density of $3\mid h_D$ is at most $1/6$. Together with
-Corollary~\ref{cor:density}, at least $47/60$ in lower density of all
-positive fundamental discriminants have $\gcd(h_D,15)=1$.
+Corollary~\ref{cor:density}, under the hypotheses of
+Theorem~\ref{thm:main} this gives lower density at least $47/60$ for the
+positive fundamental discriminants with $\gcd(h_D,15)=1$.
 This is a statement about the odd part of a class number. It gives
 no infinitude of class number one.
 
-\paragraph{Provenance.}
-This working paper was developed with AI assistance in the real
-quadratic class number project. Its external analytic inputs are used
-as stated in the cited manuscript. Finite arithmetic checks are
-separate from the proof and do not verify those inputs.
+\paragraph{Attribution.}
+The signed presentation and the logarithmic estimate are due to
+Qian Feng. The weighted bound and the conditional mean were developed
+within the Real quadratic class number project. AI systems assisted
+with the arguments, arithmetic checks and preparation of this paper.
+The numerical checks play no role in the proofs.
 
-\begin{thebibliography}{9}
-\bibitem{B} Real quadratic class number project, \href{https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/bounded-average-five-torsion/}{\emph{Bounded average
-$5$-torsion for real quadratic fields}}, working paper, 16 December 2026.
-\bibitem{DH} H. Davenport and H. Heilbronn, \emph{On the density of
-discriminants of cubic fields. II}, Proc. Roy. Soc. London Ser. A
-\textbf{322} (1971), 405--420.
-\bibitem{F} Q. Feng, \href{https://foocker.github.io/openaimath/projects/real-quadratic-class-number-one/papers/average-five-torsion/}{\emph{A logarithmic bound for average 5-torsion in
-real quadratic class groups}}, project manuscript, 12 December 2026.
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\raggedright
+\small
+\bibitem{CK} S. Chan and P. Koymans, \emph{A new pointwise bound for
+3-torsion of class groups}, arXiv:2505.00611 (2025), Theorem 1.2.
+
+\bibitem{D} Y. Diao, \emph{On the average of class numbers of indefinite
+binary quadratic forms}, arXiv:2610.28001 (2026), \S1.2.
+
 \bibitem{P} C. Pagano, \emph{The average 5-torsion in class groups of
 imaginary quadratic fields}, manuscript dated 3 December 2026,
 \href{https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/average_5_torsion.pdf}{Google DeepMind, \texttt{superhuman}}.
 The version we use has Git blob
 \texttt{73189298f79dad2de9e5}\allowbreak\texttt{47704e85373dba83b281}.
+
+\bibitem{DH} H. Davenport and H. Heilbronn, \emph{On the density of
+discriminants of cubic fields. II}, Proc. Roy. Soc. London Ser. A
+\textbf{322} (1971), 405--420.
 \end{thebibliography}
 \end{document}

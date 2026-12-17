@@ -1,17 +1,63 @@
 {
   "id": "logarithmic-small-ideals",
   "project": "real-quadratic-class-number-one",
-  "title": "Small ideals, variance and class-group quotients",
-  "titleZh": "小理想的无权方差、类群覆盖与子群指数",
-  "author": "Real quadratic class number project",
-  "date": "2026-12-16",
+  "title": "Small ideals in real quadratic fields Variance, products and the class group",
+  "titleZh": "实二次域的小理想、方差、乘积覆盖与类群结构",
+  "author": "Qian Feng and the Real quadratic class number project",
+  "date": "2026-12-17",
   "model": "gpt-6.3-astra",
   "framework": "Codex",
-  "status": "合并研究稿 · 以文中所列的有效 Duke 估计为输入",
+  "status": "研究稿 · 无权方差的算术应用以有效 Duke 估计为前提",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
   "statusFile": "STATUS.md",
-  "source": "my_paper/real-quadratic-class-number-one/logarithmic-small-ideals/main.tex",
-  "sourcePdfMatch": true
+  "source": "main.tex",
+  "sourcePdfMatch": true,
+  "pages": 33,
+  "texSha256": "53209ac03ae978c1286efb72e2edceb0d7654e16b998c225e7d4c2a98277bd39",
+  "pdfSha256": "67de93739442f70b030e3c2f9a661750591a242c374e0acafb0ba8e77e9e8480",
+  "costGroup": null,
+  "researchSources": [
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "60489b2a8c0f3c44230aaa71abcb92d1b481d364537a8734ed3751126c210f23"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "d1cdc56928a1c2f62ccf4b41ecb7f266a007f406d69124fdea41a83ef9852919"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "665bb70fc4d3b7218ff5f2b4352dd861e4c03f63e22366ff074b7caa5a570343"
+    },
+    {
+      "date": "2026-12-16",
+      "author": "Real quadratic class number project",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "2e9c7cac710fc6f5a6fe49fb91a973a09826e2bf95bde576d1d574212d36a8f9"
+    },
+    {
+      "date": "2026-12-15",
+      "author": "Qian Feng",
+      "model": "gpt-6.3-astra",
+      "framework": "Codex",
+      "costGroup": null,
+      "texSha256": "196691322681b11c3a34270f710a8ab0831713e7acc856cfff612873ac1cc378"
+    }
+  ]
 }

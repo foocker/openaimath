@@ -5,8 +5,8 @@
   "subject": "数论 · 代数数论",
   "status": "已有阶段性进展",
   "goalStatus": "未解决",
-  "summary": "实二次域五阶扭结平均值 6/5 的研究稿、固定范数的调节子与类数矩、有界素数簇中的奇类数上界、小理想分布与覆盖。类数一无穷性仍未解决。",
-  "updated": "2026-12-16",
+  "summary": "21 份原稿整理为 9 篇独立论文，涉及五阶扭结的条件均值、固定范数与奇类数、小理想分布、分裂素数判据及 Hecke 作用等。主分裂比例的关键平均下界仍待证明，实二次域类数一的无穷性未解决。",
+  "updated": "2026-12-17",
   "source": "Pharos 项目 PROBLEM.md、论文状态说明及 Codex 研究记录。",
   "tags": [
     "GPT-6.3",
@@ -25,13 +25,11 @@
       "progress": [
         "2026-12-16-principal-prime-distribution"
       ],
-      "note": "三篇相互关联但结论各自独立的研究稿，分别处理短对数区间中的主分裂比例、多项式高度下可见的主分裂素数比例，以及固定素数 3 范数方程与类数一的有限尺度归约。平均下界仍未证明，类数一无穷性未解决。",
+      "note": "本轮研究考察短对数区间中的主分裂比例、多项式高度下可见的素数以及固定素数 3 的范数方程。整理时加入三次域筛和有向直径的完整论证，合为一篇。类数一无穷性所需的平均下界仍未证明。",
       "results": [
-        "prime-ideal-intervals",
-        "principal-primes-polynomial-height",
         "one-fifth-threshold"
       ],
-      "resultLabel": "三篇主分裂素数研究稿",
+      "resultLabel": "分裂素数与类数一判据",
       "verification": "研究稿与有限检验；解析估计待独立复核，关键平均下界仍未证明",
       "start": "2026-12-16",
       "end": "2026-12-16"
@@ -45,11 +43,11 @@
       "progress": [
         "2026-12-16-mean-real-quadratic-five-torsion"
       ],
-      "note": "每个普通五阶扭结类有五个单位标记，主类有一个标记在有界尺度消失。使用 Pagano 的格点矩、五次相位消去和局部体积结果，推导固定局部条件下的均值 6/5 及 5 不整除类数的相对下密度 19/20。",
+      "note": "每个普通五阶扭结类有五个单位标记，其中主类的一个标记离开有界计数区域。整理稿依次给出对数上界、有界平均，以及在所列外部格点、局部体积与五次相位估计下的均值 6/5 和相对下密度 19/20。",
       "results": [
         "mean-real-quadratic-five-torsion"
       ],
-      "resultLabel": "中间定理研究稿",
+      "resultLabel": "五阶扭结的上界与条件均值",
       "verification": "内部推导，依赖 Pagano 2026 年 12 月稿的计数定理。整数和符号检验通过，待独立复核",
       "model": "gpt-6.3-astra"
     },
@@ -62,11 +60,9 @@
       "progress": [
         "2026-12-16-bounded-average-five-torsion"
       ],
-      "note": "在项目的有符号双关系中保留判别式约束，重叠素数多提升一位同余。把最短差分向量送入配对三次式格子，使用 Pagano 定理 C.18(i) 得到 O(X) 的五阶扭结总量和表示参数的幂次尾界。",
-      "results": [
-        "bounded-average-five-torsion"
-      ],
-      "resultLabel": "中间定理研究稿",
+      "note": "在项目的有符号双关系中保留判别式约束，重叠素数多提升一位同余。把最短差分向量送入配对三次式格子，使用 Pagano 定理 C.18(i) 得到 O(X) 的五阶扭结总量和表示参数的幂次尾界。本轮结果收入五阶扭结论文第 8 至 14 节。",
+      "results": [],
+      "resultLabel": "中间定理研究稿（正文收入合并稿，参见mean-real-quadratic-five-torsion）",
       "verification": "内部推导及精确整数检验，依赖 Pagano 的格点定理，待独立复核",
       "model": "gpt-6.3-astra"
     },
@@ -81,11 +77,9 @@
         "2026-12-16-odd-class-numbers-from-prime-clusters",
         "2026-12-16-all-discriminant-bounded-diameter"
       ],
-      "note": "通过固定范数元素降低实嵌入高度，在固定素数上估计行列式的整除量。非平方范数情形用平方筛，一般情形用结式和素因子限制。配合有界素数簇，得到至少 √X/(log X)^C 个由两个相距有界的素数组成的奇类数判别式，类数上界的单重对数分母指数提高至 5/2，另有迭代对数因子。另稿用项目诱导特征大筛推广类群的有向直径结论。类数一无穷性未解决。",
+      "note": "本轮形成固定范数调节子、有界素数簇中的奇类数上界和分裂素数有向直径三份研究稿。前两份合并在此，给出至少 √X/(log X)^C 个有界间距素数对形成的判别式及带迭代对数因子的类数上界。有向直径论证已纳入分裂素数论文。",
       "results": [
-        "fixed-norm-regulators",
-        "odd-prime-clusters",
-        "split-prime-diameter"
+        "fixed-norm-regulators"
       ],
       "resultLabel": "三份关联研究稿",
       "verification": "内部推导及有限整数检验，文献优先权待核定",
@@ -102,12 +96,9 @@
         "2026-12-16-rough-quotient-sixfold-coverage",
         "2026-12-16-short-prime-word-length"
       ],
-      "note": "接受现有 Duke 估计和普通理想类字典作为工作前提，得到无权方差界、乘积谱隙，以及依类数小素因子排除条件而定的锐 Kneser 六因子覆盖。类数与 30 互素时方差阈值为 14/3，所有类数素因子至少 19 时为 24/5，并得到对应的主理想有序对判据。有限扫描 D<=100000 得到10053个类数一和34个非平凡适用类群，后者六重覆盖均核实。条件性推论没有建立所需类数组合有无穷多个。另有独立格点精确方差核及小单位稀疏碰撞定理。固定半数主乘积判据的截止条件已修正为 C>2A。算术扫描、整数卷积检验与 Haar 模拟均已运行。原题尚未解决，未核定文献优先权。",
+      "note": "接受现有 Duke 估计和普通理想类字典作为工作前提，得到无权方差界、乘积谱隙，以及依类数小素因子排除条件而定的锐 Kneser 六因子覆盖。类数与 30 互素时方差阈值为 14/3，所有类数素因子至少 19 时为 24/5，并得到对应的主理想有序对判据。有限扫描 D<=100000 得到10053个类数一和34个非平凡适用类群，后者六重覆盖均核实。条件性推论没有建立所需类数组合有无穷多个。另有独立格点精确方差核及小单位稀疏碰撞定理。固定半数主乘积判据的截止条件已修正为 C>2A。算术扫描、整数卷积检验与 Haar 模拟均已运行。原题尚未解决，未核定文献优先权。本版将方差、稀疏碰撞、乘积覆盖、张量与连分数判据合为一篇。",
       "results": [
-        "logarithmic-small-ideals",
-        "primitive-lattice-exact-variance",
-        "small-unit-ideal-collisions",
-        "small-ideal-products"
+        "logarithmic-small-ideals"
       ],
       "resultLabel": "小理想与方差研究稿",
       "verification": "内部证明与精确整数检验；类群输入按用户指示接受",
@@ -144,11 +135,9 @@
         "2026-12-15-三篇新TeX迁移复核",
         "2026-12-15-有限阿贝尔码与算术损失"
       ],
-      "note": "整理四项内部论证，复核三篇新 TeX 的迁移，并将三腿张量扩展为有限阿贝尔码。得到码张量零损失恒等式和带 Smith 因子的正算术损失公式。原题仍未解决，独立审查和优先权核查未完成。",
-      "results": [
-        "class-structure-atg"
-      ],
-      "resultLabel": "四项类群结构结果札记",
+      "note": "整理四项内部论证，复核三篇新 TeX 的迁移，并将三腿张量扩展为有限阿贝尔码。得到码张量零损失恒等式和带 Smith 因子的正算术损失公式。原题仍未解决，独立审查和优先权核查未完成。其中小理想与类群结构的论证收入小理想论文第 10 节和第 17 至 19 节。",
+      "results": [],
+      "resultLabel": "四项类群结构结果札记（正文收入合并稿，参见logarithmic-small-ideals）",
       "verification": "内部验证"
     },
     {
@@ -164,17 +153,15 @@
       "workers": 1,
       "effort": "主 agent：ultra；worker max：max",
       "status": "已结束",
-      "note": "由模五范数测试转向带符号双关系计数。上界经项目内部验证，尚未完成独立审稿。",
+      "note": "由模五范数测试转向带符号双关系计数。上界经项目内部验证，尚未完成独立审稿。本轮的上界与计数方法收入五阶扭结论文第 1 至 7 节。",
       "progress": [
         "2026-12-12-1216-恢复与低高度障碍",
         "2026-12-12-1408-五阶扭结上界",
         "2026-12-12-1436-模五测试的连接与局限",
         "2026-12-12-1503-论文完成与暂停"
       ],
-      "results": [
-        "average-five-torsion"
-      ],
-      "resultLabel": "五阶扭结上界草稿",
+      "results": [],
+      "resultLabel": "五阶扭结的独立稿已并入第 01 篇",
       "verification": "内部验证",
       "tokensShared": true,
       "costGroup": "2026-12-12-sixth-paper"
@@ -191,17 +178,16 @@
       "workers": 7,
       "effort": "worker：xhigh × 3、max × 4",
       "status": "历史已停止",
-      "note": "五篇草稿共用一笔费用。各篇的 TeX 与归档 PDF 版本仍待逐页核对。",
+      "note": "早期五篇草稿共用一笔费用。整理后，两种 Hecke 作用合为一篇，与六互素的类数筛收入分裂素数论文。高斯波动和双素数构造各自保留。原始 PDF 和 TeX 的版本差异随快照保存。",
       "results": [
         "gaussian-fluctuations",
         "weight-one-hecke",
-        "coprime-to-six",
-        "principal-split-primes",
-        "mod-two-hecke"
+        "principal-split-primes"
       ],
       "verification": "内部验证",
       "tokensShared": true,
-      "costGroup": "2026-12-04-five-papers"
+      "costGroup": "2026-12-04-five-papers",
+      "resultLabel": "5 份原稿并入 3 篇独立论文"
     },
     {
       "id": "2026-12-12-codex",
@@ -503,5 +489,19 @@
       "kind": "JSON",
       "status": "有限整数检验"
     }
-  ]
+  ],
+  "paperAliases": {
+    "average-five-torsion": "mean-real-quadratic-five-torsion",
+    "bounded-average-five-torsion": "mean-real-quadratic-five-torsion",
+    "odd-prime-clusters": "fixed-norm-regulators",
+    "primitive-lattice-exact-variance": "logarithmic-small-ideals",
+    "small-unit-ideal-collisions": "logarithmic-small-ideals",
+    "small-ideal-products": "logarithmic-small-ideals",
+    "class-structure-atg": "logarithmic-small-ideals",
+    "coprime-to-six": "one-fifth-threshold",
+    "split-prime-diameter": "one-fifth-threshold",
+    "principal-primes-polynomial-height": "one-fifth-threshold",
+    "prime-ideal-intervals": "one-fifth-threshold",
+    "mod-two-hecke": "weight-one-hecke"
+  }
 }
