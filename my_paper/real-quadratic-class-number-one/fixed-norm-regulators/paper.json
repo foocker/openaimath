@@ -1,39 +1,53 @@
-{
-  "id": "fixed-norm-regulators",
-  "project": "real-quadratic-class-number-one",
-  "title": "Regulators near a square and small odd class numbers from bounded prime clusters",
-  "titleZh": "近平方调节子与有界素数簇中的小奇类数",
-  "author": "Real quadratic class number project",
-  "date": "2026-12-17",
-  "model": "gpt-6.3-astra",
-  "framework": "Codex",
-  "status": "研究稿 · 分列调节子估计、素数簇构造和主分裂推论",
-  "pdf": "main.pdf",
-  "tex": "main.tex",
-  "markdown": "README.md",
-  "statusFile": "STATUS.md",
-  "source": "main.tex",
-  "sourcePdfMatch": true,
-  "pages": 27,
-  "texSha256": "e54e55905e9c4c81441dcfa0da240034314064080e36bef78a281e9aa4e97215",
-  "pdfSha256": "3ff6d18a9dad8b70c44211bda943dcfd590a39b2450847baf73a8c30d76a4390",
-  "costGroup": null,
-  "researchSources": [
-    {
-      "date": "2026-12-16",
-      "author": "Real quadratic class number project",
-      "model": "gpt-6.3-astra",
-      "framework": "Codex",
-      "costGroup": null,
-      "texSha256": "13ba61ed9718b5b43181652f03fd739a03db0b663bc5eb9a5e315170be0c71ec"
-    },
-    {
-      "date": "2026-12-16",
-      "author": "Real quadratic class number project",
-      "model": "gpt-6.3-astra",
-      "framework": "Codex",
-      "costGroup": null,
-      "texSha256": "9584b5cd4ecef2b27b83a8481f2bcc0802ae2a70bf12d422bba587a3668ef303"
-    }
-  ]
+﻿{
+    "id":  "fixed-norm-regulators",
+    "project":  "real-quadratic-class-number-one",
+    "title":  "Regulators near a square and small odd class numbers from bounded prime clusters",
+    "titleZh":  "近平方调节子与有界素数簇中的小奇类数",
+    "author":  "Qian Feng",
+    "date":  "2026-12-18",
+    "model":  "gpt-6.3-astra",
+    "framework":  "Codex",
+    "status":  "Hexagon submission draft · B-class novelty candidate; proof review pending",
+    "pdf":  "main.pdf",
+    "tex":  "main.tex",
+    "markdown":  "README.md",
+    "statusFile":  "STATUS.md",
+    "source":  "main.tex",
+    "sourcePdfMatch":  true,
+    "pages":  27,
+    "texSha256":  "386cb63e3818b38e9b710b32d4837acce2748f23706a40216e4e179b11a63530",
+    "pdfSha256":  "a7fb2cf68c0253d3e1eadccba15f79e67ba19fd6b2707fae6617447ab2f310b4",
+    "costGroup":  null,
+    "researchSources":  [
+                            {
+                                "date":  "2026-12-16",
+                                "author":  "Real quadratic class number project",
+                                "model":  "gpt-6.3-astra",
+                                "framework":  "Codex",
+                                "costGroup":  null,
+                                "texSha256":  "13ba61ed9718b5b43181652f03fd739a03db0b663bc5eb9a5e315170be0c71ec"
+                            },
+                            {
+                                "date":  "2026-12-16",
+                                "author":  "Real quadratic class number project",
+                                "model":  "gpt-6.3-astra",
+                                "framework":  "Codex",
+                                "costGroup":  null,
+                                "texSha256":  "9584b5cd4ecef2b27b83a8481f2bcc0802ae2a70bf12d422bba587a3668ef303"
+                            }
+                        ],
+    "msc2020":  [
+                    "11R27",
+                    "11R29",
+                    "11N36"
+                ],
+    "keywords":  [
+                     "Real quadratic fields",
+                     "Regulators",
+                     "Class numbers",
+                     "Quadratic orders",
+                     "Prime clusters",
+                     "Sieve methods",
+                     "Quadratic characters"
+                 ]
 }

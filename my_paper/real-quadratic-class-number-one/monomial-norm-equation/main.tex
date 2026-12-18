@@ -1,4 +1,4 @@
-% Compile with pdfLaTeX. All definitions, proofs and references are in this file.
+﻿% Compile with pdfLaTeX. All definitions, proofs and references are in this file.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
@@ -35,40 +35,51 @@
 \newcommand{\Pic}{\operatorname{Pic}}
 \title{Independent constants in Reiter's\\monomial norm equation}
 \author{Qian Feng}
-\date{\normalsize 17 December 2026}
+\date{\normalsize 18 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Fix a nonzero \(D\in\Q[x]\) and consider identities
-\(A^2-DB^2=cx^e\) with \(A,B\in\Q[x]\), \(c\in\Q^\times\), and
-\(e\ge0\). The square classes of \(|c|\) span a space of dimension
-at most two unless \(D=d x^{2r}\). These exceptional polynomials give
-arbitrarily many independent constants and a single specialization
-field. Thus three independent constants cannot occur in the varying-field
-setting of Reiter's question. We describe the group of Laurent
-polynomial solutions modulo rational monomials using divisor classes
-on the normalization and a congruence at the conductor. We compute
-the constant classes for squarefree quadratics and construct examples
-in each genus with any prescribed pair of independent positive
-rational square classes.
+Fix a nonzero polynomial \(D\in\Q[x]\) and consider identities
+\(A^2-DB^2=cx^e\), where \(A,B\in\Q[x]\), \(c\in\Q^\times\), and
+\(e\ge0\). Let \(W_D\) be the span of the square classes of \(|c|\)
+arising from these identities. We prove that \(\dim_{\Ftwo}W_D\le2\),
+unless \(D=d x^{2r}\) for some \(d\in\Q^\times\) and \(r\ge0\).
+In this exceptional case, \(W_D\) has infinite dimension, but every
+nonzero rational specialization defines the fixed field
+\(\Q(\sqrt d)\). Thus three independent constants cannot arise from
+nonexceptional \(D\). We describe the group of Laurent-polynomial
+solutions modulo rational monomials by divisor classes on the
+normalization together with a congruence modulo the conductor. For
+squarefree quadratic \(D\), we compute \(W_D\) explicitly and construct
+examples in every genus that realize any prescribed pair of independent
+positive rational square classes.
 \end{abstract}
 
 \section{The norm equation}
 
-Reiter \cite[p.~763]{reiter1985} asked whether one polynomial \(D\)
-could give three quadratically independent constants in the monomial
-norm equation. His Definition~1.6 \cite[p.~756]{reiter1985} takes
-absolute values. For nonzero
-\(c_1,\dots,c_n\), the condition is
+Reiter introduced the monomial norm equation in connection with
+constructions of real quadratic fields having large fundamental units
+\cite{reiter1985,yamamoto}. In the setting \(x\nmid D\), he asked whether a single nonconstant
+polynomial \(D\) could yield three quadratically independent constants
+\cite[p.~763]{reiter1985}. In his terminology
+\cite[Definition~1.6, p.~756]{reiter1985}, nonzero constants
+\(c_1,\dots,c_n\) are quadratically independent when
 \[
  [\Q(\sqrt{|c_1|},\dots,\sqrt{|c_n|}):\Q]=2^n,
 \]
-or equivalently that the square classes of \(|c_1|,\dots,|c_n|\)
-are linearly independent over \(\Ftwo\). The question arose in the
-construction of real quadratic fields with large fundamental units
-following Yamamoto \cite{yamamoto}. When \(x\nmid D\), Reiter gave a
-bound in terms of the degree of \(D\). He also proved a bound of two
-for the case \(B_i=1\). Here the \(B_i\) are arbitrary.
+equivalently, their square classes are linearly independent over
+\(\Ftwo\). When \(x\nmid D\), Reiter gave a degree-dependent bound involving
+the power of 2 dividing \(\deg D\)
+\cite[Theorem~2.2 and Corollary~2.3]{reiter1985}. The 1985 paper also
+quotes, without proof, Theorem~2.4 of Reiter's dissertation, which states
+that at most one independent constant occurs when every \(B_i=1\)
+\cite[p.~763]{reiter1985}. See also the dissertation itself
+\cite{reiter1984}. His 1988 note
+\cite{reiter1988} presents APL procedures for sparse polynomial
+arithmetic and illustrates coefficient elimination in a quartic
+constant-norm equation. Here we study the square-class rank for arbitrary
+polynomial coefficients \(B_i\), including when \(x\mid D\), and
+identify the exceptional family in which the rank is unbounded.
 
 \begin{theorem}\label{thm:main}
 For \(D\in\Q[x]\setminus\{0\}\), let \(W_D\) be the span in
@@ -82,6 +93,23 @@ If \(D=d x^{2r}\), then \(W_D\) has infinite dimension, and
 \(\Q(\sqrt{D(t)})=\Q(\sqrt d)\) for every \(t\in\Q^\times\).
 The bound of two is attained by a squarefree quadratic.
 \end{theorem}
+
+The exceptional family is essential to the classification. It gives
+infinitely many independent constants, while every nonzero rational
+specialization defines the same quadratic field. Thus three independent
+constants cannot arise for nonexceptional \(D\), and the unbounded rank
+in the exceptional case does not produce infinitely many distinct
+specialization fields.
+
+The proof first identifies polynomial solutions with units in an order
+inside the normalization of the quadratic function field. The divisor
+group supported above \(0\) and \(\infty\) gives the rank bound, while
+reduction modulo the conductor accounts for repeated factors of \(D\).
+We then treat geometrically square polynomials, compute the classes for
+squarefree quadratics, and give consequences for specialization. The
+quadratic examples realize any prescribed pair of independent positive
+rational square classes, and substitutions produce examples in every
+genus.
 
 \section{The divisor group and the polynomial condition}
 \label{sec:divisors}
@@ -163,9 +191,10 @@ over \(R/GR\). Such a scalar is a unit in \(R/GR\), since
 \(\Lambda\) and the asserted kernel.
 \end{proof}
 
-The proposition gives an exact description even if \(D\) has repeated
-factors. For the role of divisor classes and congruences in polynomial
-Pell equations, see Zannier \cite{zannier}. For a class in the kernel
+The proposition gives an exact description even when \(D\) has repeated
+factors. Divisor classes and congruence conditions also play a role in
+the study of polynomial Pell equations. See Zannier \cite{zannier}.
+For a class in the kernel
 of \eqref{eq:kernel}, choose a representative divisor and a function
 with that divisor, and apply \eqref{eq:class-map}. A different function
 with the same divisor changes the norm by a rational square. Changing
@@ -439,10 +468,9 @@ congruence detects the change in \(W_{(x-3)^2q}\).
 
 \section{Consequences for specialization}
 
-The above bounds finish the proof of Theorem~\ref{thm:main}.
-In particular, a nonconstant polynomial \(D\) with \(x\nmid D\)
-cannot furnish the three independent constants envisaged in
-Reiter's question.
+The preceding bounds prove Theorem~\ref{thm:main}. In particular,
+no nonexceptional nonconstant polynomial \(D\) yields three independent
+constants in the sense of Reiter's question.
 
 The divisor description also bounds the rank of the generators
 themselves. For \(D\) nonsquare in \(\overline{\Q}(x)\) and
@@ -558,6 +586,14 @@ real quadratic fields}, Osaka J.~Math. \textbf{22} (1985), no.~4,
 Osaka J.~Math. \textbf{8} (1971), no.~2, 261--270.
 \href{https://doi.org/10.18910/5199}{doi:10.18910/5199}.
 
+\bibitem{reiter1984} C.~A.~Reiter, \emph{Large fundamental units and the monomial
+norm equation}, Ph.D. thesis, The Pennsylvania State University, 1984.
+
+\bibitem{reiter1988} C.~Reiter, \emph{Multivariable polynomial operations and the
+monomial norm equation}, ACM SIGAPL APL Quote Quad \textbf{19} (1988),
+no.~2, 2--4. \href{https://doi.org/10.1145/379354.379361}
+{doi:10.1145/379354.379361}.
+
 \bibitem{zannier} U.~Zannier, \emph{Hyperelliptic continued fractions and generalized
 Jacobians}, Amer. J. Math. \textbf{141} (2019), no.~1, 1--40.
 \href{https://doi.org/10.1353/ajm.2019.0000}{doi:10.1353/ajm.2019.0000}.
@@ -568,3 +604,4 @@ Ann. of Math. (2) \textbf{160} (2004), no.~2, 705--726.
 {doi:10.4007/annals.2004.160.705}.
 \end{thebibliography}
 \end{document}
+

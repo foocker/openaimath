@@ -1,31 +1,31 @@
 {
-  "id": "small-principal-ideals",
-  "project": "real-quadratic-class-number-one",
-  "title": "Small principal ideals in real quadratic fields of prime discriminant",
-  "titleZh": "素数判别式实二次域中的小主理想",
-  "author": "Qian Feng",
-  "date": "2026-12-17",
-  "model": "gpt-6.3-astra",
-  "framework": "Codex",
-  "status": "论文草稿 · 内部验证，待独立复核",
-  "pdf": "main.pdf",
-  "tex": "main.tex",
-  "markdown": "README.md",
-  "statusFile": "STATUS.md",
-  "source": "main.tex",
-  "sourcePdfMatch": true,
-  "pages": 6,
-  "texSha256": "ee2d3316a2064bee35639b1ffdfb472d7071138ec7b216551faa9596a887f501",
-  "pdfSha256": "7693c4491387ea6ee9bbac01036630034caacaea1cb866170bf16330a9708b22",
-  "costGroup": "2026-12-15-two-prime",
-  "researchSources": [
-    {
-      "date": "2026-12-15",
-      "author": "Qian Feng",
-      "model": "gpt-6.3-astra",
-      "framework": "Codex",
-      "costGroup": "2026-12-15-two-prime",
-      "texSha256": "1f1e3f4a8a71bc1bb1709938332bfba996a3923f2d670599ba4b76a78f5c1699"
-    }
-  ]
+    "id":  "small-principal-ideals",
+    "project":  "real-quadratic-class-number-one",
+    "title":  "Small principal ideals in real quadratic fields of prime discriminant",
+    "titleZh":  "素数判别式实二次域中的小主理想",
+    "author":  "Qian Feng",
+    "date":  "2026-12-17",
+    "model":  "gpt-6.3-astra",
+    "framework":  "Codex",
+    "status":  "B 类新颖性候选 · 定向复核，关键解析引理待独立审查",
+    "pdf":  "main.pdf",
+    "tex":  "main.tex",
+    "markdown":  "README.md",
+    "statusFile":  "STATUS.md",
+    "source":  "main.tex",
+    "sourcePdfMatch":  true,
+    "pages":  6,
+    "texSha256":  "ee2d3316a2064bee35639b1ffdfb472d7071138ec7b216551faa9596a887f501",
+    "pdfSha256":  "dc289efe530595da2ccfbbdd3dab0f3f1dcbb1287d2447512bc3b02e6dc11f56",
+    "costGroup":  "2026-12-15-two-prime",
+    "researchSources":  [
+                            {
+                                "date":  "2026-12-15",
+                                "author":  "Qian Feng",
+                                "model":  "gpt-6.3-astra",
+                                "framework":  "Codex",
+                                "costGroup":  "2026-12-15-two-prime",
+                                "texSha256":  "1f1e3f4a8a71bc1bb1709938332bfba996a3923f2d670599ba4b76a78f5c1699"
+                            }
+                        ]
 }

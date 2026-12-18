@@ -4,10 +4,10 @@
   "title": "Independent constants in Reiter's monomial norm equation",
   "titleZh": "Reiter 单项式范数方程中的独立常数",
   "author": "Qian Feng",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "model": "gpt-6.3-astra",
   "framework": "Codex",
-  "status": "论文草稿 · 内部验证，待独立复核",
+  "status": "Polished English draft - internal review, awaiting independent proof verification",
   "pdf": "main.pdf",
   "tex": "main.tex",
   "markdown": "README.md",
@@ -15,8 +15,8 @@
   "source": "main.tex",
   "sourcePdfMatch": true,
   "pages": 7,
-  "texSha256": "3a4a8ffb8c6e767f959b5fdf3971817684064ba75ce27abe8946a9b5c3db2605",
-  "pdfSha256": "54ebfe39d664ea75dbf6949ebdf0a03e34499d9115633c7a97158867bf4acc39",
+  "texSha256": "9037b751b67b79cda16dafb3b6f974e2cc42e84b35b04639b042b88ce5197f9c",
+  "pdfSha256": "b9209151d3f98f39a86903da50f6a47c86acad3d71f04cbf9ec77d5810bde66a",
   "costGroup": null,
   "researchSources": [
     {

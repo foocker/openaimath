@@ -1,31 +1,31 @@
 {
-  "id": "gaussian-fluctuations",
-  "project": "real-quadratic-class-number-one",
-  "title": "Gaussian fluctuations of quadratic L-values with prescribed small primes",
-  "titleZh": "指定小素数条件下二次 L 值的高斯波动",
-  "author": "Qian Feng",
-  "date": "2026-12-17",
-  "model": "gpt-6.2-astra",
-  "framework": "Pharos",
-  "status": "论文草稿 · 内部验证，待独立复核",
-  "pdf": "main.pdf",
-  "tex": "main.tex",
-  "markdown": "README.md",
-  "statusFile": "STATUS.md",
-  "source": "main.tex",
-  "sourcePdfMatch": true,
-  "pages": 10,
-  "texSha256": "d3a4cbaf8615ed2c156ff183211d4e6cdd776b8c0f49001c8b2a872f46843c17",
-  "pdfSha256": "df42d250078f2ccc9b81b349422ce680e6fce5370880c762dfaa94632b0aff09",
-  "costGroup": "2026-12-04-five-papers",
-  "researchSources": [
-    {
-      "date": "2026-12-04",
-      "author": "Qian Feng",
-      "model": "gpt-6.2-astra",
-      "framework": "Pharos",
-      "costGroup": "2026-12-04-five-papers",
-      "texSha256": "946a650976950074ee75c3692d3f6022951ecb94d60ebac635952df1323f002f"
-    }
-  ]
+    "id":  "gaussian-fluctuations",
+    "project":  "real-quadratic-class-number-one",
+    "title":  "Gaussian fluctuations of quadratic L-values under prescribed splitting conditions",
+    "titleZh":  "指定小素数分解条件下二次 L 值的高斯波动",
+    "author":  "Qian Feng",
+    "date":  "2026-12-18",
+    "model":  "gpt-6.2-astra",
+    "framework":  "Pharos",
+    "status":  "B 类新颖性候选 · 英文润色完成 · 待独立数学复核",
+    "pdf":  "main.pdf",
+    "tex":  "main.tex",
+    "markdown":  "README.md",
+    "statusFile":  "STATUS.md",
+    "source":  "main.tex",
+    "sourcePdfMatch":  true,
+    "pages":  10,
+    "texSha256":  "22d9be4c28a045dbc919f00e06f1acaea09ca2467a9d61b7beacf9e9885cd328",
+    "pdfSha256":  "5416e31ca6900fe530d5715205de3df560341e2053f4f2721ca0c9937aa6a83d",
+    "costGroup":  "2026-12-04-five-papers",
+    "researchSources":  [
+                            {
+                                "date":  "2026-12-04",
+                                "author":  "Qian Feng",
+                                "model":  "gpt-6.2-astra",
+                                "framework":  "Pharos",
+                                "costGroup":  "2026-12-04-five-papers",
+                                "texSha256":  "946a650976950074ee75c3692d3f6022951ecb94d60ebac635952df1323f002f"
+                            }
+                        ]
 }

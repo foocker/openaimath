@@ -1,34 +1,38 @@
-# 指定小素数条件下二次 L 值的高斯波动
+# 指定小素数分解条件下二次 L 值的高斯波动
 
-*Gaussian fluctuations of quadratic L-values with prescribed small primes*
+*Gaussian fluctuations of quadratic L-values under prescribed splitting conditions*
 
-Qian Feng · 10 页 · 2026 年 12 月 17 日整理
+Qian Feng · 10 页 · 2026 年 12 月 18 日整理
 
-取 $T\le n<2T$，固定素数 $p\le y=(\log T)(\log_3 T)/1000$。在无平方因子的 $D=(2n+1)^2-4p$ 中，要求 $p$ 分裂，其余不超过 $y$ 的素数全部惰性。记这一族为 $\mathcal A_p$，把已固定的欧拉因子相乘得到 $U_p(y)$。
+## 主要结果
 
-## 极限分布
+令
+\[
+y=\frac{(\log T)(\log_3 T)}{1000},\qquad D=(2n+1)^2-4p,
+\]
+其中 $T\le n<2T$，$p\le y$ 为素数。取 $D$ 为正的基本判别式，并要求 $p$ 分裂、其他不超过 $y$ 的素数全部惰性。记所得族为 $\mathcal A_p$，并令 $U_p(y)$ 为这些已固定的局部欧拉因子之积。
 
-定理 1.1 说明 $|\mathcal A_p|=T^{1-o(1)}$。在该族中等概率选取 $D$，有
+稿件证明 $|\mathcal A_p|=T^{1-o(1)}$，且在 $\mathcal A_p$ 上均匀抽取 $D$ 时，
 
 $$
 \sqrt{y\log y}\log\!\left(\frac{L(1,\chi_D)}{U_p(y)}\right)
-\ \Longrightarrow\ \mathcal N(0,1).
+\ \Longrightarrow\ \mathcal N(0,1),
 $$
 
-结论对允许的 $p$ 一致，且每个固定非负整数阶矩都收敛到相应的高斯矩。第 2 节在局部条件下计数，第 3 节控制欧拉乘积的尾部。末尾的推论用类数公式把分布改写成 $2h_DR_D/\sqrt D$ 的形式。
+其中收敛对所有 $p\le y$ 一致，所有固定阶矩也一致收敛。另证明在任意满足 $\log |E_T|/\log T\to1$ 的子族上，未归一化比值 $L(1,\chi_D)/U_p(y)$ 依概率趋于 $1$。
 
-## 假设与结论范围
+## 结论边界与投稿判断
 
-- $\log_3$ 表示三次迭代自然对数。判别式形状、无平方因子和素数分裂条件共同决定抽样族。
-- 对任意大小为 $T^{1-o(1)}$ 的子族，文中所得的结论是未放大比值依概率趋于 1。放大后的高斯极限针对整个指定族。
-- 类数公式控制类数与调节子的乘积。单独研究类数仍需要同一族上的调节子信息。
+本结果是指定稀疏局部条件族上的二次 $L$ 值极限定理候选。定向文献核对尚未发现同一条件高斯极限，但完整优先权检索和长证明独立审查仍未完成。类数公式只给出 $h_D R_D$ 的分布，不能单独推出类数 $h_D$ 的高斯分布。
+
+经独立核验后，可考虑数论专业期刊。现阶段不足以判断已达到核心期刊投稿标准，更不能保证录用。投稿前应重点复核局部计数命题、平方因子剔除、短欧拉积替换及相应例外集估计。
 
 ## 单独编译
 
-本目录的 `main.pdf` 由 `main.tex` 生成。复制这一个源文件即可编译。使用完整的 TeX Live 或具备相同宏包的 TeX 发行版，在文件所在目录运行以下命令。
+本目录的 `main.pdf` 由 `main.tex` 生成。使用 TeX Live，在文件所在目录运行：
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-也可直接运行 `pdflatex -no-shell-escape -halt-on-error main.tex` 三次，使编号和目录稳定。参考文献已写入正文源文件，无需 BibTeX、联网或其他研究稿。
+参考文献已写入源文件，无需 BibTeX。

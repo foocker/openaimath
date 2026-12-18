@@ -8,12 +8,12 @@
 \usepackage[colorlinks=true,allcolors=ink,linktoc=all,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
 \usepackage{bookmark}
 \urlstyle{same}
-\hypersetup{pdftitle={Gaussian fluctuations of quadratic L-values with prescribed small primes},
+\hypersetup{pdftitle={Gaussian fluctuations of quadratic L-values under prescribed splitting conditions},
   pdfauthor={Qian Feng},pdflang={en}}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{ink}\textsc{Real quadratic fields}}
-\fancyhead[R]{\small\color{ink}Gaussian fluctuations}
+\fancyhead[R]{\small\color{ink}Prescribed prime splitting}
 \fancyfoot[C]{\small\thepage}
 \setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
 \setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
@@ -29,86 +29,123 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 
-\title{Gaussian fluctuations of quadratic \(L\)-values\\with prescribed small primes}
+\title{Gaussian fluctuations of quadratic \(L\)-values\\under prescribed splitting conditions}
 \author{Qian Feng}
-\date{\normalsize 17 December 2026}
+\date{\normalsize 18 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(y=(\log T)(\log_3 T)/1000\), where \(\log_3\) denotes the
-third iterated natural logarithm. For a prime \(p\le y\), we consider
-the squarefree discriminants \(D=(2n+1)^2-4p\), \(T\le n<2T\),
-for which \(p\) splits and every other prime up to \(y\) is inert.
-These real quadratic fields have principal prime ideals above \(p\)
-and a common initial Euler product \(U_p(y)\). We prove that
-\(\sqrt{y\log y}\log(L(1,\chi_D)/U_p(y))\) converges to the standard
-normal law, with convergence of every fixed nonnegative integral
-moment, uniformly in \(p\). In particular, the mean squared
-logarithmic error is asymptotic to \(1/(y\log y)\).
-We also prove relative convergence of \(L(1,\chi_D)/U_p(y)\) to one
-on every subfamily of cardinality \(T^{1-o(1)}\).
-The proof combines a count based on shifted character sums with
-a moment comparison and an exceptional-set estimate for short
-Euler products.
+Put \(y=(\log T)(\log_3 T)/1000\), and let \(p\le y\) be prime. We
+study the squarefree values
+\[
+  D=(2n+1)^2-4p,\qquad T\le n<2T,
+\]
+for which \(p\) splits in \(K_D=\mathbf Q(\sqrt D)\) and every other
+prime \(q\le y\) is inert. Write \(\mathcal A_p\) for this family and
+\[
+  U_p(y)=\left(1-\frac1p\right)^{-1}
+  \prod_{\substack{q\le y\\q\ne p\\q\ {\rm prime}}}
+  \left(1+\frac1q\right)^{-1}
+\]
+for the common product of its Euler factors through \(y\). We prove
+that \(|\mathcal A_p|=T^{1-o(1)}\) uniformly in \(p\), and that, for
+\(D\) chosen uniformly from \(\mathcal A_p\),
+\[
+  \sqrt{y\log y}\log\!\left(\frac{L(1,\chi_D)}{U_p(y)}\right)
+  \ \Longrightarrow\ \mathcal N(0,1)
+\]
+uniformly for \(p\le y\). Every fixed moment converges to the
+corresponding Gaussian moment. In particular, the mean square of the
+logarithmic ratio is asymptotic to \(1/(y\log y)\). We also prove that
+\(L(1,\chi_D)/U_p(y)\) converges to one in relative probability on
+every subfamily of cardinality \(T^{1-o(1)}\). The proof combines
+uniform local counting, a moment comparison for the remaining prime
+sum, and a short-Euler-product approximation.
 \end{abstract}
 
+\noindent\textbf{Keywords.} quadratic Dirichlet \(L\)-functions;
+prescribed splitting; Gaussian limit; character sums.\par
+
 \section{Introduction}\label{sec:01-introduction}
-For a positive fundamental discriminant \(D\), the Euler factors of \(L(1,\chi_D)\)
-at split and inert primes have opposite effects on its size. Prescribing these
-factors at all small primes fixes part of the Euler product and leaves a
-smaller fluctuation to measure.
+For a positive fundamental discriminant \(D\), the local Euler factor
+of \(L(1,\chi_D)\) depends on whether a prime splits, is inert, or
+ramifies in \(\mathbf Q(\sqrt D)\). Fixing these factors through a
+growing cutoff isolates the contribution of the remaining primes.
 
-Granville and Soundararajan modeled quadratic \(L\)-values by random Euler
-products across fundamental discriminants~\cite{granville2003}. Dahl and
-Lamzouri obtained complex moments in Chowla's polynomial family
-\(4n^2+1\)~\cite{dahl2018}. In that family Lamzouri prescribed splitting at
-a growing set of small primes and bounded high moments of the remaining
-prime sum to obtain large values of \(L(1,\chi_D)\)~\cite{lamzouri2015}.
-Dahl and Kala studied families defined by fixed continued-fraction
-patterns~\cite{dahl2018a}. Here we prescribe one principal split prime
-and inertness at every other prime through a growing cutoff.
-We determine the limiting distribution of the unprescribed part of
-the Euler product, including its scale and all fixed moments,
-uniformly as the principal split prime varies.
+Granville and Soundararajan modeled the distribution of quadratic
+\(L\)-values over fundamental discriminants by random Euler
+products~\cite{granville2003}. Dahl and Lamzouri established
+complex-moment approximations and large- and small-value estimates in
+Chowla's family \(D=4m^2+1\)~\cite{dahl2018}. Dahl and Kala extended
+distributional results to fixed continued-fraction families of real
+quadratic fields~\cite{dahl2018a}. Lamzouri prescribed splitting at a
+growing set of small primes in Chowla's family and controlled high
+moments of the remaining prime sum to construct large values of
+\(L(1,\chi_D)\)~\cite{lamzouri2015}. These works provide the
+random-model and moment framework for the present problem.
 
-Let \(T\) tend to infinity through the positive integers. Write \(\log_j\)
-for the \(j\)-fold iterated natural logarithm, put
+We impose the local pattern in which one specified prime \(p\) splits
+and every other prime through \(y\) is inert. In this parametrized
+family, both prime ideals above \(p\) are principal. The cutoff
+\(y\) grows with \(T\), and \(p\) may vary throughout the full range
+\(p\le y\). Within this conditioned family we prove a central limit theorem for the
+remaining Euler factors, with a uniform variance asymptotic and
+convergence of all fixed moments. The local conditions select a sparse
+subfamily of size \(T^{1-o(1)}\), so a uniform progression count is a
+key input to the moment comparison.
+
+Let \(T\) tend to infinity through the positive integers. Write \(\log_j T\)
+for the \(j\)-fold iterated natural logarithm of \(T\), and put
 \[
  y=(\log T)(\log_3 T)/1000,\qquad
  f_p(n)=(2n+1)^2-4p,
 \]
-and let \(p\le y\) be any prime. Let \(\mathcal A_p\) consist of the
-squarefree values \(D=f_p(n)\), \(T\le n<2T\), for which \(p\) splits
-and every other prime at most \(y\) is inert in \(\mathbb Q(\sqrt D)\).
+and let \(p\le y\) be prime. Let \(\mathcal A_p=\mathcal A_p(T)\)
+consist of the squarefree values \(D=f_p(n)\), \(T\le n<2T\), for which
+\(p\) splits and every other prime at most \(y\) is inert in
+\(K_D=\mathbb Q(\sqrt D)\). Equivalently, the splitting condition at
+\(p\) is \(p\nmid 2n+1\).
 Write \(\chi_D=(D/\cdot)\) for the quadratic Kronecker character. The
 product of its Euler factors at primes through \(y\) is
 \[
- U_p(y)=\frac{p+1}{p-1}\prod_{\substack{q\le y\\q\ {\rm prime}}}(1+1/q)^{-1}.
+  U_p(y)=\left(1-\frac1p\right)^{-1}
+       \prod_{\substack{q\le y\\q\ne p\\q\ {\rm prime}}}
+       \left(1+\frac1q\right)^{-1}.
 \]
-For instance, when \(p=2\) the factor at two is \(2\), and every odd
-prime \(q\le y\) contributes \((1+1/q)^{-1}\). The logarithm of
-\(L(1,\chi_D)/U_p(y)\) measures the contribution from the remaining primes.
+When \(p=2\), the distinguished factor is \((1-1/2)^{-1}=2\). For
+every other prime through \(y\), the inert Euler factor is
+\((1+1/q)^{-1}\). Thus \(L(1,\chi_D)/U_p(y)\) records the contribution
+from primes larger than \(y\).
 \begin{theorem}\label{thm:main}
 Uniformly in the choice of \(p\le y\), one has
-\(\lvert\mathcal A_p\rvert=T^{1-o(1)}\). For uniform \(D\in\mathcal A_p\),
+\(\lvert\mathcal A_p\rvert=T^{1-o(1)}\). For uniform
+\(D\in\mathcal A_p\), put
 \[
- \sqrt{y\log y}\log\!\left(\frac{L(1,\chi_D)}{U_p(y)}\right)
- \ \Longrightarrow\ \mathcal N(0,1).
+  X_{T,p}(D)=\sqrt{y\log y}\log\!\left(\frac{L(1,\chi_D)}{U_p(y)}\right).
 \]
-Every fixed nonnegative integral moment converges to the corresponding
-Gaussian moment. On every sequence of subfamilies of cardinality
-\(T^{1-o(1)}\), \(L(1,\chi_D)/U_p(y)\) tends to one in relative probability.
+Then
+\[
+  X_{T,p}\ \Longrightarrow\ \mathcal N(0,1)
+\]
+uniformly in \(p\). For every fixed integer \(k\ge1\),
+\[
+  \mathbb E_{D\in\mathcal A_p} X_{T,p}(D)^k
+  \longrightarrow \mathbb E Z^k,
+  \qquad Z\sim\mathcal N(0,1),
+\]
+uniformly in \(p\). Moreover, for any choice of primes \(p=p(T)\le y\)
+and subsets \(E_T\subseteq\mathcal A_{p(T)}\) satisfying
+\(\log|E_T|/\log T\to1\), the ratio \(L(1,\chi_D)/U_{p(T)}(y)\)
+converges to one in probability when \(D\) is chosen uniformly from
+\(E_T\).
 \end{theorem}
 
-The proof of Theorem~\ref{thm:main} is completed in Section~\ref{sec:03-fluctuations}.
-The uniformity allows \(p\) to vary with \(T\) throughout the range
-\(p\le y\). The second moment gives a root mean squared logarithmic
-error of \((1+o(1))/\sqrt{y\log y}\), with the same leading constant
-for every choice of \(p\). The two primes above \(p\) are principal,
-generated by \((2n+1+\sqrt D)/2\) and its conjugate.
-The final assertion also gives relative convergence on subfamilies
-of cardinality \(T^{1-o(1)}\). Its proof bounds the absolute number
-of exceptions by a power saving in \(T\).
+The variance scale comes from the prime-square tail
+\(\sum_{q>y}q^{-2}\sim1/(y\log y)\), and the second-moment conclusion
+gives the corresponding root mean square error. Both prime ideals above
+\(p\) are principal, generated by \((2n+1+\sqrt D)/2\) and its
+conjugate. The final assertion follows from a power-saving bound for the
+number of exceptions to relative convergence.
 
 The main counting difficulty is the size of the product of the primes
 carrying the local conditions: it is too large to average over complete
@@ -470,13 +507,9 @@ prime sum and count the traces for which its absolute value exceeds a
 fixed threshold. Throughout this section \(q\) runs over primes,
 and we write \(V=1/(y\log y)\).
 
-\begin{theorem}[Prime number theorem]\label{thm:pnt}
-The number \(\pi(t)\) of rational primes at most \(t\) satisfies
-\(\pi(t)\sim t/\log t\) as \(t\to\infty\).
-\end{theorem}
-
-Taking modulus one in the Siegel--Walfisz estimate gives this asymptotic
-\cite[Theorem~2, (3)]{liu2022}.
+We use the prime number theorem in the form
+\(\pi(t)\sim t/\log t\), where \(\pi(t)\) counts the primes at most
+\(t\).
 
 \begin{proposition}\label{thm:euler}
 Put \(Z=(\log T)^{128}\). Outside \(O(T^{1/2})\) discriminants in
@@ -509,7 +542,7 @@ partial summation gives
  \sum_{y<q\le w}\frac1q
   =\int_y^w\frac{\pi(t)}{t^2}\,dt+\frac{\pi(w)}w-\frac{\pi(y)}y.
 \]
-By Theorem~\ref{thm:pnt}, \(\pi(t)=(1+o(1))t/\log t\). Since
+By the prime number theorem, \(\pi(t)=(1+o(1))t/\log t\). Since
 \(\int_w^\infty dt/(t^2\log t)\sim 1/(w\log w)\), the integral and
 endpoint in the first identity contribute \(2/(w\log w)\) and
 \(-1/(w\log w)\), respectively, to leading order. In the second identity
@@ -610,8 +643,8 @@ interval to bound deviations on subfamilies.
 \smallskip\noindent\emph{Size of the family.}
 Proposition~\ref{prop:local} at \(d=1\) gives \(|B_p|\sim M\).
 Each odd-prime factor in \(M/T\) is at least \(1/3\), and \(b_p\ge2/3\).
-Thus \(\log(T/M)\ll1+\pi(y)\), which is \(O(y/\log y)=o(\log T)\)
-by Theorem~\ref{thm:pnt}.
+Thus \(\log(T/M)\ll1+\pi(y)=O(y/\log y)=o(\log T)\),
+using the standard bound \(\pi(y)\ll y/\log y\).
 By Proposition~\ref{prop:family} the squarefree traces correspond
 bijectively to \(\mathcal A_p\) and have proportion \(1-O(V)\) in
 \(B_p\). It follows that \(|\mathcal A_p|\sim M=T^{1-o(1)}\) uniformly
@@ -687,8 +720,8 @@ formula for \(e^{itY}\) through degree \(2m-1\) bounds the limsup of
 the expected absolute remainder by
 \(\lvert t\rvert^{2m}/(2^m m!)\), using the limiting \(2m\)-th moment.
 The limiting Taylor polynomials are those of the Gaussian characteristic
-function. Letting \(m\to\infty\) gives convergence to \(e^{-t^2/2}\)
-and hence the asserted convergence in distribution.
+function. Letting \(m\to\infty\) proves the asserted convergence in
+distribution, uniformly in \(p\).
 
 \smallskip\noindent\emph{A power saving for fixed deviations.}
 Fix \(\varepsilon>0\) and put \(\delta=\min(1,\varepsilon/8)\),
@@ -772,10 +805,12 @@ The distribution of values of \(L(1,\chi_d)\), Geom. Funct. Anal. 13 (2003), 992
 special family of real quadratic fields, Trans. Amer. Math. Soc. 370 (2018), 6331--6356.
 
 \bibitem{lamzouri2015} Y. Lamzouri, Extreme values of class numbers of real
-quadratic fields, Int. Math. Res. Not., doi:10.1093/imrn/rnv054.
+quadratic fields, Int. Math. Res. Not. IMRN 2015, no. 22, 11847--11872,
+doi:10.1093/imrn/rnv054.
 
 \bibitem{dahl2018a} A. Dahl and V. Kala, Distribution of class numbers in continued
-fraction families of real quadratic fields, Proc. Edinb. Math. Soc., doi:10.1017/S0013091518000159.
+fraction families of real quadratic fields, Proc. Edinburgh Math. Soc. 61
+(2018), no. 4, 1193--1212, doi:10.1017/S0013091518000159.
 
 \bibitem{cgz2026} T. Cochrane, A. Granville and J. Zheng,
 Mixed incomplete character sums of rational functions with smooth moduli,
@@ -784,9 +819,6 @@ arXiv:2601.10927v1.
 \bibitem{gomez2018} D. G\'omez-P\'erez, A. Ostafe and M. Sha,
 The arithmetic of consecutive polynomial sequences over finite fields,
 arXiv:1509.01936v2.
-
-\bibitem{liu2022} Z. Liu, A simple proof of Siegel's theorem using Mellin transform,
-arXiv:2202.00635v1, Theorem 2.
 
 \bibitem{Ju+26} H. Ju et al., \emph{Automated Conjecture Resolution with Formal Verification}, arXiv:2604.03789.
 \end{thebibliography}

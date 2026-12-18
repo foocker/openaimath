@@ -2,9 +2,17 @@
 
 *Regulators near a square and small odd class numbers from bounded prime clusters*
 
-Real quadratic class number project · 27 页 · 2026 年 12 月 17 日整理
+Qian Feng · 27 页 · 2026 年 12 月 18 日整理
 
-固定整数 $|g|\ge2$，取 $T<t\le2T$ 且 $(t,g)=1$。多项式 $x^2-tx+g$ 的根给出范数为 $g$ 的元素。正文先区分二次序与极大序，再把实嵌入高度的限制转化为调节子的下界。
+## Hexagon 提交信息
+
+- **MSC 2020**　Primary 11R27; Secondary 11R29, 11N36
+- **Tags**　Real quadratic fields; Regulators; Class numbers; Quadratic orders; Prime clusters; Sieve methods; Quadratic characters
+- **Author**　Qian Feng
+
+稿件摘要已列出核心结论、条件性结果及类数一无穷性尚未解决的范围。
+
+固定整数 $|g|\ge2$，取 $T<t\le2T$ 且 $(t,g)=1$。多项式 $x^2-tx+g$ 的根给出范数为 $g$ 的元素。正文先区分二次序与极大序，再把实嵌入高度限制转化为调节子下界。单域中由小范数主理想推出对数平方型调节子下界已有 Yamamoto、Reiter 等先行判据。本文着重研究固定范数薄族中的例外频率和更强调节子下界。
 
 ## 固定范数如何用于素数簇
 
@@ -21,7 +29,7 @@ $$
 
 ## 假设与结论范围
 
-- 第 2 至 9 节分别处理一般固定范数和非平方范数的改进估计。传到数域时须处理导子和例外参数。对 $\nu^2$ 使用改进界时保留奇类数假设。
+- 第 2 至 9 节分别处理一般固定范数和非平方范数的改进估计。传到数域时须处理导子和例外参数。对 $\nu^2$ 使用改进界时保留奇类数假设。正文已补引 Yamamoto、Reiter 的单域判据。
 - 第 10 至 15 节给出分组素数簇的构造、局部符号选择与欧拉积估计。素数簇中所有跨组乘积同时满足结论。
 - 推论 16.1 明列解析估计并限于 $\lambda>8/5$。附录 A 至 C 在普通类特征的情形下推导所需估计。命题 17.1 的有限判据允许例外集。
 - 这里的类数上界仍随判别式增长。判据成立的频率没有得到所需下界。

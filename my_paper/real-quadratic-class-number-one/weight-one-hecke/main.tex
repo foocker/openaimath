@@ -33,23 +33,24 @@
 
 \title{Real quadratic class groups and class numbers\\from two Hecke actions}
 \author{Qian Feng}
-\date{\normalsize 17 December 2026}
+\date{\normalsize 18 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We recover arithmetic invariants of real quadratic fields from
-two Hecke actions. For a prime \(D>5\) congruent to \(1\bmod12\)
-or a product of two distinct primes congruent to \(7\bmod12\),
-the nonreal field factors unramified at \(2\) in a weight-one
-Hecke algebra at level \(3D\) determine the ordinary class group.
-For \(D=rs\equiv5\bmod8\), with distinct primes \(r,s\ge7\)
-congruent to \(3\bmod4\), two finite systems of Hecke equations
-on the real two-torsion of \(J_0(D)\) determine the ordinary class
-number. We prove semisimplicity on the inert-prime kernel and
-compute the contributions of ordinary and ramified characters.
-On the common family we identify the same dimension \(2(h-1)\)
-in both constructions and express the contribution at two in
-terms of a fundamental unit.
+We give two Hecke-theoretic procedures for recovering ordinary
+class-group data in specified families of real quadratic fields.
+For a prime \(D>5\) with \(D\equiv1\bmod12\), or a product of two
+distinct primes congruent to \(7\bmod12\), selected nonreal coefficient
+fields unramified at \(2\) in the weight-one Hecke algebra of level
+\(3D\) determine the ordinary class group. For \(D=rs\equiv5\bmod8\),
+where \(r,s\ge7\) are distinct primes congruent to \(3\bmod4\),
+the dimensions of two finite Hecke kernels on the real two-torsion of
+\(J_0(D)\) determine the ordinary class number. We prove simultaneous
+semisimplicity on the inert-prime kernel and compute the multiplicities
+of the ordinary and ramified characters. When both sets of hypotheses
+hold, the constructions yield the same ordinary-character dimension
+\(2(h-1)\); the remaining contribution at two is governed by a
+fundamental unit.
 \end{abstract}
 
 \begingroup
@@ -87,10 +88,14 @@ the forms carrying its characters among all the forms at the same level.
 Rohrlich counts a related family of characters of real quadratic fields
 in terms of their narrow class numbers \cite[Prop.~9]{roh}. Best et al.\
 describe tests for self-twists of individual weight-one newforms
-\cite[\S11]{best}. Here we use the full space at level \(3D\) and
-select its relevant factors by two properties of their coefficient
-fields. They are nonreal and unramified at \(2\). Both conditions
-are needed to separate the class-group contribution from other forms.
+\cite[\S11]{best}. Darmon, Lauder, and Rotger relate overconvergent
+generalized eigenforms of weight one to class fields of real quadratic
+fields \cite{DLR}; their setting and output differ from the classical
+newform coefficient fields used here. We use the full space at level
+\(3D\) and select its relevant factors by two properties of their
+coefficient fields. They are nonreal and unramified at \(2\). Both
+conditions are needed to separate the class-group contribution from
+other forms.
 At \(3\cdot1129\), the octahedral orbit \(3387.1.c.f\) has coefficient
 field \(\mathbb Q(\zeta_8)\), which is nonreal and ramifies at \(2\)
 \cite{lmfdb}. The condition at \(2\) excludes this orbit.
@@ -146,9 +151,14 @@ eigenvalues attached to ordinary and ray class characters \cite{KM},
 and Taylor relates the dimensions of localized spaces to real points
 of modular Jacobians \cite{Taylor20}. At a level divisible by two
 distinct odd primes, recovering a class number requires more than a
-count of eigensystems. One must also determine their multiplicities
-and account for the common zero eigensystem. We do this for the kernel
-cut out by the Hecke operators at inert primes on real two-torsion.
+count of eigensystems. Deo and Medvedovsky determine the big mod-two
+Hecke algebras at prime levels \(3\) and \(5\), with particular attention
+to the local component at the trivial representation \cite{DM}. Our
+setting is the composite level \(D=rs\), and our output is a dimension
+formula on the real two-torsion of \(J_0(D)\). One must determine the
+multiplicities of the relevant dihedral systems and account for the
+common zero eigensystem. We do this for the kernel cut out by the Hecke
+operators at inert primes.
 
 Let \(r,s\ge7\) be distinct primes congruent to \(3\bmod4\), with
 \(D=rs\equiv5\bmod8\). Write \(K=\mathbb Q(\sqrt D)\), let \(C\) be its
@@ -1899,6 +1909,16 @@ Trans. Amer. Math. Soc. 68 (1950), 420--426.
 \bibitem{Edix} Bas Edixhoven, \emph{Comparison of integral structures on spaces of modular forms of weight two, and computation of spaces of forms mod 2 of weight one}, 2006, arXiv:math/0312019.
 
 \bibitem{Wiese1} Gabor Wiese, \emph{On Galois representations of weight one}, 2014, arXiv:1102.2302.
+
+\bibitem{DLR} Henri Darmon, Alan Lauder, and Victor Rotger,
+\emph{Overconvergent generalised eigenforms of weight one and class fields
+of real quadratic fields}, Adv. Math. 283 (2015), 130--142,
+\url{https://doi.org/10.1016/j.aim.2015.07.007}.
+
+\bibitem{DM} Shaunak V. Deo and Anna Medvedovsky,
+\emph{Mod-2 Hecke algebras of level 3 and 5}, Selecta Math. (N.S.) 30
+(2024), no. 5, Paper No. 90,
+\url{https://doi.org/10.1007/s00029-024-00961-3}.
 
 \bibitem{Kim} Wansu Kim, \emph{The classification of p-divisible groups over 2-adic discrete valuation rings}, 2012.
 

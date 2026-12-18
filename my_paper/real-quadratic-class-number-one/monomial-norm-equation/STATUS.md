@@ -1,15 +1,20 @@
-# Reiter 单项式范数方程中的独立常数的证明状态
+# Proof and revision status
 
-论文草稿 · 内部验证，待独立复核。署名为 Qian Feng。
+Qian Feng is listed as manuscript author.  
+The current version is dated 18 December 2026.  
+This is a polished English draft, with mathematical arguments awaiting independent verification.
 
-## 证明范围
+## Scope
 
-- 平方类取自 $|c|$，变量 $A,B$ 均允许为一般有理系数多项式。结论针对多项式恒等式。
-- 例外情形允许任意多个独立常数，但非零特化所得的域固定。对变化的二次域不能藉此取得第三个独立常数。
-- 常数平方类的限制本身没有给出特化域的类数分布。
+- Square classes are taken from $|c|$, and $A,B$ range over arbitrary polynomials in $\mathbb Q[x]$.
+- The main theorem bounds $\dim_{\mathbb F_2} W_D$ by two except when $D=dx^{2r}$. In that exceptional case the rank is infinite, while every nonzero rational specialization defines $\mathbb Q(\sqrt d)$.
+- The theorem concerns polynomial identities. It does not establish a distribution result for specialized fields or a class-number-one infinitude result.
 
-## 版本与核查
+## Revision and checks
 
-原始研究使用 Codex，研究模型为 gpt-6.3-astra。整理日期为本版生成日期。费用按原研究批次登记，未按本版篇数重新分摊。
+- Revised the abstract and opening section to state the contribution, exceptional family, and relation to Reiter's results more precisely.
+- Corrected the description of Reiter's $B_i=1$ result and cited the 1984 dissertation to which the 1985 paper refers.
+- Read Reiter's 1988 article in full. It presents sparse-polynomial APL operations and a quartic constant-norm example found through coefficient elimination. It contains no general square-class rank bound or three-independent-constants theorem.
+- Compiled `main.tex` with `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`. The resulting PDF has seven pages and no unresolved references or LaTeX layout warnings.
 
-本版按原稿的数学论证成立这一前提整理。核查包括单文件编译、交叉引用、文献编号、版面和 PDF 链接。尚未独立审定全部数学论证及所引文献的适用性，也未重做原稿全部数值实验或核定优先权。实二次域类数一的无穷性仍未解决。
+The mathematical proof has not been independently certified. In particular, the divisor-lattice identification, conductor congruence, exceptional-family construction, and fixed-curve proposition should receive expert review. The priority search beyond the references documented in `INNOVATION-AUDIT.md` is also incomplete.
