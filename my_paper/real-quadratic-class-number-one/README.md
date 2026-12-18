@@ -18,6 +18,14 @@
 | 08 | [素数判别式实二次域中的小主理想](small-principal-ideals/README.md) | 6 | 单位周期一段内的泊松极限和最大重数 | [PDF](small-principal-ideals/main.pdf) · [TeX](small-principal-ideals/main.tex) · [状态](small-principal-ideals/STATUS.md) |
 | 09 | [Reiter 单项式范数方程中的独立常数](monomial-norm-equation/README.md) | 7 | 常数平方类的维数上界及例外 | [PDF](monomial-norm-equation/main.pdf) · [TeX](monomial-norm-equation/main.tex) · [状态](monomial-norm-equation/STATUS.md) |
 
+## 补充计算札记
+
+以下材料是独立的有限计算定理，不计入上表九篇研究稿，也不涉及类数一无穷性。
+
+| 题目 | 结论 | 文件 |
+| --- | --- | --- |
+| [平方区间中的类数一实二次域有限证书](square-interval-certificates/README.md) | 对每个 $2\le n\le10^6$，证实开区间 $(n^2,(n+1)^2)$ 至少含一个类数一正基本判别式；附逐行证书与独立复核程序 | [PDF](square-interval-certificates/main.pdf) · [TeX](square-interval-certificates/main.tex) · [状态](square-interval-certificates/STATUS.md) · [复核数据](square-interval-certificates/replication/) |
+
 每篇正文都给出自己的研究对象、主要结论、论证与参考文献。需要的本项目中间结果已在该篇展开，外部文献保留出处。论文采用原稿的数学论证，尚未经过独立审稿。条件性结论、有限计算和待证的下界分别标明。
 
 ## 原稿去向

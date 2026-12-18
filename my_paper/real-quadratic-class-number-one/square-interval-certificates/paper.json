@@ -1,0 +1,22 @@
+{
+  "id": "square-interval-certificates",
+  "project": "real-quadratic-class-number-one",
+  "title": "Certified Class-Number-One Fields in Square Intervals up to One Million",
+  "titleZh": "平方区间中的类数一实二次域有限证书",
+  "author": "Real Quadratic Class Number Project",
+  "date": "2026-12-18",
+  "status": "Supplementary finite-computation note · independent mathematical review needed",
+  "pdf": "main.pdf",
+  "tex": "main.tex",
+  "markdown": "README.md",
+  "statusFile": "STATUS.md",
+  "sourcePdfMatch": true,
+  "pages": 3,
+  "texSha256": "fba0a38d31b0dde288a6831e2b1c6455d70709b0e83f4bfd69ab57048c47357d",
+  "pdfSha256": "b2ade78b22a5845cb5a3a1917dd53526505f295ea98d2d717eff03f94e0be8f9",
+  "certificateCsvSha256": "01aa75f8f6bd45bb359b20ed5aba44abb9f160716f334013a5e884d95730ba1e",
+  "relatedWork": [
+    "A. J. Stephens and H. C. Williams, Mathematics of Computation 51 (1988), 809–824, DOI 10.1090/S0025-5718-1988-0958644-7"
+  ],
+  "claimScope": "Finite coverage for 2 <= n <= 1000000 only. No infinitude claim."
+}
